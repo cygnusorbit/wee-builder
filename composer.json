@@ -16,7 +16,7 @@
 		}
 	},
 	"scripts": {
-		"test": "wp-env run tests-cli --env-cwd=wp-content/plugins/wee-builder vendor/bin/phpunit"
+		"test": "npx wp-env run tests-cli --env-cwd=wp-content/plugins/wee-builder vendor/bin/phpunit"
 	},
 	"config": {
 		"sort-packages": true
