@@ -1,0 +1,18 @@
+{
+	"selector": ".r",
+	"style": {
+		"desktop": {
+			"padding": 16,
+			"margin": -5,
+			"gap": 9007199254740991,
+			"fontSize": 1.5,
+			"letterSpacing": 1000000000000000,
+			"lineHeight": -9007199254740992,
+			"borderWidth": -0.0,
+			"width": 9007199254740992,
+			"maxWidth": 9007199254740993,
+			"minHeight": -9007199254740991
+		}
+	},
+	"css": ".r{padding:16;margin:-5;gap:9007199254740991;letter-spacing:1000000000000000;min-height:-9007199254740991}"
+}

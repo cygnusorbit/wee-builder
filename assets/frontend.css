@@ -1,0 +1,69 @@
+/**
+ * Wee-Builder frontend base styles.
+ *
+ * Loaded only on pages that render a wee/* block.
+ *
+ * @package WeeBuilder
+ * @license GPL-2.0-or-later
+ */
+
+[class^="wee-"],
+[class*=" wee-"] {
+	box-sizing: border-box;
+}
+
+.wee-container {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+/* Boxed: content capped at the theme's content size, centred. */
+.wee-container--boxed {
+	max-width: var(--wp--style--global--content-size, 1140px);
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Full: spans the whole parent. */
+.wee-container--full {
+	max-width: none;
+}
+
+/* Button: a single link; colours, size and borders come from weeStyle. */
+.wee-button {
+	display: inline-block;
+	box-sizing: border-box;
+	text-decoration: none;
+	cursor: pointer;
+	padding: .5em 1em;
+}
+
+/* Spacer, divider, icon, image: zero-specificity bases so weeStyle always wins. */
+:where(.wee-spacer) {
+	min-height: 40px;
+}
+
+:where(.wee-divider) {
+	height: 0;
+	border: 0;
+	border-top: 1px solid currentColor;
+	opacity: .2;
+}
+
+:where(.wee-icon) {
+	display: inline-flex;
+	line-height: 1;
+}
+
+.wee-icon svg {
+	width: 1em;
+	height: 1em;
+	flex-shrink: 0;
+}
+
+:where(.wee-image) {
+	max-width: 100%;
+	height: auto;
+}

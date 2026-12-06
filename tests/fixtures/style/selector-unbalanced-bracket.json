@@ -1,0 +1,9 @@
+{
+	"selector": ".a[",
+	"style": {
+		"desktop": {
+			"color": "red"
+		}
+	},
+	"css": ""
+}

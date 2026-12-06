@@ -1,0 +1,39 @@
+{
+	"selector": ".i",
+	"style": {
+		"desktop": {
+			"color": "red;} body{display:none",
+			"backgroundColor": "UrL(javascript:x)",
+			"fontSize": "ExPrEsSiOn(1)",
+			"width": "@ImPoRt x",
+			"maxWidth": "10px</style>",
+			"minHeight": "1px /* c */",
+			"display": "block\\",
+			"borderColor": "red\"",
+			"borderRadius": "4px'",
+			"lineHeight": "calc(1px",
+			"letterSpacing": "a\nb",
+			"gap": "1px)(",
+			"flexWrap": "wrap}",
+			"padding": "calc(1px + 2px)",
+			"margin": {
+				"top": "1px",
+				"right": "2px}",
+				"bottom": "url(x)",
+				"left": "<b>"
+			},
+			"textAlign": "center",
+			"borderStyle": "solid",
+			"justifyContent": "[",
+			"alignItems": "red]"
+		},
+		"tablet": {
+			"color": "red;}",
+			"width": "expression(alert(1))"
+		},
+		"mobile": {
+			"display": "none; color:red"
+		}
+	},
+	"css": ".i{padding:calc(1px + 2px);margin-top:1px;text-align:center;border-style:solid}"
+}

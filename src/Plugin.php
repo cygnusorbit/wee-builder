@@ -46,6 +46,9 @@ final class Plugin {
 		}
 		self::$booted = true;
 
+		Blocks\Registry::hooks();
+		Style\BlockStyles::hooks();
+
 		/**
 		 * Fires once when Wee-Builder Core has booted.
 		 */

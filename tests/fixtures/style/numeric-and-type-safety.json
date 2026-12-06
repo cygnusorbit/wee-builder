@@ -1,0 +1,42 @@
+{
+	"selector": ".n",
+	"style": {
+		"desktop": {
+			"padding": 10,
+			"margin": 0,
+			"gap": 1.5,
+			"fontWeight": 700,
+			"lineHeight": "1.5",
+			"color": true,
+			"backgroundColor": null,
+			"fontSize": false,
+			"letterSpacing": 1e-07,
+			"borderWidth": {
+				"top": "1px"
+			},
+			"borderRadius": [
+				"4px"
+			],
+			"textAlign": "  center\t",
+			"minHeight": "0",
+			"width": {}
+		},
+		"tablet": {
+			"margin": {
+				"top": 5,
+				"bottom": 0,
+				"left": true,
+				"right": null
+			}
+		},
+		"mobile": {
+			"padding": {
+				"top": 1,
+				"right": 2,
+				"bottom": 3,
+				"left": 4
+			}
+		}
+	},
+	"css": ".n{padding:10;margin:0;font-weight:700;line-height:1.5;text-align:center;min-height:0}@media (max-width:1024px){.n{margin-top:5;margin-bottom:0}}@media (max-width:767px){.n{padding:1 2 3 4}}"
+}

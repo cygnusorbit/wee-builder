@@ -1,0 +1,10 @@
+{
+	"selector": ".x",
+	"style": {
+		"tablet": {
+			"textAlign": "center",
+			"padding": "4px"
+		}
+	},
+	"css": "@media (max-width:1024px){.x{padding:4px;text-align:center}}"
+}

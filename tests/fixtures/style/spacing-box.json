@@ -1,0 +1,26 @@
+{
+	"selector": ".s",
+	"style": {
+		"desktop": {
+			"padding": {
+				"left": "4px",
+				"top": "1px",
+				"bottom": "3px",
+				"right": "2px"
+			},
+			"margin": "0 auto"
+		},
+		"tablet": {
+			"padding": "10px 20px"
+		},
+		"mobile": {
+			"margin": {
+				"top": "0",
+				"right": "0",
+				"bottom": "0",
+				"left": "0"
+			}
+		}
+	},
+	"css": ".s{padding:1px 2px 3px 4px;margin:0 auto}@media (max-width:1024px){.s{padding:10px 20px}}@media (max-width:767px){.s{margin:0 0 0 0}}"
+}

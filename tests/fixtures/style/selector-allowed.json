@@ -1,0 +1,9 @@
+{
+	"selector": ".wee-a > p:not([data-x=\"1\"]), #id~.b+.c *",
+	"style": {
+		"desktop": {
+			"color": "red"
+		}
+	},
+	"css": ".wee-a > p:not([data-x=\"1\"]), #id~.b+.c *{color:red}"
+}

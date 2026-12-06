@@ -1,0 +1,11 @@
+{
+	"selector": ".x",
+	"devices": [
+		"phone",
+		"Mobile",
+		"tablet",
+		5,
+		null
+	],
+	"css": "@media (min-width:768px) and (max-width:1024px){.x{display:none}}"
+}

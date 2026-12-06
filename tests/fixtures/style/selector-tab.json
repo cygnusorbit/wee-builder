@@ -1,0 +1,9 @@
+{
+	"selector": ".a\t.b",
+	"style": {
+		"desktop": {
+			"color": "red"
+		}
+	},
+	"css": ""
+}

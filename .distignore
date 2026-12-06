@@ -1,0 +1,31 @@
+# Files and folders kept out of the WordPress.org (free) zip.
+# Syntax: rsync exclude patterns, read by bin/build-free.sh.
+.git/
+.github/
+.gitignore
+.gitattributes
+.distignore
+.DS_Store
+.patch-backups/
+.phpunit.result.cache
+.phpunit.cache/
+.wp-env.json
+node_modules/
+vendor/
+tests/
+dist/
+bin/
+composer.*
+package*.json
+phpunit.xml.dist
+*.zip
+*.log
+# Pro add-on code never ships in Core.
+Pro/
+pro/
+# JS sources: the compiled build/ ships instead.
+*.test.js
+/src/editor/
+/src/elements/*.js
+/src/elements/*/*.js
+/src/elements/*/block.json

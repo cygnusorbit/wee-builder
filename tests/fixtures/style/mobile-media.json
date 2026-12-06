@@ -1,0 +1,10 @@
+{
+	"selector": ".m",
+	"style": {
+		"mobile": {
+			"display": "none",
+			"fontSize": "14px"
+		}
+	},
+	"css": "@media (max-width:767px){.m{font-size:14px;display:none}}"
+}

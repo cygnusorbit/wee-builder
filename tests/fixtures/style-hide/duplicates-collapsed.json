@@ -1,0 +1,10 @@
+{
+	"selector": ".x",
+	"devices": [
+		"mobile",
+		"desktop",
+		"mobile",
+		"desktop"
+	],
+	"css": "@media (min-width:1025px){.x{display:none}}@media (max-width:767px){.x{display:none}}"
+}

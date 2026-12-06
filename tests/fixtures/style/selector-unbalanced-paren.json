@@ -1,0 +1,9 @@
+{
+	"selector": ".a:not(.b",
+	"style": {
+		"desktop": {
+			"color": "red"
+		}
+	},
+	"css": ""
+}

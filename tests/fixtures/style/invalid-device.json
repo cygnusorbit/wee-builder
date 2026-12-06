@@ -1,0 +1,22 @@
+{
+	"selector": ".d",
+	"style": {
+		"phone": {
+			"color": "red"
+		},
+		"Desktop": {
+			"color": "green"
+		},
+		"print": {
+			"color": "black"
+		},
+		"desktop": "red",
+		"tablet": [
+			"x"
+		],
+		"mobile": {
+			"color": "blue"
+		}
+	},
+	"css": "@media (max-width:767px){.d{color:blue}}"
+}

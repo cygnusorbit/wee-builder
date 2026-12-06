@@ -1,0 +1,9 @@
+{
+	"selector": ".p",
+	"style": {
+		"mobile": {
+			"color": "red"
+		}
+	},
+	"css": "@media (max-width:767px){.p{color:red}}"
+}

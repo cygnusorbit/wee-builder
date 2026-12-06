@@ -1,0 +1,30 @@
+{
+	"selector": ".mb",
+	"style": {
+		"desktop": {
+			"margin": {
+				"bottom": "20px",
+				"top": "10px",
+				"extra": "9px"
+			},
+			"padding": {
+				"left": "5px",
+				"right": ""
+			}
+		},
+		"tablet": {
+			"margin": {
+				"top": "1px",
+				"right": "2px",
+				"bottom": "3px",
+				"left": "bad;"
+			}
+		},
+		"mobile": {
+			"margin": {
+				"inset": "1px"
+			}
+		}
+	},
+	"css": ".mb{padding-left:5px;margin-top:10px;margin-bottom:20px}@media (max-width:1024px){.mb{margin-top:1px;margin-right:2px;margin-bottom:3px}}"
+}

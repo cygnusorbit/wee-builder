@@ -1,0 +1,10 @@
+{
+	"selector": ".wee-a",
+	"style": {
+		"desktop": {
+			"color": "#112233",
+			"padding": "10px 20px"
+		}
+	},
+	"css": ".wee-a{padding:10px 20px;color:#112233}"
+}

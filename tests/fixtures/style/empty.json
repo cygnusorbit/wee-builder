@@ -1,0 +1,12 @@
+{
+	"selector": ".e",
+	"style": {
+		"desktop": {},
+		"tablet": {
+			"color": "",
+			"padding": "   "
+		},
+		"mobile": {}
+	},
+	"css": ""
+}

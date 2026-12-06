@@ -1,0 +1,9 @@
+{
+	"selector": ".x{}body",
+	"style": {
+		"desktop": {
+			"color": "red"
+		}
+	},
+	"css": ""
+}

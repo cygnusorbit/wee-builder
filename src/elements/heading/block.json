@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wee/heading",
+	"title": "Heading",
+	"category": "wee-builder",
+	"description": "A heading, h1 to h6.",
+	"keywords": [ "heading", "title", "h1", "h2", "h3" ],
+	"textdomain": "wee-builder",
+	"attributes": {
+		"content": {
+			"type": "string",
+			"source": "html",
+			"selector": "h1,h2,h3,h4,h5,h6"
+		},
+		"level": {
+			"type": "number",
+			"default": 2
+		},
+		"weeStyle": {
+			"type": "object",
+			"default": {}
+		},
+		"weeAdvanced": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"anchor": false
+	},
+	"editorScript": "file:./index.js"
+}

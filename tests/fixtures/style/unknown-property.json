@@ -1,0 +1,14 @@
+{
+	"selector": ".u",
+	"style": {
+		"desktop": {
+			"fontSize": "12px",
+			"position": "absolute",
+			"background-color": "blue",
+			"zIndex": "9",
+			"padding-top": "3px",
+			"color": "red"
+		}
+	},
+	"css": ".u{color:red;font-size:12px}"
+}

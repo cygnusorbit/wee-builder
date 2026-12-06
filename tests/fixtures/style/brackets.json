@@ -1,0 +1,16 @@
+{
+	"selector": ".b",
+	"style": {
+		"desktop": {
+			"color": "[",
+			"backgroundColor": "red]",
+			"borderColor": "[red]",
+			"fontSize": "12px",
+			"margin": {
+				"top": "1px[",
+				"bottom": "2px"
+			}
+		}
+	},
+	"css": ".b{margin-bottom:2px;font-size:12px}"
+}
