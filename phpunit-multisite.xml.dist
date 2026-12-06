@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+	Multisite tests (P5): vendor/bin/phpunit -c phpunit-multisite.xml.dist
+	(the WP_MULTISITE env var below installs a network test site).
+-->
+<phpunit
+	bootstrap="tests/bootstrap.php"
+	backupGlobals="false"
+	colors="true"
+>
+	<php>
+		<env name="WP_MULTISITE" value="1"/>
+	</php>
+	<testsuites>
+		<testsuite name="plugin-multisite">
+			<directory suffix="Test.php">tests</directory>
+		</testsuite>
+	</testsuites>
+	<groups>
+		<include>
+			<group>ms-required</group>
+		</include>
+	</groups>
+</phpunit>

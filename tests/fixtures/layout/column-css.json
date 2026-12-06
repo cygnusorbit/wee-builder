@@ -1,0 +1,560 @@
+{
+	"README": "Shared by src/Style/ColumnCss.php (tests/ColumnCssTest.php) and src/editor/style/columnCss.js (columnCss.test.js): css(selector, spec) must equal \"css\" byte for byte. Generated from the PHP class, checked by hand for the width rows in both tests. Never use integral float literals like 20.0 (JS cannot tell them from 20).",
+	"cases": [
+		{
+			"name": "width 1_1 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_1",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 100%}"
+		},
+		{
+			"name": "width 1_2 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 1_3 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_3",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 3 - 20px * 2 / 3)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 2_3 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "2_3",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 2 / 3 - 20px * 1 / 3)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 1_4 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_4",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 4 - 20px * 3 / 4)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 3_4 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "3_4",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 3 / 4 - 20px * 1 / 4)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 1_5 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_5",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 5 - 20px * 4 / 5)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 2_5 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "2_5",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 2 / 5 - 20px * 3 / 5)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 3_5 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "3_5",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 3 / 5 - 20px * 2 / 5)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 4_5 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "4_5",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 4 / 5 - 20px * 1 / 5)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 1_6 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_6",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 6 - 20px * 5 / 6)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 5_6 gap 20",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "5_6",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 5 / 6 - 20px * 1 / 6)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 1_1 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_1",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 100%}"
+		},
+		{
+			"name": "width 1_2 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 1_3 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_3",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 3)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 2_3 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "2_3",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 2 / 3)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 1_4 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_4",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 4)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 3_4 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "3_4",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 3 / 4)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 1_5 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_5",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 5)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 2_5 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "2_5",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 2 / 5)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 3_5 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "3_5",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 3 / 5)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 4_5 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "4_5",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 4 / 5)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 1_6 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_6",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 6)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "width 5_6 gap 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "5_6",
+				"gap": 0
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 5 / 6)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "defaults (type missing)",
+			"selector": ".wee-n-n_0000c001",
+			"spec": [],
+			"css": ".wee-n-n_0000c001{flex:0 0 100%}"
+		},
+		{
+			"name": "spec is a list",
+			"selector": ".wee-n-n_0000c001",
+			"spec": [],
+			"css": ".wee-n-n_0000c001{flex:0 0 100%}"
+		},
+		{
+			"name": "tablet override",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_4",
+				"widthTablet": "1_2",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 4 - 20px * 3 / 4)}@media (max-width:1024px){.wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2)}}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "tablet same as desktop is skipped",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_3",
+				"widthTablet": "1_3",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 3 - 20px * 2 / 3)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "mobile override",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_4",
+				"widthMobile": "1_2",
+				"gap": 30
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 4 - 30px * 3 / 4)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 30px * 1 / 2)}}"
+		},
+		{
+			"name": "mobile override equal to tablet is skipped",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_3",
+				"widthTablet": "1_2",
+				"widthMobile": "1_2",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 3 - 20px * 2 / 3)}@media (max-width:1024px){.wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2)}}"
+		},
+		{
+			"name": "full width column: mobile stack skipped",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_1",
+				"gap": 20
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 100%}"
+		},
+		{
+			"name": "tablet full then mobile stack skipped",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"widthTablet": "1_1"
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2)}@media (max-width:1024px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "all three devices",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_6",
+				"widthTablet": "1_3",
+				"widthMobile": "1_2",
+				"gap": 12,
+				"spacing": 8
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 6 - 12px * 5 / 6);row-gap:8px}@media (max-width:1024px){.wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 3 - 12px * 2 / 3)}}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 12px * 1 / 2)}}"
+		},
+		{
+			"name": "spacing",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"spacing": 24
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2);row-gap:24px}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "spacing clamped",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"spacing": 999
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2);row-gap:200px}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "negative spacing clamped to 0",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"spacing": -5
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "gap clamped high",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"gap": 500
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 120px * 1 / 2)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "gap clamped low",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"gap": -10
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "gap string means default",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"gap": "10"
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "gap float means default",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"gap": 10.5
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "gap bool means default",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"gap": true
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "gap null means default",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"gap": null
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "gap beyond safe integer means default",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2",
+				"gap": 9007199254740993
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 calc(100% * 1 / 2 - 20px * 1 / 2)}@media (max-width:767px){.wee-n-n_0000c001{flex:0 0 100%}}"
+		},
+		{
+			"name": "unknown width",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "7_8",
+				"widthTablet": "1/2",
+				"widthMobile": 5
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 100%}"
+		},
+		{
+			"name": "width injection",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "column",
+				"width": "1_2;}body{x:y",
+				"widthTablet": "</style>"
+			},
+			"css": ".wee-n-n_0000c001{flex:0 0 100%}"
+		},
+		{
+			"name": "container defaults",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "container"
+			},
+			"css": ".wee-n-n_0000c001{column-gap:20px;row-gap:20px}"
+		},
+		{
+			"name": "container gaps",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "container",
+				"columnGap": 0,
+				"rowGap": 40
+			},
+			"css": ".wee-n-n_0000c001{column-gap:0px;row-gap:40px}"
+		},
+		{
+			"name": "container gaps clamped and junk",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "container",
+				"columnGap": 1000,
+				"rowGap": "5px"
+			},
+			"css": ".wee-n-n_0000c001{column-gap:120px;row-gap:20px}"
+		},
+		{
+			"name": "unknown type",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": "row"
+			},
+			"css": ""
+		},
+		{
+			"name": "type null",
+			"selector": ".wee-n-n_0000c001",
+			"spec": {
+				"type": null
+			},
+			"css": ""
+		},
+		{
+			"name": "spec not an object",
+			"selector": ".wee-n-n_0000c001",
+			"spec": "column",
+			"css": ""
+		},
+		{
+			"name": "spec null",
+			"selector": ".wee-n-n_0000c001",
+			"spec": null,
+			"css": ""
+		},
+		{
+			"name": "selector with combinator",
+			"selector": ".a > .b",
+			"spec": {
+				"type": "column"
+			},
+			"css": ""
+		},
+		{
+			"name": "selector injection",
+			"selector": ".a{}body",
+			"spec": {
+				"type": "column"
+			},
+			"css": ""
+		},
+		{
+			"name": "selector id",
+			"selector": "#x",
+			"spec": {
+				"type": "column"
+			},
+			"css": ""
+		},
+		{
+			"name": "selector starting with digit",
+			"selector": ".1a",
+			"spec": {
+				"type": "column"
+			},
+			"css": ""
+		},
+		{
+			"name": "selector empty",
+			"selector": "",
+			"spec": {
+				"type": "column"
+			},
+			"css": ""
+		},
+		{
+			"name": "selector newline",
+			"selector": ".a\n",
+			"spec": {
+				"type": "column"
+			},
+			"css": ""
+		}
+	]
+}

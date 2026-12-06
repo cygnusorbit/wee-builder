@@ -47,7 +47,15 @@ describe( 'jest mock hygiene', () => {
 	const files = testFiles( SRC ).filter( ( f ) => f !== __filename );
 
 	it( 'finds test files', () => {
-		expect( files.length ).toBeGreaterThan( 5 );
+		// P0 left five test files under src/ besides this one.
+		expect( files.length ).toBeGreaterThan( 3 );
+	} );
+
+	it( 'keeps no Gutenberg test stand-ins (retired in P5; the editor uses no Gutenberg packages)', () => {
+		const left = fs.readdirSync( __dirname ).filter( ( name ) => /^wp-(block-editor|components)/.test( name ) );
+		expect( left ).toEqual( [] );
+		const mocked = files.filter( ( f ) => /@wordpress\/(block-editor|components|blocks|editor|edit-post)['"]/.test( fs.readFileSync( f, 'utf8' ).split( MOCK_CALL ).slice( 1 ).join( MOCK_CALL ) ) );
+		expect( mocked.map( ( f ) => path.relative( ROOT, f ) ) ).toEqual( [] );
 	} );
 
 	it( 'never uses a virtual mock for an installed package', () => {

@@ -19,7 +19,14 @@ fi
 
 LIST="$(unzip -Z1 "$ZIP")" || { echo "FAIL: cannot read $ZIP" >&2; exit 1; }
 
-for required in wee-builder/wee-builder.php wee-builder/build/elements/container/block.json; do
+for required in wee-builder/wee-builder.php wee-builder/build/editor/app.js wee-builder/build/editor/app.asset.php \
+	wee-builder/build/editor/app.css wee-builder/assets/canvas.js wee-builder/assets/canvas.css \
+	wee-builder/assets/frontend.css wee-builder/src/Admin/EditorPage.php wee-builder/LICENSE-lucide.txt \
+	wee-builder/assets/counter.js wee-builder/src/functions.php wee-builder/src/Style/GlobalStyles.php \
+	wee-builder/src/Rest/GlobalStylesController.php wee-builder/docs/developer-api.md \
+	wee-builder/uninstall.php wee-builder/src/Uninstall.php wee-builder/assets/tabs.js wee-builder/assets/accordion.js \
+	wee-builder/assets/nav-menu.js wee-builder/src/Rest/TemplatesController.php wee-builder/src/Templates/Library.php \
+	wee-builder/assets/starters/hero.json wee-builder/assets/starters/footer.json wee-builder/assets/starters/images/card-1.svg; do
 	if ! printf '%s\n' "$LIST" | grep -Fxq "$required"; then
 		fail "required path missing from zip: $required"
 	fi
@@ -41,6 +48,7 @@ check_absent 'node_modules' 'node_modules'
 check_absent '.github' '(^|/)\.github(/|$)'
 check_absent '.wp-env.json' '(^|/)\.wp-env\.json$'
 check_absent '.patch-backups' '\.patch-backups'
+check_absent '.retired' '\.retired'
 
 # No PHP file may mention the Pro add-on's slug.
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/wee-free-zip.XXXXXX")"

@@ -69,6 +69,12 @@
  *    `@media (min-width:768px) and (max-width:1024px)`, mobile
  *    `@media (max-width:767px)`.
  *
+ * 10. Global style tokens (P4a) need no special case: `var(--wee-color-x)`,
+ *    `var(--wee-font-x)`, `var(--wee-size-x)` and `var(--wp--preset--...)`
+ *    pass rule 6 as they are (fixture `global-vars.json`). `fontFamily`
+ *    follows the same value rules, so quoted family names are dropped: use
+ *    unquoted names or a `var(--wee-font-*)` token.
+ *
  * Output is CSS only. Nothing here is HTML-escaped; callers that print the
  * result inside a `<style>` element must still guard against `</style>`
  * (compile() never emits `<` or `>` from a value, and selectors may contain
@@ -111,6 +117,7 @@ final class Compiler {
 		'gap'             => 'gap',
 		'color'           => 'color',
 		'backgroundColor' => 'background-color',
+		'fontFamily'      => 'font-family',
 		'fontSize'        => 'font-size',
 		'fontWeight'      => 'font-weight',
 		'lineHeight'      => 'line-height',

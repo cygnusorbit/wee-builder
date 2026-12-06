@@ -1,0 +1,89 @@
+{
+	"version": 1,
+	"kind": "section",
+	"title": "Three image cards",
+	"root": [
+		{
+			"type": "container",
+			"content": {
+				"tag": "section",
+				"columnGap": 24
+			},
+			"children": [
+				{
+					"type": "column",
+					"content": {
+						"width": "1_3"
+					},
+					"children": [
+						{
+							"type": "image-box",
+							"content": {
+								"image": {
+									"id": 0,
+									"url": "{{assets}}/starters/images/card-1.svg",
+									"alt": ""
+								},
+								"position": "top",
+								"title": "First card",
+								"description": "Swap the picture and write a short line about it."
+							}
+						}
+					]
+				},
+				{
+					"type": "column",
+					"content": {
+						"width": "1_3"
+					},
+					"children": [
+						{
+							"type": "image-box",
+							"content": {
+								"image": {
+									"id": 0,
+									"url": "{{assets}}/starters/images/card-2.svg",
+									"alt": ""
+								},
+								"position": "top",
+								"title": "Second card",
+								"description": "Each card can link to a page of your site."
+							}
+						}
+					]
+				},
+				{
+					"type": "column",
+					"content": {
+						"width": "1_3"
+					},
+					"children": [
+						{
+							"type": "image-box",
+							"content": {
+								"image": {
+									"id": 0,
+									"url": "{{assets}}/starters/images/card-3.svg",
+									"alt": ""
+								},
+								"position": "top",
+								"title": "Third card",
+								"description": "Change the layout to image left or right in the panel."
+							}
+						}
+					]
+				}
+			],
+			"style": {
+				"desktop": {
+					"padding": {
+						"top": "72px",
+						"right": "24px",
+						"bottom": "72px",
+						"left": "24px"
+					}
+				}
+			}
+		}
+	]
+}

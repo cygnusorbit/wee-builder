@@ -22,7 +22,7 @@ Add a fixture whenever a rule changes. Never edit `css` to make one side pass.
    A device with no valid declarations gives no output at all.
 3. Rule format: `SELECTOR{prop:value;prop:value}`. No spaces after `:`, no trailing `;`.
 4. Property order inside a rule is the whitelist order, not input order:
-   padding, margin, gap, color, backgroundColor, fontSize, fontWeight, lineHeight,
+   padding, margin, gap, color, backgroundColor, fontFamily, fontSize, fontWeight, lineHeight,
    letterSpacing, textAlign, borderWidth, borderStyle, borderColor, borderRadius,
    width, maxWidth, minHeight, display, flexDirection, flexWrap, justifyContent,
    alignItems. The camelCase to kebab-case mapping is an explicit table. Only exact

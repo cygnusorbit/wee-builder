@@ -1,0 +1,973 @@
+{
+	"_comment": "Repeater parity: Jest (src/editor/model/repeater.test.js, sanitizeRepeater) and PHPUnit (tests/Model/RepeaterParityTest.php, Sanitizer::field) must both turn every input into expected. Generated with PHP (WordPress sanitize_text_field), then checked by both. Inputs avoid percent-encoded octets in text (a known, documented difference).",
+	"fields": {
+		"profiles": {
+			"key": "items",
+			"type": "repeater",
+			"label": "Profiles",
+			"min": 0,
+			"max": 3,
+			"title_key": "network",
+			"item_schema": [
+				{
+					"key": "network",
+					"type": "select",
+					"label": "Network",
+					"options": {
+						"a": "A",
+						"b": "B",
+						"c": "C"
+					},
+					"default": "a"
+				},
+				{
+					"key": "url",
+					"type": "url",
+					"label": "Link",
+					"default": ""
+				},
+				{
+					"key": "label",
+					"type": "text",
+					"label": "Label",
+					"default": ""
+				},
+				{
+					"key": "size",
+					"type": "number",
+					"label": "Size",
+					"min": 8,
+					"max": 64,
+					"step": 1,
+					"default": 16
+				},
+				{
+					"key": "on",
+					"type": "toggle",
+					"label": "On",
+					"default": true
+				},
+				{
+					"key": "tint",
+					"type": "color",
+					"label": "Tint",
+					"default": ""
+				},
+				{
+					"key": "icon",
+					"type": "icon",
+					"label": "Icon",
+					"default": "star"
+				},
+				{
+					"key": "note",
+					"type": "textarea",
+					"label": "Note",
+					"default": ""
+				}
+			],
+			"default": [
+				{
+					"network": "b"
+				}
+			]
+		},
+		"two": {
+			"key": "rows",
+			"type": "repeater",
+			"label": "Rows",
+			"min": 2,
+			"max": 4,
+			"item_schema": [
+				{
+					"key": "title",
+					"type": "text",
+					"label": "Title",
+					"default": "Item"
+				}
+			],
+			"default": []
+		},
+		"nomax": {
+			"key": "rows",
+			"type": "repeater",
+			"label": "Rows",
+			"item_schema": [
+				{
+					"key": "title",
+					"type": "text",
+					"label": "Title",
+					"default": "x"
+				}
+			]
+		},
+		"nested": {
+			"key": "rows",
+			"type": "repeater",
+			"label": "Rows",
+			"max": 200,
+			"min": -3,
+			"item_schema": [
+				{
+					"key": "title",
+					"type": "text",
+					"label": "Title",
+					"default": "t"
+				},
+				{
+					"key": "inner",
+					"type": "repeater",
+					"label": "Inner",
+					"item_schema": []
+				},
+				{
+					"label": "no key",
+					"type": "text"
+				}
+			]
+		}
+	},
+	"cases": [
+		{
+			"name": "valid items keep their values",
+			"field": "profiles",
+			"input": [
+				{
+					"network": "c",
+					"url": "https://example.com/me",
+					"label": "Me",
+					"size": 32,
+					"on": false,
+					"tint": "#ff0000",
+					"icon": "heart",
+					"note": "Line 1\nLine 2"
+				}
+			],
+			"expected": [
+				{
+					"network": "c",
+					"url": "https://example.com/me",
+					"label": "Me",
+					"size": 32,
+					"on": false,
+					"tint": "#ff0000",
+					"icon": "heart",
+					"note": "Line 1\nLine 2"
+				}
+			]
+		},
+		{
+			"name": "missing keys get defaults",
+			"field": "profiles",
+			"input": [
+				{
+					"network": "b"
+				}
+			],
+			"expected": [
+				{
+					"network": "b",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "unknown keys are dropped",
+			"field": "profiles",
+			"input": [
+				{
+					"network": "a",
+					"evil": "<script>",
+					"__proto__x": 1
+				}
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "invalid select falls back",
+			"field": "profiles",
+			"input": [
+				{
+					"network": "zzz"
+				},
+				{
+					"network": 2
+				}
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "unsafe url is emptied",
+			"field": "profiles",
+			"input": [
+				{
+					"url": "javascript:alert(1)"
+				},
+				{
+					"url": " https://ok.example/a b "
+				},
+				{
+					"url": "mailto:me@example.com"
+				}
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "https://ok.example/a b",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "mailto:me@example.com",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "text is stripped and collapsed",
+			"field": "profiles",
+			"input": [
+				{
+					"label": "  <b>Hello</b>\n\t world  "
+				},
+				{
+					"label": "<script>x()</script>Safe"
+				},
+				{
+					"label": 42
+				}
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "Hello world",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "Safe",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "textarea keeps line breaks",
+			"field": "profiles",
+			"input": [
+				{
+					"note": " a <i>b</i>\nc "
+				}
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": "a b\nc"
+				}
+			]
+		},
+		{
+			"name": "numbers are rounded and clamped",
+			"field": "profiles",
+			"input": [
+				{
+					"size": "20"
+				},
+				{
+					"size": 2.6
+				},
+				{
+					"size": 500
+				},
+				{
+					"size": -4
+				},
+				{
+					"size": "abc"
+				}
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 20,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 8,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 64,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "more numbers",
+			"field": "profiles",
+			"input": [
+				{
+					"size": true
+				},
+				{
+					"size": null
+				},
+				{
+					"size": "1e1"
+				},
+				{
+					"size": "0x1A"
+				}
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 10,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "toggles",
+			"field": "profiles",
+			"input": [
+				{
+					"on": "0"
+				},
+				{
+					"on": 1
+				},
+				{
+					"on": "false"
+				},
+				{
+					"on": "yes"
+				}
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": false,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": false,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "colors",
+			"field": "profiles",
+			"input": [
+				{
+					"tint": "var(--wee-color-primary)"
+				},
+				{
+					"tint": "red;x"
+				},
+				{
+					"tint": "rgb(1, 2, 3)"
+				}
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "var(--wee-color-primary)",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "rgb(1, 2, 3)",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "icons",
+			"field": "profiles",
+			"input": [
+				{
+					"icon": "nope"
+				},
+				{
+					"icon": "mail"
+				}
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "mail",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "max cuts the list",
+			"field": "profiles",
+			"input": [
+				{
+					"network": "a"
+				},
+				{
+					"network": "b"
+				},
+				{
+					"network": "c"
+				},
+				{
+					"network": "a"
+				},
+				{
+					"network": "b"
+				}
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "b",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				},
+				{
+					"network": "c",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "non-object items are dropped",
+			"field": "profiles",
+			"input": [
+				"x",
+				3,
+				null,
+				[
+					1,
+					2
+				],
+				{
+					"network": "c"
+				}
+			],
+			"expected": [
+				{
+					"network": "c",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "an empty item gets defaults",
+			"field": "profiles",
+			"input": [
+				[]
+			],
+			"expected": [
+				{
+					"network": "a",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "a non-list value gives the default",
+			"field": "profiles",
+			"input": {
+				"network": "c"
+			},
+			"expected": [
+				{
+					"network": "b",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "a string gives the default",
+			"field": "profiles",
+			"input": "nope",
+			"expected": [
+				{
+					"network": "b",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "null gives the default",
+			"field": "profiles",
+			"input": null,
+			"expected": [
+				{
+					"network": "b",
+					"url": "",
+					"label": "",
+					"size": 16,
+					"on": true,
+					"tint": "",
+					"icon": "star",
+					"note": ""
+				}
+			]
+		},
+		{
+			"name": "an empty list stays empty",
+			"field": "profiles",
+			"input": [],
+			"expected": []
+		},
+		{
+			"name": "min pads with default items",
+			"field": "two",
+			"input": [
+				{
+					"title": "One"
+				}
+			],
+			"expected": [
+				{
+					"title": "One"
+				},
+				{
+					"title": "Item"
+				}
+			]
+		},
+		{
+			"name": "min pads an empty list",
+			"field": "two",
+			"input": [],
+			"expected": [
+				{
+					"title": "Item"
+				},
+				{
+					"title": "Item"
+				}
+			]
+		},
+		{
+			"name": "max on a min list",
+			"field": "two",
+			"input": [
+				{
+					"title": "1"
+				},
+				{
+					"title": "2"
+				},
+				{
+					"title": "3"
+				},
+				{
+					"title": "4"
+				},
+				{
+					"title": "5"
+				}
+			],
+			"expected": [
+				{
+					"title": "1"
+				},
+				{
+					"title": "2"
+				},
+				{
+					"title": "3"
+				},
+				{
+					"title": "4"
+				}
+			]
+		},
+		{
+			"name": "default max is 20",
+			"field": "nomax",
+			"input": [
+				{
+					"title": "0"
+				},
+				{
+					"title": "1"
+				},
+				{
+					"title": "2"
+				},
+				{
+					"title": "3"
+				},
+				{
+					"title": "4"
+				},
+				{
+					"title": "5"
+				},
+				{
+					"title": "6"
+				},
+				{
+					"title": "7"
+				},
+				{
+					"title": "8"
+				},
+				{
+					"title": "9"
+				},
+				{
+					"title": "10"
+				},
+				{
+					"title": "11"
+				},
+				{
+					"title": "12"
+				},
+				{
+					"title": "13"
+				},
+				{
+					"title": "14"
+				},
+				{
+					"title": "15"
+				},
+				{
+					"title": "16"
+				},
+				{
+					"title": "17"
+				},
+				{
+					"title": "18"
+				},
+				{
+					"title": "19"
+				},
+				{
+					"title": "20"
+				},
+				{
+					"title": "21"
+				},
+				{
+					"title": "22"
+				},
+				{
+					"title": "23"
+				},
+				{
+					"title": "24"
+				}
+			],
+			"expected": [
+				{
+					"title": "0"
+				},
+				{
+					"title": "1"
+				},
+				{
+					"title": "2"
+				},
+				{
+					"title": "3"
+				},
+				{
+					"title": "4"
+				},
+				{
+					"title": "5"
+				},
+				{
+					"title": "6"
+				},
+				{
+					"title": "7"
+				},
+				{
+					"title": "8"
+				},
+				{
+					"title": "9"
+				},
+				{
+					"title": "10"
+				},
+				{
+					"title": "11"
+				},
+				{
+					"title": "12"
+				},
+				{
+					"title": "13"
+				},
+				{
+					"title": "14"
+				},
+				{
+					"title": "15"
+				},
+				{
+					"title": "16"
+				},
+				{
+					"title": "17"
+				},
+				{
+					"title": "18"
+				},
+				{
+					"title": "19"
+				}
+			]
+		},
+		{
+			"name": "nested repeaters and bad fields are ignored; limits are clamped",
+			"field": "nested",
+			"input": [
+				{
+					"title": "a",
+					"inner": [
+						{
+							"x": 1
+						}
+					]
+				}
+			],
+			"expected": [
+				{
+					"title": "a"
+				}
+			]
+		}
+	]
+}

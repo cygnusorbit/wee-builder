@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Wee-Builder
  * Description:       A free visual page builder for WordPress, part of the WeellooW family.
- * Version:           0.1.0
+ * Version:           1.0.0
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            WeellooW
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WEE_BUILDER_VERSION', '0.1.0' );
+define( 'WEE_BUILDER_VERSION', '1.0.0' );
 define( 'WEE_BUILDER_FILE', __FILE__ );
 define( 'WEE_BUILDER_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -35,6 +35,11 @@ spl_autoload_register(
 		}
 	}
 );
+
+// Public API functions (PHP 8.1 syntax, so only on supported PHP versions).
+if ( version_compare( PHP_VERSION, \WeeBuilder\Requirements::MIN_PHP, '>=' ) ) {
+	require_once WEE_BUILDER_PATH . 'src/functions.php';
+}
 
 /**
  * Entry point on plugins_loaded.

@@ -1,0 +1,274 @@
+{
+	"version": 1,
+	"root": [
+		{
+			"id": "n_1a2b3c4d",
+			"type": "container",
+			"content": {
+				"tag": "section",
+				"contentWidth": "boxed",
+				"columnGap": 16,
+				"rowGap": 24
+			},
+			"style": {
+				"desktop": {
+					"padding": {
+						"top": "40px",
+						"right": "20px",
+						"bottom": "40px",
+						"left": "20px"
+					},
+					"backgroundColor": "#f5f5f5"
+				},
+				"mobile": {
+					"padding": "16px"
+				}
+			},
+			"advanced": {
+				"hideOn": [],
+				"cssId": "intro",
+				"cssClass": "hero"
+			},
+			"children": [
+				{
+					"id": "n_000000c1",
+					"type": "column",
+					"content": {
+						"width": "2_3",
+						"widthTablet": "",
+						"widthMobile": "",
+						"tag": "div",
+						"verticalAlign": "start",
+						"spacing": 0
+					},
+					"style": {},
+					"advanced": {
+						"hideOn": [],
+						"cssId": "",
+						"cssClass": ""
+					},
+					"children": [
+						{
+							"id": "n_00000001",
+							"type": "heading",
+							"content": {
+								"text": "Welcome to Wee-Builder",
+								"level": "1"
+							},
+							"style": {
+								"desktop": {
+									"color": "#222222",
+									"fontSize": "48px",
+									"textAlign": "center"
+								},
+								"mobile": {
+									"fontSize": "32px"
+								}
+							},
+							"advanced": {
+								"hideOn": [],
+								"cssId": "",
+								"cssClass": ""
+							}
+						},
+						{
+							"id": "n_00000002",
+							"type": "text",
+							"content": {
+								"html": "Hello <strong>world</strong>, read the <a href=\"https://example.com/docs\">docs</a>.<br />Thanks!"
+							},
+							"style": {
+								"desktop": {
+									"lineHeight": "1.6"
+								}
+							},
+							"advanced": {
+								"hideOn": [],
+								"cssId": "",
+								"cssClass": ""
+							}
+						},
+						{
+							"id": "n_00000003",
+							"type": "button",
+							"content": {
+								"text": "Get started",
+								"url": "https://example.com/start",
+								"target": true,
+								"rel": "nofollow"
+							},
+							"style": {
+								"desktop": {
+									"backgroundColor": "#3858e9",
+									"color": "#ffffff",
+									"borderRadius": "6px"
+								}
+							},
+							"advanced": {
+								"hideOn": [],
+								"cssId": "",
+								"cssClass": ""
+							}
+						}
+					]
+				},
+				{
+					"id": "n_000000c2",
+					"type": "column",
+					"content": {
+						"width": "1_3",
+						"widthTablet": "1_2",
+						"widthMobile": "",
+						"tag": "div",
+						"verticalAlign": "center",
+						"spacing": 12
+					},
+					"style": {},
+					"advanced": {
+						"hideOn": [],
+						"cssId": "",
+						"cssClass": ""
+					},
+					"children": [
+						{
+							"id": "n_00000004",
+							"type": "container",
+							"content": {
+								"tag": "div",
+								"contentWidth": "full",
+								"columnGap": 0,
+								"rowGap": 0
+							},
+							"style": {
+								"desktop": {
+									"alignItems": "center"
+								}
+							},
+							"advanced": {
+								"hideOn": [],
+								"cssId": "",
+								"cssClass": ""
+							},
+							"children": [
+								{
+									"id": "n_000000c3",
+									"type": "column",
+									"content": {
+										"width": "1_2",
+										"widthTablet": "",
+										"widthMobile": "1_2",
+										"tag": "div",
+										"verticalAlign": "start",
+										"spacing": 0
+									},
+									"style": {},
+									"advanced": {
+										"hideOn": [],
+										"cssId": "",
+										"cssClass": ""
+									},
+									"children": [
+										{
+											"id": "n_00000005",
+											"type": "image",
+											"content": {
+												"image": {
+													"id": 0,
+													"url": "https://example.com/cat.jpg",
+													"alt": "A cat"
+												},
+												"size": "large"
+											},
+											"style": {
+												"desktop": {
+													"maxWidth": "100%"
+												}
+											},
+											"advanced": {
+												"hideOn": [],
+												"cssId": "",
+												"cssClass": ""
+											}
+										}
+									]
+								},
+								{
+									"id": "n_000000c4",
+									"type": "column",
+									"content": {
+										"width": "1_2",
+										"widthTablet": "",
+										"widthMobile": "1_2",
+										"tag": "div",
+										"verticalAlign": "end",
+										"spacing": 0
+									},
+									"style": {},
+									"advanced": {
+										"hideOn": [],
+										"cssId": "",
+										"cssClass": ""
+									},
+									"children": [
+										{
+											"id": "n_00000006",
+											"type": "icon",
+											"content": {
+												"slug": "star",
+												"size": 32
+											},
+											"style": {
+												"desktop": {
+													"color": "#f5a623"
+												}
+											},
+											"advanced": {
+												"hideOn": [
+													"mobile"
+												],
+												"cssId": "",
+												"cssClass": ""
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "n_00000007",
+							"type": "spacer",
+							"content": {},
+							"style": {
+								"desktop": {
+									"minHeight": "60px"
+								},
+								"tablet": {
+									"minHeight": "30px"
+								}
+							},
+							"advanced": {
+								"hideOn": [],
+								"cssId": "",
+								"cssClass": ""
+							}
+						},
+						{
+							"id": "n_00000008",
+							"type": "divider",
+							"content": {},
+							"style": {},
+							"advanced": {
+								"hideOn": [
+									"desktop",
+									"tablet"
+								],
+								"cssId": "",
+								"cssClass": "extra-line"
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

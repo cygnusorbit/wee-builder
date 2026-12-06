@@ -1,0 +1,388 @@
+/**
+ * Wee-Builder editor canvas styles (loaded only by the canvas page inside
+ * the editor iframe, never on the live site). Outlines use outline +
+ * negative outline-offset, so they never change the layout.
+ *
+ * @package WeeBuilder
+ * @license GPL-2.0-or-later
+ */
+
+html.wee-canvas-html,
+body.wee-canvas-body {
+	margin: 0;
+	min-height: 100%;
+}
+
+body.wee-canvas-body {
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	user-select: none;
+	/* Top gutter: room for the selection toolbar (24px) above the first node. */
+	padding: 32px 0 64px;
+}
+
+#wee-canvas-root {
+	min-height: 100vh;
+}
+
+#wee-canvas-root [data-wee-id] {
+	cursor: default;
+}
+
+#wee-canvas-root a,
+#wee-canvas-root button {
+	cursor: default;
+}
+
+/* Hover: thin dashed outline. Selected: solid outline. */
+#wee-canvas-root .wee-canvas-hover {
+	outline: 1px dashed #3858e9;
+	outline-offset: -1px;
+}
+
+#wee-canvas-root .wee-canvas-selected {
+	outline: 2px solid #3858e9;
+	outline-offset: -2px;
+}
+
+#wee-canvas-root .wee-container.wee-canvas-hover,
+#wee-canvas-root .wee-container.wee-canvas-selected {
+	outline-color: #e65054;
+}
+
+/* Empty containers and columns stay visible and clickable. */
+#wee-canvas-root .wee-container.wee-is-empty,
+#wee-canvas-root .wee-column.wee-is-empty {
+	min-height: 80px;
+	background-color: rgba(56, 88, 233, 0.04);
+	background-image: -webkit-repeating-linear-gradient(135deg, transparent, transparent 8px, rgba(56, 88, 233, 0.05) 8px, rgba(56, 88, 233, 0.05) 16px);
+	background-image: repeating-linear-gradient(-45deg, transparent, transparent 8px, rgba(56, 88, 233, 0.05) 8px, rgba(56, 88, 233, 0.05) 16px);
+}
+
+#wee-canvas-root .wee-column.wee-is-empty:not(.wee-canvas-selected):not(.wee-canvas-hover) {
+	outline: 1px dashed rgba(30, 30, 30, 0.25);
+	outline-offset: -1px;
+}
+
+/* Elements that render nothing yet (an image without a URL). */
+#wee-canvas-root .wee-placeholder {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	justify-content: center;
+	min-height: 64px;
+	padding: 12px;
+	border: 1px dashed rgba(30, 30, 30, 0.35);
+	background: rgba(30, 30, 30, 0.03);
+	color: #757575;
+	font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/*
+ * Hidden on a device (advanced.hideOn): dimmed, not removed, while that
+ * device is previewed. The iframe is as wide as the previewed device, so
+ * the breakpoints match the live site (tablet <= 1024px, mobile <= 767px).
+ */
+@media (min-width: 1025px) {
+	#wee-canvas-root .wee-hidden-desktop {
+		opacity: 0.35;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+	#wee-canvas-root .wee-hidden-tablet {
+		opacity: 0.35;
+	}
+}
+
+@media (max-width: 767px) {
+	#wee-canvas-root .wee-hidden-mobile {
+		opacity: 0.35;
+	}
+}
+
+/*
+ * P3: direct manipulation (canvas-overlay.js, canvas-inline.js,
+ * canvas-drag.js). Everything sits in #wee-canvas-overlay, an absolutely
+ * positioned layer in document coordinates; nothing changes the layout.
+ */
+.wee-canvas-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+	z-index: 2147483000;
+	pointer-events: none;
+	font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.wee-canvas-overlay > * {
+	pointer-events: auto;
+}
+
+.wee-ctb {
+	position: absolute;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+	height: 24px;
+	padding: 0 2px;
+	border-radius: 3px 3px 0 0;
+	background: #3858e9;
+	color: #fff;
+	white-space: nowrap;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.wee-ctb--container {
+	background: #e65054;
+}
+
+/* P5: inside the node's top edge when there is no room above (never below
+   the node, where it would cover the next element); no wider than the node
+   (max-width set by the script), labels shrink first. */
+.wee-ctb--inside {
+	overflow: hidden;
+	border-radius: 0 0 3px 0;
+	-webkit-box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+}
+
+.wee-ctb--inside .wee-ctb__crumbs {
+	min-width: 0;
+	overflow: hidden;
+	-webkit-flex-shrink: 1;
+	flex-shrink: 1;
+}
+
+.wee-ctb--inside .wee-ctb__btn {
+	-webkit-flex-shrink: 0;
+	flex-shrink: 0;
+}
+
+/* A node lower than the toolbar: a 16px bar without labels. */
+.wee-ctb--compact {
+	height: 16px;
+}
+
+.wee-ctb--compact .wee-ctb__crumbs {
+	display: none;
+}
+
+.wee-ctb--compact .wee-ctb__btn {
+	height: 14px;
+	min-width: 14px;
+	padding: 0 1px;
+}
+
+.wee-ctb__btn,
+.wee-ctb__crumb {
+	display: -webkit-inline-box;
+	display: -webkit-inline-flex;
+	display: inline-flex;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	justify-content: center;
+	height: 20px;
+	min-width: 20px;
+	margin: 0;
+	padding: 0 3px;
+	border: 0;
+	border-radius: 2px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.wee-ctb__btn:hover,
+.wee-ctb__btn:focus,
+.wee-ctb__crumb:hover,
+.wee-ctb__crumb:focus {
+	background: rgba(255, 255, 255, 0.2);
+	outline: none;
+}
+
+.wee-ctb__drag {
+	cursor: move;
+	cursor: -webkit-grab;
+	cursor: grab;
+	-ms-touch-action: none;
+	touch-action: none;
+}
+
+.wee-ctb__crumbs {
+	display: -webkit-inline-box;
+	display: -webkit-inline-flex;
+	display: inline-flex;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+	padding: 0 4px;
+}
+
+.wee-ctb__crumb {
+	opacity: 0.8;
+	text-decoration: underline;
+}
+
+.wee-ctb__sep {
+	padding: 0 2px;
+	opacity: 0.7;
+}
+
+.wee-ctb__label {
+	font-weight: 600;
+	padding: 0 2px;
+}
+
+/* "Add element" / "Add column" inside empty columns and containers. */
+#wee-canvas-root .wee-canvas-add {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+	margin: auto;
+	padding: 6px 12px;
+	border: 1px dashed #3858e9;
+	border-radius: 999px;
+	background: #fff;
+	color: #3858e9;
+	font: 600 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	cursor: pointer;
+}
+
+#wee-canvas-root .wee-canvas-add:hover,
+#wee-canvas-root .wee-canvas-add:focus {
+	background: #3858e9;
+	color: #fff;
+}
+
+/* Drop indicator: a line between siblings, or a highlighted empty box. */
+.wee-drop {
+	position: absolute;
+	pointer-events: none;
+	background: #3858e9;
+	border-radius: 2px;
+	box-shadow: 0 0 0 1px #fff;
+}
+
+.wee-drop--inside {
+	background: rgba(56, 88, 233, 0.12);
+	border: 2px solid #3858e9;
+	box-shadow: none;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+body.wee-canvas-dragging,
+body.wee-canvas-dragging * {
+	cursor: move !important;
+	cursor: -webkit-grabbing !important;
+	cursor: grabbing !important;
+}
+
+body.wee-canvas-dragging.wee-canvas-drop-denied,
+body.wee-canvas-dragging.wee-canvas-drop-denied * {
+	cursor: not-allowed !important;
+}
+
+/* Column resize handle and tooltip. */
+.wee-resize {
+	position: absolute;
+	width: 10px;
+	cursor: col-resize;
+	-ms-touch-action: none;
+	touch-action: none;
+}
+
+.wee-resize::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 3px;
+	width: 4px;
+	height: 32px;
+	margin-top: -16px;
+	border-radius: 2px;
+	background: #3858e9;
+	box-shadow: 0 0 0 1px #fff;
+}
+
+body.wee-canvas-resizing,
+body.wee-canvas-resizing * {
+	cursor: col-resize !important;
+}
+
+.wee-resize-tip {
+	position: absolute;
+	white-space: nowrap;
+	padding: 2px 6px;
+	border-radius: 3px;
+	background: #1e1e1e;
+	color: #fff;
+	font-weight: 600;
+	pointer-events: none;
+	-webkit-transform: translateX(-50%);
+	transform: translateX(-50%);
+}
+
+/* Inline text editing. */
+#wee-canvas-root .wee-canvas-editing {
+	-webkit-user-select: text;
+	-moz-user-select: text;
+	user-select: text;
+	cursor: text;
+	outline: 2px solid #3858e9;
+	outline-offset: 2px;
+}
+
+#wee-canvas-root .wee-canvas-editing * {
+	cursor: text;
+}
+
+.wee-rtb {
+	position: absolute;
+	z-index: 2147483001;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	padding: 2px;
+	border-radius: 4px;
+	background: #1e1e1e;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+	font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.wee-rtb__btn {
+	min-width: 28px;
+	height: 28px;
+	margin: 0;
+	padding: 0 6px;
+	border: 0;
+	border-radius: 3px;
+	background: transparent;
+	color: #fff;
+	font: inherit;
+	cursor: pointer;
+}
+
+.wee-rtb__btn:hover,
+.wee-rtb__btn:focus {
+	background: rgba(255, 255, 255, 0.2);
+	outline: none;
+}

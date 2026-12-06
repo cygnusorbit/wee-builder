@@ -1,0 +1,95 @@
+<?php
+/**
+ * Site Logo element: the site's custom logo (Customizer / theme
+ * `custom_logo`), or the site title when there is none, linked to the home
+ * page when "Link to home page" is on.
+ *
+ *     <div class="wee-site-logo"><a class="wee-site-logo__link" href="/" rel="home">
+ *       <img class="wee-site-logo__img" ...></a></div>
+ *
+ * The maximum width (px) becomes the node's max-width.
+ *
+ * @package WeeBuilder
+ */
+
+namespace WeeBuilder\Elements\Core;
+
+use WeeBuilder\Elements\Element;
+
+defined( 'ABSPATH' ) || exit;
+
+final class SiteLogo extends Element {
+
+	public function type(): string {
+		return 'site-logo';
+	}
+
+	public function label(): string {
+		return __( 'Site Logo', 'wee-builder' );
+	}
+
+	public function category(): string {
+		return 'site';
+	}
+
+	public function schema(): array {
+		return array(
+			array(
+				'key'     => 'linkHome',
+				'label'   => __( 'Link to home page', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => true,
+			),
+			array(
+				'key'     => 'maxWidth',
+				'label'   => __( 'Maximum width', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 16,
+				'max'     => 1200,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 200,
+			),
+		);
+	}
+
+	public function style_groups(): array {
+		return array( 'spacing', 'typography', 'color', 'align' );
+	}
+
+	public function computed_style( array $node ): array {
+		$width = $this->content( $node, 'maxWidth' );
+
+		return is_int( $width ) && $width >= 16 && $width <= 1200 ? array( 'desktop' => array( 'maxWidth' => $width . 'px' ) ) : array();
+	}
+
+	public function render( array $node, string $children_html ): string {
+		$name    = (string) get_bloginfo( 'name' );
+		$logo_id = (int) get_theme_mod( 'custom_logo' );
+		$inner   = '';
+
+		if ( $logo_id > 0 ) {
+			$alt   = trim( (string) get_post_meta( $logo_id, '_wp_attachment_image_alt', true ) );
+			$inner = (string) wp_get_attachment_image(
+				$logo_id,
+				'full',
+				false,
+				array(
+					'class'    => 'wee-site-logo__img',
+					'alt'      => '' !== $alt ? $alt : $name,
+					'decoding' => 'async',
+				)
+			);
+		}
+
+		if ( '' === $inner ) {
+			$inner = '<span class="wee-site-logo__title">' . esc_html( '' !== $name ? $name : __( 'Site title', 'wee-builder' ) ) . '</span>';
+		}
+
+		if ( true === $this->content( $node, 'linkHome' ) ) {
+			$inner = '<a class="wee-site-logo__link" href="' . esc_url( home_url( '/' ) ) . '" rel="home">' . $inner . '</a>';
+		}
+
+		return '<div class="wee-site-logo">' . $inner . '</div>';
+	}
+}

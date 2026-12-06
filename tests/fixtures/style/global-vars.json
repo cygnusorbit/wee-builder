@@ -1,0 +1,23 @@
+{
+	"selector": ".wee-n-g",
+	"style": {
+		"desktop": {
+			"color": "var(--wee-color-primary)",
+			"backgroundColor": "var(--wp--preset--color--base)",
+			"fontFamily": "var(--wee-font-heading)",
+			"fontSize": "var(--wee-size-xl)",
+			"borderColor": "var(--wee-color-accent-2)",
+			"letterSpacing": "var(--wp--preset--spacing--10)"
+		},
+		"tablet": {
+			"fontFamily": "Georgia, serif",
+			"fontSize": "var(--wp--preset--font-size--small)"
+		},
+		"mobile": {
+			"fontFamily": "\"Open Sans\", sans-serif",
+			"color": "var(--wee-color-x);background:red",
+			"fontSize": "var(--wee-size-m"
+		}
+	},
+	"css": ".wee-n-g{color:var(--wee-color-primary);background-color:var(--wp--preset--color--base);font-family:var(--wee-font-heading);font-size:var(--wee-size-xl);letter-spacing:var(--wp--preset--spacing--10);border-color:var(--wee-color-accent-2)}@media (max-width:1024px){.wee-n-g{font-family:Georgia, serif;font-size:var(--wp--preset--font-size--small)}}"
+}

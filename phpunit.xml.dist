@@ -9,4 +9,10 @@
 			<directory suffix="Test.php">tests</directory>
 		</testsuite>
 	</testsuites>
+	<!-- Multisite-only tests run with phpunit-multisite.xml.dist (WP_MULTISITE=1). -->
+	<groups>
+		<exclude>
+			<group>ms-required</group>
+		</exclude>
+	</groups>
 </phpunit>

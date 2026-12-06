@@ -1,0 +1,287 @@
+<?php
+/**
+ * The editor configuration printed as `window.weeEditorConfig`.
+ *
+ * Shape (read by src/editor/support/config.js):
+ *
+ *     { postId, title, status, restRoot, nonce, canvasUrl, exitUrl, viewUrl,
+ *       breakpoints: { tablet, mobile }, devices: [ { key, width, minWidth } ],
+ *       elements: [ { type, label, category, icon, allowedChildren,
+ *                     explicitParentOnly, childWrapper, defaults, schema,
+ *                     styleGroups } ],
+ *       presets: [ { key, label, columns } ], tier, i18n,
+ *       lock: { locked, name, takeOverUrl, interval } (Admin\PostLock),
+ *       templates: { canUse } (Rest\TemplatesController capability),
+ *       globalStyles: { data, theme, canEdit } (Style\GlobalStyles) }
+ *
+ * Schema fields pass only the keys the panel reads (key, label, type,
+ * default, options, min, max, step, unit, help, tab, and for repeaters
+ * item_schema (each item field passed the same way) and title_key). The
+ * schema and defaults are the filtered ones (Element::field_schema(),
+ * Element::content_defaults()). Select options are sent
+ * as an ORDERED list of { value, label } (a JS object would reorder
+ * integer-like keys). `defaults` is always a JSON object.
+ *
+ * @package WeeBuilder
+ */
+
+namespace WeeBuilder\Admin;
+
+use WeeBuilder\Canvas\CanvasPage;
+use WeeBuilder\Elements\Element;
+use WeeBuilder\Elements\Registry;
+use WeeBuilder\Features\Gate;
+use WeeBuilder\Model\LayoutPresets;
+use WeeBuilder\Model\Sanitizer;
+use WeeBuilder\Rest\TemplatesController;
+use WeeBuilder\Style\Compiler;
+use WeeBuilder\Style\GlobalStyles;
+use WP_Post;
+
+defined( 'ABSPATH' ) || exit;
+
+final class EditorConfig {
+
+	/**
+	 * Schema keys passed to the editor.
+	 */
+	private const FIELD_KEYS = array( 'key', 'label', 'type', 'default', 'options', 'min', 'max', 'step', 'unit', 'help', 'tab', 'item_schema', 'title_key' );
+
+	/**
+	 * Canvas device frames (desktop is fluid with a minimum width).
+	 */
+	public const DEVICES = array(
+		array(
+			'key'      => 'desktop',
+			'width'    => null,
+			'minWidth' => 1025,
+		),
+		array(
+			'key'      => 'tablet',
+			'width'    => 768,
+			'minWidth' => null,
+		),
+		array(
+			'key'      => 'mobile',
+			'width'    => 375,
+			'minWidth' => null,
+		),
+	);
+
+	/**
+	 * Full config for a post.
+	 *
+	 * @param WP_Post       $post     The post being edited.
+	 * @param Registry|null $registry Element registry (default: shared one).
+	 * @return array<string,mixed>
+	 */
+	public static function build( WP_Post $post, ?Registry $registry = null ): array {
+		$published = in_array( $post->post_status, array( 'publish', 'future', 'private' ), true );
+		$view_url  = $published ? get_permalink( $post ) : get_preview_post_link( $post );
+
+		return array(
+			'postId'       => (int) $post->ID,
+			'title'        => (string) $post->post_title,
+			'status'       => (string) $post->post_status,
+			'restRoot'     => esc_url_raw( rest_url() ),
+			'nonce'        => wp_create_nonce( 'wp_rest' ),
+			'canvasUrl'    => CanvasPage::url( (int) $post->ID ),
+			'exitUrl'      => self::exit_url( $post ),
+			'viewUrl'      => is_string( $view_url ) ? $view_url : '',
+			'breakpoints'  => array(
+				'tablet' => Compiler::BREAKPOINTS['tablet'],
+				'mobile' => Compiler::BREAKPOINTS['mobile'],
+			),
+			'devices'      => self::DEVICES,
+			'elements'     => self::elements( $registry ?? Registry::instance() ),
+			'presets'      => LayoutPresets::all(),
+			'tier'         => Gate::tier(),
+			'i18n'        => (object) array(),
+			'lock'         => PostLock::state( (int) $post->ID ),
+			'templates'    => array( 'canUse' => TemplatesController::can_use() ),
+			'dynamicTags'  => self::dynamic_tags(),
+			'documentSettings' => DocumentSettings::for_post( $post ),
+			'globalStyles' => array(
+				'data'        => GlobalStyles::get(),
+				'theme'       => GlobalStyles::theme(),
+				'canEdit'     => current_user_can( 'edit_theme_options' ),
+				'hasPrevious' => GlobalStyles::has_previous(),
+				'hasNext'     => GlobalStyles::has_next(),
+			),
+		);
+	}
+
+	/**
+	 * Dynamic tags an add-on offers for content fields, cleaned for the editor.
+	 * Each: `{ slug, label, group, returns: text|url|image, args: [{key,label}] }`.
+	 * Empty without an add-on, which hides the binding control.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function dynamic_tags(): array {
+		/**
+		 * Filters the dynamic tags listed in the editor.
+		 *
+		 * @param array<int,array<string,mixed>> $tags Tag descriptors.
+		 */
+		$raw = apply_filters( 'wee_builder_dynamic_tags', array() );
+		$out = array();
+
+		foreach ( is_array( $raw ) ? $raw : array() as $tag ) {
+			if ( ! is_array( $tag ) || ! isset( $tag['slug'], $tag['label'] ) || ! is_string( $tag['slug'] ) || ! is_string( $tag['label'] ) || 1 !== preg_match( '/\A[a-z0-9_-]{1,40}\z/', $tag['slug'] ) ) {
+				continue;
+			}
+
+			$args = array();
+
+			foreach ( isset( $tag['args'] ) && is_array( $tag['args'] ) ? $tag['args'] : array() as $arg ) {
+				if ( is_array( $arg ) && isset( $arg['key'], $arg['label'] ) && is_string( $arg['key'] ) && is_string( $arg['label'] ) && 1 === preg_match( '/\A[a-z][a-z0-9_]{0,30}\z/', $arg['key'] ) ) {
+					$args[] = array(
+						'key'         => $arg['key'],
+						'label'       => $arg['label'],
+						'placeholder' => isset( $arg['placeholder'] ) && is_string( $arg['placeholder'] ) ? $arg['placeholder'] : '',
+					);
+				}
+			}
+
+			$out[] = array(
+				'slug'    => $tag['slug'],
+				'label'   => $tag['label'],
+				'group'   => isset( $tag['group'] ) && is_string( $tag['group'] ) ? $tag['group'] : '',
+				'returns' => isset( $tag['returns'] ) && in_array( $tag['returns'], array( 'text', 'url', 'image' ), true ) ? $tag['returns'] : 'text',
+				'args'    => $args,
+			);
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Where "Exit" goes: the post type's list screen.
+	 */
+	public static function exit_url( WP_Post $post ): string {
+		return 'post' === $post->post_type
+			? admin_url( 'edit.php' )
+			: admin_url( 'edit.php?post_type=' . rawurlencode( $post->post_type ) );
+	}
+
+	/**
+	 * Every registered element, in registration order.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function elements( Registry $registry ): array {
+		$out = array();
+
+		foreach ( $registry->all() as $element ) {
+			$out[] = self::element( $element );
+		}
+
+		return $out;
+	}
+
+	/**
+	 * One element entry.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function element( Element $element ): array {
+		$schema = array();
+
+		foreach ( $element->field_schema() as $field ) {
+			if ( is_array( $field ) && isset( $field['key'], $field['type'] ) ) {
+				$schema[] = self::field( $field );
+			}
+		}
+
+		$allowed = $element->allowed_children();
+
+		return array(
+			'type'               => $element->type(),
+			'label'              => $element->label(),
+			'category'           => $element->category(),
+			'icon'               => $element->icon(),
+			'allowedChildren'    => null === $allowed ? null : array_values( array_map( 'strval', $allowed ) ),
+			'explicitParentOnly' => $element->explicit_parent_only(),
+			'childWrapper'       => $element->child_wrapper(),
+			'defaults'           => (object) $element->content_defaults(),
+			'schema'             => $schema,
+			'styleGroups'        => array_values( $element->style_groups() ),
+		);
+	}
+
+	/**
+	 * One schema field with only the keys the editor reads.
+	 *
+	 * @param array<string,mixed> $field Field.
+	 * @return array<string,mixed>
+	 */
+	public static function field( array $field ): array {
+		$out = array();
+
+		foreach ( self::FIELD_KEYS as $key ) {
+			if ( array_key_exists( $key, $field ) ) {
+				$out[ $key ] = $field[ $key ];
+			}
+		}
+
+		$out['key']   = (string) $out['key'];
+		$out['type']  = (string) $out['type'];
+		$out['label'] = isset( $out['label'] ) ? (string) $out['label'] : $out['key'];
+
+		if ( isset( $out['options'] ) ) {
+			$out['options'] = self::options( $out['options'] );
+		}
+
+		if ( 'repeater' === $out['type'] ) {
+			$items = array();
+			foreach ( Sanitizer::item_schema( $field ) as $item_field ) {
+				$items[] = self::field( $item_field );
+			}
+			$out['item_schema'] = $items;
+		} else {
+			unset( $out['item_schema'], $out['title_key'] );
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Select options as an ordered list of { value, label }. Accepts the
+	 * schema's map (value => label, in order) or an already-built list of
+	 * { value, label } arrays.
+	 *
+	 * @param mixed $options Options.
+	 * @return array<int,array{value:string,label:string}>
+	 */
+	public static function options( mixed $options ): array {
+		if ( ! is_array( $options ) ) {
+			return array();
+		}
+
+		$built = array() !== $options && array_is_list( $options );
+
+		foreach ( $options as $item ) {
+			$built = $built && is_array( $item ) && array_key_exists( 'value', $item );
+		}
+
+		$out = array();
+
+		foreach ( $options as $value => $label ) {
+			if ( $built ) {
+				$v     = is_scalar( $label['value'] ) ? (string) $label['value'] : '';
+				$out[] = array(
+					'value' => $v,
+					'label' => isset( $label['label'] ) && is_scalar( $label['label'] ) ? (string) $label['label'] : $v,
+				);
+			} elseif ( is_scalar( $label ) ) {
+				$out[] = array(
+					'value' => (string) $value,
+					'label' => (string) $label,
+				);
+			}
+		}
+
+		return $out;
+	}
+}

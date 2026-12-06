@@ -1,0 +1,95 @@
+{
+	"version": 1,
+	"kind": "section",
+	"title": "Call to action band",
+	"root": [
+		{
+			"type": "container",
+			"content": {
+				"tag": "section",
+				"columnGap": 24
+			},
+			"children": [
+				{
+					"type": "column",
+					"content": {
+						"width": "2_3"
+					},
+					"children": [
+						{
+							"type": "heading",
+							"content": {
+								"text": "Ready to start your project?",
+								"level": "2"
+							},
+							"style": {
+								"desktop": {
+									"color": "#ffffff"
+								}
+							}
+						},
+						{
+							"type": "text",
+							"content": {
+								"html": "Tell us what you need and we will get back to you within a day."
+							},
+							"style": {
+								"desktop": {
+									"color": "#ffffff"
+								}
+							}
+						}
+					]
+				},
+				{
+					"type": "column",
+					"content": {
+						"width": "1_3",
+						"verticalAlign": "center"
+					},
+					"children": [
+						{
+							"type": "button",
+							"content": {
+								"text": "Contact us",
+								"url": "#"
+							},
+							"style": {
+								"desktop": {
+									"padding": {
+										"top": "12px",
+										"right": "24px",
+										"bottom": "12px",
+										"left": "24px"
+									},
+									"margin": {
+										"left": "auto"
+									},
+									"color": "#1f3a8a",
+									"backgroundColor": "#ffffff",
+									"borderRadius": "6px"
+								},
+								"mobile": {
+									"margin": {
+										"left": "0"
+									}
+								}
+							}
+						}
+					]
+				}
+			],
+			"style": {
+				"desktop": {
+					"padding": {
+						"top": "48px",
+						"right": "24px",
+						"bottom": "48px",
+						"left": "24px"
+					},
+					"backgroundColor": "#1f3a8a"
+				}
+			}
+		}
+	]
+}

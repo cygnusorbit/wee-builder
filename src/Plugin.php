@@ -46,8 +46,42 @@ final class Plugin {
 		}
 		self::$booted = true;
 
-		Blocks\Registry::hooks();
-		Style\BlockStyles::hooks();
+		// Core elements register on the shared hook (Pro and third parties use it too).
+		if ( false === has_action( 'wee_builder_register_elements', array( Elements\Registry::class, 'register_core' ) ) ) {
+			add_action( 'wee_builder_register_elements', array( Elements\Registry::class, 'register_core' ), 5 );
+		}
+
+		Frontend::hooks();
+
+		if ( false === has_action( 'rest_api_init', array( Rest\DocumentController::class, 'register_routes' ) ) ) {
+			add_action( 'rest_api_init', array( Rest\DocumentController::class, 'register_routes' ) );
+		}
+
+		if ( false === has_action( 'rest_api_init', array( Rest\DocumentSettingsController::class, 'register_routes' ) ) ) {
+			add_action( 'rest_api_init', array( Rest\DocumentSettingsController::class, 'register_routes' ) );
+		}
+
+		if ( false === has_action( 'rest_api_init', array( Rest\RenderController::class, 'register_routes' ) ) ) {
+			add_action( 'rest_api_init', array( Rest\RenderController::class, 'register_routes' ) );
+		}
+
+		// P4a: site-wide global styles.
+		if ( false === has_action( 'rest_api_init', array( Rest\GlobalStylesController::class, 'register_routes' ) ) ) {
+			add_action( 'rest_api_init', array( Rest\GlobalStylesController::class, 'register_routes' ) );
+		}
+
+		// P4b: template library (post type + REST).
+		Templates\PostType::hooks();
+		if ( false === has_action( 'rest_api_init', array( Rest\TemplatesController::class, 'register_routes' ) ) ) {
+			add_action( 'rest_api_init', array( Rest\TemplatesController::class, 'register_routes' ) );
+		}
+
+		// Editor host (P2b): canvas page, admin editor page, entry links.
+		Canvas\CanvasPage::hooks();
+		Admin\EditorPage::hooks();
+		Admin\Entry::hooks();
+		// P3: post lock refresh route.
+		Admin\PostLock::hooks();
 
 		/**
 		 * Fires once when Wee-Builder Core has booted.

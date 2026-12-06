@@ -3,7 +3,7 @@
 	"port": 8860,
 	"testsPort": 8861,
 	"phpVersion": "8.1",
-	"plugins": [ "." ],
+	"plugins": [ ".", "../wee-builder-pro" ],
 	"themes": [ "../weelloow" ],
 	"config": {
 		"WP_DEBUG": true,

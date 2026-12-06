@@ -1,0 +1,288 @@
+{
+	"_comment": "Richtext sanitiser parity (Text element, inline editing). `cases`: the editor (src/editor/support/richtext.js) and the server (Model\\Sanitizer::richtext, wp_kses) give the same HTML; expected values are canonical (attributes sorted by name, <br> without slash) and PHPUnit compares through tests/Support/Html::normalize(). An href the safe-URL rules or WordPress's protocol filter would reject is removed on both sides (never kept as a cut-down remainder such as href=\"alert(1)\" from javascript:alert(1)). `jsStricter`: inputs where the editor is deliberately stricter than kses; only Jest checks them (the server sanitises again on save).",
+	"allowedTags": {
+		"a": [
+			"href",
+			"rel",
+			"target"
+		],
+		"b": [],
+		"br": [],
+		"em": [],
+		"i": [],
+		"span": [
+			"class"
+		],
+		"strong": [],
+		"u": []
+	},
+	"cases": [
+		{
+			"name": "plain text",
+			"input": "Hello world",
+			"expected": "Hello world"
+		},
+		{
+			"name": "inline tags",
+			"input": "Hi <strong>x</strong> <em>y</em> <b>b</b> <i>i</i> <u>u</u>",
+			"expected": "Hi <strong>x</strong> <em>y</em> <b>b</b> <i>i</i> <u>u</u>"
+		},
+		{
+			"name": "br",
+			"input": "a<br>b",
+			"expected": "a<br>b"
+		},
+		{
+			"name": "br xhtml",
+			"input": "a<br/>b",
+			"expected": "a<br>b"
+		},
+		{
+			"name": "br xhtml spaced",
+			"input": "a<br />b",
+			"expected": "a<br>b"
+		},
+		{
+			"name": "link attributes sorted",
+			"input": "<a href=\"https://example.com/\" target=\"_blank\" rel=\"noopener\">ok</a>",
+			"expected": "<a href=\"https://example.com/\" rel=\"noopener\" target=\"_blank\">ok</a>"
+		},
+		{
+			"name": "link attributes any order",
+			"input": "<a rel=\"nofollow\" target=\"_blank\" href=\"https://example.com/\">ok</a>",
+			"expected": "<a href=\"https://example.com/\" rel=\"nofollow\" target=\"_blank\">ok</a>"
+		},
+		{
+			"name": "event handler dropped",
+			"input": "<a href=\"/docs\" onclick=\"x()\">r</a>",
+			"expected": "<a href=\"/docs\">r</a>"
+		},
+		{
+			"name": "span keeps class only",
+			"input": "<span class=\"k\" style=\"color:red\">z</span>",
+			"expected": "<span class=\"k\">z</span>"
+		},
+		{
+			"name": "span with two classes",
+			"input": "<span class=\"a b\">c</span>",
+			"expected": "<span class=\"a b\">c</span>"
+		},
+		{
+			"name": "plain span",
+			"input": "<span>plain span</span>",
+			"expected": "<span>plain span</span>"
+		},
+		{
+			"name": "block tags unwrapped",
+			"input": "<div>d</div><p>p</p>",
+			"expected": "dp"
+		},
+		{
+			"name": "paragraphs with newline",
+			"input": "<p>para</p>\n<p>two</p>",
+			"expected": "para\ntwo"
+		},
+		{
+			"name": "img removed",
+			"input": "<img src=x onerror=alert(1)>x",
+			"expected": "x"
+		},
+		{
+			"name": "attributes on b dropped",
+			"input": "<b class=\"x\" id=\"y\">t</b>",
+			"expected": "<b>t</b>"
+		},
+		{
+			"name": "u handler dropped",
+			"input": "<u onmouseover=\"x\">u</u>",
+			"expected": "<u>u</u>"
+		},
+		{
+			"name": "i title dropped",
+			"input": "<i title=\"t\">i</i>",
+			"expected": "<i>i</i>"
+		},
+		{
+			"name": "entities kept",
+			"input": "Tom &amp; Jerry &lt;3",
+			"expected": "Tom &amp; Jerry &lt;3"
+		},
+		{
+			"name": "greater-than escaped",
+			"input": "1 > 0",
+			"expected": "1 &gt; 0"
+		},
+		{
+			"name": "nbsp kept",
+			"input": "a&nbsp;b",
+			"expected": "a&nbsp;b"
+		},
+		{
+			"name": "mailto",
+			"input": "<a href=\"mailto:a@b.c\">m</a>",
+			"expected": "<a href=\"mailto:a@b.c\">m</a>"
+		},
+		{
+			"name": "tel",
+			"input": "<a href=\"tel:+123\">t</a>",
+			"expected": "<a href=\"tel:+123\">t</a>"
+		},
+		{
+			"name": "fragment",
+			"input": "<a href=\"#top\">t</a>",
+			"expected": "<a href=\"#top\">t</a>"
+		},
+		{
+			"name": "ampersand in href",
+			"input": "<a href=\"https://x.test/?a=1&b=2\">q</a>",
+			"expected": "<a href=\"https://x.test/?a=1&amp;b=2\">q</a>"
+		},
+		{
+			"name": "encoded ampersand in href",
+			"input": "<a href=\"https://x.test/?a=1&amp;b=2\">q</a>",
+			"expected": "<a href=\"https://x.test/?a=1&amp;b=2\">q</a>"
+		},
+		{
+			"name": "single-quoted href",
+			"input": "<a href='single'>s</a>",
+			"expected": "<a href=\"single\">s</a>"
+		},
+		{
+			"name": "unquoted href",
+			"input": "<a href=unquoted>u</a>",
+			"expected": "<a href=\"unquoted\">u</a>"
+		},
+		{
+			"name": "href trimmed",
+			"input": "<a href=\" https://x.test/ \">sp</a>",
+			"expected": "<a href=\"https://x.test/\">sp</a>"
+		},
+		{
+			"name": "nested",
+			"input": "<strong><em>nested</em></strong>",
+			"expected": "<strong><em>nested</em></strong>"
+		},
+		{
+			"name": "unicode",
+			"input": "Café — ünïcode",
+			"expected": "Café — ünïcode"
+		},
+		{
+			"name": "quotes in text",
+			"input": "\"quotes\" and 'apostrophes'",
+			"expected": "\"quotes\" and 'apostrophes'"
+		},
+		{
+			"name": "newline in text",
+			"input": "line1\nline2",
+			"expected": "line1\nline2"
+		},
+		{
+			"name": "javascript href dropped",
+			"input": "<a href=\"javascript:alert(1)\">l</a>",
+			"expected": "<a>l</a>"
+		},
+		{
+			"name": "data href dropped",
+			"input": "<a href=\"data:text/html,x\">d</a>",
+			"expected": "<a>d</a>"
+		},
+		{
+			"name": "entity-hidden javascript href dropped",
+			"input": "<a href=\"&#106;avascript:alert(1)\">e</a>",
+			"expected": "<a>e</a>"
+		},
+		{
+			"name": "mixed-case scheme with tab dropped",
+			"input": "<a href=\"JaVa&#09;ScRiPt:alert(1)\">m</a>",
+			"expected": "<a>m</a>"
+		},
+		{
+			"name": "vbscript href dropped",
+			"input": "<a href=\"vbscript:msgbox(1)\">v</a>",
+			"expected": "<a>v</a>"
+		},
+		{
+			"name": "unknown scheme dropped, not cut down",
+			"input": "<a href=\"foo:bar\">u</a>",
+			"expected": "<a>u</a>"
+		},
+		{
+			"name": "relative path with a colon dropped (kses would keep only the part after it)",
+			"input": "<a href=\"/wiki/Category:Foo\">w</a>",
+			"expected": "<a>w</a>"
+		},
+		{
+			"name": "fragment with a colon dropped",
+			"input": "<a href=\"#x:y\">f</a>",
+			"expected": "<a>f</a>"
+		},
+		{
+			"name": "colon after /? kept",
+			"input": "<a href=\"/search/?q=a:b\">s</a>",
+			"expected": "<a href=\"/search/?q=a:b\">s</a>"
+		},
+		{
+			"name": "percent-hidden scheme dropped (kses would keep //host)",
+			"input": "<a href=\"ht%74ps://x.test/\">p</a>",
+			"expected": "<a>p</a>"
+		},
+		{
+			"name": "upper-case scheme stored lower-case",
+			"input": "<a href=\"HTTPS://x.test/A\">c</a>",
+			"expected": "<a href=\"https://x.test/A\">c</a>"
+		},
+		{
+			"name": "space after mailto colon removed",
+			"input": "<a href=\"mailto: a@b.c\">m</a>",
+			"expected": "<a href=\"mailto:a@b.c\">m</a>"
+		},
+		{
+			"name": "unsafe href dropped, other attributes kept",
+			"input": "<a href=\"javascript:x()\" target=\"_blank\" rel=\"noopener\">t</a>",
+			"expected": "<a rel=\"noopener\" target=\"_blank\">t</a>"
+		},
+		{
+			"name": "empty href dropped",
+			"input": "<a href=\"\">e</a>",
+			"expected": "<a>e</a>"
+		},
+		{
+			"name": "literal relative alert(1) kept (no scheme)",
+			"input": "<a href=\"alert(1)\">r</a>",
+			"expected": "<a href=\"alert(1)\">r</a>"
+		}
+	],
+	"jsStricter": [
+		{
+			"name": "script content dropped",
+			"input": "<script>alert(1)</script>ok",
+			"expected": "ok",
+			"note": "WordPress 7.1 kses keeps the text alert(1), trunk drops it; the editor drops it."
+		},
+		{
+			"name": "comment dropped",
+			"input": "x<!-- c -->y",
+			"expected": "xy",
+			"note": "kses keeps comments; the editor drops them."
+		},
+		{
+			"name": "unclosed tag closed",
+			"input": "<em>unclosed",
+			"expected": "<em>unclosed</em>",
+			"note": "kses does not balance tags; the browser parser closes them."
+		},
+		{
+			"name": "upper-case tags",
+			"input": "<STRONG>up</STRONG>",
+			"expected": "<strong>up</strong>",
+			"note": "7.1 kses keeps the case; the parser lower-cases (trunk kses too)."
+		},
+		{
+			"name": "style content dropped",
+			"input": "<style>p{}</style>t",
+			"expected": "t",
+			"note": "Like script."
+		}
+	]
+}

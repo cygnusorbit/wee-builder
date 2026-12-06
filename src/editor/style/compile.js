@@ -26,6 +26,7 @@ const PROPERTIES = [
 	[ 'gap', 'gap' ],
 	[ 'color', 'color' ],
 	[ 'backgroundColor', 'background-color' ],
+	[ 'fontFamily', 'font-family' ],
 	[ 'fontSize', 'font-size' ],
 	[ 'fontWeight', 'font-weight' ],
 	[ 'lineHeight', 'line-height' ],

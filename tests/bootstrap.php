@@ -22,6 +22,7 @@ if ( is_dir( $wee_builder_polyfills ) && ! getenv( 'WP_TESTS_PHPUNIT_POLYFILLS_P
 }
 
 require_once $wee_builder_tests_dir . '/includes/functions.php';
+require_once __DIR__ . '/Support/Html.php';
 
 tests_add_filter(
 	'muplugins_loaded',

@@ -1,0 +1,656 @@
+{
+	"_comment": "Hierarchy parity: Jest (src/editor/model/hierarchy.test.js) and PHPUnit (tests/Model/HierarchyParityTest.php) both check every case. \"elements\" mirrors the PHP registry (allowed_children, explicit_parent_only, child_wrapper); \"allowed\" means the child may sit DIRECTLY in the parent (a container wraps stray elements in a column, so container -> heading is false).",
+	"elements": {
+		"container": {
+			"allowedChildren": [
+				"column"
+			],
+			"explicitParentOnly": false,
+			"childWrapper": "column"
+		},
+		"column": {
+			"allowedChildren": [
+				"*"
+			],
+			"explicitParentOnly": true,
+			"childWrapper": null
+		},
+		"heading": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"text": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"button": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"image": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"icon": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"spacer": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"divider": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"image-box": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"icon-box": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"counter": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"social-icons": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"site-logo": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"search": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"tabs": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"accordion": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"nav-menu": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"posts-grid": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		}
+	},
+	"cases": [
+		{
+			"parent": "root",
+			"child": "container",
+			"allowed": true
+		},
+		{
+			"parent": "root",
+			"child": "column",
+			"allowed": false
+		},
+		{
+			"parent": "root",
+			"child": "heading",
+			"allowed": false
+		},
+		{
+			"parent": "root",
+			"child": "text",
+			"allowed": false
+		},
+		{
+			"parent": "root",
+			"child": "button",
+			"allowed": false
+		},
+		{
+			"parent": "root",
+			"child": "image",
+			"allowed": false
+		},
+		{
+			"parent": "root",
+			"child": "icon",
+			"allowed": false
+		},
+		{
+			"parent": "root",
+			"child": "spacer",
+			"allowed": false
+		},
+		{
+			"parent": "root",
+			"child": "divider",
+			"allowed": false
+		},
+		{
+			"parent": "root",
+			"child": "nope",
+			"allowed": false
+		},
+		{
+			"parent": "container",
+			"child": "container",
+			"allowed": false
+		},
+		{
+			"parent": "container",
+			"child": "column",
+			"allowed": true
+		},
+		{
+			"parent": "container",
+			"child": "heading",
+			"allowed": false
+		},
+		{
+			"parent": "container",
+			"child": "text",
+			"allowed": false
+		},
+		{
+			"parent": "container",
+			"child": "button",
+			"allowed": false
+		},
+		{
+			"parent": "container",
+			"child": "image",
+			"allowed": false
+		},
+		{
+			"parent": "container",
+			"child": "icon",
+			"allowed": false
+		},
+		{
+			"parent": "container",
+			"child": "spacer",
+			"allowed": false
+		},
+		{
+			"parent": "container",
+			"child": "divider",
+			"allowed": false
+		},
+		{
+			"parent": "container",
+			"child": "nope",
+			"allowed": false
+		},
+		{
+			"parent": "column",
+			"child": "container",
+			"allowed": true
+		},
+		{
+			"parent": "column",
+			"child": "column",
+			"allowed": false
+		},
+		{
+			"parent": "column",
+			"child": "heading",
+			"allowed": true
+		},
+		{
+			"parent": "column",
+			"child": "text",
+			"allowed": true
+		},
+		{
+			"parent": "column",
+			"child": "button",
+			"allowed": true
+		},
+		{
+			"parent": "column",
+			"child": "image",
+			"allowed": true
+		},
+		{
+			"parent": "column",
+			"child": "icon",
+			"allowed": true
+		},
+		{
+			"parent": "column",
+			"child": "spacer",
+			"allowed": true
+		},
+		{
+			"parent": "column",
+			"child": "divider",
+			"allowed": true
+		},
+		{
+			"parent": "column",
+			"child": "nope",
+			"allowed": false
+		},
+		{
+			"parent": "heading",
+			"child": "container",
+			"allowed": false
+		},
+		{
+			"parent": "heading",
+			"child": "column",
+			"allowed": false
+		},
+		{
+			"parent": "heading",
+			"child": "heading",
+			"allowed": false
+		},
+		{
+			"parent": "heading",
+			"child": "text",
+			"allowed": false
+		},
+		{
+			"parent": "heading",
+			"child": "button",
+			"allowed": false
+		},
+		{
+			"parent": "heading",
+			"child": "image",
+			"allowed": false
+		},
+		{
+			"parent": "heading",
+			"child": "icon",
+			"allowed": false
+		},
+		{
+			"parent": "heading",
+			"child": "spacer",
+			"allowed": false
+		},
+		{
+			"parent": "heading",
+			"child": "divider",
+			"allowed": false
+		},
+		{
+			"parent": "heading",
+			"child": "nope",
+			"allowed": false
+		},
+		{
+			"parent": "text",
+			"child": "container",
+			"allowed": false
+		},
+		{
+			"parent": "text",
+			"child": "column",
+			"allowed": false
+		},
+		{
+			"parent": "text",
+			"child": "heading",
+			"allowed": false
+		},
+		{
+			"parent": "text",
+			"child": "text",
+			"allowed": false
+		},
+		{
+			"parent": "text",
+			"child": "button",
+			"allowed": false
+		},
+		{
+			"parent": "text",
+			"child": "image",
+			"allowed": false
+		},
+		{
+			"parent": "text",
+			"child": "icon",
+			"allowed": false
+		},
+		{
+			"parent": "text",
+			"child": "spacer",
+			"allowed": false
+		},
+		{
+			"parent": "text",
+			"child": "divider",
+			"allowed": false
+		},
+		{
+			"parent": "text",
+			"child": "nope",
+			"allowed": false
+		},
+		{
+			"parent": "button",
+			"child": "container",
+			"allowed": false
+		},
+		{
+			"parent": "button",
+			"child": "column",
+			"allowed": false
+		},
+		{
+			"parent": "button",
+			"child": "heading",
+			"allowed": false
+		},
+		{
+			"parent": "button",
+			"child": "text",
+			"allowed": false
+		},
+		{
+			"parent": "button",
+			"child": "button",
+			"allowed": false
+		},
+		{
+			"parent": "button",
+			"child": "image",
+			"allowed": false
+		},
+		{
+			"parent": "button",
+			"child": "icon",
+			"allowed": false
+		},
+		{
+			"parent": "button",
+			"child": "spacer",
+			"allowed": false
+		},
+		{
+			"parent": "button",
+			"child": "divider",
+			"allowed": false
+		},
+		{
+			"parent": "button",
+			"child": "nope",
+			"allowed": false
+		},
+		{
+			"parent": "image",
+			"child": "container",
+			"allowed": false
+		},
+		{
+			"parent": "image",
+			"child": "column",
+			"allowed": false
+		},
+		{
+			"parent": "image",
+			"child": "heading",
+			"allowed": false
+		},
+		{
+			"parent": "image",
+			"child": "text",
+			"allowed": false
+		},
+		{
+			"parent": "image",
+			"child": "button",
+			"allowed": false
+		},
+		{
+			"parent": "image",
+			"child": "image",
+			"allowed": false
+		},
+		{
+			"parent": "image",
+			"child": "icon",
+			"allowed": false
+		},
+		{
+			"parent": "image",
+			"child": "spacer",
+			"allowed": false
+		},
+		{
+			"parent": "image",
+			"child": "divider",
+			"allowed": false
+		},
+		{
+			"parent": "image",
+			"child": "nope",
+			"allowed": false
+		},
+		{
+			"parent": "icon",
+			"child": "container",
+			"allowed": false
+		},
+		{
+			"parent": "icon",
+			"child": "column",
+			"allowed": false
+		},
+		{
+			"parent": "icon",
+			"child": "heading",
+			"allowed": false
+		},
+		{
+			"parent": "icon",
+			"child": "text",
+			"allowed": false
+		},
+		{
+			"parent": "icon",
+			"child": "button",
+			"allowed": false
+		},
+		{
+			"parent": "icon",
+			"child": "image",
+			"allowed": false
+		},
+		{
+			"parent": "icon",
+			"child": "icon",
+			"allowed": false
+		},
+		{
+			"parent": "icon",
+			"child": "spacer",
+			"allowed": false
+		},
+		{
+			"parent": "icon",
+			"child": "divider",
+			"allowed": false
+		},
+		{
+			"parent": "icon",
+			"child": "nope",
+			"allowed": false
+		},
+		{
+			"parent": "spacer",
+			"child": "container",
+			"allowed": false
+		},
+		{
+			"parent": "spacer",
+			"child": "column",
+			"allowed": false
+		},
+		{
+			"parent": "spacer",
+			"child": "heading",
+			"allowed": false
+		},
+		{
+			"parent": "spacer",
+			"child": "text",
+			"allowed": false
+		},
+		{
+			"parent": "spacer",
+			"child": "button",
+			"allowed": false
+		},
+		{
+			"parent": "spacer",
+			"child": "image",
+			"allowed": false
+		},
+		{
+			"parent": "spacer",
+			"child": "icon",
+			"allowed": false
+		},
+		{
+			"parent": "spacer",
+			"child": "spacer",
+			"allowed": false
+		},
+		{
+			"parent": "spacer",
+			"child": "divider",
+			"allowed": false
+		},
+		{
+			"parent": "spacer",
+			"child": "nope",
+			"allowed": false
+		},
+		{
+			"parent": "divider",
+			"child": "container",
+			"allowed": false
+		},
+		{
+			"parent": "divider",
+			"child": "column",
+			"allowed": false
+		},
+		{
+			"parent": "divider",
+			"child": "heading",
+			"allowed": false
+		},
+		{
+			"parent": "divider",
+			"child": "text",
+			"allowed": false
+		},
+		{
+			"parent": "divider",
+			"child": "button",
+			"allowed": false
+		},
+		{
+			"parent": "divider",
+			"child": "image",
+			"allowed": false
+		},
+		{
+			"parent": "divider",
+			"child": "icon",
+			"allowed": false
+		},
+		{
+			"parent": "divider",
+			"child": "spacer",
+			"allowed": false
+		},
+		{
+			"parent": "divider",
+			"child": "divider",
+			"allowed": false
+		},
+		{
+			"parent": "divider",
+			"child": "nope",
+			"allowed": false
+		},
+		{
+			"parent": "nope",
+			"child": "container",
+			"allowed": false
+		},
+		{
+			"parent": "nope",
+			"child": "column",
+			"allowed": false
+		},
+		{
+			"parent": "nope",
+			"child": "heading",
+			"allowed": false
+		},
+		{
+			"parent": "nope",
+			"child": "text",
+			"allowed": false
+		},
+		{
+			"parent": "nope",
+			"child": "button",
+			"allowed": false
+		},
+		{
+			"parent": "nope",
+			"child": "image",
+			"allowed": false
+		},
+		{
+			"parent": "nope",
+			"child": "icon",
+			"allowed": false
+		},
+		{
+			"parent": "nope",
+			"child": "spacer",
+			"allowed": false
+		},
+		{
+			"parent": "nope",
+			"child": "divider",
+			"allowed": false
+		},
+		{
+			"parent": "nope",
+			"child": "nope",
+			"allowed": false
+		}
+	]
+}

@@ -1,0 +1,86 @@
+{
+	"version": 1,
+	"kind": "section",
+	"title": "Simple footer",
+	"root": [
+		{
+			"type": "container",
+			"content": {
+				"tag": "footer",
+				"columnGap": 24
+			},
+			"children": [
+				{
+					"type": "column",
+					"content": {
+						"width": "1_2",
+						"verticalAlign": "center"
+					},
+					"children": [
+						{
+							"type": "text",
+							"content": {
+								"html": "© Your Company. All rights reserved."
+							}
+						}
+					]
+				},
+				{
+					"type": "column",
+					"content": {
+						"width": "1_2",
+						"verticalAlign": "center"
+					},
+					"children": [
+						{
+							"type": "social-icons",
+							"content": {
+								"items": [
+									{
+										"network": "facebook",
+										"url": "https://facebook.com/",
+										"label": ""
+									},
+									{
+										"network": "instagram",
+										"url": "https://instagram.com/",
+										"label": ""
+									},
+									{
+										"network": "linkedin",
+										"url": "https://linkedin.com/",
+										"label": ""
+									},
+									{
+										"network": "email",
+										"url": "hello@example.com",
+										"label": ""
+									}
+								],
+								"size": 22,
+								"newTab": true
+							},
+							"style": {
+								"desktop": {
+									"justifyContent": "flex-end"
+								}
+							}
+						}
+					]
+				}
+			],
+			"style": {
+				"desktop": {
+					"padding": {
+						"top": "32px",
+						"right": "24px",
+						"bottom": "32px",
+						"left": "24px"
+					},
+					"backgroundColor": "#111827",
+					"color": "#e5e7eb"
+				}
+			}
+		}
+	]
+}

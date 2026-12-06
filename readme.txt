@@ -1,0 +1,40 @@
+=== Wee-Builder ===
+Contributors: cygnusorbit
+Requires at least: 7.0
+Tested up to: 7.0
+Requires PHP: 8.1
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A free visual page builder for WordPress, part of the WeellooW family.
+
+== Description ==
+
+A free visual page builder for WordPress, part of the WeellooW family.
+
+Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (builder), Wee-Builder Pro, Wee-Core and Wee-White-Label.
+
+== Installation ==
+
+1. Upload the plugin folder to `/wp-content/plugins/`.
+2. Activate it in the WordPress admin.
+
+== Changelog ==
+
+= 1.0.0 =
+* First Version.
+* Visual page builder with its own JSON document tree and full-screen editor (no Gutenberg dependency), rendered server-side in PHP.
+* Structure: Container > Column > Element, with layout presets and responsive columns.
+* Elements: Container, Column, Box, Heading, Text, Button, Image, Image Box, Icon, Icon Box, Spacer, Divider, Counter, Tabs, Accordion, Nav Menu, Search, Site Logo, Social Icons and Posts Grid (with pagination).
+* Editor: drag and drop, direct manipulation on the canvas, undo and redo, copy and paste (Safari included), link dialog, toolbar and per-device settings.
+* Global styles with undo and redo, document settings and a templates library with starter templates.
+* Dynamic bindings (`advanced.dynamic`) and the `wee_builder_render_node` and `wee_builder_dynamic_tags` hooks for add-ons.
+* Gutenberg-to-Wee-Builder content converter for legacy posts.
+* Post lock so two users cannot edit the same document at once.
+* REST API for documents, rendering, templates, global styles and document settings.
+* Security: sanitised document tree, safe URL handling, KSES fallback and capability checks on every REST route.
+* Feature gate that unlocks Pro features when Wee-Builder Pro is active.
+* Frontend::embed() for rendering a document inside other templates.
+* Version guard: shows a notice instead of a fatal error on PHP below 8.1 or WordPress below 7.0.
+* Free zip build script with a Pro-code guard, Jest and PHPUnit suites, and a GitHub Actions workflow.

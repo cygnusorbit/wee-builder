@@ -1,0 +1,114 @@
+{
+	"version": 1,
+	"root": [
+		{
+			"id": "n_00000a01",
+			"type": "container",
+			"content": {
+				"tag": "div",
+				"contentWidth": "boxed",
+				"columnGap": 20,
+				"rowGap": 20
+			},
+			"style": {},
+			"advanced": {
+				"hideOn": [],
+				"cssId": "",
+				"cssClass": ""
+			},
+			"children": [
+				{
+					"id": "n_00000a02",
+					"type": "column",
+					"content": {
+						"width": "1_1",
+						"widthTablet": "",
+						"widthMobile": "",
+						"tag": "div",
+						"verticalAlign": "start",
+						"spacing": 0
+					},
+					"style": {},
+					"advanced": {
+						"hideOn": [],
+						"cssId": "",
+						"cssClass": ""
+					},
+					"children": [
+						{
+							"id": "n_00000a03",
+							"type": "container",
+							"content": {
+								"tag": "div",
+								"contentWidth": "full",
+								"columnGap": 10,
+								"rowGap": 20
+							},
+							"style": {},
+							"advanced": {
+								"hideOn": [],
+								"cssId": "",
+								"cssClass": ""
+							},
+							"children": [
+								{
+									"id": "n_00000a04",
+									"type": "column",
+									"content": {
+										"width": "1_2",
+										"widthTablet": "",
+										"widthMobile": "",
+										"tag": "div",
+										"verticalAlign": "start",
+										"spacing": 0
+									},
+									"style": {},
+									"advanced": {
+										"hideOn": [],
+										"cssId": "",
+										"cssClass": ""
+									},
+									"children": [
+										{
+											"id": "n_00000a05",
+											"type": "heading",
+											"content": {
+												"text": "Nested heading",
+												"level": "3"
+											},
+											"style": {},
+											"advanced": {
+												"hideOn": [],
+												"cssId": "",
+												"cssClass": ""
+											}
+										}
+									]
+								},
+								{
+									"id": "n_00000a06",
+									"type": "column",
+									"content": {
+										"width": "1_2",
+										"widthTablet": "",
+										"widthMobile": "",
+										"tag": "div",
+										"verticalAlign": "start",
+										"spacing": 0
+									},
+									"style": {},
+									"advanced": {
+										"hideOn": [],
+										"cssId": "",
+										"cssClass": ""
+									},
+									"children": []
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,125 @@
+{
+	"version": 1,
+	"root": [
+		{
+			"id": "n_00000b01",
+			"type": "container",
+			"content": {
+				"tag": "div",
+				"contentWidth": "boxed",
+				"columnGap": 20,
+				"rowGap": 20
+			},
+			"style": {},
+			"advanced": {
+				"hideOn": [],
+				"cssId": "",
+				"cssClass": ""
+			},
+			"children": [
+				{
+					"id": "n_00000b02",
+					"type": "column",
+					"content": {
+						"width": "1_3",
+						"widthTablet": "",
+						"widthMobile": "",
+						"tag": "div",
+						"verticalAlign": "start",
+						"spacing": 0
+					},
+					"style": {},
+					"advanced": {
+						"hideOn": [],
+						"cssId": "",
+						"cssClass": ""
+					},
+					"children": [
+						{
+							"id": "n_00000b03",
+							"type": "heading",
+							"content": {
+								"text": "Column 1",
+								"level": "3"
+							},
+							"style": {},
+							"advanced": {
+								"hideOn": [],
+								"cssId": "",
+								"cssClass": ""
+							}
+						}
+					]
+				},
+				{
+					"id": "n_00000b04",
+					"type": "column",
+					"content": {
+						"width": "1_3",
+						"widthTablet": "",
+						"widthMobile": "",
+						"tag": "div",
+						"verticalAlign": "start",
+						"spacing": 0
+					},
+					"style": {},
+					"advanced": {
+						"hideOn": [],
+						"cssId": "",
+						"cssClass": ""
+					},
+					"children": [
+						{
+							"id": "n_00000b05",
+							"type": "heading",
+							"content": {
+								"text": "Column 2",
+								"level": "3"
+							},
+							"style": {},
+							"advanced": {
+								"hideOn": [],
+								"cssId": "",
+								"cssClass": ""
+							}
+						}
+					]
+				},
+				{
+					"id": "n_00000b06",
+					"type": "column",
+					"content": {
+						"width": "1_3",
+						"widthTablet": "",
+						"widthMobile": "",
+						"tag": "div",
+						"verticalAlign": "start",
+						"spacing": 0
+					},
+					"style": {},
+					"advanced": {
+						"hideOn": [],
+						"cssId": "",
+						"cssClass": ""
+					},
+					"children": [
+						{
+							"id": "n_00000b07",
+							"type": "heading",
+							"content": {
+								"text": "Column 3",
+								"level": "3"
+							},
+							"style": {},
+							"advanced": {
+								"hideOn": [],
+								"cssId": "",
+								"cssClass": ""
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

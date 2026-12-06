@@ -7,6 +7,7 @@
 .distignore
 .DS_Store
 .patch-backups/
+.retired/
 .phpunit.result.cache
 .phpunit.cache/
 .wp-env.json
@@ -18,6 +19,7 @@ bin/
 composer.*
 package*.json
 phpunit.xml.dist
+phpunit-multisite.xml.dist
 *.zip
 *.log
 # Pro add-on code never ships in Core.
@@ -26,6 +28,3 @@ pro/
 # JS sources: the compiled build/ ships instead.
 *.test.js
 /src/editor/
-/src/elements/*.js
-/src/elements/*/*.js
-/src/elements/*/block.json

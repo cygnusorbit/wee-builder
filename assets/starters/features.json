@@ -1,0 +1,77 @@
+{
+	"version": 1,
+	"kind": "section",
+	"title": "Three features",
+	"root": [
+		{
+			"type": "container",
+			"content": {
+				"tag": "section",
+				"columnGap": 32
+			},
+			"children": [
+				{
+					"type": "column",
+					"content": {
+						"width": "1_3"
+					},
+					"children": [
+						{
+							"type": "icon-box",
+							"content": {
+								"icon": "star",
+								"iconSize": 40,
+								"title": "Easy to use",
+								"description": "Drag, drop and edit right on the page."
+							}
+						}
+					]
+				},
+				{
+					"type": "column",
+					"content": {
+						"width": "1_3"
+					},
+					"children": [
+						{
+							"type": "icon-box",
+							"content": {
+								"icon": "heart",
+								"iconSize": 40,
+								"title": "Made with care",
+								"description": "Clean markup that loads only what each page needs."
+							}
+						}
+					]
+				},
+				{
+					"type": "column",
+					"content": {
+						"width": "1_3"
+					},
+					"children": [
+						{
+							"type": "icon-box",
+							"content": {
+								"icon": "check",
+								"iconSize": 40,
+								"title": "Ready to grow",
+								"description": "Save sections as templates and reuse them anywhere."
+							}
+						}
+					]
+				}
+			],
+			"style": {
+				"desktop": {
+					"padding": {
+						"top": "72px",
+						"right": "24px",
+						"bottom": "72px",
+						"left": "24px"
+					}
+				}
+			}
+		}
+	]
+}

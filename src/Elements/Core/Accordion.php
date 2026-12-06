@@ -1,0 +1,107 @@
+<?php
+/**
+ * Accordion element: one <details>/<summary> per item, so it opens and
+ * closes without JavaScript.
+ *
+ *     <div class="wee-accordion wee-accordion--icon-chevron" data-wee-accordion
+ *       data-wee-accordion-single="1">
+ *       <details class="wee-accordion__item" name="wee-acc-<id>" open>
+ *         <summary class="wee-accordion__title"><span class="wee-accordion__label">One</span>
+ *           <span class="wee-accordion__icon" aria-hidden="true"><svg ...></span></summary>
+ *         <div class="wee-accordion__content">...</div>
+ *       </details>
+ *     </div>
+ *
+ * "Only one open" (a slide toggle) sets the `name` attribute (browsers with
+ * exclusive <details> close the others themselves) and
+ * data-wee-accordion-single for assets/accordion.js, which does the same in
+ * browsers without it. The icon is a chevron, a plus or none.
+ *
+ * @package WeeBuilder
+ */
+
+namespace WeeBuilder\Elements\Core;
+
+use WeeBuilder\Assets;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Accordion extends PanelItems {
+
+	/**
+	 * Icon choice => Icon::ICONS slug ('' = no icon).
+	 *
+	 * @var array<string,string>
+	 */
+	public const ICONS = array(
+		'chevron' => 'chevron-down',
+		'plus'    => 'plus',
+		'none'    => '',
+	);
+
+	public function type(): string {
+		return 'accordion';
+	}
+
+	public function label(): string {
+		return __( 'Accordion', 'wee-builder' );
+	}
+
+	public function schema(): array {
+		return array(
+			$this->items_field( __( 'Items', 'wee-builder' ), __( 'Item', 'wee-builder' ) ),
+			array(
+				'key'     => 'singleOpen',
+				'label'   => __( 'Only one open at a time', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => true,
+			),
+			array(
+				'key'     => 'firstOpen',
+				'label'   => __( 'Open the first item', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => true,
+			),
+			array(
+				'key'     => 'icon',
+				'label'   => __( 'Icon', 'wee-builder' ),
+				'type'    => 'select',
+				'options' => array(
+					'chevron' => __( 'Chevron', 'wee-builder' ),
+					'plus'    => __( 'Plus', 'wee-builder' ),
+					'none'    => __( 'None', 'wee-builder' ),
+				),
+				'default' => 'chevron',
+			),
+		);
+	}
+
+	public function scripts(): array {
+		return array( Assets::ACCORDION );
+	}
+
+	public function render( array $node, string $children_html ): string {
+		$items = $this->items( $node );
+
+		if ( array() === $items ) {
+			return '';
+		}
+
+		$icon   = $this->string( $node, 'icon' );
+		$icon   = array_key_exists( $icon, self::ICONS ) ? $icon : 'chevron';
+		$svg    = '' !== self::ICONS[ $icon ] ? '<span class="wee-accordion__icon" aria-hidden="true">' . Icon::svg( self::ICONS[ $icon ] ) . '</span>' : '';
+		$single = true === $this->content( $node, 'singleOpen' );
+		$first  = true === $this->content( $node, 'firstOpen' );
+		$name   = $single ? ' name="' . esc_attr( 'wee-acc-' . ( isset( $node['id'] ) && is_string( $node['id'] ) ? $node['id'] : 'x' ) ) . '"' : '';
+		$html   = '';
+
+		foreach ( $items as $i => $item ) {
+			$html .= '<details class="wee-accordion__item"' . $name . ( $first && 0 === $i ? ' open' : '' ) . '>'
+				. '<summary class="wee-accordion__title"><span class="wee-accordion__label">' . esc_html( $item['title'] ) . '</span>' . $svg . '</summary>'
+				. '<div class="wee-accordion__content">' . $item['html'] . '</div>'
+				. '</details>';
+		}
+
+		return '<div class="wee-accordion wee-accordion--icon-' . $icon . '" data-wee-accordion' . ( $single ? ' data-wee-accordion-single="1"' : '' ) . '>' . $html . '</div>';
+	}
+}

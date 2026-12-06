@@ -1,0 +1,97 @@
+{
+	"version": 1,
+	"kind": "section",
+	"title": "Hero",
+	"root": [
+		{
+			"type": "container",
+			"content": {
+				"tag": "section",
+				"contentWidth": "boxed"
+			},
+			"children": [
+				{
+					"type": "column",
+					"content": {
+						"width": "1_1"
+					},
+					"children": [
+						{
+							"type": "heading",
+							"content": {
+								"text": "Build pages your visitors love",
+								"level": "1"
+							},
+							"style": {
+								"desktop": {
+									"fontSize": "48px",
+									"textAlign": "center"
+								},
+								"mobile": {
+									"fontSize": "32px"
+								}
+							}
+						},
+						{
+							"type": "text",
+							"content": {
+								"html": "A short, friendly sentence about what you offer. <strong>Keep it clear.</strong>"
+							},
+							"style": {
+								"desktop": {
+									"fontSize": "20px",
+									"textAlign": "center"
+								}
+							}
+						},
+						{
+							"type": "button",
+							"content": {
+								"text": "Get started",
+								"url": "#"
+							},
+							"style": {
+								"desktop": {
+									"padding": {
+										"top": "12px",
+										"right": "24px",
+										"bottom": "12px",
+										"left": "24px"
+									},
+									"margin": {
+										"top": "8px",
+										"right": "auto",
+										"bottom": "0",
+										"left": "auto"
+									},
+									"color": "#ffffff",
+									"backgroundColor": "#1f3a8a",
+									"borderRadius": "6px"
+								}
+							}
+						}
+					]
+				}
+			],
+			"style": {
+				"desktop": {
+					"padding": {
+						"top": "96px",
+						"right": "24px",
+						"bottom": "96px",
+						"left": "24px"
+					},
+					"backgroundColor": "#f4f6fb"
+				},
+				"mobile": {
+					"padding": {
+						"top": "56px",
+						"right": "16px",
+						"bottom": "56px",
+						"left": "16px"
+					}
+				}
+			}
+		}
+	]
+}
