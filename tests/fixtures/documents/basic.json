@@ -8,7 +8,12 @@
 				"tag": "section",
 				"contentWidth": "boxed",
 				"columnGap": 16,
-				"rowGap": 24
+				"rowGap": 24,
+				"link": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
 			},
 			"style": {
 				"desktop": {
@@ -38,6 +43,11 @@
 						"widthTablet": "",
 						"widthMobile": "",
 						"tag": "div",
+						"link": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						},
 						"verticalAlign": "start",
 						"spacing": 0
 					},
@@ -53,7 +63,9 @@
 							"type": "heading",
 							"content": {
 								"text": "Welcome to Wee-Builder",
-								"level": "1"
+								"level": "1",
+								"url": "",
+								"target": false
 							},
 							"style": {
 								"desktop": {
@@ -75,7 +87,13 @@
 							"id": "n_00000002",
 							"type": "text",
 							"content": {
-								"html": "Hello <strong>world</strong>, read the <a href=\"https://example.com/docs\">docs</a>.<br />Thanks!"
+								"html": "Hello <strong>world</strong>, read the <a href=\"https://example.com/docs\">docs</a>.<br />Thanks!",
+								"tag": "p",
+								"link": {
+									"url": "",
+									"target": "",
+									"rel": ""
+								}
 							},
 							"style": {
 								"desktop": {
@@ -120,6 +138,11 @@
 						"widthTablet": "1_2",
 						"widthMobile": "",
 						"tag": "div",
+						"link": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						},
 						"verticalAlign": "center",
 						"spacing": 12
 					},
@@ -137,7 +160,12 @@
 								"tag": "div",
 								"contentWidth": "full",
 								"columnGap": 0,
-								"rowGap": 0
+								"rowGap": 0,
+								"link": {
+									"url": "",
+									"target": "",
+									"rel": ""
+								}
 							},
 							"style": {
 								"desktop": {
@@ -158,6 +186,11 @@
 										"widthTablet": "",
 										"widthMobile": "1_2",
 										"tag": "div",
+										"link": {
+											"url": "",
+											"target": "",
+											"rel": ""
+										},
 										"verticalAlign": "start",
 										"spacing": 0
 									},
@@ -177,7 +210,12 @@
 													"url": "https://example.com/cat.jpg",
 													"alt": "A cat"
 												},
-												"size": "large"
+												"size": "large",
+												"link": {
+													"url": "",
+													"target": "",
+													"rel": ""
+												}
 											},
 											"style": {
 												"desktop": {
@@ -200,6 +238,11 @@
 										"widthTablet": "",
 										"widthMobile": "1_2",
 										"tag": "div",
+										"link": {
+											"url": "",
+											"target": "",
+											"rel": ""
+										},
 										"verticalAlign": "end",
 										"spacing": 0
 									},
@@ -215,7 +258,12 @@
 											"type": "icon",
 											"content": {
 												"slug": "star",
-												"size": 32
+												"size": 32,
+												"link": {
+													"url": "",
+													"target": "",
+													"rel": ""
+												}
 											},
 											"style": {
 												"desktop": {
@@ -255,7 +303,9 @@
 						{
 							"id": "n_00000008",
 							"type": "divider",
-							"content": {},
+							"content": {
+								"icon": ""
+							},
 							"style": {},
 							"advanced": {
 								"hideOn": [

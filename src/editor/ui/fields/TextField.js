@@ -7,7 +7,7 @@ import { FieldWrap } from './FieldWrap';
 export function TextField( { field, value, onChange, inputType = 'text', placeholder, indicator } ) {
 	const id = useId();
 	return (
-		<FieldWrap id={ id } label={ field.label } help={ field.help } indicator={ indicator }>
+		<FieldWrap id={ id } label={ field.label } help={ field.help } indicator={ indicator } className={ indicator ? 'wee-field--row' : '' }>
 			<input
 				id={ id }
 				className="wee-input"

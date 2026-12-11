@@ -4,7 +4,7 @@
  */
 import { createContext, useContext, useSyncExternalStore, createElement } from '@wordpress/element';
 
-const EditorContext = createContext( null );
+export const EditorContext = createContext( null );
 
 export function StoreProvider( { store, config, api, children } ) {
 	return createElement( EditorContext.Provider, { value: { store, config, api } }, children );

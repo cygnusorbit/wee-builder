@@ -26,6 +26,7 @@ namespace WeeBuilder;
 
 use WeeBuilder\Render\Renderer;
 use WeeBuilder\Style\GlobalStyles;
+use WeeBuilder\Style\GoogleFonts;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -62,6 +63,10 @@ final class Frontend {
 		if ( false === has_filter( 'the_content', array( self::class, 'filter_content' ) ) ) {
 			add_filter( 'the_content', array( self::class, 'filter_content' ), 9 );
 		}
+		if ( false === has_action( 'wp_head', array( self::class, 'print_scheme_script' ) ) ) {
+			add_action( 'wp_head', array( self::class, 'print_scheme_script' ), 1 );
+		}
+
 		if ( false === has_action( 'wp_enqueue_scripts', array( self::class, 'enqueue_for_queried' ) ) ) {
 			add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue_for_queried' ) );
 		}
@@ -74,6 +79,17 @@ final class Frontend {
 		self::$css_done    = array();
 		self::$cache       = array();
 		self::$tokens_done = false;
+	}
+
+	/**
+	 * `wp_head`: apply the visitor's saved light / dark choice before first paint.
+	 */
+	public static function print_scheme_script(): void {
+		if ( ! GlobalStyles::has_dark() ) {
+			return;
+		}
+
+		echo '<script>try{var t=localStorage.getItem("wee-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-wee-theme",t)}}catch(e){}</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static string.
 	}
 
 	/**
@@ -91,7 +107,7 @@ final class Frontend {
 		}
 
 		$render = self::rendered( $post_id );
-		$css    = self::tokens_once() . $render['css'];
+		$css    = self::with_fonts( self::tokens_once() . $render['css'] );
 
 		self::register_style();
 		wp_enqueue_style( self::HANDLE );
@@ -159,7 +175,7 @@ final class Frontend {
 		wp_enqueue_style( self::HANDLE );
 		self::enqueue_scripts( $render['scripts'] );
 
-		$css = isset( self::$css_done[ $post_id ] ) ? '' : self::tokens_once() . $render['css'];
+		$css = isset( self::$css_done[ $post_id ] ) ? '' : self::with_fonts( self::tokens_once() . $render['css'] );
 
 		if ( '' !== $css ) {
 			if ( did_action( 'wp_head' ) ) {
@@ -202,8 +218,17 @@ final class Frontend {
 			self::HANDLE,
 			plugins_url( 'assets/frontend.css', WEE_BUILDER_FILE ),
 			array(),
-			WEE_BUILDER_VERSION
+			WEE_BUILDER_VERSION . ( is_readable( WEE_BUILDER_PATH . 'assets/frontend.css' ) ? '.' . (string) filemtime( WEE_BUILDER_PATH . 'assets/frontend.css' ) : '' )
 		);
+	}
+
+	/**
+	 * The CSS with the `@import` of the Google Fonts it uses in front.
+	 *
+	 * @param string $css CSS.
+	 */
+	private static function with_fonts( string $css ): string {
+		return GoogleFonts::import( $css ) . $css;
 	}
 
 	/**

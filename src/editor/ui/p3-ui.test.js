@@ -88,7 +88,7 @@ describe( 'Settings with several nodes selected', () => {
 			r.store.dispatch( select( 'n_00000c04', 'toggle' ) );
 		} );
 		expect( r.container.textContent ).toContain( '2 elements selected' );
-		expect( byText( r.container, '[role="tab"]', 'Content' ) ).toBeNull();
+		expect( byText( r.container, '[role="tab"]', 'General' ) ).toBeNull();
 		const switches = r.container.querySelectorAll( '[role="switch"]' );
 		expect( switches ).toHaveLength( 3 );
 		click( switches[ 2 ] );

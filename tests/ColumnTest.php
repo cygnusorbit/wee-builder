@@ -26,9 +26,9 @@ class ColumnTest extends WP_UnitTestCase {
 		$this->assertSame( 'layout', $column->category() );
 		$this->assertSame( array( Element::ANY ), $column->allowed_children() );
 		$this->assertTrue( $column->explicit_parent_only() );
-		$this->assertSame( array( 'width', 'widthTablet', 'widthMobile', 'tag', 'verticalAlign', 'spacing' ), array_column( $column->schema(), 'key' ) );
+		$this->assertSame( array( 'width', 'widthTablet', 'widthMobile', 'tag', 'link', 'verticalAlign', 'spacing' ), array_column( $column->schema(), 'key' ) );
 		$this->assertSame(
-			array( 'width' => '1_1', 'widthTablet' => '', 'widthMobile' => '', 'tag' => 'div', 'verticalAlign' => 'start', 'spacing' => 0 ),
+			array( 'width' => '1_1', 'widthTablet' => '', 'widthMobile' => '', 'tag' => 'div', 'link' => array( 'url' => '', 'target' => '', 'rel' => '' ), 'verticalAlign' => 'start', 'spacing' => 0 ),
 			$column->defaults()
 		);
 		$this->assertSame( ColumnCss::WIDTHS, array_keys( $column->schema()[0]['options'] ) );
@@ -46,7 +46,7 @@ class ColumnTest extends WP_UnitTestCase {
 	public function test_content_is_sanitized(): void {
 		$content = ( new Sanitizer() )->content( $this->column(), array( 'width' => '7_8', 'widthTablet' => '1_2', 'widthMobile' => 'x', 'tag' => 'section', 'verticalAlign' => 'middle', 'spacing' => '999' ) );
 
-		$this->assertSame( array( 'width' => '1_1', 'widthTablet' => '1_2', 'widthMobile' => '', 'tag' => 'div', 'verticalAlign' => 'start', 'spacing' => 200 ), $content );
+		$this->assertSame( array( 'width' => '1_1', 'widthTablet' => '1_2', 'widthMobile' => '', 'tag' => 'section', 'link' => array( 'url' => '', 'target' => '', 'rel' => '' ), 'verticalAlign' => 'start', 'spacing' => 200 ), $content );
 	}
 
 	public function test_width_css_uses_the_parent_gap(): void {

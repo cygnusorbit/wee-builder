@@ -11,6 +11,7 @@
 .phpunit.result.cache
 .phpunit.cache/
 .wp-env.json
+.wp-env*.json
 node_modules/
 vendor/
 tests/

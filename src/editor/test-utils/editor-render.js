@@ -80,6 +80,19 @@ export function click( el ) {
 	} );
 }
 
+/** Open a Dropdown trigger and choose the option whose data-value is `value`. */
+export function pick( trigger, value ) {
+	if ( trigger.getAttribute( 'aria-expanded' ) !== 'true' ) {
+		click( trigger );
+	}
+	const root = trigger.parentElement || document;
+	const opt = root.querySelector( '[role="option"][data-value="' + value + '"]' );
+	if ( ! opt ) {
+		throw new Error( 'No dropdown option ' + value );
+	}
+	click( opt );
+}
+
 export function key( el, type, k, extra = {} ) {
 	let event;
 	act( () => {

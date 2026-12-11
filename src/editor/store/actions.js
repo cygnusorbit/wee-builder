@@ -32,6 +32,8 @@ export const T = Object.freeze( {
 	INSERT_MANY: 'INSERT_MANY',
 	UPDATE_CONTENT_MANY: 'UPDATE_CONTENT_MANY',
 	UPDATE_ADVANCED_MANY: 'UPDATE_ADVANCED_MANY',
+	RENAME_CLASS: 'RENAME_CLASS',
+	DELETE_CLASS: 'DELETE_CLASS',
 	SET_INSERT_TARGET: 'SET_INSERT_TARGET',
 } );
 
@@ -52,7 +54,7 @@ export const duplicate = ( id ) => ( { type: T.DUPLICATE, id } );
 /** index: position in the target list before the node is taken out. */
 export const move = ( id, parentId, index ) => ( { type: T.MOVE, id, parentId: parentId || null, index } );
 export const updateContent = ( id, patch ) => ( { type: T.UPDATE_CONTENT, id, patch } );
-export const updateStyle = ( id, device, patch ) => ( { type: T.UPDATE_STYLE, id, device, patch } );
+export const updateStyle = ( id, device, patch, off ) => ( off ? { type: T.UPDATE_STYLE, id, device, patch, off } : { type: T.UPDATE_STYLE, id, device, patch } );
 export const updateAdvanced = ( id, patch ) => ( { type: T.UPDATE_ADVANCED, id, patch } );
 export const undo = () => ( { type: T.UNDO } );
 export const redo = () => ( { type: T.REDO } );
@@ -71,6 +73,9 @@ export const insertMany = ( parentId, index, nodes ) => ( { type: T.INSERT_MANY,
 /** [{ id, patch }] content patches in one undo step (column resize). */
 export const updateContentMany = ( updates ) => ( { type: T.UPDATE_CONTENT_MANY, updates } );
 /** patch: { hide: { device, on } } and/or { cssClass } for every id. */
+/** Class Manager: rename / delete a CSS class on every element (one undo step). */
+export const renameClass = ( from, to ) => ( { type: T.RENAME_CLASS, from, to } );
+export const deleteClass = ( name ) => ( { type: T.DELETE_CLASS, name } );
 export const updateAdvancedMany = ( ids, patch ) => ( { type: T.UPDATE_ADVANCED_MANY, ids, patch } );
 /** Where the next Elements-panel click inserts ({ parentId, index } or null). */
 export const setInsertTarget = ( target ) => ( { type: T.SET_INSERT_TARGET, target: target || null } );

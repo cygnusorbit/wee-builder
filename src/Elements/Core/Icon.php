@@ -93,6 +93,16 @@ final class Icon extends Element {
 				'unit'    => 'px',
 				'default' => 24,
 			),
+			array(
+				'key'     => 'link',
+				'label'   => __( 'Link', 'wee-builder' ),
+				'type'    => 'link',
+				'default' => array(
+					'url'    => '',
+					'target' => '',
+					'rel'    => '',
+				),
+			),
 		);
 	}
 
@@ -111,7 +121,11 @@ final class Icon extends Element {
 	}
 
 	public function render( array $node, string $children_html ): string {
-		return '<span class="wee-icon">' . self::svg( $this->string( $node, 'slug' ) ) . '</span>';
+		/* wee-patch-149 */
+		$svg   = self::svg( $this->string( $node, 'slug' ) );
+		$attrs = $this->link_attrs( $this->content( $node, 'link' ) );
+
+		return '<span class="wee-icon">' . ( '' !== $attrs ? '<a' . $attrs . '>' . $svg . '</a>' : $svg ) . '</span>';
 	}
 
 	/**

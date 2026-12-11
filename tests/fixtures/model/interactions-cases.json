@@ -1,0 +1,338 @@
+{
+ "cases": [
+  {
+   "name": "defaults",
+   "input": [
+    {}
+   ],
+   "expected": [
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "view slide out",
+   "input": [
+    {
+     "trigger": "view",
+     "effect": "slide",
+     "type": "out",
+     "direction": "left",
+     "replay": true,
+     "duration": "900",
+     "delay": 50,
+     "easing": "backOut",
+     "devices": [
+      "mobile",
+      "desktop"
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "trigger": "view",
+     "effect": "slide",
+     "type": "out",
+     "direction": "left",
+     "replay": true,
+     "duration": 900,
+     "delay": 50,
+     "easing": "backOut",
+     "devices": [
+      "desktop",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "scroll",
+   "input": [
+    {
+     "trigger": "scroll",
+     "start": 90,
+     "end": 10,
+     "relative": "page"
+    }
+   ],
+   "expected": [
+    {
+     "trigger": "scroll",
+     "effect": "fade",
+     "type": "in",
+     "start": 90,
+     "end": 10,
+     "relative": "page",
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "repeat times out of range",
+   "input": [
+    {
+     "repeat": "times",
+     "times": 99
+    }
+   ],
+   "expected": [
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "repeat": "times",
+     "times": 1,
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "repeat loop",
+   "input": [
+    {
+     "repeat": "loop",
+     "times": 3
+    }
+   ],
+   "expected": [
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "repeat": "loop",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "custom effect",
+   "input": [
+    {
+     "effect": "custom",
+     "direction": "top",
+     "type": "out",
+     "custom": {
+      "from": {
+       "opacity": 0,
+       "moveY": 40,
+       "bogus": 1,
+       "scaleX": 99
+      },
+      "to": {
+       "opacity": 100
+      }
+     }
+    }
+   ],
+   "expected": [
+    {
+     "trigger": "load",
+     "effect": "custom",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ],
+     "custom": {
+      "from": {
+       "opacity": 0,
+       "moveY": 40
+      },
+      "to": {
+       "opacity": 100
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "junk",
+   "input": [
+    5,
+    null,
+    {
+     "trigger": "bad",
+     "easing": "nope",
+     "devices": [
+      "tv"
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "not a list",
+   "input": "x",
+   "expected": []
+  },
+  {
+   "name": "max eight",
+   "input": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ],
+   "expected": [
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    },
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    },
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    },
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    },
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    },
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    },
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    },
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    }
+   ]
+  }
+ ]
+}

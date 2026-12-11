@@ -10,6 +10,8 @@
 namespace WeeBuilder\Elements\Core;
 
 use WeeBuilder\Elements\Element;
+use WeeBuilder\Support\RichText;
+use WeeBuilder\Support\SafeUrl;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,13 +29,13 @@ final class Heading extends Element {
 		return array(
 			array(
 				'key'     => 'text',
-				'label'   => __( 'Text', 'wee-builder' ),
-				'type'    => 'text',
+				'label'   => __( 'Title', 'wee-builder' ),
+				'type'    => 'richtext',
 				'default' => __( 'Add your heading', 'wee-builder' ),
 			),
 			array(
 				'key'     => 'level',
-				'label'   => __( 'Heading level', 'wee-builder' ),
+				'label'   => __( 'Tag', 'wee-builder' ),
 				'type'    => 'select',
 				'options' => array(
 					'1' => 'H1',
@@ -42,8 +44,21 @@ final class Heading extends Element {
 					'4' => 'H4',
 					'5' => 'H5',
 					'6' => 'H6',
+					'span' => 'span',
 				),
 				'default' => '2',
+			),
+			array(
+				'key'     => 'url',
+				'label'   => __( 'Link', 'wee-builder' ),
+				'type'    => 'url',
+				'default' => '',
+			),
+			array(
+				'key'     => 'target',
+				'label'   => __( 'Open in new tab', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => false,
 			),
 		);
 	}
@@ -54,8 +69,16 @@ final class Heading extends Element {
 
 	public function render( array $node, string $children_html ): string {
 		$level = $this->string( $node, 'level' );
-		$level = 1 === preg_match( '/\A[1-6]\z/', $level ) ? $level : '2';
+		$tag   = 'span' === $level ? 'span' : 'h' . ( 1 === preg_match( '/\A[1-6]\z/', $level ) ? $level : '2' );
+		$text  = RichText::kses( $this->string( $node, 'text' ) );
+		$href  = SafeUrl::esc( $this->string( $node, 'url' ) );
 
-		return '<h' . $level . ' class="wee-heading">' . esc_html( $this->string( $node, 'text' ) ) . '</h' . $level . '>';
+		if ( '' !== $href ) {
+			$text  = (string) preg_replace( '#</?a\b[^>]*>#i', '', $text );
+			$blank = true === $this->content( $node, 'target' );
+			$text  = '<a href="' . $href . '"' . ( $blank ? ' target="_blank" rel="noopener noreferrer"' : '' ) . '>' . $text . '</a>';
+		}
+
+		return '<' . $tag . ' class="wee-heading">' . $text . '</' . $tag . '>';
 	}
 }

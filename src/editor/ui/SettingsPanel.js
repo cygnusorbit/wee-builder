@@ -3,7 +3,7 @@
  * Advanced settings; with several nodes selected, "N elements selected"
  * and their shared Advanced settings (settings/MultiSettings.js).
  */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { useSelect, useDispatch, useConfig } from '../store/context';
 import { setSettingsTab } from '../store/actions';
 import { locate } from '../model/tree';
@@ -44,8 +44,8 @@ export function SettingsPanel() {
 	return (
 		<div className="wee-settings">
 			<div className="wee-settings__title">
+				<span>{ sprintf( /* translators: %s: element name */ __( 'Edit %s', 'wee-builder' ), element.label ) }</span>
 				{ elementIcon( element.icon ) }
-				<span>{ element.label }</span>
 			</div>
 			<Tabs
 				label={ __( 'Settings', 'wee-builder' ) }
@@ -53,9 +53,9 @@ export function SettingsPanel() {
 				active={ tab }
 				onChange={ ( key ) => dispatch( setSettingsTab( key ) ) }
 				tabs={ [
-					{ key: 'content', label: __( 'Content', 'wee-builder' ) },
+					{ key: 'content', label: __( 'General', 'wee-builder' ) },
 					{ key: 'style', label: __( 'Style', 'wee-builder' ) },
-					{ key: 'advanced', label: __( 'Advanced', 'wee-builder' ) },
+					{ key: 'advanced', label: __( 'Interactions', 'wee-builder' ) },
 				] }
 			/>
 			<div id="wee-settings-panel" role="tabpanel" aria-labelledby={ 'wee-settings-tab-' + tab } className="wee-settings__body">

@@ -5,6 +5,9 @@
 
 export const DEVICES = Object.freeze( [ 'desktop', 'tablet', 'mobile' ] );
 
+/** Interaction states stored in node.style next to the devices. */
+export const STATES = Object.freeze( [ 'hover', 'focus', 'active' ] );
+
 export const emptyTree = () => ( { version: 1, root: [] } );
 
 const isObj = ( v ) => v && typeof v === 'object' && ! Array.isArray( v );

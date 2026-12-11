@@ -59,21 +59,23 @@ export const listOps = {
 function Item( { field, item, index, count, limits, open, onToggle, onChange, onMove, onDuplicate, onRemove, FieldComponent } ) {
 	const bodyId = useId();
 	const title = itemTitle( field, item, index );
-	const btn = ( icon, label, onClick, disabled ) => (
-		<button type="button" className="wee-icon-button wee-repeater__btn" aria-label={ label } title={ label } onClick={ onClick } disabled={ disabled }>
+	const btn = ( icon, label, onClick, disabled, extra ) => (
+		<button type="button" className={ 'wee-icon-button wee-repeater__btn' + ( extra ? ' ' + extra : '' ) } aria-label={ label } title={ label } onClick={ onClick } disabled={ disabled }>
 			{ uiIcon( icon ) }
 		</button>
 	);
 	return (
 		<li className={ 'wee-repeater__item' + ( open ? ' is-open' : '' ) }>
 			<div className="wee-repeater__head">
+				<span className="wee-repeater__move">
+					{ btn( 'up', sprintf( /* translators: %s: item title */ __( 'Move %s up', 'wee-builder' ), title ), () => onMove( index - 1 ), index === 0, 'wee-repeater__btn--move' ) }
+					{ btn( 'down', sprintf( /* translators: %s: item title */ __( 'Move %s down', 'wee-builder' ), title ), () => onMove( index + 1 ), index === count - 1, 'wee-repeater__btn--move' ) }
+				</span>
 				<button type="button" className="wee-repeater__toggle" aria-expanded={ open ? 'true' : 'false' } aria-controls={ bodyId } onClick={ onToggle }>
 					<span className="wee-repeater__chevron" aria-hidden="true">{ uiIcon( 'chevron' ) }</span>
 					<span className="wee-repeater__title">{ title }</span>
 				</button>
 				<span className="wee-repeater__actions">
-					{ btn( 'up', sprintf( /* translators: %s: item title */ __( 'Move %s up', 'wee-builder' ), title ), () => onMove( index - 1 ), index === 0 ) }
-					{ btn( 'down', sprintf( /* translators: %s: item title */ __( 'Move %s down', 'wee-builder' ), title ), () => onMove( index + 1 ), index === count - 1 ) }
 					{ btn( 'copy', sprintf( /* translators: %s: item title */ __( 'Duplicate %s', 'wee-builder' ), title ), onDuplicate, count >= limits.max ) }
 					{ btn( 'trash', sprintf( /* translators: %s: item title */ __( 'Delete %s', 'wee-builder' ), title ), onRemove, count <= limits.min ) }
 				</span>
@@ -140,7 +142,7 @@ export function createRepeaterField( FieldComponent ) {
 					onClick={ () => commit( [ ...items, defaultItem( field ) ], [ ...flags, true ] ) }
 				>
 					{ uiIcon( 'plus' ) }
-					<span>{ __( 'Add item', 'wee-builder' ) }</span>
+					<span>{ __( 'Add Item', 'wee-builder' ) }</span>
 				</button>
 			</fieldset>
 		);

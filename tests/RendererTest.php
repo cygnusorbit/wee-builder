@@ -65,7 +65,7 @@ class RendererTest extends WP_UnitTestCase {
 		$heading = WeeBuilder\Elements\Registry::instance()->get( 'heading' );
 
 		$this->assertSame(
-			'<h3 class="wee-heading">&lt;script&gt;alert(1)&lt;/script&gt;</h3>',
+			'<h3 class="wee-heading"></h3>', // Rich text: the script tag is dropped together with its contents.
 			$heading->render( array( 'content' => array( 'text' => '<script>alert(1)</script>', 'level' => '3' ) ), '' )
 		);
 	}

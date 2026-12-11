@@ -100,10 +100,13 @@ final class EditorConfig {
 			'lock'         => PostLock::state( (int) $post->ID ),
 			'templates'    => array( 'canUse' => TemplatesController::can_use() ),
 			'dynamicTags'  => self::dynamic_tags(),
+			'nodeFeatures' => \WeeBuilder\Model\NodeFeatures::editor_sections(),
 			'documentSettings' => DocumentSettings::for_post( $post ),
 			'globalStyles' => array(
-				'data'        => GlobalStyles::get(),
+				'data'        => GlobalStyles::with_managed( GlobalStyles::get() ),
 				'theme'       => GlobalStyles::theme(),
+				'managed'     => GlobalStyles::managed(),
+				'managedLabels' => GlobalStyles::managed_labels(),
 				'canEdit'     => current_user_can( 'edit_theme_options' ),
 				'hasPrevious' => GlobalStyles::has_previous(),
 				'hasNext'     => GlobalStyles::has_next(),
@@ -206,8 +209,40 @@ final class EditorConfig {
 			'childWrapper'       => $element->child_wrapper(),
 			'defaults'           => (object) $element->content_defaults(),
 			'schema'             => $schema,
-			'styleGroups'        => array_values( $element->style_groups() ),
+			'styleGroups'        => self::style_groups_for( $element ),
 		);
+	}
+
+	/**
+	 * Style groups offered for an element: its own plus the shared design groups.
+	 *
+	 * @param \WeeBuilder\Elements\Element $element Element.
+	 * @return string[]
+	 */
+	public static function style_groups_for( \WeeBuilder\Elements\Element $element ): array {
+		$groups = array_values( array_map( 'strval', $element->style_groups() ) );
+		$extra  = array( 'background', 'border', 'size', 'position', 'transform', 'effects', 'shadow' );
+
+		if ( in_array( 'typography', $groups, true ) ) {
+			$extra[] = 'textfx';
+		}
+
+		if ( in_array( $element->type(), array( 'container', 'column', 'box' ), true ) ) {
+			$extra[] = 'grid';
+		}
+
+		$groups = array_values( array_unique( array_merge( $groups, $extra ) ) );
+
+		/**
+		 * Filters the style groups an element shows in the Style tab.
+		 *
+		 * @param string[]                      $groups  Group keys.
+		 * @param string                        $type    Element type.
+		 * @param \WeeBuilder\Elements\Element $element Element.
+		 */
+		$filtered = apply_filters( 'wee_builder_element_style_groups', $groups, $element->type(), $element );
+
+		return is_array( $filtered ) ? array_values( array_filter( $filtered, 'is_string' ) ) : $groups;
 	}
 
 	/**

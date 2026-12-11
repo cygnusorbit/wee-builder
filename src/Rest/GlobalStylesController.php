@@ -110,6 +110,8 @@ final class GlobalStylesController {
 			array(
 				'data'        => GlobalStyles::get(),
 				'theme'       => GlobalStyles::theme(),
+				'managed'     => GlobalStyles::managed(),
+				'managedLabels' => GlobalStyles::managed_labels(),
 				'defaults'    => GlobalStyles::defaults(),
 				'hasPrevious' => GlobalStyles::has_previous(),
 				'hasNext'     => GlobalStyles::has_next(),

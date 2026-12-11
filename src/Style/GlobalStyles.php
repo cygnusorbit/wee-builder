@@ -241,6 +241,19 @@ final class GlobalStyles {
 	}
 
 	/**
+	 * Does any colour token have a dark-mode value?
+	 */
+	public static function has_dark(): bool {
+		foreach ( self::get()['colors'] as $item ) {
+			if ( isset( $item['dark'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * Whether there is an earlier save to go back to.
 	 */
 	public static function has_previous(): bool {
@@ -320,14 +333,15 @@ final class GlobalStyles {
 	 * @return array{colors:array<int,array<string,string>>,fonts:array<int,array<string,string>>,sizes:array<int,array<string,string>>,showThemeColors:bool}
 	 */
 	public static function sanitize( mixed $data ): array {
-		$data = is_array( $data ) ? $data : array();
+		$data   = is_array( $data ) ? $data : array();
+		$custom = self::custom_fonts( $data['customFonts'] ?? null );
 
 		return array(
-			'colors'          => self::items( $data['colors'] ?? null, 'value', array( self::class, 'color' ) ),
-			'fonts'           => self::items( $data['fonts'] ?? null, 'stack', array( self::class, 'font_stack' ) ),
+			'colors'          => self::items( $data['colors'] ?? null, 'value', array( self::class, 'color' ), 'dark' ),
+			'fonts'           => self::items( $data['fonts'] ?? null, 'stack', array( self::class, 'font_stack' ), '', self::font_extras() ),
 			'sizes'           => self::items( $data['sizes'] ?? null, 'value', array( self::class, 'size' ) ),
 			'showThemeColors' => ! array_key_exists( 'showThemeColors', $data ) || true === $data['showThemeColors'],
-		);
+		) + ( array() === $custom ? array() : array( 'customFonts' => $custom ) );
 	}
 
 	/**
@@ -338,7 +352,7 @@ final class GlobalStyles {
 	 * @param callable $clean Value cleaner returning ?string.
 	 * @return array<int,array<string,string>>
 	 */
-	private static function items( mixed $list, string $field, callable $clean ): array {
+	private static function items( mixed $list, string $field, callable $clean, string $extra = '', array $more = array() ): array {
 		if ( ! is_array( $list ) || ! array_is_list( $list ) ) {
 			return array();
 		}
@@ -362,14 +376,221 @@ final class GlobalStyles {
 			}
 
 			$slugs[ $slug ] = true;
-			$out[]          = array(
+			$entry          = array(
 				'slug'  => $slug,
 				'name'  => self::name( $item['name'] ?? null, $slug ),
 				$field  => $value,
 			);
+
+			// Optional second value (the dark-mode colour), kept only when valid.
+			if ( '' !== $extra && isset( $item[ $extra ] ) ) {
+				$second = $clean( $item[ $extra ] );
+
+				if ( null !== $second ) {
+					$entry[ $extra ] = $second;
+				}
+			}
+
+			// Optional typography-set fields of a font token, each kept only when valid.
+			foreach ( $more as $key => $fn ) {
+				if ( isset( $item[ $key ] ) ) {
+					$value_more = $fn( $item[ $key ] );
+
+					if ( null !== $value_more ) {
+						$entry[ $key ] = $value_more;
+					}
+				}
+			}
+
+			$out[] = $entry;
 		}
 
 		return $out;
+	}
+
+	/**
+	 * Cleaners of the optional typography-set fields (key => callable).
+	 *
+	 * @return array<string,callable>
+	 */
+	private static function font_extras(): array {
+		return array(
+			'backup'        => array( self::class, 'font_stack' ),
+			'variant'       => array( self::class, 'font_variant' ),
+			'size'          => array( self::class, 'size' ),
+			'lineHeight'    => array( self::class, 'font_line_height' ),
+			'letterSpacing' => array( self::class, 'font_letter_spacing' ),
+			'transform'     => array( self::class, 'font_transform' ),
+		);
+	}
+
+	/**
+	 * Lower-cased, trimmed string or null (PHP \s, like the JS model).
+	 *
+	 * @param mixed $raw Raw value.
+	 */
+	private static function plain( mixed $raw ): ?string {
+		return is_string( $raw ) ? strtolower( trim( preg_replace( '/[ \t\n\v\f\r]+/', ' ', $raw ) ?? '' ) ) : null;
+	}
+
+	/**
+	 * Custom font file formats: key => CSS format() name.
+	 */
+	public const FONT_FORMATS = array(
+		'woff2' => 'woff2',
+		'woff'  => 'woff',
+		'ttf'   => 'truetype',
+		'eot'   => 'embedded-opentype',
+	);
+
+	/**
+	 * A font file URL (http(s) or site-absolute, ASCII, no quotes or brackets) or null.
+	 *
+	 * @param mixed $raw Raw URL.
+	 */
+	public static function font_url( mixed $raw ): ?string {
+		if ( ! is_string( $raw ) ) {
+			return null;
+		}
+
+		$v = trim( $raw );
+
+		if ( strlen( $v ) > 500 || 1 !== preg_match( '#\A(?:https?://|/(?!/))[\x21-\x7e]+\z#i', $v ) || 1 === preg_match( '/["\'()\\\\<>;{}\[\]]/', $v ) ) {
+			return null;
+		}
+
+		return $v;
+	}
+
+	/**
+	 * A custom font family name (words of letters, digits, _ and -, each
+	 * starting with a letter) or null.
+	 *
+	 * @param mixed $raw Raw name.
+	 */
+	public static function custom_font_name( mixed $raw ): ?string {
+		if ( ! is_string( $raw ) ) {
+			return null;
+		}
+
+		$v = (string) preg_replace( '/ {2,}/', ' ', trim( $raw ) );
+
+		return strlen( $v ) <= 50 && 1 === preg_match( '/\A[A-Za-z][A-Za-z0-9_-]*(?: [A-Za-z][A-Za-z0-9_-]*)*\z/', $v ) ? $v : null;
+	}
+
+	/**
+	 * Custom fonts: list of { name, weight, style, woff2?, woff?, ttf?, eot? }.
+	 *
+	 * @param mixed $list Raw list.
+	 * @return array<int,array<string,string>>
+	 */
+	private static function custom_fonts( mixed $list ): array {
+		if ( ! is_array( $list ) || ! array_is_list( $list ) ) {
+			return array();
+		}
+
+		$out = array();
+
+		foreach ( $list as $item ) {
+			if ( count( $out ) >= self::MAX_ITEMS ) {
+				break;
+			}
+
+			$name = is_array( $item ) ? self::custom_font_name( $item['name'] ?? null ) : null;
+
+			if ( null === $name ) {
+				continue;
+			}
+
+			$entry = array(
+				'name'   => $name,
+				'weight' => self::font_variant( $item['weight'] ?? null ) ?? '400',
+				'style'  => 'italic' === ( $item['style'] ?? null ) ? 'italic' : 'normal',
+			);
+			$files = 0;
+
+			foreach ( array_keys( self::FONT_FORMATS ) as $format ) {
+				$url = self::font_url( $item[ $format ] ?? null );
+
+				if ( null !== $url ) {
+					$entry[ $format ] = $url;
+					++$files;
+				}
+			}
+
+			if ( $files > 0 ) {
+				$out[] = $entry;
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * The @font-face rules for the custom fonts ('' when none).
+	 *
+	 * @param array<int,array<string,string>> $fonts Clean custom fonts.
+	 */
+	private static function font_faces( array $fonts ): string {
+		$css = '';
+
+		foreach ( $fonts as $font ) {
+			$src = array();
+
+			foreach ( self::FONT_FORMATS as $key => $format ) {
+				if ( isset( $font[ $key ] ) ) {
+					$src[] = 'url("' . $font[ $key ] . '") format("' . $format . '")';
+				}
+			}
+
+			$css .= '@font-face{font-family:"' . $font['name'] . '";font-weight:' . $font['weight'] . ';font-style:' . $font['style'] . ';font-display:swap;src:' . implode( ',', $src ) . '}';
+		}
+
+		return $css;
+	}
+
+	/**
+	 * A font weight 100..900 or null.
+	 *
+	 * @param mixed $raw Raw value.
+	 */
+	public static function font_variant( mixed $raw ): ?string {
+		$v = self::plain( $raw );
+
+		return null !== $v && 1 === preg_match( '/\A[1-9]00\z/', $v ) ? $v : null;
+	}
+
+	/**
+	 * A unitless line height or null.
+	 *
+	 * @param mixed $raw Raw value.
+	 */
+	public static function font_line_height( mixed $raw ): ?string {
+		$v = self::plain( $raw );
+
+		return null !== $v && 1 === preg_match( '/\A(?:\d{1,2}(?:\.\d{1,3})?|\.\d{1,3})\z/', $v ) ? $v : null;
+	}
+
+	/**
+	 * A letter spacing in px, em or rem, or null.
+	 *
+	 * @param mixed $raw Raw value.
+	 */
+	public static function font_letter_spacing( mixed $raw ): ?string {
+		$v = self::plain( $raw );
+
+		return null !== $v && 1 === preg_match( '/\A-?(?:\d{1,3}(?:\.\d{1,4})?|\.\d{1,4})(?:px|em|rem)\z/', $v ) ? $v : null;
+	}
+
+	/**
+	 * A text-transform keyword or null.
+	 *
+	 * @param mixed $raw Raw value.
+	 */
+	public static function font_transform( mixed $raw ): ?string {
+		$v = self::plain( $raw );
+
+		return null !== $v && in_array( $v, array( 'none', 'uppercase', 'lowercase', 'capitalize' ), true ) ? $v : null;
 	}
 
 	/**
@@ -555,6 +776,156 @@ final class GlobalStyles {
 	}
 
 	/**
+	 * Colours managed elsewhere (the theme Options page), slug => colour.
+	 * They override the saved colour of the same slug on output and are locked in
+	 * the editor. Filter: `wee_builder_managed_colors`. Invalid values are dropped.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function managed(): array {
+		$raw = apply_filters( 'wee_builder_managed_colors', array() );
+		$out = array();
+
+		foreach ( is_array( $raw ) ? $raw : array() as $slug => $value ) {
+			$slug  = self::slug( $slug );
+			$value = self::color( $value );
+			if ( null !== $slug && null !== $value ) {
+				$out[ $slug ] = $value;
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Display names for the managed colours, slug => label. Filter: `wee_builder_managed_labels`.
+	 * Only slugs that have a managed colour are kept.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function managed_labels(): array {
+		$raw     = apply_filters( 'wee_builder_managed_labels', array() );
+		$managed = self::managed();
+		$out     = array();
+
+		foreach ( is_array( $raw ) ? $raw : array() as $slug => $label ) {
+			$slug = self::slug( $slug );
+
+			if ( null !== $slug && isset( $managed[ $slug ] ) && is_string( $label ) && '' !== trim( $label ) ) {
+				$out[ $slug ] = mb_substr( sanitize_text_field( $label ), 0, 40 );
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Font tokens managed elsewhere (the theme Options page), slug => set of
+	 * { stack, backup, variant, size, lineHeight, letterSpacing, transform }, each
+	 * kept only when valid. They override the saved token of the same slug on
+	 * output. Filter: `wee_builder_managed_fonts`.
+	 *
+	 * @return array<string,array<string,string>>
+	 */
+	public static function managed_fonts(): array {
+		$raw = apply_filters( 'wee_builder_managed_fonts', array() );
+		$out = array();
+
+		foreach ( is_array( $raw ) ? $raw : array() as $slug => $spec ) {
+			$slug = self::slug( $slug );
+			if ( null === $slug || ! is_array( $spec ) ) {
+				continue;
+			}
+
+			$item  = array();
+			if ( isset( $spec['name'] ) ) {
+				$item['name'] = self::name( $spec['name'], $slug );
+			}
+			$stack = self::font_stack( $spec['stack'] ?? null );
+			if ( null !== $stack ) {
+				$item['stack'] = $stack;
+			}
+			foreach ( self::font_extras() as $key => $clean ) {
+				$value = isset( $spec[ $key ] ) ? $clean( $spec[ $key ] ) : null;
+				if ( null !== $value ) {
+					$item[ $key ] = $value;
+				}
+			}
+
+			if ( isset( $item['stack'] ) || count( $item ) > ( isset( $item['name'] ) ? 1 : 0 ) ) {
+				$out[ $slug ] = $item;
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Size tokens managed elsewhere (the theme Options page), slug => length.
+	 * Filter: `wee_builder_managed_sizes`. Invalid values are dropped.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function managed_sizes(): array {
+		$raw = apply_filters( 'wee_builder_managed_sizes', array() );
+		$out = array();
+
+		foreach ( is_array( $raw ) ? $raw : array() as $slug => $value ) {
+			$slug  = self::slug( $slug );
+			$value = self::size( $value );
+			if ( null !== $slug && null !== $value ) {
+				$out[ $slug ] = $value;
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Saved tokens with the managed fonts and sizes laid over them, for the
+	 * editor (its font picker offers the typography sets set on the Options
+	 * page). Colours are left alone; the editor reads those from `managed()`.
+	 *
+	 * @param array<string,mixed> $data Sanitized tokens.
+	 * @return array<string,mixed>
+	 */
+	public static function with_managed( array $data ): array {
+		$data['fonts'] = self::lay_managed( $data['fonts'], self::managed_fonts(), 'stack' );
+		$sizes         = array();
+		foreach ( self::managed_sizes() as $slug => $value ) {
+			$sizes[ $slug ] = array( 'value' => $value );
+		}
+		$data['sizes'] = self::lay_managed( $data['sizes'], $sizes, 'value' );
+
+		return $data;
+	}
+
+	/**
+	 * A saved token list with the managed values laid over it (managed wins;
+	 * a managed slug that was never saved is appended when it has a main value).
+	 *
+	 * @param array<int,array<string,string>> $list    Saved items.
+	 * @param array<string,array<string,string>> $managed Managed values by slug.
+	 * @param string                          $field   The main value key (stack or value).
+	 * @return array<int,array<string,string>>
+	 */
+	private static function lay_managed( array $list, array $managed, string $field ): array {
+		foreach ( $list as $i => $item ) {
+			if ( isset( $managed[ $item['slug'] ] ) ) {
+				$list[ $i ] = array_merge( $item, $managed[ $item['slug'] ] );
+				unset( $managed[ $item['slug'] ] );
+			}
+		}
+		foreach ( $managed as $slug => $item ) {
+			if ( isset( $item[ $field ] ) ) {
+				$list[] = array_merge( array( 'slug' => $slug, 'name' => $slug ), $item );
+			}
+		}
+
+		return $list;
+	}
+
+	/**
 	 * The custom properties for the tokens, or '' when there are none.
 	 *
 	 * @param array<string,mixed>|null $data Tokens (default: the saved ones). Sanitized again.
@@ -563,17 +934,59 @@ final class GlobalStyles {
 		$data  = self::sanitize( $data ?? self::get() );
 		$decls = array();
 
+		$data    = self::with_managed( $data );
+		$managed = self::managed();
 		foreach ( $data['colors'] as $item ) {
-			$decls[] = '--wee-color-' . $item['slug'] . ':' . $item['value'];
+			if ( ! isset( $managed[ $item['slug'] ] ) ) {
+				$decls[] = '--wee-color-' . $item['slug'] . ':' . $item['value'];
+			}
+		}
+		foreach ( $managed as $slug => $value ) {
+			$decls[] = '--wee-color-' . $slug . ':' . $value;
 		}
 		foreach ( $data['fonts'] as $item ) {
-			$decls[] = '--wee-font-' . $item['slug'] . ':' . self::stack_css( $item['stack'] );
+			$stack = self::stack_css( $item['stack'] );
+			if ( isset( $item['backup'] ) ) {
+				$stack .= ', ' . self::stack_css( $item['backup'] );
+			}
+			$decls[] = '--wee-font-' . $item['slug'] . ':' . $stack;
+			// Typography set: --wee-fontset-<slug>-weight|size|lh|ls|tt (applied by 'Set' consumers).
+			foreach ( array( 'variant' => 'weight', 'size' => 'size', 'lineHeight' => 'lh', 'letterSpacing' => 'ls', 'transform' => 'tt' ) as $key => $suffix ) {
+				if ( isset( $item[ $key ] ) ) {
+					$decls[] = '--wee-fontset-' . $item['slug'] . '-' . $suffix . ':' . $item[ $key ];
+				}
+			}
 		}
 		foreach ( $data['sizes'] as $item ) {
 			$decls[] = '--wee-size-' . $item['slug'] . ':' . $item['value'];
 		}
 
-		return array() === $decls ? '' : ':root{' . implode( ';', $decls ) . '}';
+		$css  = self::font_faces( $data['customFonts'] ?? array() );
+		$css .= array() === $decls ? '' : ':root{' . implode( ';', $decls ) . '}';
+		$dark = array();
+
+		foreach ( $data['colors'] as $item ) {
+			if ( isset( $item['dark'] ) ) {
+				$dark[] = '--wee-color-' . $item['slug'] . ':' . $item['dark'];
+			}
+		}
+
+		if ( array() !== $dark ) {
+			// The visitor's explicit choice wins; with none, the system setting decides.
+			$css .= ':root[data-wee-theme="dark"]{' . implode( ';', $dark ) . '}';
+			$css .= '@media (prefers-color-scheme:dark){:root:not([data-wee-theme="light"]){' . implode( ';', $dark ) . '}}';
+		}
+
+		// Wee content inherits the global text colour; elements leave Text color empty.
+		$has_text = isset( $managed['text'] );
+		foreach ( $data['colors'] as $item ) {
+			$has_text = $has_text || 'text' === $item['slug'];
+		}
+		if ( $has_text ) {
+			$css .= ':where(.wee-container){color:var(--wee-color-text)}';
+		}
+
+		return $css;
 	}
 
 	/**

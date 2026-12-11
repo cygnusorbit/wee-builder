@@ -9,7 +9,7 @@ import { isRejectedUrl } from './UrlField';
 import { toSwatch } from './ColorField';
 import { splitLength, joinLength } from './units';
 import { cleanBox } from './BoxField';
-import { renderPlain, click, change } from '../../test-utils/editor-render';
+import { renderPlain, click, change, act, pick } from '../../test-utils/editor-render';
 
 function render( field, value, extra = {} ) {
 	const onChange = jest.fn();
@@ -25,7 +25,7 @@ describe( 'fields', () => {
 
 	it( 'has a renderer for every schema type', () => {
 		expect( Object.keys( FIELD_TYPES ).sort() ).toEqual(
-			[ 'box', 'color', 'dimension', 'font', 'icon', 'image', 'link', 'number', 'richtext', 'select', 'text', 'textarea', 'toggle', 'url', 'widget' ]
+			[ 'box', 'choose', 'color', 'dimension', 'font', 'icon', 'image', 'layers', 'link', 'number', 'overlay', 'percent', 'richtext', 'select', 'sides', 'stroke', 'text', 'textarea', 'toggle', 'url', 'widget' ]
 		);
 	} );
 
@@ -48,15 +48,50 @@ describe( 'fields', () => {
 		change( t.q( 'textarea' ), 'y' );
 		expect( t.onChange ).toHaveBeenCalledWith( 'y' );
 		const r = render( { key: 'html', label: 'Text', type: 'richtext' }, '<strong>x</strong>' );
-		expect( r.q( 'textarea' ).value ).toBe( '<strong>x</strong>' );
-		expect( r.container.textContent ).toContain( '<strong>' );
-		expect( r.container.textContent ).toContain( '<a>' );
+		const area = r.q( '[role="textbox"]' );
+		expect( area.innerHTML ).toBe( '<strong>x</strong>' );
+		expect( r.qa( '[role="toolbar"] button' ) ).toHaveLength( 8 );
+		expect( r.q( '.wee-richinline__improve' ) ).not.toBeNull();
+		area.innerHTML = '<strike>y</strike><script>z</script>';
+		act( () => {
+			area.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+		} );
+		expect( r.onChange ).toHaveBeenCalledWith( '<s>y</s>' );
+	} );
+
+	it( 'richtext Improve: posts the text, applies the answer, shows the setup note when no key', async () => {
+		window.weeEditorConfig = { restRoot: 'http://x/wp-json/', nonce: 'n1' };
+		const calls = [];
+		window.fetch = jest.fn( ( url, init ) => {
+			calls.push( [ url, init ] );
+			return Promise.resolve( calls.length === 1
+				? { ok: true, json: () => Promise.resolve( { text: 'Better <b>text</b><script>x</script>' } ) }
+				: { ok: false, json: () => Promise.resolve( { message: 'Add a key.', data: { settingsUrl: 'http://x/wp-admin/admin.php?page=weelloow-ai' } } ) } );
+		} );
+		const r = render( { key: 'html', label: 'Text', type: 'richtext' }, 'bad text' );
+		const btn = r.q( '.wee-richinline__improve' );
+		expect( btn.textContent ).toBe( 'Improve' );
+		await act( async () => {
+			click( btn );
+		} );
+		expect( calls[ 0 ][ 0 ] ).toBe( 'http://x/wp-json/wee-builder/v1/ai/improve' );
+		expect( calls[ 0 ][ 1 ].headers[ 'X-WP-Nonce' ] ).toBe( 'n1' );
+		expect( JSON.parse( calls[ 0 ][ 1 ].body ) ).toEqual( { text: 'bad text' } );
+		expect( r.onChange ).toHaveBeenCalledWith( 'Better <b>text</b>' );
+		await act( async () => {
+			click( btn );
+		} );
+		expect( r.q( '.wee-richinline__note' ).textContent ).toContain( 'Add a key.' );
+		expect( r.q( '.wee-richinline__note a' ).getAttribute( 'href' ) ).toContain( 'weelloow-ai' );
+		delete window.fetch;
+		delete window.weeEditorConfig;
 	} );
 
 	it( 'select keeps option order and reports the value', () => {
 		const f = render( { key: 'w', label: 'Width', type: 'select', options: [ { value: '', label: 'Same' }, { value: '1_2', label: '1/2' } ] }, '' );
-		expect( Array.from( f.qa( 'option' ) ).map( ( o ) => o.textContent ) ).toEqual( [ 'Same', '1/2' ] );
-		change( f.q( 'select' ), '1_2' );
+		click( f.q( '.wee-select' ) );
+		expect( Array.from( f.qa( '[role=option]' ) ).map( ( o ) => o.textContent ) ).toEqual( [ 'Same', '1/2' ] );
+		pick( f.q( '.wee-select' ), '1_2' );
 		expect( f.onChange ).toHaveBeenCalledWith( '1_2' );
 	} );
 
@@ -129,7 +164,7 @@ describe( 'fields', () => {
 
 	it( 'color has a text input and a swatch', () => {
 		const f = render( { key: 'color', label: 'Color', type: 'color' }, '#abc' );
-		expect( f.q( 'input[type="color"]' ).value ).toBe( '#aabbcc' );
+		expect( f.q( '.wee-color__fill' ).style.backgroundColor ).toBe( 'rgb(170, 187, 204)' );
 		change( f.q( 'input[type="text"]' ), 'var(--wee-accent)' );
 		expect( f.onChange ).toHaveBeenLastCalledWith( 'var(--wee-accent)' );
 		expect( toSwatch( 'red' ) ).toBe( '#000000' );
@@ -154,7 +189,7 @@ describe( 'fields', () => {
 		expect( num.value ).toBe( '18' );
 		change( num, '20' );
 		expect( f.onChange ).toHaveBeenLastCalledWith( '20px' );
-		change( f.q( 'select' ), 'rem' );
+		pick( f.q( '.wee-select' ), 'rem' );
 		expect( f.onChange ).toHaveBeenLastCalledWith( '18rem' );
 		change( num, '' );
 		expect( f.onChange ).toHaveBeenLastCalledWith( '' );
@@ -174,7 +209,7 @@ describe( 'fields', () => {
 		click( f.q( '[role="switch"]' ) );
 		change( sides[ 1 ], '8' );
 		expect( f.onChange ).toHaveBeenLastCalledWith( { top: '8px', right: '8px', bottom: '8px', left: '8px' } );
-		change( f.q( 'select' ), 'em' );
+		pick( f.q( '.wee-select' ), 'em' );
 		expect( f.onChange ).toHaveBeenLastCalledWith( { top: '10em' } );
 		expect( cleanBox( { top: '', left: '1px' } ) ).toEqual( { left: '1px' } );
 		expect( cleanBox( {} ) ).toBeNull();

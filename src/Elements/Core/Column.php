@@ -78,10 +78,20 @@ final class Column extends Element {
 			),
 			array(
 				'key'     => 'tag',
-				'label'   => __( 'HTML tag', 'wee-builder' ),
+				'label'   => __( 'Tag', 'wee-builder' ),
 				'type'    => 'select',
-				'options' => array( 'div' => 'div' ),
+				'options' => array_combine( Container::TAGS, Container::TAGS ),
 				'default' => 'div',
+			),
+			array(
+				'key'     => 'link',
+				'label'   => __( 'Link', 'wee-builder' ),
+				'type'    => 'link',
+				'default' => array(
+					'url'    => '',
+					'target' => '',
+					'rel'    => '',
+				),
 			),
 			array(
 				'key'     => 'verticalAlign',
@@ -149,7 +159,13 @@ final class Column extends Element {
 			$class .= ' wee-column--va-' . $align;
 		}
 
-		return '<div class="' . esc_attr( $class ) . '">' . $children_html . '</div>';
+		/* wee-patch-149 */
+		$tag   = $this->string( $node, 'tag' );
+		$tag   = in_array( $tag, Container::TAGS, true ) ? $tag : 'div';
+		$attrs = $this->link_attrs( $this->content( $node, 'link' ) );
+		$tag   = '' !== $attrs ? 'a' : $tag;
+
+		return '<' . $tag . ' class="' . esc_attr( $class ) . '"' . $attrs . '>' . $children_html . '</' . $tag . '>';
 	}
 
 	/**

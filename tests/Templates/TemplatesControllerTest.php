@@ -169,7 +169,7 @@ class TemplatesControllerTest extends WP_UnitTestCase {
 		$this->assertSame( array( 'Second', 'First' ), wp_list_pluck( $data['templates'], 'title' ) );
 		$this->assertArrayNotHasKey( 'tree', $data['templates'][0], 'the list carries no trees' );
 		$this->assertFalse( $data['templates'][0]['canDelete'], 'a contributor cannot delete another user\'s template' );
-		$this->assertCount( 5, $data['starters'] );
+		$this->assertCount( 6, $data['starters'] );
 		$this->assertSame( 'starter', $data['starters'][0]['source'] );
 		$this->assertArrayHasKey( 'tree', $data['starters'][0] );
 

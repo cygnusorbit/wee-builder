@@ -142,6 +142,19 @@ final class SocialIcons extends Element {
 				'type'    => 'toggle',
 				'default' => true,
 			),
+			array(
+				'key'     => 'tooltip',
+				'label'   => __( 'Tooltip', 'wee-builder' ),
+				'type'    => 'select',
+				'options' => array(
+					'none'   => __( 'None', 'wee-builder' ),
+					'top'    => __( 'Top', 'wee-builder' ),
+					'right'  => __( 'Right', 'wee-builder' ),
+					'bottom' => __( 'Bottom', 'wee-builder' ),
+					'left'   => __( 'Left', 'wee-builder' ),
+				),
+				'default' => 'none',
+			),
 		);
 	}
 
@@ -196,6 +209,9 @@ final class SocialIcons extends Element {
 			$html .= '<li class="wee-social-icons__item">' . $link . '</li>';
 		}
 
-		return '' === $html ? '' : '<ul class="wee-social-icons">' . $html . '</ul>';
+		$tip = $this->content( $node, 'tooltip' );
+		$tip = is_string( $tip ) && in_array( $tip, array( 'top', 'right', 'bottom', 'left' ), true ) ? ' wee-social-icons--tip-' . $tip : '';
+
+		return '' === $html ? '' : '<ul class="wee-social-icons' . $tip . '">' . $html . '</ul>';
 	}
 }

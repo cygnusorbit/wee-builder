@@ -56,8 +56,58 @@ final class Tabs extends PanelItems {
 				),
 				'default' => 'horizontal',
 			),
+			array(
+				'key'     => 'autoplay',
+				'label'   => __( 'Auto rotate tabs', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
+			array(
+				'key'     => 'interval',
+				'label'   => __( 'Rotation interval', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 1000,
+				'max'     => 20000,
+				'step'    => 500,
+				'unit'    => 'ms',
+				'default' => 5000,
+			),
+			array(
+				'key'     => 'mobileMode',
+				'label'   => __( 'On small screens', 'wee-builder' ),
+				'type'    => 'select',
+				'options' => array(
+					'accordion' => __( 'Accordion (one open)', 'wee-builder' ),
+					'toggle'    => __( 'Toggles (several open)', 'wee-builder' ),
+					'carousel'  => __( 'Carousel (swipe the tabs)', 'wee-builder' ),
+					'tabs'      => __( 'Keep the tabs', 'wee-builder' ),
+				),
+				'default' => 'accordion',
+			),
+			array(
+				'key'     => 'mobileAt',
+				'label'   => __( 'Small screens are', 'wee-builder' ),
+				'type'    => 'select',
+				'options' => array(
+					'medium' => __( '1024px wide and less', 'wee-builder' ),
+					'small'  => __( '640px wide and less', 'wee-builder' ),
+				),
+				'default' => 'medium',
+			),
+			array(
+				'key'     => 'sticky',
+				'label'   => __( 'Sticky tabs (carousel)', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
 		);
 	}
+
+	/** Width (px) where the small-screen mode starts. */
+	public const MOBILE_AT = array(
+		'medium' => 1024,
+		'small'  => 640,
+	);
 
 	public function scripts(): array {
 		return array( Assets::TABS );
@@ -88,7 +138,16 @@ final class Tabs extends PanelItems {
 				. $item['html'] . '</div>';
 		}
 
-		return '<div class="wee-tabs wee-tabs--' . $orientation . '" data-wee-tabs>'
+		$mode     = $this->string( $node, 'mobileMode' );
+		$mode     = in_array( $mode, array( 'accordion', 'toggle', 'carousel', 'tabs' ), true ) ? $mode : 'accordion';
+		$at       = self::MOBILE_AT[ 'small' === $this->string( $node, 'mobileAt' ) ? 'small' : 'medium' ];
+		$interval = $this->content( $node, 'interval' );
+		$interval = is_int( $interval ) ? max( 1000, min( 20000, $interval ) ) : 5000;
+		$auto     = true === $this->content( $node, 'autoplay' );
+		$sticky   = true === $this->content( $node, 'sticky' );
+		$attrs    = ' data-wee-tabs-mobile="' . $mode . '" data-wee-tabs-at="' . $at . '"' . ( $auto ? ' data-wee-tabs-autoplay="' . $interval . '" style="--wee-tabs-interval:' . $interval . 'ms"' : '' );
+
+		return '<div class="wee-tabs wee-tabs--' . $orientation . ( $sticky ? ' wee-tabs--sticky' : '' ) . '" data-wee-tabs' . $attrs . '>'
 			. '<div class="wee-tabs__list" role="tablist" aria-orientation="' . $orientation . '">' . $tabs . '</div>'
 			. $panels
 			. '</div>';

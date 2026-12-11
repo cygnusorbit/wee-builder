@@ -70,6 +70,11 @@ final class Plugin {
 			add_action( 'rest_api_init', array( Rest\GlobalStylesController::class, 'register_routes' ) );
 		}
 
+		// Improve button (wee-patch-151).
+		if ( false === has_action( 'rest_api_init', array( Rest\AiController::class, 'register_routes' ) ) ) {
+			add_action( 'rest_api_init', array( Rest\AiController::class, 'register_routes' ) );
+		}
+
 		// P4b: template library (post type + REST).
 		Templates\PostType::hooks();
 		if ( false === has_action( 'rest_api_init', array( Rest\TemplatesController::class, 'register_routes' ) ) ) {
@@ -82,6 +87,16 @@ final class Plugin {
 		Admin\Entry::hooks();
 		// P3: post lock refresh route.
 		Admin\PostLock::hooks();
+		// Font files for the Custom Fonts of the global styles.
+		Support\FontMimes::hooks();
+		// Admin shell (top-level WeellooW menu). Guarded: on any error the old Appearance screens keep working.
+		try {
+			Admin\Shell::hooks();
+			Admin\TokensPage::hooks();
+			Admin\AiPage::hooks();
+		} catch ( \Throwable $e ) {
+			error_log( 'Wee-Builder admin shell not loaded: ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		}
 
 		/**
 		 * Fires once when Wee-Builder Core has booted.

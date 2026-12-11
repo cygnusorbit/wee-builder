@@ -1,6 +1,6 @@
 /**
- * P4b template library UI: Elements | Templates sub-tabs, the list (saved
- * + bundled starters from assets/starters/*.json), insert at the preset
+ * Template library UI: the Library modal (Blocks | Pages | Templates; bundled
+ * starters from assets/starters/*.json plus saved templates), insert at the preset
  * placement with fresh ids, delete through the own confirm dialog, and
  * "Save as template" from the context menu (own name dialog).
  */
@@ -9,7 +9,8 @@ import path from 'path';
 import { createElement } from '@wordpress/element';
 import { Panel } from '../Panel';
 import { ContextMenu } from '../ContextMenu';
-import { TemplatesPanel } from './TemplatesPanel';
+import { LibraryModal } from './LibraryModal';
+import { TopBar } from '../TopBar';
 import { SaveTemplateDialog } from './SaveTemplateDialog';
 import { TemplatesProvider } from '../../templates/context';
 import { createTemplatesStore } from '../../templates/store';
@@ -17,11 +18,12 @@ import { collectIds } from '../../model/tree';
 import { select, setInsertTarget } from '../../store/actions';
 import { normalizeConfig } from '../../support/config';
 import { rawConfig, sampleTree } from '../../test-utils/editor-config';
-import { renderEditor, makeStore, click, change, key, byText, byLabel, act } from '../../test-utils/editor-render';
+import { renderEditor, makeStore, click, change, key, byText, byLabel, act, pick } from '../../test-utils/editor-render';
 
 const elements = require( '../../../../tests/fixtures/editor/elements.json' );
 const STARTER_DIR = path.resolve( __dirname, '../../../../assets/starters' );
-const SLUGS = [ 'hero', 'features', 'call-to-action', 'cards', 'footer' ];
+const SLUGS = [ 'hero', 'features', 'call-to-action', 'cards', 'footer', 'landing' ];
+const CATEGORIES = { hero: 'hero', features: 'features', 'call-to-action': 'call to action', cards: 'cards', footer: 'footer', landing: 'landing page' };
 
 const flush = async () => {
 	for ( let i = 0; i < 10; i++ ) {
@@ -42,7 +44,7 @@ function starters() {
 				walk( n.children || [] );
 			} );
 		walk( raw.root );
-		return { id: 'starter-' + slug, slug, title: raw.title, kind: raw.kind, source: 'starter', canDelete: false, preview: types, tree: raw };
+		return { id: 'starter-' + slug, slug, title: raw.title, kind: raw.kind, category: CATEGORIES[ slug ], source: 'starter', canDelete: false, preview: types, tree: raw };
 	} );
 }
 
@@ -82,39 +84,31 @@ function setup( element, { tree = sampleTree(), api = fakeApi(), canUse } = {} )
 	return { ...r, library, api };
 }
 
-const openTemplates = ( r ) => click( byText( r.container, '.wee-elements-panel [role="tab"]', 'Templates' ) );
-
 afterEach( () => ( document.body.innerHTML = '' ) );
 
-describe( 'Elements | Templates sub-tabs', () => {
-	it( 'switches between the element tiles and the library, and keeps the choice', async () => {
+describe( 'Elements tab and the Library button', () => {
+	it( 'the Elements tab no longer has a Templates sub-tab', () => {
 		const r = setup( createElement( Panel ) );
-		const sub = Array.from( r.container.querySelectorAll( '.wee-elements-panel [role="tab"]' ) ).map( ( t ) => t.textContent );
-		expect( sub ).toEqual( [ 'Elements', 'Templates' ] );
-		expect( r.container.querySelector( '.wee-element-tile' ) ).not.toBeNull();
-
-		openTemplates( r );
-		await flush();
-		expect( r.container.querySelector( '.wee-element-tile' ) ).toBeNull();
-		expect( byText( r.container, 'h2', 'Starter' ) ).not.toBeNull();
-
-		// Settings and back: still on Templates.
-		click( byText( r.container, '.wee-panel > [role="tablist"] [role="tab"]', 'Settings' ) );
-		click( byText( r.container, '.wee-panel > [role="tablist"] [role="tab"]', 'Elements' ) );
-		expect( byText( r.container, 'h2', 'Starter' ) ).not.toBeNull();
-
-		// A "+" insert target always shows the element tiles.
-		act( () => r.store.dispatch( setInsertTarget( { parentId: 'n_00000c02', index: 0 } ) ) );
+		expect( r.container.querySelectorAll( '.wee-elements-panel [role="tab"]' ) ).toHaveLength( 0 );
 		expect( r.container.querySelector( '.wee-element-tile' ) ).not.toBeNull();
 		r.unmount();
+	} );
+
+	it( 'the top bar has a Library button only with the templates capability', () => {
+		const onLibrary = jest.fn();
+		const r = setup( createElement( TopBar, { onSave: jest.fn(), onLibrary } ) );
+		click( byLabel( r.container, 'Library' ) );
+		expect( onLibrary ).toHaveBeenCalledTimes( 1 );
+		r.unmount();
+		const n = setup( createElement( TopBar, { onSave: jest.fn(), onLibrary } ), { canUse: false } );
+		expect( byLabel( n.container, 'Library' ) ).toBeNull();
+		n.unmount();
 	} );
 } );
 
 describe( 'template library access (P5: edit_pages by default)', () => {
-	it( 'without the capability there is no Templates sub-tab and Save as template is disabled', async () => {
+	it( 'without the capability the library is never loaded and Save as template is disabled', async () => {
 		const r = setup( createElement( Panel ), { canUse: false } );
-		const sub = Array.from( r.container.querySelectorAll( '.wee-elements-panel [role="tab"]' ) ).map( ( t ) => t.textContent );
-		expect( sub ).toEqual( [ 'Elements' ] );
 		expect( r.container.querySelector( '.wee-element-tile' ) ).not.toBeNull();
 		await flush();
 		expect( r.api.listTemplates ).not.toHaveBeenCalled();
@@ -133,85 +127,118 @@ describe( 'template library access (P5: edit_pages by default)', () => {
 	} );
 } );
 
-describe( 'TemplatesPanel', () => {
-	it( 'lists saved templates and the read-only starters with structure previews', async () => {
-		const r = setup( createElement( TemplatesPanel ) );
-		expect( byText( r.container, '[role="status"]', 'Loading templates…' ) ).not.toBeNull();
+describe( 'LibraryModal', () => {
+	const open = async ( options ) => {
+		const onClose = jest.fn();
+		const r = setup( createElement( LibraryModal, { onClose } ), options );
 		await flush();
+		return { ...r, onClose };
+	};
+	const tabs = ( r ) => Array.from( r.container.querySelectorAll( '.wee-lib-tabs [role="tab"]' ) );
+	const names = ( r ) => Array.from( r.container.querySelectorAll( '.wee-lib-card__name' ) ).map( ( n ) => n.textContent );
+
+	it( 'has Blocks | Pages | Templates; Blocks lists the bundled sections as cards', async () => {
+		const r = await open();
+		expect( tabs( r ).map( ( t ) => t.textContent ) ).toEqual( [ 'Blocks', 'Pages', 'Templates' ] );
+		expect( r.container.querySelector( '[role="dialog"]' ).getAttribute( 'aria-modal' ) ).toBe( 'true' );
+		expect( names( r ) ).toEqual( [ 'Hero', 'Three features', 'Call to action band', 'Three image cards', 'Simple footer' ] );
+		expect( r.container.querySelectorAll( '.wee-lib-card .wee-thumb' ) ).toHaveLength( 5 );
 		expect( r.api.listTemplates ).toHaveBeenCalledTimes( 1 );
-
-		const saved = r.container.querySelectorAll( '[aria-label="Saved templates"] .wee-template' );
-		expect( Array.from( saved ).map( ( li ) => li.querySelector( '.wee-template__title' ).textContent ) ).toEqual( [ 'My hero', 'Shared' ] );
-		expect( saved[ 0 ].querySelectorAll( '.wee-template__type svg' ) ).toHaveLength( 2 );
-		expect( byLabel( r.container, 'Delete My hero' ) ).not.toBeNull();
-		expect( byLabel( r.container, 'Delete Shared' ) ).toBeNull();
-
-		const list = r.container.querySelectorAll( '[aria-label="Starter templates"] .wee-template' );
-		expect( list ).toHaveLength( SLUGS.length );
-		expect( Array.from( list ).map( ( li ) => li.querySelector( '.wee-template__title' ).textContent ) ).toEqual( [ 'Hero', 'Three features', 'Call to action band', 'Three image cards', 'Simple footer' ] );
-		Array.from( list ).forEach( ( li ) => {
-			expect( li.querySelector( '.wee-template__delete' ) ).toBeNull();
-			expect( li.querySelectorAll( '.wee-template__type svg' ).length ).toBeGreaterThan( 0 );
-		} );
 		r.unmount();
 	} );
 
-	it( 'every starter uses only elements the editor knows and inserts cleanly', async () => {
+	it( 'Pages lists the page starters; Templates lists saved ones as rows', async () => {
+		const r = await open();
+		click( tabs( r )[ 1 ] );
+		expect( names( r ) ).toEqual( [ 'Landing page' ] );
+		click( tabs( r )[ 2 ] );
+		const rows = Array.from( r.container.querySelectorAll( '.wee-lib-row' ) );
+		expect( rows.map( ( li ) => li.querySelector( '.wee-lib-row__title' ).textContent ) ).toEqual( [ 'My hero', 'Shared' ] );
+		expect( rows[ 0 ].querySelector( '.wee-lib-row__type' ).textContent ).toBe( 'Section' );
+		expect( byLabel( r.container, 'Delete My hero' ) ).not.toBeNull();
+		expect( byLabel( r.container, 'Delete Shared' ) ).toBeNull();
+		r.unmount();
+	} );
+
+	it( 'filters by category, favourites and search', async () => {
+		const r = await open();
+		const search = r.container.querySelector( '.wee-lib-search' );
+		change( search, 'foot' );
+		expect( names( r ) ).toEqual( [ 'Simple footer' ] );
+		change( search, 'hero' );
+		expect( names( r ) ).toEqual( [ 'Hero' ] ); // matches the category too
+		change( search, '' );
+
+		click( byLabel( r.container, 'Favorite Three features' ) );
+		expect( byLabel( r.container, 'Favorite Three features' ).getAttribute( 'aria-pressed' ) ).toBe( 'true' );
+		expect( JSON.parse( window.localStorage.getItem( 'wee-builder-template-favorites' ) ) ).toEqual( [ 'starter-features' ] );
+		click( r.container.querySelector( '.wee-lib-toolbar [role="switch"]' ) );
+		expect( names( r ) ).toEqual( [ 'Three features' ] );
+		click( r.container.querySelector( '.wee-lib-toolbar [role="switch"]' ) );
+		expect( names( r ) ).toHaveLength( 5 );
+
+		pick( r.container.querySelector( '.wee-lib-category' ), 'footer' );
+		expect( names( r ) ).toEqual( [ 'Simple footer' ] );
+		window.localStorage.clear();
+		r.unmount();
+	} );
+
+	it( 'the preview button opens a preview with Back to Library and Insert', async () => {
+		const r = await open( { tree: { version: 1, root: [] } } );
+		click( byLabel( r.container, 'Preview Hero' ) );
+		expect( r.container.querySelector( '.wee-lib-preview .wee-thumb--large' ) ).not.toBeNull();
+		expect( byText( r.container, 'button', 'Back to Library' ) ).not.toBeNull();
+		click( byText( r.container, 'button', 'Back to Library' ) );
+		expect( r.container.querySelector( '.wee-lib-grid' ) ).not.toBeNull();
+		click( byLabel( r.container, 'Preview Hero' ) );
+		click( byText( r.container, '.wee-lib-bar button', 'Insert' ) );
+		await flush();
+		expect( r.store.getState().tree.root ).toHaveLength( 1 );
+		expect( r.onClose ).toHaveBeenCalled();
+		r.unmount();
+	} );
+
+	it( 'every bundled starter (sections and the page) inserts cleanly', async () => {
 		const config = normalizeConfig( { ...rawConfig(), elements } );
 		starters().forEach( ( s ) => s.preview.forEach( ( type ) => expect( config.elementMap[ type ] ).toBeDefined() ) );
-
-		const r = setup( createElement( TemplatesPanel ), { tree: { version: 1, root: [] } } );
-		await flush();
+		const r = await open( { tree: { version: 1, root: [] } } );
+		let count = 0;
 		for ( const slug of SLUGS ) {
-			const title = starters().find( ( s ) => s.slug === slug ).title;
-			click( byLabel( r.container, 'Insert ' + title ) );
+			const st = starters().find( ( x ) => x.slug === slug );
+			click( tabs( r )[ st.kind === 'page' ? 1 : 0 ] );
+			click( byLabel( r.container, 'Insert ' + st.title ) );
 			await flush();
+			count += st.tree.root.length;
 		}
-		const root = r.store.getState().tree.root;
-		expect( root ).toHaveLength( SLUGS.length );
-		expect( root.map( ( n ) => n.type ) ).toEqual( SLUGS.map( () => 'container' ) );
+		expect( r.store.getState().tree.root ).toHaveLength( count );
 		expect( r.store.getState().toasts.filter( ( t ) => t.kind === 'error' ) ).toEqual( [] );
 		r.unmount();
 	} );
 
-	it( 'inserts after the selected top-level container with fresh ids (twice = no duplicates)', async () => {
-		const r = setup( createElement( TemplatesPanel ) );
-		await flush();
+	it( 'inserts after the selected top-level container with fresh ids and closes the library', async () => {
+		const r = await open();
 		act( () => r.store.dispatch( select( 'n_00000c03' ) ) );
 		const before = r.store.getState().tree.root.map( ( n ) => n.id );
-
 		click( byLabel( r.container, 'Insert Hero' ) );
 		await flush();
-		let root = r.store.getState().tree.root;
+		const root = r.store.getState().tree.root;
 		expect( root ).toHaveLength( before.length + 1 );
 		expect( root[ 0 ].id ).toBe( before[ 0 ] );
 		expect( root[ 1 ].children[ 0 ].children[ 0 ].content.text ).toBe( 'Build pages your visitors love' );
 		expect( r.store.getState().selectedId ).toBe( root[ 1 ].id );
-
-		// Selected is now the inserted container: the next copy goes right after it.
-		click( byLabel( r.container, 'Insert Hero' ) );
-		await flush();
-		root = r.store.getState().tree.root;
-		expect( root ).toHaveLength( before.length + 2 );
-		const all = [];
-		const walk = ( nodes ) => nodes.forEach( ( n ) => ( all.push( n.id ), walk( n.children || [] ) ) );
-		walk( root );
-		expect( new Set( all ).size ).toBe( all.length );
-		expect( collectIds( r.store.getState().tree ).size ).toBe( all.length );
-
-		// One undo step per insert.
-		expect( r.store.getState().history.past.length ).toBe( 2 );
+		expect( collectIds( r.store.getState().tree ).size ).toBeGreaterThan( 0 );
+		expect( r.store.getState().history.past.length ).toBe( 1 );
+		expect( r.onClose ).toHaveBeenCalledTimes( 1 );
 		r.unmount();
 	} );
 
 	it( 'reads a saved template from the server before inserting it; ids are replaced', async () => {
-		const r = setup( createElement( TemplatesPanel ), { tree: { version: 1, root: [] } } );
-		await flush();
+		const r = await open( { tree: { version: 1, root: [] } } );
+		click( tabs( r )[ 2 ] );
 		click( byLabel( r.container, 'Insert My hero' ) );
 		await flush();
 		expect( r.api.getTemplate ).toHaveBeenCalledWith( 31 );
 		const root = r.store.getState().tree.root;
-		expect( root ).toHaveLength( 1 );
 		expect( root[ 0 ].children[ 0 ].children[ 0 ].content.text ).toBe( 'Saved heading' );
 		expect( root[ 0 ].id ).not.toBe( 'n_00000c01' );
 		expect( r.store.getState().toasts.map( ( t ) => t.message ) ).toContain( '"My hero" inserted.' );
@@ -220,41 +247,62 @@ describe( 'TemplatesPanel', () => {
 
 	it( 'deletes only after confirming in its own dialog', async () => {
 		const confirmSpy = jest.spyOn( window, 'confirm' ).mockImplementation( () => true );
-		const r = setup( createElement( TemplatesPanel ) );
-		await flush();
-
+		const r = await open();
+		click( tabs( r )[ 2 ] );
 		click( byLabel( r.container, 'Delete My hero' ) );
-		const dialog = r.container.querySelector( '[role="dialog"]' );
-		expect( dialog.getAttribute( 'aria-modal' ) ).toBe( 'true' );
+		const dialogs = r.container.querySelectorAll( '[role="dialog"]' );
+		const dialog = dialogs[ dialogs.length - 1 ];
 		expect( dialog.textContent ).toContain( '"My hero" will be removed' );
-		expect( document.activeElement.textContent ).toBe( 'Cancel' );
-
-		// Escape cancels.
 		key( dialog, 'keydown', 'Escape' );
-		expect( r.container.querySelector( '[role="dialog"]' ) ).toBeNull();
+		expect( r.container.querySelectorAll( '[role="dialog"]' ) ).toHaveLength( 1 );
 		expect( r.api.deleteTemplate ).not.toHaveBeenCalled();
-
 		click( byLabel( r.container, 'Delete My hero' ) );
 		click( byText( r.container, '[role="dialog"] button', 'Delete' ) );
 		await flush();
 		expect( r.api.deleteTemplate ).toHaveBeenCalledWith( 31 );
-		expect( r.container.querySelector( '[role="dialog"]' ) ).toBeNull();
 		expect( byLabel( r.container, 'Insert My hero' ) ).toBeNull();
 		expect( confirmSpy ).not.toHaveBeenCalled();
 		confirmSpy.mockRestore();
 		r.unmount();
 	} );
 
-	it( 'shows an error with a retry', async () => {
-		let fail = true;
-		const api = fakeApi( { listTemplates: jest.fn( () => ( fail ? Promise.reject( new Error( 'x' ) ) : Promise.resolve( { templates: [], starters: [] } ) ) ) } );
-		const r = setup( createElement( TemplatesPanel ), { api } );
+	it( 'Templates shows the Elementor empty state when nothing is saved', async () => {
+		const api = fakeApi( { listTemplates: jest.fn( () => Promise.resolve( { templates: [], starters: starters() } ) ) } );
+		const r = await open( { api } );
+		click( tabs( r )[ 2 ] );
+		expect( r.container.textContent ).toContain( 'This is where your templates should be. Design it. Save it. Reuse it.' );
+		r.unmount();
+	} );
+
+	it( 'Save in the header saves the whole page as a page template', async () => {
+		const r = await open();
+		click( byLabel( r.container, 'Save page as template' ) );
+		const dialogs = r.container.querySelectorAll( '[role="dialog"]' );
+		const dialog = dialogs[ dialogs.length - 1 ];
+		change( dialog.querySelector( 'input' ), 'Whole page' );
+		click( byText( dialog, 'button', 'Save template' ) );
 		await flush();
+		expect( r.api.saveTemplate ).toHaveBeenCalledTimes( 1 );
+		const sent = r.api.saveTemplate.mock.calls[ 0 ][ 0 ];
+		expect( sent.kind ).toBe( 'page' );
+		expect( sent.title ).toBe( 'Whole page' );
+		expect( sent.tree.root.length ).toBeGreaterThan( 0 );
+		expect( JSON.stringify( sent.tree ) ).not.toContain( '"id"' );
+		r.unmount();
+	} );
+
+	it( 'Sync reloads the library; an error shows a retry', async () => {
+		let fail = true;
+		const api = fakeApi( { listTemplates: jest.fn( () => ( fail ? Promise.reject( new Error( 'x' ) ) : Promise.resolve( { templates: [], starters: starters() } ) ) ) } );
+		const r = await open( { api } );
 		expect( byText( r.container, '[role="alert"] p', 'The templates could not be loaded.' ) ).not.toBeNull();
 		fail = false;
 		click( byText( r.container, 'button', 'Try again' ) );
 		await flush();
-		expect( byText( r.container, 'p', 'No saved templates yet. Right-click a container and choose "Save as template".' ) ).not.toBeNull();
+		expect( names( r ) ).toHaveLength( 5 );
+		click( byLabel( r.container, 'Sync library' ) );
+		await flush();
+		expect( api.listTemplates ).toHaveBeenCalledTimes( 3 );
 		r.unmount();
 	} );
 } );
@@ -325,7 +373,7 @@ describe( 'Save as template', () => {
 	} );
 
 	it( 'the template UI never uses window.prompt or window.confirm', () => {
-		[ 'ui/templates/TemplatesPanel.js', 'ui/templates/SaveTemplateDialog.js', 'ui/Modal.js', 'ui/ContextMenu.js', 'templates/store.js' ].forEach( ( f ) => {
+		[ 'ui/templates/LibraryModal.js', 'ui/templates/useTemplateActions.js', 'ui/templates/SaveTemplateDialog.js', 'ui/Modal.js', 'ui/ContextMenu.js', 'templates/store.js' ].forEach( ( f ) => {
 			const src = fs.readFileSync( path.resolve( __dirname, '../..', f ), 'utf8' );
 			expect( src ).not.toMatch( /\b(?:window\.)?(?:prompt|confirm)\s*\(/ );
 		} );

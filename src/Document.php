@@ -69,7 +69,7 @@ final class Document {
 			return Tree::empty();
 		}
 
-		return ( new Tree() )->normalize( $raw );
+		return ( new Tree() )->seed( 'p' . $post_id )->normalize( $raw );
 	}
 
 	/**
@@ -107,7 +107,7 @@ final class Document {
 			return new WP_Error( 'wee_builder_invalid_post', __( 'Invalid post ID.', 'wee-builder' ), array( 'status' => 404 ) );
 		}
 
-		$normalized = ( new Tree() )->normalize( $tree );
+		$normalized = ( new Tree() )->seed( 'p' . $post_id )->normalize( $tree );
 		$json       = wp_json_encode( $normalized );
 
 		if ( ! is_string( $json ) ) {

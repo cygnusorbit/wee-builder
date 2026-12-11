@@ -81,7 +81,7 @@ HTML;
 		$this->assertSame( 'column', $container['children'][0]['type'], 'elements sit in a column' );
 
 		$heading = self::find_all( $tree, 'heading' )[0];
-		$this->assertSame( 'Hello & welcome', $heading['content']['text'], 'plain text, entities decoded' );
+		$this->assertSame( 'Hello &amp; welcome', $heading['content']['text'], 'heading text is inline rich text, so a bare ampersand is stored encoded' );
 		$this->assertSame( '1', $heading['content']['level'] );
 
 		$text = self::find_all( $tree, 'text' )[0];

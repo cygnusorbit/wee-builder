@@ -37,7 +37,9 @@ describe( 'P4a config', () => {
 		expect( gs.theme.colors ).toHaveLength( 1 );
 		expect( gs.canEdit ).toBe( true );
 		const none = normalizeConfig( {} ).globalStyles;
-		expect( none ).toEqual( { data: { colors: [], fonts: [], sizes: [], showThemeColors: true }, theme: { colors: [], fonts: [], sizes: [] }, canEdit: false, hasPrevious: false, hasNext: false } );
+		expect( none ).toEqual( { data: { colors: [], fonts: [], sizes: [], showThemeColors: true }, theme: { colors: [], fonts: [], sizes: [] }, managed: {}, managedLabels: {}, canEdit: false, hasPrevious: false, hasNext: false } );
+		// Colours managed on the Options page: only non-empty strings are kept (wee-patch-227).
+		expect( normalizeConfig( { globalStyles: { managed: { primary: '#abcdef', bad: 3, empty: '' } } } ).globalStyles.managed ).toEqual( { primary: '#abcdef' } );
 	} );
 } );
 

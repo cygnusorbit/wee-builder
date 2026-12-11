@@ -22,7 +22,7 @@ class UninstallTest extends WP_UnitTestCase {
 		Document::save( $page, array( 'root' => array( array( 'type' => 'container', 'children' => array( array( 'type' => 'heading', 'content' => array( 'text' => 'Stay' ) ) ) ) ) ) );
 		$content = get_post_field( 'post_content', $page, 'raw' );
 
-		$this->assertSame( Uninstall::OPTIONS, array( GlobalStyles::OPTION, GlobalStyles::OPTION_PREVIOUS, GlobalStyles::OPTION_NEXT ) );
+		$this->assertSame( Uninstall::OPTIONS, array( GlobalStyles::OPTION, GlobalStyles::OPTION_PREVIOUS, GlobalStyles::OPTION_NEXT, 'wee_builder_ai_key', 'wee_builder_ai_model' ) );
 		$this->assertNotFalse( get_option( GlobalStyles::OPTION ) );
 		$this->assertNotFalse( get_option( GlobalStyles::OPTION_PREVIOUS ) );
 

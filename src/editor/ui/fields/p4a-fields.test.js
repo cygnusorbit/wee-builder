@@ -2,10 +2,11 @@
  * P4a fields: repeater (add, duplicate, delete, move, collapse, limits),
  * global colour swatches, global fonts and size presets.
  */
+import { googleOptions } from './googleFonts';
 import { createElement, useState } from '@wordpress/element';
 import { Field, FIELD_TYPES } from './index';
 import { itemTitle, listOps } from './RepeaterField';
-import { renderPlain, click, change, byLabel, act } from '../../test-utils/editor-render';
+import { renderPlain, click, change, byLabel, act, pick } from '../../test-utils/editor-render';
 import { withGlobalStyles } from '../../test-utils/global-styles';
 
 const REPEATER = {
@@ -67,7 +68,7 @@ describe( 'repeater field', () => {
 		expect( bodies ).toHaveLength( 1 );
 
 		// Edit inside the open item (second): network select and slide toggle.
-		change( bodies[ 0 ].querySelector( 'select' ), 'x' );
+		pick( bodies[ 0 ].querySelector( '.wee-select' ), 'x' );
 		expect( r.last()[ 1 ].network ).toBe( 'x' );
 		click( bodies[ 0 ].querySelector( '[role="switch"]' ) );
 		expect( r.last()[ 1 ].newTab ).toBe( true );
@@ -113,10 +114,11 @@ describe( 'global style fields', () => {
 		const onChange = jest.fn();
 		const { element, store } = withGlobalStyles( createElement( Field, { field: { key: 'color', label: 'Text color', type: 'color' }, value: 'var(--wee-color-accent)', onChange } ) );
 		const r = renderPlain( element );
+		click( r.container.querySelector( '.wee-color__swatch' ) );
 		const swatches = r.container.querySelectorAll( '.wee-swatch-button' );
 		expect( Array.from( swatches ).map( ( b ) => b.getAttribute( 'aria-label' ) ) ).toEqual( [ 'Primary', 'Accent', 'Base (Theme)' ] );
 		expect( byLabel( r.container, 'Accent' ).getAttribute( 'aria-pressed' ) ).toBe( 'true' );
-		expect( r.container.querySelector( 'input[type="color"]' ).value ).toBe( '#e65054' );
+		expect( r.container.querySelector( '.wee-color__fill' ).style.backgroundColor ).toBe( 'rgb(230, 80, 84)' );
 		click( byLabel( r.container, 'Primary' ) );
 		expect( onChange ).toHaveBeenCalledWith( 'var(--wee-color-primary)' );
 		click( byLabel( r.container, 'Base (Theme)' ) );
@@ -137,10 +139,35 @@ describe( 'global style fields', () => {
 		const onChange = jest.fn();
 		const { element } = withGlobalStyles( createElement( Field, { field: { key: 'fontFamily', label: 'Font family', type: 'font' }, value: '', onChange } ) );
 		const r = renderPlain( element );
-		const select = r.container.querySelector( 'select' );
-		expect( Array.from( select.options ).map( ( o ) => o.textContent ) ).toEqual( [ 'Default', 'Body', 'Serif (Theme)' ] );
-		change( select, 'var(--wee-font-body)' );
+		const select = r.container.querySelector( '.wee-select' );
+		click( select );
+		const labels = Array.from( r.container.querySelectorAll( '[role=option]' ) ).map( ( o ) => o.textContent );
+		expect( labels.slice( 0, 3 ) ).toEqual( [ 'Default', 'Body', 'Serif (Theme)' ] );
+		expect( labels ).toHaveLength( 23 + googleOptions().length );
+		expect( labels ).toContain( 'Open Sans' );
+		expect( labels ).not.toContain( 'Baloo 2' );
+		expect( labels[ 3 ] ).toContain( 'apple-system' );
+		click( r.container.querySelector( '[data-value="var(--wee-font-body)"]' ) );
 		expect( onChange ).toHaveBeenCalledWith( 'var(--wee-font-body)' );
+		r.unmount();
+	} );
+
+	it( 'font field searches and stores a standard stack without quotes', () => {
+		const onChange = jest.fn();
+		const { element } = withGlobalStyles( createElement( Field, { field: { key: 'fontFamily', label: 'Font family', type: 'font' }, value: '', onChange } ) );
+		const r = renderPlain( element );
+		click( r.container.querySelector( '.wee-select' ) );
+		const search = document.querySelector( '.wee-dd__search-input' ) || r.container.querySelector( '.wee-dd__search-input' );
+		expect( search ).not.toBeNull();
+		const set = Object.getOwnPropertyDescriptor( window.HTMLInputElement.prototype, 'value' ).set;
+		act( () => {
+			set.call( search, 'palatino' );
+			search.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+		} );
+		const items = Array.from( r.container.querySelectorAll( '[role=option]' ) );
+		expect( items ).toHaveLength( 1 );
+		click( items[ 0 ] );
+		expect( onChange ).toHaveBeenCalledWith( 'Palatino Linotype, Book Antiqua, Palatino, serif' );
 		r.unmount();
 	} );
 
@@ -158,5 +185,25 @@ describe( 'global style fields', () => {
 		click( chips[ 0 ] );
 		expect( onChange ).toHaveBeenLastCalledWith( '' );
 		r.unmount();
+	} );
+} );
+
+// wee-patch-209-tests
+describe( 'typography set applied from the font field', () => {
+	const { setPatches } = require( './FontField' );
+	const gs = { state: { data: { fonts: [
+		{ slug: 'h', name: 'H', stack: 'Inter', variant: '600', size: '48px' },
+		{ slug: 'b', name: 'B', stack: 'Inter' },
+	] } } };
+	it( 'references only the fields the set defines', () => {
+		expect( setPatches( gs, 'var(--wee-font-h)', {} ) ).toEqual( [
+			[ 'fontWeight', 'var(--wee-fontset-h-weight)' ],
+			[ 'fontSize', 'var(--wee-fontset-h-size)' ],
+		] );
+	} );
+	it( 'clears references of the previous set and leaves manual values', () => {
+		const own = { fontWeight: 'var(--wee-fontset-h-weight)', fontSize: '20px' };
+		expect( setPatches( gs, 'var(--wee-font-b)', own ) ).toEqual( [ [ 'fontWeight', '' ] ] );
+		expect( setPatches( gs, '', own ) ).toEqual( [ [ 'fontWeight', '' ] ] );
 	} );
 } );

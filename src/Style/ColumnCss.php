@@ -119,13 +119,16 @@ final class ColumnCss {
 
 		$css = $selector . '{flex:0 0 ' . self::basis( $width, $gap ) . ( $spacing > 0 ? ';row-gap:' . $spacing . 'px' : '' ) . '}';
 
-		$tablet_width = '' !== $tablet ? $tablet : $width;
+		// wee-patch-290: site-wide fallbacks (WeellooW Options > Builder Elements > Column).
+		$fb           = function_exists( 'apply_filters' ) ? apply_filters( 'wee_builder_column_fallbacks', array( 'tablet' => '', 'mobile' => '1_1' ) ) : array();
+		$fb           = is_array( $fb ) ? $fb : array();
+		$tablet_width = '' !== $tablet ? $tablet : ( '1_1' === ( $fb['tablet'] ?? '' ) ? '1_1' : $width );
 
 		if ( $tablet_width !== $width ) {
 			$css .= '@media (max-width:' . Compiler::BREAKPOINTS['tablet'] . 'px){' . $selector . '{flex:0 0 ' . self::basis( $tablet_width, $gap ) . '}}';
 		}
 
-		$mobile_width = '' !== $mobile ? $mobile : '1_1';
+		$mobile_width = '' !== $mobile ? $mobile : ( '' === ( $fb['mobile'] ?? '1_1' ) ? $tablet_width : '1_1' );
 
 		if ( $mobile_width !== $tablet_width ) {
 			$css .= '@media (max-width:' . Compiler::BREAKPOINTS['mobile'] . 'px){' . $selector . '{flex:0 0 ' . self::basis( $mobile_width, $gap ) . '}}';

@@ -77,7 +77,7 @@ class P4bElementsTest extends WP_UnitTestCase {
 			)
 		);
 
-		$this->assertStringContainsString( '<div class="wee-tabs wee-tabs--vertical wee-n-n_0000e001" data-wee-tabs><div class="wee-tabs__list" role="tablist" aria-orientation="vertical">', $html );
+		$this->assertStringContainsString( '<div class="wee-tabs wee-tabs--vertical wee-n-n_0000e001" data-wee-tabs data-wee-tabs-mobile="accordion" data-wee-tabs-at="1024"><div class="wee-tabs__list" role="tablist" aria-orientation="vertical">', $html );
 		$this->assertStringContainsString( '<button type="button" role="tab" class="wee-tabs__tab" id="wee-tab-n_0000e001-0" aria-controls="wee-tabpanel-n_0000e001-0" aria-selected="true" tabindex="0">One x</button>', $html );
 		$this->assertStringContainsString( 'id="wee-tab-n_0000e001-1" aria-controls="wee-tabpanel-n_0000e001-1" aria-selected="false" tabindex="-1">Two</button>', $html );
 		$this->assertStringContainsString( '<div class="wee-tabs__panel" role="tabpanel" id="wee-tabpanel-n_0000e001-0" aria-labelledby="wee-tab-n_0000e001-0" tabindex="0">First <strong>bold</strong>', $html, 'first panel visible without JS (kses keeps or drops the script text depending on the WordPress version)' );

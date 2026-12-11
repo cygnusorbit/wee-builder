@@ -8,6 +8,7 @@
 import { __ } from '@wordpress/i18n';
 import { useId } from '@wordpress/element';
 import { FieldWrap } from '../fields/FieldWrap';
+import { Dropdown } from '../fields/Dropdown';
 
 const RETURNS_FOR_FIELD = {
 	text: 'text',
@@ -72,19 +73,16 @@ export function DynamicBinding( { field, tags, binding, onChange } ) {
 	return (
 		<div className="wee-dynamic">
 			<FieldWrap id={ selectId } label={ __( 'Dynamic', 'wee-builder' ) }>
-				<select id={ selectId } className="wee-select" value={ current } onChange={ ( e ) => setTag( e.target.value ) }>
-					<option value="">{ __( 'Static value', 'wee-builder' ) }</option>
-					{ current && ! tag ? <option value={ current }>{ current }</option> : null }
-					{ groups.map( ( g ) => (
-						<optgroup key={ g.name } label={ g.name }>
-							{ g.tags.map( ( t ) => (
-								<option key={ t.slug } value={ t.slug }>
-									{ t.label }
-								</option>
-							) ) }
-						</optgroup>
-					) ) }
-				</select>
+				<Dropdown
+					id={ selectId }
+					value={ current }
+					onChange={ setTag }
+					options={ [
+						{ value: '', label: __( 'Static value', 'wee-builder' ) },
+						...( current && ! tag ? [ { value: current, label: current } ] : [] ),
+						...groups.flatMap( ( g ) => g.tags.map( ( t ) => ( { value: t.slug, label: t.label, group: g.name } ) ) ),
+					] }
+				/>
 			</FieldWrap>
 			{ tag
 				? tag.args.map( ( a, i ) => (

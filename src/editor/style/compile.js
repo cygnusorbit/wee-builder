@@ -19,6 +19,13 @@ export const BREAKPOINTS = { tablet: 1024, mobile: 767 };
 
 const DEVICES = [ 'desktop', 'tablet', 'mobile' ];
 
+/** Interaction states: style key to selector suffix. Applied at every width, after the devices. */
+const STATES = [
+	[ 'hover', ':hover' ],
+	[ 'focus', ':focus-visible' ],
+	[ 'active', ':active' ],
+];
+
 /** Whitelist: camelCase key to CSS property. The order is the output order. */
 const PROPERTIES = [
 	[ 'padding', 'padding' ],
@@ -44,9 +51,88 @@ const PROPERTIES = [
 	[ 'flexWrap', 'flex-wrap' ],
 	[ 'justifyContent', 'justify-content' ],
 	[ 'alignItems', 'align-items' ],
+	[ 'position', 'position' ],
+	[ 'top', 'top' ],
+	[ 'right', 'right' ],
+	[ 'bottom', 'bottom' ],
+	[ 'left', 'left' ],
+	[ 'zIndex', 'z-index' ],
+	[ 'anchorOffset', 'scroll-margin-top' ],
+	[ 'height', 'height' ],
+	[ 'minWidth', 'min-width' ],
+	[ 'maxHeight', 'max-height' ],
+	[ 'aspectRatio', 'aspect-ratio' ],
+	[ 'overflow', 'overflow' ],
+	[ 'objectFit', 'object-fit' ],
+	[ 'objectPosition', 'object-position' ],
+	[ 'gridTemplateColumns', 'grid-template-columns' ],
+	[ 'gridTemplateRows', 'grid-template-rows' ],
+	[ 'gridAutoRows', 'grid-auto-rows' ],
+	[ 'gridAutoFlow', 'grid-auto-flow' ],
+	[ 'gridColumn', 'grid-column' ],
+	[ 'gridRow', 'grid-row' ],
+	[ 'rowGap', 'row-gap' ],
+	[ 'columnGap', 'column-gap' ],
+	[ 'placeItems', 'place-items' ],
+	[ 'alignContent', 'align-content' ],
+	[ 'alignSelf', 'align-self' ],
+	[ 'justifySelf', 'justify-self' ],
+	[ 'justifyItems', 'justify-items' ],
+	[ 'flexGrow', 'flex-grow' ],
+	[ 'flexShrink', 'flex-shrink' ],
+	[ 'flexBasis', 'flex-basis' ],
+	[ 'order', 'order' ],
+	[ 'opacity', 'opacity' ],
+	[ 'boxShadow', 'box-shadow' ],
+	[ 'textShadow', 'text-shadow' ],
+	[ 'filter', 'filter' ],
+	[ 'backdropFilter', 'backdrop-filter' ],
+	[ 'mixBlendMode', 'mix-blend-mode' ],
+	[ 'transform', 'transform' ],
+	[ 'transformOrigin', 'transform-origin' ],
+	[ 'perspective', 'perspective' ],
+	[ 'perspectiveOrigin', 'perspective-origin' ],
+	[ 'transition', 'transition' ],
+	[ 'cursor', 'cursor' ],
+	[ 'pointerEvents', 'pointer-events' ],
+	[ 'clipPath', 'clip-path' ],
+	[ 'backgroundImage', 'background-image' ],
+	[ 'backgroundSize', 'background-size' ],
+	[ 'backgroundPosition', 'background-position' ],
+	[ 'backgroundRepeat', 'background-repeat' ],
+	[ 'backgroundAttachment', 'background-attachment' ],
+	[ 'backgroundClip', 'background-clip' ],
+	[ 'borderTop', 'border-top' ],
+	[ 'borderRight', 'border-right' ],
+	[ 'borderBottom', 'border-bottom' ],
+	[ 'borderLeft', 'border-left' ],
+	[ 'borderTopLeftRadius', 'border-top-left-radius' ],
+	[ 'borderTopRightRadius', 'border-top-right-radius' ],
+	[ 'borderBottomRightRadius', 'border-bottom-right-radius' ],
+	[ 'borderBottomLeftRadius', 'border-bottom-left-radius' ],
+	[ 'outline', 'outline' ],
+	[ 'outlineOffset', 'outline-offset' ],
+	[ 'textTransform', 'text-transform' ],
+	[ 'textDecoration', 'text-decoration' ],
+	[ 'fontStyle', 'font-style' ],
+	[ 'whiteSpace', 'white-space' ],
+	[ 'textWrap', 'text-wrap' ],
+	[ 'listStyle', 'list-style' ],
+	[ 'writingMode', 'writing-mode' ],
+	[ 'webkitTextFillColor', '-webkit-text-fill-color' ],
+	[ 'webkitTextStroke', '-webkit-text-stroke' ],
+	[ 'wordSpacing', 'word-spacing' ],
+	[ 'columns', 'column-count' ],
+	[ 'direction', 'direction' ],
 ];
 
 const BOX_PROPERTIES = [ 'padding', 'margin' ];
+
+/** Properties that also need a vendor-prefixed twin (Safari). */
+const PREFIXED = {
+	backdropFilter: '-webkit-backdrop-filter',
+	backgroundClip: '-webkit-background-clip',
+};
 const SIDES = [ 'top', 'right', 'bottom', 'left' ];
 
 /** Substrings that make a value unsafe (exact match). */
@@ -66,6 +152,35 @@ const FORBIDDEN_CHARS = [
 
 /** Substrings that make a value unsafe (ASCII case-insensitive). */
 const FORBIDDEN_WORDS = [ 'url(', 'expression(', '@import' ];
+
+/** The only url() allowed, and only inside backgroundImage (mirror of Compiler::SAFE_BG_URL). */
+const SAFE_BG_URL = /^(?:(?:https?:)?\/\/[A-Za-z0-9]|\/(?!\/))[A-Za-z0-9._~:/?#@!$&*+,=%-]*$/;
+const MAX_BG_URL = 2000;
+
+/**
+ * Swap every vetted url() for a placeholder so the injection checks never see it.
+ *
+ * @param {string} value Trimmed value.
+ * @return {{value:string, urls:Object}|null} Value with placeholders, or null when it already holds one.
+ */
+function protectUrls( value ) {
+	if ( value.toLowerCase().includes( 'wee-url-' ) ) {
+		return null;
+	}
+	const urls = {};
+	let count = 0;
+	const out = value.replace( /url\(([^()]*)\)/gi, ( whole, raw ) => {
+		const inner = raw.replace( /^[ \t]+|[ \t]+$/g, '' );
+		if ( inner.length > MAX_BG_URL || inner.includes( '/*' ) || ! SAFE_BG_URL.test( inner ) ) {
+			return whole;
+		}
+		const token = 'wee-url-' + count + 'x';
+		count++;
+		urls[ token ] = 'url(' + inner + ')';
+		return token;
+	} );
+	return { value: out, urls };
+}
 
 /** ASCII only, plain space only (never `\s`); no `m` flag, so `$` is the true end. */
 const SELECTOR_PATTERN = /^[A-Za-z0-9_\-.#:>, [\]="'()*+~]+$/;
@@ -144,7 +259,7 @@ function isSafeSelector( selector ) {
  * Cast a scalar to a trimmed string and validate it, or return null.
  * Only strings and safe integers (not -0) are accepted.
  */
-function cleanValue( raw ) {
+function cleanValue( raw, key = '' ) {
 	let value;
 	if ( typeof raw === 'number' ) {
 		if ( ! Number.isSafeInteger( raw ) || Object.is( raw, -0 ) ) {
@@ -163,6 +278,16 @@ function cleanValue( raw ) {
 		return null;
 	}
 
+	let urls = null;
+	if ( key === 'backgroundImage' ) {
+		const p = protectUrls( value );
+		if ( p === null ) {
+			return null;
+		}
+		value = p.value;
+		urls = p.urls;
+	}
+
 	for ( const needle of FORBIDDEN_CHARS ) {
 		if ( value.includes( needle ) ) {
 			return null;
@@ -176,7 +301,15 @@ function cleanValue( raw ) {
 		}
 	}
 
-	return isBalanced( value, '(', ')' ) ? value : null;
+	if ( ! isBalanced( value, '(', ')' ) ) {
+		return null;
+	}
+	if ( urls ) {
+		Object.keys( urls ).forEach( ( token ) => {
+			value = value.split( token ).join( urls[ token ] );
+		} );
+	}
+	return value;
 }
 
 function boxDeclarations( cssProperty, box ) {
@@ -213,9 +346,12 @@ function declarations( props ) {
 			continue;
 		}
 
-		const value = cleanValue( raw );
+		const value = cleanValue( raw, key );
 		if ( value !== null ) {
 			out.push( cssProperty + ':' + value );
+			if ( Object.prototype.hasOwnProperty.call( PREFIXED, key ) ) {
+				out.push( PREFIXED[ key ] + ':' + value );
+			}
 		}
 	}
 	return out;
@@ -255,6 +391,15 @@ export function compileStyle( selector, weeStyle ) {
 				continue;
 			}
 			css += wrap( device, selector + '{' + decls.join( ';' ) + '}' );
+		}
+		for ( const [ state, suffix ] of STATES ) {
+			if ( ! hasOwn( weeStyle, state ) || ! isPlainObjectLike( weeStyle[ state ] ) ) {
+				continue;
+			}
+			const stateDecls = declarations( weeStyle[ state ] );
+			if ( stateDecls.length > 0 ) {
+				css += selector + suffix + '{' + stateDecls.join( ';' ) + '}';
+			}
 		}
 		return css;
 	} catch ( e ) {

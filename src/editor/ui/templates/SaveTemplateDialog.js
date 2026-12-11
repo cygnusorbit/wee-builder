@@ -8,18 +8,18 @@ import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import { useSelect, useDispatch, useConfig } from '../../store/context';
 import { toast } from '../../store/actions';
-import { sectionFor, templateTree } from '../../templates/model';
+import { sectionFor, templateTree, stripIds } from '../../templates/model';
 import { useTemplates } from '../../templates/context';
 import { Modal } from '../Modal';
 
 export const MAX_TITLE = 120;
 
-export function SaveTemplateDialog( { nodeId, onClose } ) {
+export function SaveTemplateDialog( { nodeId, page = false, onClose } ) {
 	const tree = useSelect( ( s ) => s.tree );
 	const dispatch = useDispatch();
 	const config = useConfig();
 	const library = useTemplates();
-	const section = sectionFor( tree, nodeId );
+	const section = page ? ( tree && Array.isArray( tree.root ) && tree.root.length ? tree : null ) : sectionFor( tree, nodeId );
 	const label = config.elementMap.container ? config.elementMap.container.label : __( 'Container', 'wee-builder' );
 	const [ title, setTitle ] = useState( '' );
 	const [ busy, setBusy ] = useState( false );
@@ -33,7 +33,7 @@ export function SaveTemplateDialog( { nodeId, onClose } ) {
 		}
 		setBusy( true );
 		setError( '' );
-		library.store.save( { title: name, kind: 'section', tree: templateTree( section ) } ).then(
+		library.store.save( page ? { title: name, kind: 'page', tree: { version: 1, root: stripIds( section.root ) } } : { title: name, kind: 'section', tree: templateTree( section ) } ).then(
 			( saved ) => {
 				dispatch( toast( sprintf( /* translators: %s: template name */ __( 'Template "%s" saved.', 'wee-builder' ), saved.title || name ), 'success' ) );
 				onClose();
@@ -46,9 +46,11 @@ export function SaveTemplateDialog( { nodeId, onClose } ) {
 	};
 
 	return (
-		<Modal title={ __( 'Save as template', 'wee-builder' ) } onClose={ onClose } className="wee-modal--save-template">
+		<Modal title={ page ? __( 'Save page as template', 'wee-builder' ) : __( 'Save as template', 'wee-builder' ) } onClose={ onClose } className="wee-modal--save-template">
 			<form onSubmit={ submit }>
-				{ section ? (
+				{ page && section ? (
+					<p className="wee-modal__message">{ __( 'Saves this whole page to your template library.', 'wee-builder' ) }</p>
+				) : section ? (
 					<p className="wee-modal__message">
 						{ sprintf(
 							/* translators: %s: element name (Container) */
@@ -58,7 +60,7 @@ export function SaveTemplateDialog( { nodeId, onClose } ) {
 					</p>
 				) : (
 					<p className="wee-modal__message" role="alert">
-						{ __( 'This element is not inside a container, so there is nothing to save.', 'wee-builder' ) }
+						{ page ? __( 'This page is empty, so there is nothing to save.', 'wee-builder' ) : __( 'This element is not inside a container, so there is nothing to save.', 'wee-builder' ) }
 					</p>
 				) }
 				<label className="wee-field__label" htmlFor="wee-template-name">

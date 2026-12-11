@@ -23,6 +23,7 @@ namespace WeeBuilder\Rest;
 
 use WeeBuilder\Render\Renderer;
 use WeeBuilder\Style\GlobalStyles;
+use WeeBuilder\Style\GoogleFonts;
 use WeeBuilder\Support\EditAccess;
 use WP_Error;
 use WP_REST_Request;
@@ -103,7 +104,7 @@ final class RenderController {
 		return new WP_REST_Response(
 			array(
 				'html' => $out['html'],
-				'css'  => $tokens . $out['css'],
+				'css'  => GoogleFonts::import( $tokens . $out['css'] ) . $tokens . $out['css'],
 			),
 			200
 		);

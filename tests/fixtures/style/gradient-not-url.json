@@ -1,0 +1,13 @@
+{
+	"selector": ".z",
+	"style": {
+		"desktop": {
+			"backgroundImage": "url(x.png)",
+			"borderTop": "1px solid #333"
+		},
+		"tablet": {
+			"backgroundImage": "linear-gradient(135deg, #7c5cff, #2d81ff)"
+		}
+	},
+	"css": ".z{border-top:1px solid #333}@media (max-width:1024px){.z{background-image:linear-gradient(135deg, #7c5cff, #2d81ff)}}"
+}

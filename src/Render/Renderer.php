@@ -33,6 +33,8 @@
 namespace WeeBuilder\Render;
 
 use WeeBuilder\Elements\Registry;
+use WeeBuilder\Model\Interactions;
+use WeeBuilder\Model\NodeFeatures;
 use WeeBuilder\Model\Sanitizer;
 use WeeBuilder\Model\Tree;
 use WeeBuilder\Style\Compiler;
@@ -161,7 +163,22 @@ final class Renderer {
 			return '';
 		}
 
-		$children = isset( $node['children'] ) && is_array( $node['children'] ) ? $this->nodes( $node['children'], $node ) : '';
+		$kids = isset( $node['children'] ) && is_array( $node['children'] ) ? $node['children'] : null;
+
+		if ( null !== $kids && array() !== $kids ) {
+			/**
+			 * Filters a node's children before they render (their order, or
+			 * which of them render). The stored document is never changed.
+			 *
+			 * @param array<int,array<string,mixed>> $kids        Child nodes.
+			 * @param array<string,mixed>            $node        The parent node.
+			 * @param bool                           $editor_mode True in the editor canvas.
+			 */
+			$filtered = apply_filters( 'wee_builder_render_children', $kids, $node, $this->editor_mode );
+			$kids     = is_array( $filtered ) ? array_values( $filtered ) : $kids;
+		}
+
+		$children = null !== $kids ? $this->nodes( $kids, $node ) : '';
 		$render   = $node;
 
 		if ( ! empty( $node['advanced']['dynamic'] ) ) {
@@ -200,9 +217,33 @@ final class Renderer {
 		$css_id   = Sanitizer::css_id( $advanced['cssId'] ?? '' );
 		$selector = self::selector( $node['id'] );
 		$style    = $this->merge_style( $element->computed_style( $node ), $node['style'] );
+
+		/**
+		 * Default style for an element type, in the Compiler shape
+		 * (`array( 'desktop' => array( 'color' => '#111' ) )`). A style set on
+		 * the node itself, or computed from its content, wins over it.
+		 *
+		 * @param array<string,array<string,mixed>> $defaults Empty by default.
+		 * @param string                            $type     Element type.
+		 */
+		$defaults = apply_filters( 'wee_builder_default_style', array(), $node['type'] );
+		$style    = is_array( $defaults ) && array() !== $defaults ? $this->merge_style( $defaults, $style ) : $style;
 		$data     = array();
 
-		$this->css .= $element->layout_css( $node, $parent, $selector ) . Compiler::compile( $selector, $style );
+		$fx     = isset( $advanced['fx'] ) && is_array( $advanced['fx'] ) ? $advanced['fx'] : array();
+		$layout = null !== $element->allowed_children();
+
+		foreach ( NodeFeatures::scripts( $fx ) as $handle ) {
+			$this->scripts[ $handle ] = true;
+		}
+
+		$this->css .= $element->layout_css( $node, $parent, $selector ) . Compiler::compile( $selector, $style ) . NodeFeatures::css( $selector, $fx, $layout );
+		// wee-patch-290: an own background colour (no own image) hides a site-wide gradient.
+		foreach ( array( 'desktop' => '', 'hover' => ':hover' ) as $part => $pseudo ) {
+			if ( isset( $style[ $part ] ) && is_array( $style[ $part ] ) && isset( $style[ $part ]['backgroundColor'] ) && '' !== $style[ $part ]['backgroundColor'] && empty( $style[ $part ]['backgroundImage'] ) ) {
+				$this->css .= $selector . $pseudo . '{background-image:none}';
+			}
+		}
 
 		if ( $this->editor_mode ) {
 			$data = array(
@@ -221,7 +262,14 @@ final class Renderer {
 			$this->css .= Compiler::hide( $selector, $hide_on );
 		}
 
-		return $this->augment( $html, $classes, $css_id, $data );
+		$interactions = Interactions::sanitize( $advanced['interactions'] ?? array() );
+
+		if ( array() !== $interactions ) {
+			$this->scripts[ \WeeBuilder\Assets::INTERACTIONS ] = true;
+			$data['data-wee-ix']                               = (string) wp_json_encode( $interactions );
+		}
+
+		return NodeFeatures::inject( $this->augment( $html, $classes, $css_id, $data ), $fx, $layout );
 	}
 
 	/**

@@ -48,6 +48,23 @@ final class Starters {
 			'call-to-action' => __( 'Call to action band', 'wee-builder' ),
 			'cards'          => __( 'Three image cards', 'wee-builder' ),
 			'footer'         => __( 'Simple footer', 'wee-builder' ),
+			'landing'        => __( 'Landing page', 'wee-builder' ),
+		);
+	}
+
+	/**
+	 * Starter slug => category shown in the library's Category filter.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function categories(): array {
+		return array(
+			'hero'           => __( 'hero', 'wee-builder' ),
+			'features'       => __( 'features', 'wee-builder' ),
+			'call-to-action' => __( 'call to action', 'wee-builder' ),
+			'cards'          => __( 'cards', 'wee-builder' ),
+			'footer'         => __( 'footer', 'wee-builder' ),
+			'landing'        => __( 'landing page', 'wee-builder' ),
 		);
 	}
 
@@ -70,7 +87,7 @@ final class Starters {
 	}
 
 	/**
-	 * Every starter: `{ id, slug, title, kind, source, canDelete, preview, tree }`.
+	 * Every starter: `{ id, slug, title, kind, category, source, canDelete, preview, tree }`.
 	 *
 	 * @return array<int,array<string,mixed>>
 	 */
@@ -95,6 +112,7 @@ final class Starters {
 				'slug'      => $slug,
 				'title'     => $label,
 				'kind'      => isset( $raw['kind'] ) && in_array( $raw['kind'], PostType::KINDS, true ) ? $raw['kind'] : 'section',
+				'category'  => self::categories()[ $slug ] ?? '',
 				'source'    => 'starter',
 				'canDelete' => false,
 				'preview'   => Library::preview( $tree ),
@@ -102,6 +120,9 @@ final class Starters {
 			);
 		}
 
-		return $out;
+		// Add-ons (Pro design kits) contribute more ready-made sections.
+		$filtered = apply_filters( 'wee_builder_starter_templates', $out );
+
+		return is_array( $filtered ) ? $filtered : $out;
 	}
 }

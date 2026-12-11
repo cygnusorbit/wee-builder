@@ -1,0 +1,18 @@
+{
+	"selector": ".z",
+	"style": {
+		"desktop": {
+			"color": "#fff",
+			"backgroundImage": "url(javascript:alert(1))",
+			"backgroundSize": "url(https://example.com/a.png)",
+			"borderTop": "url(https://example.com/a.png)"
+		},
+		"tablet": {
+			"backgroundImage": "url(data:image/png;base64,AAAA)"
+		},
+		"mobile": {
+			"backgroundImage": "url(https://example.com/a.png), url(x.png)"
+		}
+	},
+	"css": ".z{color:#fff}"
+}

@@ -3,9 +3,9 @@
 	"style": {
 		"desktop": {
 			"fontSize": "12px",
-			"position": "absolute",
+			"float": "left",
 			"background-color": "blue",
-			"zIndex": "9",
+			"content": "x",
 			"padding-top": "3px",
 			"color": "red"
 		}

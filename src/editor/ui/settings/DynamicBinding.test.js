@@ -1,5 +1,5 @@
 import { createElement } from '@wordpress/element';
-import { renderPlain, change } from '../../test-utils/editor-render';
+import { renderPlain, change, click, pick } from '../../test-utils/editor-render';
 import { DynamicBinding, tagsForField, nextDynamic } from './DynamicBinding';
 import { normalizeDynamicTags } from '../../support/config';
 import { cleanDynamic } from '../../store/reducer';
@@ -63,23 +63,24 @@ describe( 'DynamicBinding', () => {
 	it( 'binds a tag from the select', () => {
 		const onChange = jest.fn();
 		const r = mount( { onChange } );
-		change( r.container.querySelector( 'select' ), 'post_title' );
+		pick( r.container.querySelector( '.wee-select' ), 'post_title' );
 		expect( onChange ).toHaveBeenCalledWith( { tag: 'post_title', args: {} } );
 		r.unmount();
 	} );
 
 	it( 'groups tags and starts on "Static value"', () => {
 		const r = mount();
-		expect( r.container.querySelector( 'select' ).value ).toBe( '' );
-		expect( r.container.querySelector( 'optgroup' ).getAttribute( 'label' ) ).toBe( 'Post' );
-		expect( r.container.querySelectorAll( 'option' ) ).toHaveLength( 3 );
+		expect( r.container.querySelector( '.wee-select' ).dataset.value ).toBe( '' );
+		click( r.container.querySelector( '.wee-select' ) );
+		expect( r.container.querySelector( '.wee-dd__group' ).textContent ).toBe( 'Post' );
+		expect( r.container.querySelectorAll( '[role=option]' ) ).toHaveLength( 3 );
 		r.unmount();
 	} );
 
 	it( 'unbinds with "Static value"', () => {
 		const onChange = jest.fn();
 		const r = mount( { onChange, binding: { tag: 'post_title', args: {} } } );
-		change( r.container.querySelector( 'select' ), '' );
+		pick( r.container.querySelector( '.wee-select' ), '' );
 		expect( onChange ).toHaveBeenCalledWith( null );
 		r.unmount();
 	} );
@@ -96,7 +97,7 @@ describe( 'DynamicBinding', () => {
 
 	it( 'keeps an unknown bound tag visible so it can be changed', () => {
 		const r = mount( { binding: { tag: 'gone_tag', args: {} } } );
-		expect( r.container.querySelector( 'select' ).value ).toBe( 'gone_tag' );
+		expect( r.container.querySelector( '.wee-select' ).dataset.value ).toBe( 'gone_tag' );
 		r.unmount();
 	} );
 } );

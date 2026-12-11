@@ -5,45 +5,200 @@ import { __ } from '@wordpress/i18n';
 import { useDispatch, useConfig } from '../../store/context';
 import { updateContent, updateAdvanced } from '../../store/actions';
 import { Field } from '../fields';
+import { AccordionSection } from '../AccordionSection';
+import { useState } from '@wordpress/element';
+import { LinkRow } from '../fields/LinkRow';
+import { IdRow, AttributesRow, DisplayConditionsRow } from './GeneralExtras';
 import { DynamicBinding, tagsForField, nextDynamic } from './DynamicBinding';
+import { SlideToggle } from '../SlideToggle';
+import { REL_TOKENS } from '../fields/LinkField';
 
 export function fieldsForTab( element, tab ) {
 	return ( element.schema || [] ).filter( ( f ) => ( f.tab || 'content' ) === tab );
 }
 
-export function SchemaFields( { node, element, tab } ) {
+const SETTINGS_TYPES = [ 'select', 'toggle', 'number', 'choose', 'url', 'link' ];
+
+/**
+ * Wee-only widgets have no Elementor counterpart, so Elementor's rule is used:
+ * what the visitor reads (text, numbers shown, values) is Content, how the
+ * element behaves (toggles, selects, layout numbers, links) is Settings.
+ * These numbers are shown to visitors, so they sit in Content (wee-patch-152).
+ */
+export const CONTENT_FIELDS = Object.freeze( {
+	counter: [ 'start', 'end', 'duration' ],
+	'progress-bar': [ 'value' ],
+	testimonial: [ 'rating' ],
+} );
+
+/** Elementor's General tab has a Content and a Settings section. */
+export function sectionOf( field, type ) {
+	if ( field.section === 'content' || field.section === 'settings' ) {
+		return field.section;
+	}
+	if ( type && ( CONTENT_FIELDS[ type ] || [] ).includes( field.key ) && field.type === 'number' ) {
+		return 'content';
+	}
+	return SETTINGS_TYPES.includes( field.type ) ? 'settings' : 'content';
+}
+
+/* wee-patch-147 */
+const NEWTAB = /^(target|newTab)$/;
+
+/** The url field plus its "new tab" toggle and rel select become one Link row. */
+export function linkParts( fields ) {
+	const url = fields.find( ( f ) => f.type === 'url' );
+	if ( ! url ) {
+		return null;
+	}
+	return {
+		url,
+		newTab: fields.find( ( f ) => f.type === 'toggle' && NEWTAB.test( f.key ) ) || null,
+		rel: fields.find( ( f ) => f.type === 'select' && f.key === 'rel' ) || null,
+	};
+}
+
+function valueOf( node, element, field ) {
+	return Object.prototype.hasOwnProperty.call( node.content, field.key ) ? node.content[ field.key ] : element.defaults[ field.key ];
+}
+
+const COMPACT_DYNAMIC = [ 'text', 'richtext', 'textarea' ];
+
+const dynamicIcon = (
+	<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+		<ellipse cx="12" cy="5" rx="8" ry="3" />
+		<path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+	</svg>
+);
+
+function FieldItem( { node, element, field } ) {
 	const dispatch = useDispatch();
 	const { dynamicTags } = useConfig();
 	const dynamic = ( node.advanced && node.advanced.dynamic ) || {};
-	return fieldsForTab( element, tab ).map( ( field ) => {
-		const has = Object.prototype.hasOwnProperty.call( node.content, field.key );
-		const value = has ? node.content[ field.key ] : element.defaults[ field.key ];
-		const bindable = tagsForField( dynamicTags, field.type ).length > 0;
-		const binding = bindable && dynamic[ field.key ] ? dynamic[ field.key ] : null;
-		const bind = ( next ) => dispatch( updateAdvanced( node.id, { dynamic: nextDynamic( dynamic, field.key, next ) } ) );
-		return (
-			<div key={ field.key } className={ binding ? 'wee-field-bound' : undefined }>
-				{ binding ? (
-					<p className="wee-field-bound__label">{ field.label }</p>
-				) : (
-					<Field
-						field={ field }
-						value={ value }
-						onChange={ ( v ) => dispatch( updateContent( node.id, { [ field.key ]: v } ) ) }
-					/>
-				) }
-				{ bindable ? <DynamicBinding field={ field } tags={ dynamicTags } binding={ binding } onChange={ bind } /> : null }
-			</div>
-		);
-	} );
+	const bindable = tagsForField( dynamicTags, field.type ).length > 0;
+	const binding = bindable && dynamic[ field.key ] ? dynamic[ field.key ] : null;
+	const compact = bindable && COMPACT_DYNAMIC.includes( field.type );
+	const [ showDynamic, setShowDynamic ] = useState( false );
+	const bind = ( next ) => dispatch( updateAdvanced( node.id, { dynamic: nextDynamic( dynamic, field.key, next ) } ) );
+	const showBinding = bindable && ( ! compact || showDynamic || !! binding );
+	return (
+		<div className={ ( binding ? 'wee-field-bound' : '' ) + ( compact ? ' wee-field-dyn' : '' ) || undefined }>
+			{ compact ? (
+				<button
+					type="button"
+					className="wee-iconbtn wee-field-dyn__btn"
+					aria-expanded={ showBinding }
+					aria-label={ __( 'Dynamic tags', 'wee-builder' ) }
+					title={ __( 'Dynamic tags', 'wee-builder' ) }
+					onClick={ () => setShowDynamic( ! showBinding ) }
+				>
+					{ dynamicIcon }
+				</button>
+			) : null }
+			{ binding ? (
+				<p className="wee-field-bound__label">{ field.label }</p>
+			) : (
+				<Field field={ field } value={ valueOf( node, element, field ) } onChange={ ( v ) => dispatch( updateContent( node.id, { [ field.key ]: v } ) ) } />
+			) }
+			{ showBinding ? <DynamicBinding field={ field } tags={ dynamicTags } binding={ binding } onChange={ bind } /> : null }
+		</div>
+	);
+}
+
+export function SchemaFields( { node, element, tab, only } ) {
+	return fieldsForTab( element, tab )
+		.filter( ( f ) => ! only || only( f ) )
+		.map( ( field ) => <FieldItem key={ field.key } node={ node } element={ element } field={ field } /> );
+}
+
+function LinkItem( { node, element, parts } ) {
+	const dispatch = useDispatch();
+	const { dynamicTags } = useConfig();
+	const { url, newTab, rel } = parts;
+	const dynamic = ( node.advanced && node.advanced.dynamic ) || {};
+	const bindable = tagsForField( dynamicTags, url.type ).length > 0;
+	const binding = bindable && dynamic[ url.key ] ? dynamic[ url.key ] : null;
+	const bind = ( next ) => dispatch( updateAdvanced( node.id, { dynamic: nextDynamic( dynamic, url.key, next ) } ) );
+	return (
+		<LinkRow
+			label={ url.label }
+			url={ valueOf( node, element, url ) }
+			newTab={ newTab ? valueOf( node, element, newTab ) === true : false }
+			showNewTab={ !! newTab }
+			bound={ !! binding }
+			onChange={ ( next ) =>
+				dispatch( updateContent( node.id, { [ url.key ]: next.url, ...( newTab ? { [ newTab.key ]: next.newTab } : {} ) } ) )
+			}
+		>
+			{ rel ? <FieldItem node={ node } element={ element } field={ rel } /> : null }
+			{ bindable ? <DynamicBinding field={ url } tags={ dynamicTags } binding={ binding } onChange={ bind } /> : null }
+		</LinkRow>
+	);
+}
+
+/* wee-patch-148 */
+/** A composite `link` field ({url,target,rel}) shown as Elementor's Link row. */
+function CompositeLinkItem( { node, element, field } ) {
+	const dispatch = useDispatch();
+	const { dynamicTags } = useConfig();
+	const raw = valueOf( node, element, field );
+	const link = { url: raw && typeof raw.url === 'string' ? raw.url : '', target: raw && raw.target === '_blank' ? '_blank' : '', rel: raw && typeof raw.rel === 'string' ? raw.rel : '' };
+	const rel = link.rel.split( /\s+/ ).filter( Boolean );
+	const dynamic = ( node.advanced && node.advanced.dynamic ) || {};
+	const bindable = tagsForField( dynamicTags, field.type ).length > 0;
+	const binding = bindable && dynamic[ field.key ] ? dynamic[ field.key ] : null;
+	const save = ( next ) => dispatch( updateContent( node.id, { [ field.key ]: next } ) );
+	const setRel = ( token, on ) => save( { ...link, rel: REL_TOKENS.filter( ( t ) => ( t === token ? on : rel.includes( t ) ) ).join( ' ' ) } );
+	return (
+		<LinkRow
+			label={ field.label }
+			url={ link.url }
+			newTab={ link.target === '_blank' }
+			bound={ !! binding }
+			onChange={ ( next ) => save( { ...link, url: next.url, target: next.newTab ? '_blank' : '' } ) }
+		>
+			{ REL_TOKENS.map( ( token ) => (
+				<SlideToggle key={ token } label={ 'rel="' + token + '"' } checked={ rel.includes( token ) } onChange={ ( on ) => setRel( token, on ) } />
+			) ) }
+			{ bindable ? <DynamicBinding field={ field } tags={ dynamicTags } binding={ binding } onChange={ ( next ) => dispatch( updateAdvanced( node.id, { dynamic: nextDynamic( dynamic, field.key, next ) } ) ) } /> : null }
+		</LinkRow>
+	);
 }
 
 export function ContentTab( { node, element } ) {
+	const dispatch = useDispatch();
 	const fields = fieldsForTab( element, 'content' );
-	if ( ! fields.length ) {
-		return <p className="wee-panel__empty">{ __( 'This element has no content settings.', 'wee-builder' ) }</p>;
-	}
-	return <SchemaFields node={ node } element={ element } tab="content" />;
+	const parts = linkParts( fields );
+	const consumed = parts ? [ parts.url, parts.newTab, parts.rel ].filter( Boolean ) : [];
+	const contentFields = fields.filter( ( f ) => sectionOf( f, element.type ) === 'content' );
+	const settingsFields = fields.filter( ( f ) => sectionOf( f, element.type ) === 'settings' && ! consumed.includes( f ) );
+	const adv = { hideOn: [], cssId: '', cssClass: '', ...node.advanced };
+	const hideOn = Array.isArray( adv.hideOn ) ? adv.hideOn : [];
+	const set = ( patch ) => dispatch( updateAdvanced( node.id, patch ) );
+	return (
+		<div className="wee-general-tab">
+			{ contentFields.length ? (
+				<AccordionSection title={ __( 'Content', 'wee-builder' ) } className="wee-section--content" defaultOpen>
+					{ contentFields.map( ( field ) => (
+						<FieldItem key={ field.key } node={ node } element={ element } field={ field } />
+					) ) }
+				</AccordionSection>
+			) : null }
+			<AccordionSection title={ __( 'Settings', 'wee-builder' ) } className="wee-section--settings" defaultOpen>
+				{ settingsFields.map( ( field ) => (
+					field.type === 'link' ? (
+						<CompositeLinkItem key={ field.key } node={ node } element={ element } field={ field } />
+					) : (
+						<FieldItem key={ field.key } node={ node } element={ element } field={ field } />
+					)
+				) ) }
+				{ parts ? <LinkItem node={ node } element={ element } parts={ parts } /> : null }
+				<IdRow value={ adv.cssId } onChange={ ( v ) => set( { cssId: v } ) } />
+				<AttributesRow value={ adv.cssClass } onChange={ ( v ) => set( { cssClass: v } ) } />
+				<DisplayConditionsRow hideOn={ hideOn } onChange={ ( v ) => set( { hideOn: v } ) } />
+			</AccordionSection>
+		</div>
+	);
 }
 
 export default ContentTab;

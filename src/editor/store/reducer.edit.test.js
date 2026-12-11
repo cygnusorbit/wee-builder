@@ -148,3 +148,35 @@ describe( 'reducer: saving', () => {
 		expect( reducer( failed, A.setSaving( true ) ).saveError ).toBeNull();
 	} );
 } );
+
+describe( 'reducer: hidden layers', () => {
+	const off = [ { i: 0, v: '1px 1px 0px 0px #000' } ];
+	it( 'stores hidden layers under "<device>:<prop>" in one step and clears them', () => {
+		let s = reducer( loaded(), at( A.updateStyle( H, 'desktop', { boxShadow: '2px 2px 0px 0px #111' }, { boxShadow: off } ), 0 ) );
+		expect( findNode( s.tree, H ).advanced.layersOff ).toEqual( { 'desktop:boxShadow': off } );
+		expect( findNode( s.tree, H ).style.desktop.boxShadow ).toBe( '2px 2px 0px 0px #111' );
+		s = reducer( s, at( A.updateStyle( H, 'desktop', { boxShadow: null }, { boxShadow: [] } ), 1000 ) );
+		expect( findNode( s.tree, H ).advanced.layersOff ).toBeUndefined();
+		s = reducer( s, at( A.undo(), 2000 ) );
+		expect( findNode( s.tree, H ).advanced.layersOff ).toEqual( { 'desktop:boxShadow': off } );
+	} );
+	it( 'ignores malformed hidden entries and leaves old actions untouched', () => {
+		const bad = reducer( loaded(), at( A.updateStyle( H, 'desktop', { color: '#f00' }, { color: [ { i: -1, v: 'x' }, { i: 0, v: '' }, null ] } ), 0 ) );
+		expect( findNode( bad.tree, H ).advanced && findNode( bad.tree, H ).advanced.layersOff ).toBeFalsy();
+		expect( A.updateStyle( H, 'tablet', { a: 1 } ) ).toEqual( { type: A.T.UPDATE_STYLE, id: H, device: 'tablet', patch: { a: 1 } } );
+	} );
+} );
+
+
+describe( 'reducer: class manager', () => {
+	it( 'renames and deletes a class on every element in one undoable step', () => {
+		let s = reducer( loaded(), at( A.updateAdvanced( H, { cssClass: 'hero big' } ), 0 ) );
+		s = reducer( s, at( A.renameClass( 'big', 'huge' ), 5000 ) );
+		expect( findNode( s.tree, H ).advanced.cssClass ).toBe( 'hero huge' );
+		expect( reducer( s, at( A.renameClass( 'nope', 'x' ), 6000 ) ) ).toBe( s );
+		s = reducer( s, at( A.deleteClass( 'hero' ), 7000 ) );
+		expect( findNode( s.tree, H ).advanced.cssClass ).toBe( 'huge' );
+		s = reducer( s, at( A.undo(), 8000 ) );
+		expect( findNode( s.tree, H ).advanced.cssClass ).toBe( 'hero huge' );
+	} );
+} );

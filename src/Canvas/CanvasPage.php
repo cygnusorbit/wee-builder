@@ -162,7 +162,7 @@ final class CanvasPage {
 	 *
 	 * @var string[]
 	 */
-	public const ELEMENT_SCRIPTS = array( Assets::TABS, Assets::ACCORDION, Assets::NAV_MENU );
+	public const ELEMENT_SCRIPTS = array( Assets::TABS, Assets::ACCORDION, Assets::NAV_MENU, Assets::INTERACTIONS );
 
 	/**
 	 * `wp_enqueue_scripts`: the frontend stylesheet, canvas.css and canvas.js.

@@ -1,11 +1,60 @@
+# --- Dependencies (no trailing slash: node_modules may be a symlink) ---
 /vendor/
-/node_modules/
+/node_modules
+/composer.lock
+
+# --- Build output (CI runs `npm run build`) ---
 /build/
-/.retired/
+/dist/
+*.zip
+
+# --- Tests / tooling caches ---
 /.phpunit.result.cache
 /.phpunit.cache/
-/composer.lock
-.DS_Store
-*.zip
+/coverage/
+/.nyc_output/
+.eslintcache
+.stylelintcache
+.wp-env/
+
+# --- Local config & secrets ---
+.env
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-error.log*
+debug.log
+
+# --- Project-local scratch ---
+/.retired/
 .patch-backups/
-__pycache__
+*.bak
+*.orig
+*.rej
+*.tmp
+__pycache__/
+*.pyc
+
+# --- OS ---
+.DS_Store
+._*
+.AppleDouble
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+# --- Editors / IDEs ---
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~

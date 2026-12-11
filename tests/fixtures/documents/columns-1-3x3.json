@@ -8,7 +8,12 @@
 				"tag": "div",
 				"contentWidth": "boxed",
 				"columnGap": 20,
-				"rowGap": 20
+				"rowGap": 20,
+				"link": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
 			},
 			"style": {},
 			"advanced": {
@@ -25,6 +30,11 @@
 						"widthTablet": "",
 						"widthMobile": "",
 						"tag": "div",
+						"link": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						},
 						"verticalAlign": "start",
 						"spacing": 0
 					},
@@ -40,7 +50,9 @@
 							"type": "heading",
 							"content": {
 								"text": "Column 1",
-								"level": "3"
+								"level": "3",
+								"url": "",
+								"target": false
 							},
 							"style": {},
 							"advanced": {
@@ -59,6 +71,11 @@
 						"widthTablet": "",
 						"widthMobile": "",
 						"tag": "div",
+						"link": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						},
 						"verticalAlign": "start",
 						"spacing": 0
 					},
@@ -74,7 +91,9 @@
 							"type": "heading",
 							"content": {
 								"text": "Column 2",
-								"level": "3"
+								"level": "3",
+								"url": "",
+								"target": false
 							},
 							"style": {},
 							"advanced": {
@@ -93,6 +112,11 @@
 						"widthTablet": "",
 						"widthMobile": "",
 						"tag": "div",
+						"link": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						},
 						"verticalAlign": "start",
 						"spacing": 0
 					},
@@ -108,7 +132,9 @@
 							"type": "heading",
 							"content": {
 								"text": "Column 3",
-								"level": "3"
+								"level": "3",
+								"url": "",
+								"target": false
 							},
 							"style": {},
 							"advanced": {

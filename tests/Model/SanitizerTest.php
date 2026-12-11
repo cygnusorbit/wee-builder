@@ -132,4 +132,54 @@ class SanitizerTest extends WP_UnitTestCase {
 		);
 		$this->assertSame( array( 'hideOn' => array(), 'cssId' => '', 'cssClass' => '' ), $this->s->advanced( 'x' ) );
 	}
+
+	public function test_layers_off_keeps_safe_hidden_layers_only(): void {
+		$raw = array(
+			'desktop:boxShadow' => array(
+				array( 'i' => 0, 'v' => '1px 1px 0px 0px #000' ),
+				array( 'i' => 1, 'v' => 'url(x) 0 0' ),
+				array( 'i' => 2, 'v' => '0 0 1px red; color:red' ),
+				array( 'i' => 3, 'v' => 'rgba(0,0,0,.2' ),
+				array( 'i' => -1, 'v' => '1px 1px #000' ),
+				array( 'i' => '2', 'v' => '1px 1px #000' ),
+				'junk',
+			),
+			'bad key'           => array( array( 'i' => 0, 'v' => '1px' ) ),
+			'tablet:filter'     => array( array( 'i' => 0, 'v' => 'url(x)' ) ),
+		);
+		$this->assertSame(
+			array( 'desktop:boxShadow' => array( array( 'i' => 0, 'v' => '1px 1px 0px 0px #000' ) ) ),
+			Sanitizer::layers_off( $raw )
+		);
+		$this->assertSame( array(), Sanitizer::layers_off( 'x' ) );
+
+		$adv = $this->s->advanced( array( 'layersOff' => array( 'desktop:filter' => array( array( 'i' => 0, 'v' => 'blur(4px)' ) ) ) ) );
+		$this->assertSame( array( 'desktop:filter' => array( array( 'i' => 0, 'v' => 'blur(4px)' ) ) ), $adv['layersOff'] );
+		$this->assertArrayNotHasKey( 'layersOff', $this->s->advanced( array( 'layersOff' => array( 'x' => 1 ) ) ) );
+	}
+
+	public function test_layers_off_keeps_vetted_urls_for_background_image_only(): void {
+		$raw = array(
+			'desktop:backgroundImage' => array(
+				array( 'i' => 0, 'v' => 'url(/uploads/a.jpg)' ),
+				array( 'i' => 1, 'v' => 'url(https://example.com/b.png)' ),
+				array( 'i' => 2, 'v' => 'url(javascript:alert(1))' ),
+				array( 'i' => 3, 'v' => 'url("/q.png")' ),
+				array( 'i' => 4, 'v' => 'linear-gradient(90deg, #000 20%, #fff)' ),
+				array( 'i' => 5, 'v' => 'none' ),
+			),
+			'desktop:filter'          => array( array( 'i' => 0, 'v' => 'url(/uploads/a.jpg)' ) ),
+		);
+		$this->assertSame(
+			array(
+				'desktop:backgroundImage' => array(
+					array( 'i' => 0, 'v' => 'url(/uploads/a.jpg)' ),
+					array( 'i' => 1, 'v' => 'url(https://example.com/b.png)' ),
+					array( 'i' => 4, 'v' => 'linear-gradient(90deg, #000 20%, #fff)' ),
+					array( 'i' => 5, 'v' => 'none' ),
+				),
+			),
+			Sanitizer::layers_off( $raw )
+		);
+	}
 }

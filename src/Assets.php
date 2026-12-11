@@ -45,15 +45,44 @@ final class Assets {
 	public const NAV_MENU = 'wee-builder-nav-menu';
 
 	/**
+	 * Widgets pack: copy buttons, countdown, pricing toggle, before/after, video, announcement.
+	 */
+	public const WIDGETS = 'wee-builder-widgets';
+
+	/**
+	 * Motion: entrance animations, parallax, tilt, scroll progress, custom cursor.
+	 */
+	public const MOTION = 'wee-builder-motion';
+
+	/**
+	 * Interactions: triggers and effects set per element (advanced.interactions).
+	 */
+	public const INTERACTIONS = 'wee-builder-interactions';
+
+	// wee-patch-296
+	public const CAROUSEL = 'wee-builder-carousel';
+
+	public const OSM = 'wee-builder-osm';
+
+	// wee-patch-297
+	public const PORTFOLIO = 'wee-builder-portfolio';
+
+	/**
 	 * Handle => file, relative to the plugin root.
 	 *
 	 * @var array<string,string>
 	 */
 	public const SCRIPTS = array(
-		self::COUNTER   => 'assets/counter.js',
-		self::TABS      => 'assets/tabs.js',
-		self::ACCORDION => 'assets/accordion.js',
-		self::NAV_MENU  => 'assets/nav-menu.js',
+		self::COUNTER      => 'assets/counter.js',
+		self::TABS         => 'assets/tabs.js',
+		self::ACCORDION    => 'assets/accordion.js',
+		self::NAV_MENU     => 'assets/nav-menu.js',
+		self::WIDGETS      => 'assets/widgets.js',
+		self::MOTION       => 'assets/motion.js',
+		self::INTERACTIONS => 'assets/interactions.js',
+		self::CAROUSEL     => 'assets/carousel.js',
+		self::OSM          => 'assets/osm.js',
+		self::PORTFOLIO    => 'assets/portfolio.js',
 	);
 
 	/**

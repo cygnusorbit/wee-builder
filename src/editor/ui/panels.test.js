@@ -8,7 +8,7 @@ import { groupElements } from './ElementsPanel';
 import { select, setDevice, setSettingsTab } from '../store/actions';
 import { findNode } from '../model/tree';
 import { sampleTree } from '../test-utils/editor-config';
-import { renderEditor, click, change, byText, byLabel, act } from '../test-utils/editor-render';
+import { renderEditor, click, change, byText, byLabel, act, pick } from '../test-utils/editor-render';
 
 const tile = ( c, type ) => c.querySelector( '.wee-element-tile[data-type="' + type + '"]' );
 
@@ -71,12 +71,12 @@ describe( 'Settings panel', () => {
 
 	it( 'Content tab edits the selected node', () => {
 		const r = open( 'n_00000c03' );
-		expect( r.container.querySelector( '.wee-settings__title' ).textContent ).toBe( 'Heading' );
+		expect( r.container.querySelector( '.wee-settings__title' ).textContent ).toBe( 'Edit Heading' );
 		const input = r.container.querySelector( '.wee-settings__body input' );
 		expect( input.value ).toBe( 'Hello' );
 		change( input, 'Hello there' );
 		expect( findNode( r.store.getState().tree, 'n_00000c03' ).content.text ).toBe( 'Hello there' );
-		change( r.container.querySelector( '.wee-settings__body select' ), '3' );
+		pick( r.container.querySelector( '.wee-settings__body .wee-select' ), '3' );
 		expect( findNode( r.store.getState().tree, 'n_00000c03' ).content.level ).toBe( '3' );
 		r.unmount();
 	} );
@@ -92,18 +92,20 @@ describe( 'Settings panel', () => {
 		const r = open( 'n_00000c03' );
 		click( byText( r.container, '[role="tab"]', 'Style' ) );
 		const groups = Array.from( r.container.querySelectorAll( '.wee-section__title' ) ).map( ( s ) => s.textContent );
-		expect( groups ).toEqual( [ 'Spacing', 'Typography', 'Color', 'Alignment' ] );
+		expect( groups ).toEqual( [ 'Layout', 'Spacing', 'Size', 'Position', 'Typography', 'Background', 'Border', 'Effects' ] );
 		const color = () => r.container.querySelector( '.wee-color input[type="text"]' );
 		change( color(), '#112233' );
 		expect( findNode( r.store.getState().tree, 'n_00000c03' ).style ).toEqual( { desktop: { color: '#112233' } } );
-		expect( r.container.querySelectorAll( '.wee-device-indicator.is-set' ) ).toHaveLength( 1 );
+		expect( r.container.querySelectorAll( '.wee-value-dot.is-set' ) ).toHaveLength( 1 );
 
 		act( () => r.store.dispatch( setDevice( 'mobile' ) ) );
 		expect( color().value ).toBe( '' );
 		expect( color().placeholder ).toBe( '#112233' );
-		expect( r.container.querySelectorAll( '.wee-device-indicator.is-set' ) ).toHaveLength( 0 );
+		expect( r.container.querySelectorAll( '.wee-value-dot.is-set' ) ).toHaveLength( 0 );
+		expect( r.container.querySelectorAll( '.wee-value-dot.is-inherited' ).length ).toBeGreaterThan( 0 );
 		change( color(), '#445566' );
-		change( r.container.querySelector( '.wee-dimension input' ), '30' );
+		const fontSize = Array.from( r.container.querySelectorAll( '.wee-field' ) ).find( ( f ) => f.textContent.startsWith( 'Font size' ) );
+		change( fontSize.querySelector( '.wee-dimension input' ), '30' );
 		expect( findNode( r.store.getState().tree, 'n_00000c03' ).style ).toEqual( {
 			desktop: { color: '#112233' },
 			mobile: { color: '#445566', fontSize: '30px' },
@@ -121,25 +123,29 @@ describe( 'Settings panel', () => {
 		r.unmount();
 	} );
 
-	it( 'Advanced tab: hide toggles, CSS id and classes', () => {
+	it( 'General tab: ID, Attributes and Display Conditions rows', () => {
 		const r = open( 'n_00000c04' );
-		click( byText( r.container, '[role="tab"]', 'Advanced' ) );
-		const switches = r.container.querySelectorAll( '[role="switch"]' );
+		click( byText( r.container, '[role="tab"]', 'General' ) );
+		expect( r.container.querySelectorAll( '.wee-expandrow .wee-crown' ) ).toHaveLength( 2 );
+		click( r.container.querySelector( 'button[aria-label="Display Conditions"]' ) );
+		const switches = r.container.querySelectorAll( '.wee-expandrow [role="switch"]' );
 		expect( switches ).toHaveLength( 3 );
 		click( switches[ 2 ] );
-		click( switches[ 0 ] );
-		const inputs = r.container.querySelectorAll( '.wee-advanced-tab input' );
-		change( inputs[ 0 ], 'intro' );
-		change( inputs[ 1 ], 'a b' );
+		click( r.container.querySelectorAll( '.wee-expandrow [role="switch"]' )[ 0 ] );
+		click( r.container.querySelector( 'button[aria-label="Attributes"]' ) );
+		const classes = Array.from( r.container.querySelectorAll( '.wee-field' ) ).find( ( f ) => /^CSS classes/.test( f.textContent ) ).querySelector( 'input' );
+		change( classes, 'a b' );
+		const idInput = Array.from( r.container.querySelectorAll( '.wee-field' ) ).find( ( f ) => /^ID/.test( f.textContent ) ).querySelector( 'input' );
+		change( idInput, 'intro' );
 		expect( findNode( r.store.getState().tree, 'n_00000c04' ).advanced ).toEqual( { hideOn: [ 'desktop', 'mobile' ], cssId: 'intro', cssClass: 'a b' } );
-		click( switches[ 0 ] );
-		expect( findNode( r.store.getState().tree, 'n_00000c04' ).advanced.hideOn ).toEqual( [ 'mobile' ] );
+		click( Array.from( r.container.querySelectorAll( '[role="tab"]' ) ).filter( ( t ) => t.textContent === 'Interactions' ).pop() );
+		expect( r.container.querySelector( '.wee-advanced-tab' ).textContent ).not.toContain( 'Hide on desktop' );
 		r.unmount();
 	} );
 
 	it( 'tabs support arrow keys', () => {
 		const r = open( 'n_00000c03' );
-		const tab = byText( r.container, '.wee-settings [role="tab"]', 'Content' );
+		const tab = byText( r.container, '.wee-settings [role="tab"]', 'General' );
 		act( () => {
 			tab.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'ArrowRight', bubbles: true } ) );
 		} );

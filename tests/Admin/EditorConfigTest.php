@@ -52,11 +52,33 @@ class EditorConfigTest extends WP_UnitTestCase {
 		return array( $elements, $found );
 	}
 
+	/**
+	 * The countdown's default end date is "a week from now" (to the minute),
+	 * so it is masked before elements are compared.
+	 */
+	private static function mask_dynamic( array $elements ): array {
+		foreach ( $elements as $i => $element ) {
+			if ( 'countdown' !== ( $element['type'] ?? '' ) ) {
+				continue;
+			}
+
+			$elements[ $i ]['defaults']['target'] = 'dynamic';
+
+			foreach ( $element['schema'] ?? array() as $j => $field ) {
+				if ( 'target' === ( $field['key'] ?? '' ) ) {
+					$elements[ $i ]['schema'][ $j ]['default'] = 'dynamic';
+				}
+			}
+		}
+
+		return $elements;
+	}
+
 	private function assert_matches_fixture(): void {
 		$fixture = json_decode( (string) file_get_contents( dirname( __DIR__ ) . '/fixtures/editor/elements.json' ), true );
 
-		list( $want, $want_options ) = self::split_site_options( $fixture );
-		list( $have, $have_options ) = self::split_site_options( self::json( EditorConfig::elements( Registry::instance() ) ) );
+		list( $want, $want_options ) = self::split_site_options( self::mask_dynamic( $fixture ) );
+		list( $have, $have_options ) = self::split_site_options( self::mask_dynamic( self::json( EditorConfig::elements( Registry::instance() ) ) ) );
 
 		$this->assertSame( $want, $have );
 		$ids = array_keys( $want_options );
@@ -113,7 +135,7 @@ class EditorConfigTest extends WP_UnitTestCase {
 		$this->assertStringStartsWith( '{', (string) wp_json_encode( EditorConfig::element( Registry::instance()->get( 'divider' ) )['defaults'] ), 'defaults is an object' );
 
 		$level = array_column( $elements['heading']['schema'], null, 'key' )['level'];
-		$this->assertSame( array( '1', '2', '3', '4', '5', '6' ), array_column( $level['options'], 'value' ) );
+		$this->assertSame( array( '1', '2', '3', '4', '5', '6', 'span' ), array_column( $level['options'], 'value' ) );
 		$this->assertSame( 'H1', $level['options'][0]['label'] );
 
 		foreach ( $elements as $type => $element ) {

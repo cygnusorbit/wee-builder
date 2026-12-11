@@ -39,7 +39,7 @@ describe( 'PHP element config', () => {
 
 	it( 'keeps select options in PHP order with string values', () => {
 		const level = config.elementMap.heading.schema.find( ( f ) => f.key === 'level' );
-		expect( level.options.map( ( o ) => o.value ) ).toEqual( [ '1', '2', '3', '4', '5', '6' ] );
+		expect( level.options.map( ( o ) => o.value ) ).toEqual( [ '1', '2', '3', '4', '5', '6', 'span' ] );
 		expect( level.options[ 0 ].label ).toBe( 'H1' );
 		config.elements.forEach( ( el ) =>
 			el.schema

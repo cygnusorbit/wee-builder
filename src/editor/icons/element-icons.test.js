@@ -22,7 +22,11 @@ describe( 'element icons', () => {
 
 	it( 'maps every core element type to its icon', () => {
 		expect( Object.keys( icons.ELEMENT_ICONS ).sort() ).toEqual(
-			[ 'accordion', 'button', 'column', 'container', 'counter', 'divider', 'heading', 'icon', 'icon-box', 'image', 'image-box', 'nav-menu', 'posts-grid', 'search', 'site-logo', 'social-icons', 'spacer', 'tabs', 'text' ]
+			[
+				'accordion', 'announcement-bar', 'badge', 'before-after', 'browser-frame', 'button', 'code-block', 'color-scheme-toggle', 'column', 'container', 'countdown', 'counter', 'custom-cursor',
+				'data-table', 'divider', 'heading', 'icon', 'icon-box', 'icon-list', 'image', 'image-box', 'marquee', 'nav-menu', 'posts-grid', 'pricing-plan',
+				'pricing-toggle', 'progress-bar', 'scroll-progress', 'search', 'share-buttons', 'site-logo', 'social-icons', 'spacer', 'tabs', 'testimonial', 'text', 'timeline', 'video',
+			]
 		);
 		expect( icons.elementIcon( 'heading' ) ).toBe( icons.headingIcon );
 		expect( icons.elementIcon( 'nope' ) ).toBe( icons.containerIcon );

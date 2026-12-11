@@ -73,6 +73,18 @@ final class Accordion extends PanelItems {
 				),
 				'default' => 'chevron',
 			),
+			array(
+				'key'     => 'rotate',
+				'label'   => __( 'Rotate the icon when open', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => true,
+			),
+			array(
+				'key'     => 'faq',
+				'label'   => __( 'Add FAQ schema (search engines)', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
 		);
 	}
 
@@ -102,6 +114,35 @@ final class Accordion extends PanelItems {
 				. '</details>';
 		}
 
-		return '<div class="wee-accordion wee-accordion--icon-' . $icon . '" data-wee-accordion' . ( $single ? ' data-wee-accordion-single="1"' : '' ) . '>' . $html . '</div>';
+		/* wee-patch-150 */
+		$class = 'wee-accordion wee-accordion--icon-' . $icon . ( false === $this->content( $node, 'rotate' ) ? ' wee-accordion--no-rotate' : '' );
+		$faq   = '';
+
+		if ( true === $this->content( $node, 'faq' ) ) {
+			$entities = array();
+
+			foreach ( $items as $item ) {
+				$entities[] = array(
+					'@type'          => 'Question',
+					'name'           => $item['title'],
+					'acceptedAnswer' => array(
+						'@type' => 'Answer',
+						'text'  => trim( (string) preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $item['html'] ), ENT_QUOTES, 'UTF-8' ) ) ),
+					),
+				);
+			}
+
+			$json = wp_json_encode(
+				array(
+					'@context'   => 'https://schema.org',
+					'@type'      => 'FAQPage',
+					'mainEntity' => $entities,
+				),
+				JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+			);
+			$faq  = is_string( $json ) ? '<script type="application/ld+json">' . $json . '</script>' : '';
+		}
+
+		return '<div class="' . $class . '" data-wee-accordion' . ( $single ? ' data-wee-accordion-single="1"' : '' ) . '>' . $html . $faq . '</div>';
 	}
 }

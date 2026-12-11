@@ -1,0 +1,16 @@
+{
+	"selector": ".z",
+	"style": {
+		"desktop": {
+			"color": "#fff",
+			"backgroundImage": "url(\"https://example.com/a.png\")"
+		},
+		"tablet": {
+			"backgroundImage": "url(https://example.com/a b.png)"
+		},
+		"mobile": {
+			"backgroundImage": "url(https://example.com/*x), wee-url-0x"
+		}
+	},
+	"css": ".z{color:#fff}"
+}

@@ -136,6 +136,15 @@ final class Registry {
 		$registry->register( new Core\Accordion() );
 		$registry->register( new Core\NavMenu() );
 		$registry->register( new Core\PostsGrid() );
+		// Widgets pack (patch 068): a broken class is skipped, it never takes the site down.
+		foreach ( array( 'Badge', 'ProgressBar', 'IconList', 'CodeBlock', 'Countdown', 'Testimonial', 'PricingPlan', 'PricingToggle', 'DataTable', 'ShareButtons', 'BrowserFrame', 'Marquee', 'BeforeAfter', 'VideoEmbed', 'AnnouncementBar', 'Timeline', 'ScrollProgress', 'CustomCursor', 'ColorSchemeToggle', 'Alert', 'Audio', 'Dropcap', 'Person', 'Popover', 'SectionSeparator', 'TagCloud', 'TaglineBox', 'CounterCircle', 'Faq', 'FlipBox', 'Gallery', 'Modal', 'Carousel', 'Chart', 'UserLogin', 'OpenStreetMap', 'GoogleMap', 'Instagram', 'Portfolio', 'StripeButton' ) as $name ) { // + wee-patch-292, 294, 296, 297
+			try {
+				$class = __NAMESPACE__ . '\\Core\\' . $name;
+				$registry->register( new $class() );
+			} catch ( \Throwable $e ) {
+				continue;
+			}
+		}
 	}
 
 	/**
@@ -148,6 +157,16 @@ final class Registry {
 		$type = $element->type();
 
 		if ( 1 !== preg_match( '/\A[a-z][a-z0-9-]{0,39}\z/', $type ) || isset( $this->elements[ $type ] ) ) {
+			return false;
+		}
+
+		/**
+		 * Whether an element type is available. Return false to leave it out.
+		 *
+		 * @param bool   $enabled True by default.
+		 * @param string $type    Element type.
+		 */
+		if ( ! apply_filters( 'wee_builder_element_enabled', true, $type ) ) {
 			return false;
 		}
 

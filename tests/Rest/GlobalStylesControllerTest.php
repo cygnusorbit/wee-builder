@@ -45,7 +45,7 @@ class GlobalStylesControllerTest extends WP_UnitTestCase {
 		$response = rest_get_server()->dispatch( new WP_REST_Request( 'GET', self::ROUTE ) );
 
 		$this->assertSame( 200, $response->get_status() );
-		$this->assertSame( array( 'data', 'theme', 'defaults', 'hasPrevious', 'hasNext' ), array_keys( $response->get_data() ) );
+		$this->assertSame( array( 'data', 'theme', 'managed', 'managedLabels', 'defaults', 'hasPrevious', 'hasNext' ), array_keys( $response->get_data() ) );
 		$this->assertFalse( $response->get_data()['hasPrevious'] );
 		$this->assertSame( GlobalStyles::defaults(), $response->get_data()['data'] );
 	}

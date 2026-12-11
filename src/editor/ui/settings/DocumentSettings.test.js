@@ -1,5 +1,5 @@
 import { createElement } from '@wordpress/element';
-import { renderEditor, fakeApi, change, act, makeStore } from '../../test-utils/editor-render';
+import { renderEditor, fakeApi, change, act, makeStore, pick } from '../../test-utils/editor-render';
 import { normalizeConfig, normalizeDocumentSettings } from '../../support/config';
 import { rawConfig } from '../../test-utils/editor-config';
 import { DocumentSettings } from './DocumentSettings';
@@ -76,7 +76,7 @@ describe( 'DocumentSettings', () => {
 		jest.useFakeTimers();
 		const api = fakeApi( { saveDocumentSettings: jest.fn( () => Promise.reject( new Error( 'no' ) ) ) } );
 		const r = setup( api );
-		change( r.container.querySelector( 'select' ), 'b' );
+		pick( r.container.querySelector( '.wee-select' ), 'b' );
 		await act( async () => {
 			jest.runAllTimers();
 		} );

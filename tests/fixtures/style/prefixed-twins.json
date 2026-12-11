@@ -1,0 +1,10 @@
+{
+	"selector": ".y",
+	"style": {
+		"desktop": {
+			"backgroundClip": "text",
+			"backdropFilter": "blur(8px)"
+		}
+	},
+	"css": ".y{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background-clip:text;-webkit-background-clip:text}"
+}

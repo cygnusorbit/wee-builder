@@ -7,9 +7,7 @@
  * insert target instead. Tiles and presets can also be dragged onto the
  * canvas (pointer events, dnd/dragHub.js).
  *
- * Two sub-tabs (P4b): "Elements" (the above) and "Templates" (the template
- * library, ui/templates/TemplatesPanel.js). The open sub-tab is kept by the
- * parent Panel (props view/onView) so it survives switching panel tabs.
+ * Templates live in the Library modal (top bar, ui/templates/LibraryModal.js).
  */
 import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
@@ -21,10 +19,8 @@ import { PRESETS } from '../model/layoutPresets';
 import { elementIcon } from '../icons/element-icons';
 import { useDragHub } from '../dnd/dragHub';
 import { startPointerDrag, markDragged, wasDragged } from '../dnd/pointerDrag';
-import { Tabs } from './Tabs';
-import { TemplatesPanel } from './templates/TemplatesPanel';
 
-const CATEGORY_ORDER = [ 'layout', 'basic', 'media', 'site' ];
+const CATEGORY_ORDER = [ 'layout', 'basic', 'media', 'widgets', 'site' ];
 
 export function categoryLabel( category ) {
 	const labels = {
@@ -32,6 +28,7 @@ export function categoryLabel( category ) {
 		basic: __( 'Basic', 'wee-builder' ),
 		media: __( 'Media', 'wee-builder' ),
 		site: __( 'Site', 'wee-builder' ),
+		widgets: __( 'Widgets', 'wee-builder' ),
 	};
 	return labels[ category ] || category.charAt( 0 ).toUpperCase() + category.slice( 1 );
 }
@@ -181,36 +178,11 @@ function ElementsLibrary() {
 	);
 }
 
-export const ELEMENTS_VIEWS = [ 'elements', 'templates' ];
-
-/**
- * @param {Object}   props
- * @param {string}   [props.view]   'elements' (default) or 'templates'.
- * @param {Function} [props.onView] Called with the new view (else kept locally).
- */
-export function ElementsPanel( { view, onView } ) {
-	const [ own, setOwn ] = useState( 'elements' );
-	// No Templates sub-tab for users without the templates capability (P5).
-	const canUseTemplates = useConfig().templates.canUse;
-	// A "+" insert target is chosen from the element tiles.
-	const insertTarget = useSelect( ( s ) => s.insertTarget );
-	const chosen = ELEMENTS_VIEWS.includes( view ) ? view : own;
-	const current = insertTarget || ! canUseTemplates ? 'elements' : chosen;
-	const change = typeof onView === 'function' ? onView : setOwn;
+export function ElementsPanel() {
 	return (
 		<div className="wee-elements-panel">
-			<Tabs
-				label={ __( 'Elements library', 'wee-builder' ) }
-				idPrefix="wee-library"
-				active={ current }
-				onChange={ change }
-				tabs={ [
-					{ key: 'elements', label: __( 'Elements', 'wee-builder' ) },
-					...( canUseTemplates ? [ { key: 'templates', label: __( 'Templates', 'wee-builder' ) } ] : [] ),
-				] }
-			/>
-			<div id="wee-library-panel" role="tabpanel" aria-labelledby={ 'wee-library-tab-' + current } className="wee-elements-panel__body">
-				{ current === 'templates' ? <TemplatesPanel /> : <ElementsLibrary /> }
+			<div id="wee-library-panel" className="wee-elements-panel__body">
+				<ElementsLibrary />
 			</div>
 		</div>
 	);

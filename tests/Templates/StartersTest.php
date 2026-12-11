@@ -18,7 +18,7 @@ class StartersTest extends WP_UnitTestCase {
 	 */
 	public function starter_provider(): array {
 		$out = array();
-		foreach ( array( 'hero', 'features', 'call-to-action', 'cards', 'footer' ) as $slug ) {
+		foreach ( array( 'hero', 'features', 'call-to-action', 'cards', 'footer', 'landing' ) as $slug ) {
 			$out[ $slug ] = array( $slug );
 		}
 		return $out;
@@ -31,7 +31,8 @@ class StartersTest extends WP_UnitTestCase {
 		sort( $slugs );
 
 		$this->assertSame( $slugs, $files );
-		$this->assertSame( array( 'hero', 'features', 'call-to-action', 'cards', 'footer' ), wp_list_pluck( Starters::all(), 'slug' ) );
+		$this->assertSame( array( 'hero', 'features', 'call-to-action', 'cards', 'footer', 'landing' ), wp_list_pluck( Starters::all(), 'slug' ) );
+		$this->assertSame( array_keys( Starters::labels() ), array_keys( Starters::categories() ) );
 	}
 
 	/**
@@ -66,8 +67,12 @@ class StartersTest extends WP_UnitTestCase {
 
 		$this->assertIsArray( $raw, $slug . '.json is valid JSON' );
 		$this->assertSame( 1, $raw['version'] );
-		$this->assertSame( 'section', $raw['kind'] );
-		$this->assertCount( 1, $raw['root'], 'a section is one container' );
+		$this->assertSame( 'landing' === $slug ? 'page' : 'section', $raw['kind'] );
+		if ( 'landing' === $slug ) {
+			$this->assertGreaterThan( 1, count( $raw['root'] ), 'a page stacks several containers' );
+		} else {
+			$this->assertCount( 1, $raw['root'], 'a section is one container' );
+		}
 
 		$clean = ( new Tree() )->normalize( $raw );
 

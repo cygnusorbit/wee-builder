@@ -48,7 +48,7 @@ final class Container extends Element {
 		return array(
 			array(
 				'key'     => 'tag',
-				'label'   => __( 'HTML tag', 'wee-builder' ),
+				'label'   => __( 'Tag', 'wee-builder' ),
 				'type'    => 'select',
 				'options' => array_combine( self::TAGS, self::TAGS ),
 				'default' => 'div',
@@ -83,6 +83,16 @@ final class Container extends Element {
 				'unit'    => 'px',
 				'default' => ColumnCss::DEFAULT_GAP,
 			),
+			array(
+				'key'     => 'link',
+				'label'   => __( 'Link', 'wee-builder' ),
+				'type'    => 'link',
+				'default' => array(
+					'url'    => '',
+					'target' => '',
+					'rel'    => '',
+				),
+			),
 		);
 	}
 
@@ -113,7 +123,10 @@ final class Container extends Element {
 		$tag   = $this->string( $node, 'tag' );
 		$tag   = in_array( $tag, self::TAGS, true ) ? $tag : 'div';
 		$width = 'full' === $this->string( $node, 'contentWidth' ) ? 'full' : 'boxed';
+		/* wee-patch-149 */
+		$attrs = $this->link_attrs( $this->content( $node, 'link' ) );
+		$tag   = '' !== $attrs ? 'a' : $tag;
 
-		return '<' . $tag . ' class="wee-container wee-container--' . $width . '">' . $children_html . '</' . $tag . '>';
+		return '<' . $tag . ' class="wee-container wee-container--' . $width . '"' . $attrs . '>' . $children_html . '</' . $tag . '>';
 	}
 }

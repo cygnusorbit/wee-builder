@@ -36,6 +36,9 @@
  *    except -0.0, which JS drops with Object.is.)
  * 6. Injection rule: a value is dropped when it contains any of
  *    `;` `{` `}` `<` `>` `\` `/*`, or `url(` `expression(` `@import`
+ *    (one exception, patch 164: `backgroundImage` may hold url(X) where X is an
+ *    unquoted http(s), protocol-relative or site-absolute path of ASCII URL
+ *    characters, 2000 or fewer, with no `/*`; see SAFE_BG_URL)
  *    (those last three compared ASCII case-insensitively, A-Z only). Hardening beyond
  *    the plan, also part of the shared rules: a value is dropped when it
  *    contains a quote (`"` or `'`), a square bracket (`[` or `]`), an ASCII
@@ -107,6 +110,17 @@ final class Compiler {
 	private const DEVICES = array( 'desktop', 'tablet', 'mobile' );
 
 	/**
+	 * Interaction states: style key => selector suffix. Applied at every width, after the devices.
+	 *
+	 * @var array<string,string>
+	 */
+	private const STATES = array(
+		'hover'  => ':hover',
+		'focus'  => ':focus-visible',
+		'active' => ':active',
+	);
+
+	/**
 	 * Whitelist: camelCase key => CSS property. The order is the output order.
 	 *
 	 * @var array<string,string>
@@ -135,6 +149,79 @@ final class Compiler {
 		'flexWrap'        => 'flex-wrap',
 		'justifyContent'  => 'justify-content',
 		'alignItems'      => 'align-items',
+		'position' => 'position',
+		'top' => 'top',
+		'right' => 'right',
+		'bottom' => 'bottom',
+		'left' => 'left',
+		'zIndex' => 'z-index',
+		'anchorOffset' => 'scroll-margin-top',
+		'height' => 'height',
+		'minWidth' => 'min-width',
+		'maxHeight' => 'max-height',
+		'aspectRatio' => 'aspect-ratio',
+		'overflow' => 'overflow',
+		'objectFit' => 'object-fit',
+		'objectPosition' => 'object-position',
+		'gridTemplateColumns' => 'grid-template-columns',
+		'gridTemplateRows' => 'grid-template-rows',
+		'gridAutoRows' => 'grid-auto-rows',
+		'gridAutoFlow' => 'grid-auto-flow',
+		'gridColumn' => 'grid-column',
+		'gridRow' => 'grid-row',
+		'rowGap' => 'row-gap',
+		'columnGap' => 'column-gap',
+		'placeItems' => 'place-items',
+		'alignContent' => 'align-content',
+		'alignSelf' => 'align-self',
+		'justifySelf' => 'justify-self',
+		'justifyItems' => 'justify-items',
+		'flexGrow' => 'flex-grow',
+		'flexShrink' => 'flex-shrink',
+		'flexBasis' => 'flex-basis',
+		'order' => 'order',
+		'opacity' => 'opacity',
+		'boxShadow' => 'box-shadow',
+		'textShadow' => 'text-shadow',
+		'filter' => 'filter',
+		'backdropFilter' => 'backdrop-filter',
+		'mixBlendMode' => 'mix-blend-mode',
+		'transform' => 'transform',
+		'transformOrigin' => 'transform-origin',
+		'perspective' => 'perspective',
+		'perspectiveOrigin' => 'perspective-origin',
+		'transition' => 'transition',
+		'cursor' => 'cursor',
+		'pointerEvents' => 'pointer-events',
+		'clipPath' => 'clip-path',
+		'backgroundImage' => 'background-image',
+		'backgroundSize' => 'background-size',
+		'backgroundPosition' => 'background-position',
+		'backgroundRepeat' => 'background-repeat',
+		'backgroundAttachment' => 'background-attachment',
+		'backgroundClip' => 'background-clip',
+		'borderTop' => 'border-top',
+		'borderRight' => 'border-right',
+		'borderBottom' => 'border-bottom',
+		'borderLeft' => 'border-left',
+		'borderTopLeftRadius' => 'border-top-left-radius',
+		'borderTopRightRadius' => 'border-top-right-radius',
+		'borderBottomRightRadius' => 'border-bottom-right-radius',
+		'borderBottomLeftRadius' => 'border-bottom-left-radius',
+		'outline' => 'outline',
+		'outlineOffset' => 'outline-offset',
+		'textTransform' => 'text-transform',
+		'textDecoration' => 'text-decoration',
+		'wordSpacing' => 'word-spacing',
+		'columns' => 'column-count',
+		'direction' => 'direction',
+		'fontStyle' => 'font-style',
+		'whiteSpace' => 'white-space',
+		'textWrap' => 'text-wrap',
+		'listStyle' => 'list-style',
+		'writingMode' => 'writing-mode',
+		'webkitTextFillColor' => '-webkit-text-fill-color',
+		'webkitTextStroke' => '-webkit-text-stroke',
 	);
 
 	/**
@@ -143,6 +230,16 @@ final class Compiler {
 	 * @var string[]
 	 */
 	private const BOX_PROPERTIES = array( 'padding', 'margin' );
+
+	/**
+	 * Properties that also need a vendor-prefixed twin (Safari): key => prefixed CSS property.
+	 *
+	 * @var array<string,string>
+	 */
+	private const PREFIXED = array(
+		'backdropFilter' => '-webkit-backdrop-filter',
+		'backgroundClip' => '-webkit-background-clip',
+	);
 
 	/**
 	 * Box sides in output order.
@@ -164,6 +261,18 @@ final class Compiler {
 	 * @var string[]
 	 */
 	private const FORBIDDEN_WORDS = array( 'url(', 'expression(', '@import' );
+
+	/**
+	 * The only url() allowed, and only inside backgroundImage: an unquoted
+	 * http(s) / protocol-relative URL or a site-absolute path, ASCII only, with no
+	 * whitespace, quote or parenthesis (the editor percent-encodes those).
+	 */
+	public const SAFE_BG_URL = '#\A(?:(?:https?:)?//[A-Za-z0-9]|/(?!/))[A-Za-z0-9._~:/?\#@!$&*+,=%-]*\z#';
+
+	/**
+	 * Longest url() content accepted.
+	 */
+	public const MAX_BG_URL = 2000;
 
 	/**
 	 * Characters a selector may contain (ASCII only, plain space, no PCRE \s).
@@ -200,6 +309,18 @@ final class Compiler {
 			}
 
 			$css .= self::wrap( $device, $selector . '{' . implode( ';', $declarations ) . '}' );
+		}
+
+		foreach ( self::STATES as $state => $suffix ) {
+			if ( ! isset( $weeStyle[ $state ] ) || ! is_array( $weeStyle[ $state ] ) ) {
+				continue;
+			}
+
+			$declarations = self::declarations( $weeStyle[ $state ] );
+
+			if ( array() !== $declarations ) {
+				$css .= $selector . $suffix . '{' . implode( ';', $declarations ) . '}';
+			}
 		}
 
 		return $css;
@@ -270,10 +391,14 @@ final class Compiler {
 				continue;
 			}
 
-			$value = self::clean_value( $raw );
+			$value = self::clean_value( $raw, $key );
 
 			if ( null !== $value ) {
 				$out[] = $css_property . ':' . $value;
+
+				if ( isset( self::PREFIXED[ $key ] ) ) {
+					$out[] = self::PREFIXED[ $key ] . ':' . $value;
+				}
 			}
 		}
 
@@ -320,7 +445,7 @@ final class Compiler {
 	 *
 	 * @param mixed $raw Raw value.
 	 */
-	private static function clean_value( mixed $raw ): ?string {
+	private static function clean_value( mixed $raw, string $key = '' ): ?string {
 		if ( is_int( $raw ) ) {
 			if ( $raw > self::MAX_SAFE_INTEGER || $raw < -self::MAX_SAFE_INTEGER ) {
 				return null;
@@ -338,6 +463,16 @@ final class Compiler {
 			return null;
 		}
 
+		$urls = array();
+
+		if ( 'backgroundImage' === $key ) {
+			$value = self::protect_urls( $value, $urls );
+
+			if ( null === $value ) {
+				return null;
+			}
+		}
+
 		foreach ( self::FORBIDDEN_CHARS as $needle ) {
 			if ( false !== strpos( $value, $needle ) ) {
 				return null;
@@ -352,7 +487,45 @@ final class Compiler {
 			}
 		}
 
-		return self::is_balanced( $value, '(', ')' ) ? $value : null;
+		if ( ! self::is_balanced( $value, '(', ')' ) ) {
+			return null;
+		}
+
+		return array() === $urls ? $value : strtr( $value, $urls );
+	}
+
+	/**
+	 * Swap every vetted url() for a placeholder so the injection checks never see it;
+	 * clean_value() puts them back afterwards. A url() that is not vetted stays in the
+	 * text and is rejected by the `url(` rule.
+	 *
+	 * @param string               $value Trimmed value.
+	 * @param array<string,string> $urls  Receives placeholder => url(...).
+	 * @return string|null Value with placeholders, or null when it already holds one.
+	 */
+	private static function protect_urls( string $value, array &$urls ): ?string {
+		if ( false !== stripos( $value, 'wee-url-' ) ) {
+			return null;
+		}
+
+		$out = preg_replace_callback(
+			'/url\(([^()]*)\)/i',
+			static function ( array $m ) use ( &$urls ): string {
+				$inner = trim( $m[1], " \t" );
+
+				if ( strlen( $inner ) > self::MAX_BG_URL || false !== strpos( $inner, '/*' ) || 1 !== preg_match( self::SAFE_BG_URL, $inner ) ) {
+					return $m[0];
+				}
+
+				$token          = 'wee-url-' . count( $urls ) . 'x';
+				$urls[ $token ] = 'url(' . $inner . ')';
+
+				return $token;
+			},
+			$value
+		);
+
+		return null === $out ? null : $out;
 	}
 
 	/**

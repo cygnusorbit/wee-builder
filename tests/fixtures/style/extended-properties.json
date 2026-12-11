@@ -1,0 +1,13 @@
+{
+	"selector": ".x",
+	"style": {
+		"desktop": {
+			"transform": "rotate(-3deg)",
+			"boxShadow": "4px 4px 0 #000",
+			"opacity": "0.9",
+			"zIndex": 3,
+			"position": "relative"
+		}
+	},
+	"css": ".x{position:relative;z-index:3;opacity:0.9;box-shadow:4px 4px 0 #000;transform:rotate(-3deg)}"
+}

@@ -22,7 +22,7 @@ final class Uninstall {
 	 *
 	 * @var string[]
 	 */
-	public const OPTIONS = array( 'wee_builder_global_styles', 'wee_builder_global_styles_prev', 'wee_builder_global_styles_next' );
+	public const OPTIONS = array( 'wee_builder_global_styles', 'wee_builder_global_styles_prev', 'wee_builder_global_styles_next', 'wee_builder_ai_key', 'wee_builder_ai_model' );
 
 	/**
 	 * Post type whose posts are removed.

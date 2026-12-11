@@ -60,6 +60,16 @@ final class Image extends Element {
 				),
 				'default' => 'large',
 			),
+			array(
+				'key'     => 'link',
+				'label'   => __( 'Link', 'wee-builder' ),
+				'type'    => 'link',
+				'default' => array(
+					'url'    => '',
+					'target' => '',
+					'rel'    => '',
+				),
+			),
 		);
 	}
 
@@ -95,6 +105,10 @@ final class Image extends Element {
 			return '';
 		}
 
-		return '<img class="wee-image" src="' . $src . '" alt="' . esc_attr( $alt ) . '"' . $dims . ' loading="lazy" decoding="async">';
+		/* wee-patch-149 */
+		$img   = '<img class="wee-image" src="' . $src . '" alt="' . esc_attr( $alt ) . '"' . $dims . ' loading="lazy" decoding="async">';
+		$attrs = $this->link_attrs( $this->content( $node, 'link' ) );
+
+		return '' !== $attrs ? '<a' . $attrs . '>' . $img . '</a>' : $img;
 	}
 }

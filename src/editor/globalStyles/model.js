@@ -185,6 +185,116 @@ export function cleanSize( raw ) {
 	return value;
 }
 
+export const TRANSFORMS = Object.freeze( [ 'none', 'uppercase', 'lowercase', 'capitalize' ] );
+
+const plain = ( raw ) => ( typeof raw === 'string' ? raw.replace( /[ \t\n\v\f\r]+/g, ' ' ).replace( /^ +| +$/g, '' ).toLowerCase() : null );
+
+/** @param {*} raw Weight. @return {string|null} 100..900 or null. */
+export function cleanVariant( raw ) {
+	const v = plain( raw );
+	return v !== null && /^[1-9]00$/.test( v ) ? v : null;
+}
+
+/** @param {*} raw Unitless line height. @return {string|null} Number string or null. */
+export function cleanLineHeight( raw ) {
+	const v = plain( raw );
+	return v !== null && /^(?:\d{1,2}(?:\.\d{1,3})?|\.\d{1,3})$/.test( v ) ? v : null;
+}
+
+/** @param {*} raw Letter spacing. @return {string|null} Length in px/em/rem or null. */
+export function cleanLetterSpacing( raw ) {
+	const v = plain( raw );
+	return v !== null && /^-?(?:\d{1,3}(?:\.\d{1,4})?|\.\d{1,4})(?:px|em|rem)$/.test( v ) ? v : null;
+}
+
+/** @param {*} raw Text transform. @return {string|null} One of TRANSFORMS or null. */
+export function cleanTransform( raw ) {
+	const v = plain( raw );
+	return v !== null && TRANSFORMS.includes( v ) ? v : null;
+}
+
+/** Optional typography-set fields of a font token: key -> cleaner. */
+export const FONT_EXTRAS = Object.freeze( {
+	backup: cleanFontStack,
+	variant: cleanVariant,
+	size: cleanSize,
+	lineHeight: cleanLineHeight,
+	letterSpacing: cleanLetterSpacing,
+	transform: cleanTransform,
+} );
+
+/** Custom font file formats: key -> CSS format() name (Avada's list without the obsolete SVG). */
+export const FONT_FORMATS = Object.freeze( { woff2: 'woff2', woff: 'woff', ttf: 'truetype', eot: 'embedded-opentype' } );
+
+/**
+ * @param {*} raw Raw font file URL.
+ * @return {string|null} http(s) or site-absolute ASCII URL without quotes/brackets, or null.
+ */
+export function cleanFontUrl( raw ) {
+	if ( typeof raw !== 'string' ) {
+		return null;
+	}
+	const v = raw.trim();
+	if ( v.length > 500 || ! /^(?:https?:\/\/|\/(?!\/))[\x21-\x7e]+$/i.test( v ) || /["'()\\<>;{}[\]]/.test( v ) ) {
+		return null;
+	}
+	return v;
+}
+
+/**
+ * A custom font family name: words of letters, digits, `_` and `-`, each
+ * starting with a letter (so it is valid unquoted in an element's font-family).
+ *
+ * @param {*} raw Raw name.
+ * @return {string|null} Name or null.
+ */
+export function cleanCustomFontName( raw ) {
+	if ( typeof raw !== 'string' ) {
+		return null;
+	}
+	const v = raw.trim().replace( / {2,}/g, ' ' );
+	return v.length <= 50 && /^[A-Za-z][A-Za-z0-9_-]*(?: [A-Za-z][A-Za-z0-9_-]*)*$/.test( v ) ? v : null;
+}
+
+/**
+ * Custom fonts: [ { name, weight, style, woff2?, woff?, ttf?, eot? } ], one
+ * @font-face each; entries without a valid name or file are dropped.
+ *
+ * @param {*} list Raw list.
+ * @return {Object[]} Clean list.
+ */
+export function cleanCustomFonts( list ) {
+	if ( ! Array.isArray( list ) ) {
+		return [];
+	}
+	const out = [];
+	for ( const item of list ) {
+		if ( out.length >= MAX_ITEMS ) {
+			break;
+		}
+		if ( ! isObject( item ) ) {
+			continue;
+		}
+		const name = cleanCustomFontName( item.name );
+		if ( name === null ) {
+			continue;
+		}
+		const entry = { name, weight: cleanVariant( item.weight ) || '400', style: item.style === 'italic' ? 'italic' : 'normal' };
+		let files = 0;
+		for ( const fmt of Object.keys( FONT_FORMATS ) ) {
+			const url = cleanFontUrl( item[ fmt ] );
+			if ( url !== null ) {
+				entry[ fmt ] = url;
+				files++;
+			}
+		}
+		if ( files > 0 ) {
+			out.push( entry );
+		}
+	}
+	return out;
+}
+
 const CLEANERS = { colors: cleanColor, fonts: cleanFontStack, sizes: cleanSize };
 
 function cleanList( list, kind ) {
@@ -207,7 +317,24 @@ function cleanList( list, kind ) {
 			continue;
 		}
 		seen.add( slug );
-		out.push( { slug, name: cleanName( item.name, slug ), [ field ]: value } );
+		const entry = { slug, name: cleanName( item.name, slug ), [ field ]: value };
+		if ( kind === 'colors' && item.dark !== undefined ) {
+			const dark = cleanColor( item.dark );
+			if ( dark !== null ) {
+				entry.dark = dark;
+			}
+		}
+		if ( kind === 'fonts' ) {
+			for ( const key of Object.keys( FONT_EXTRAS ) ) {
+				if ( item[ key ] !== undefined ) {
+					const extra = FONT_EXTRAS[ key ]( item[ key ] );
+					if ( extra !== null ) {
+						entry[ key ] = extra;
+					}
+				}
+			}
+		}
+		out.push( entry );
 	}
 	return out;
 }
@@ -218,11 +345,13 @@ function cleanList( list, kind ) {
  */
 export function sanitizeGlobalStyles( data ) {
 	const d = isObject( data ) ? data : {};
+	const customFonts = cleanCustomFonts( d.customFonts );
 	return {
 		colors: cleanList( d.colors, 'colors' ),
 		fonts: cleanList( d.fonts, 'fonts' ),
 		sizes: cleanList( d.sizes, 'sizes' ),
 		showThemeColors: ! Object.prototype.hasOwnProperty.call( d, 'showThemeColors' ) || d.showThemeColors === true,
+		...( customFonts.length ? { customFonts } : {} ),
 	};
 }
 

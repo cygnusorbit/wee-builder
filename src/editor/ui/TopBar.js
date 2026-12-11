@@ -63,7 +63,7 @@ function IconButton( { icon, label, onClick, disabled, pressed } ) {
 	);
 }
 
-export function TopBar( { onSave } ) {
+export function TopBar( { onSave, onLibrary } ) {
 	const config = useConfig();
 	const dispatch = useDispatch();
 	const device = useSelect( ( s ) => s.device );
@@ -93,6 +93,7 @@ export function TopBar( { onSave } ) {
 				) ) }
 			</div>
 			<div className="wee-topbar__end">
+				{ onLibrary && config.templates.canUse ? <IconButton icon="folder" label={ __( 'Library', 'wee-builder' ) } onClick={ onLibrary } /> : null }
 				<IconButton icon="undo" label={ __( 'Undo', 'wee-builder' ) } disabled={ ! undoable } onClick={ () => dispatch( undo() ) } />
 				<IconButton icon="redo" label={ __( 'Redo', 'wee-builder' ) } disabled={ ! redoable } onClick={ () => dispatch( redo() ) } />
 				<IconButton

@@ -22,7 +22,7 @@ export const SAMPLE_THEME = {
 	sizes: [ { slug: 'small', name: 'Small', value: 'var(--wp--preset--font-size--small)', color: '' } ],
 };
 
-export function withGlobalStyles( element, { data = SAMPLE_TOKENS, theme = SAMPLE_THEME, canEdit = true, api = {}, hasPrevious = false, hasNext = false } = {} ) {
+export function withGlobalStyles( element, { data = SAMPLE_TOKENS, theme = SAMPLE_THEME, canEdit = true, managed = {}, managedLabels = {}, api = {}, hasPrevious = false, hasNext = false } = {} ) {
 	const store = createGlobalStylesStore( { initial: data, api, hasPrevious, hasNext } );
-	return { store, element: createElement( GlobalStylesProvider, { store, theme, canEdit }, element ) };
+	return { store, element: createElement( GlobalStylesProvider, { store, theme, canEdit, managed, managedLabels }, element ) };
 }

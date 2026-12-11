@@ -1,0 +1,15 @@
+{
+	"selector": ".z",
+	"style": {
+		"desktop": {
+			"backgroundImage": "url(https://example.com/a.jpg), linear-gradient(135deg, #7c5cff, #2d81ff)"
+		},
+		"tablet": {
+			"backgroundImage": "url( /wp-content/uploads/a%20b.png )"
+		},
+		"mobile": {
+			"backgroundImage": "URL(//cdn.example.com/A.PNG), linear-gradient(#000, #fff)"
+		}
+	},
+	"css": ".z{background-image:url(https://example.com/a.jpg), linear-gradient(135deg, #7c5cff, #2d81ff)}@media (max-width:1024px){.z{background-image:url(/wp-content/uploads/a%20b.png)}}@media (max-width:767px){.z{background-image:url(//cdn.example.com/A.PNG), linear-gradient(#000, #fff)}}"
+}

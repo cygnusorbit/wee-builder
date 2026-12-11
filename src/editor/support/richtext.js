@@ -24,8 +24,11 @@ export const RICHTEXT_TAGS = Object.freeze( {
 	br: [],
 	em: [],
 	i: [],
+	s: [],
 	span: [ 'class' ],
 	strong: [],
+	sub: [],
+	sup: [],
 	u: [],
 } );
 

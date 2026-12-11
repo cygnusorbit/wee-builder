@@ -12,6 +12,7 @@
 namespace WeeBuilder\Elements\Core;
 
 use WeeBuilder\Elements\Element;
+use WeeBuilder\Support\RichText;
 use WeeBuilder\Support\SafeUrl;
 
 defined( 'ABSPATH' ) || exit;
@@ -37,8 +38,8 @@ final class Button extends Element {
 		return array(
 			array(
 				'key'     => 'text',
-				'label'   => __( 'Text', 'wee-builder' ),
-				'type'    => 'text',
+				'label'   => __( 'Button text', 'wee-builder' ),
+				'type'    => 'richtext',
 				'default' => __( 'Click here', 'wee-builder' ),
 			),
 			array(
@@ -93,6 +94,6 @@ final class Button extends Element {
 			$attrs .= ' rel="' . esc_attr( implode( ' ', $rels ) ) . '"';
 		}
 
-		return '<a class="wee-button"' . $attrs . '>' . esc_html( $this->string( $node, 'text' ) ) . '</a>';
+		return '<a class="wee-button"' . $attrs . '>' . (string) preg_replace( '#</?a\b[^>]*>#i', '', RichText::kses( $this->string( $node, 'text' ) ) ) . '</a>';
 	}
 }

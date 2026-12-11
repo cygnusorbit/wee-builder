@@ -27,6 +27,7 @@ const DEFAULTS = {
 	lock: { locked: false, name: '', takeOverUrl: '', interval: 60 },
 	templates: { canUse: true },
 	dynamicTags: [],
+	nodeFeatures: [],
 	documentSettings: null,
 };
 
@@ -76,8 +77,31 @@ function normalizeField( field ) {
 	return out;
 }
 
+function normalizeManagedLabels( raw ) {
+	const m = obj( raw ) || {};
+	const out = {};
+	Object.keys( m ).forEach( ( slug ) => {
+		if ( typeof m[ slug ] === 'string' && m[ slug ] !== '' ) {
+			out[ slug ] = m[ slug ];
+		}
+	} );
+	return out;
+}
+
+function normalizeManaged( raw ) {
+	const m = obj( raw ) || {};
+	const out = {};
+	Object.keys( m ).forEach( ( slug ) => {
+		if ( typeof m[ slug ] === 'string' && m[ slug ] !== '' ) {
+			out[ slug ] = m[ slug ];
+		}
+	} );
+	return out;
+}
+
 /**
- * Global styles from the config: { data, theme, canEdit } (Style\GlobalStyles).
+ * Global styles from the config: { data, theme, managed, canEdit } (Style\GlobalStyles).
+ * `managed` maps a colour slug to a value set on the theme Options page (read-only here).
  *
  * @param {*} raw Raw globalStyles.
  * @return {Object} Normalized global styles.
@@ -87,6 +111,8 @@ export function normalizeGlobalStyles( raw ) {
 	return {
 		data: sanitizeGlobalStyles( g.data ),
 		theme: normalizeTheme( g.theme ),
+		managed: normalizeManaged( g.managed ),
+		managedLabels: normalizeManagedLabels( g.managedLabels ),
 		canEdit: g.canEdit === true,
 		hasPrevious: g.hasPrevious === true,
 		hasNext: g.hasNext === true,
@@ -198,6 +224,24 @@ export function normalizeDocumentSettings( raw ) {
  * @param {*} raw Raw config (usually window.weeEditorConfig).
  * @return {Object} Config; `elementMap` maps type -> element.
  */
+/**
+ * Advanced-tab feature sections from PHP (Model\NodeFeatures): { key, label, fields }.
+ *
+ * @param {*} raw Raw value.
+ * @return {Array<Object>} Clean sections.
+ */
+export function normalizeNodeFeatures( raw ) {
+	return ( Array.isArray( raw ) ? raw : [] )
+		.map( obj )
+		.filter( ( s ) => s && typeof s.key === 'string' && Array.isArray( s.fields ) )
+		.map( ( s ) => ( {
+			key: s.key,
+			label: str( s.label, s.key ),
+			fields: s.fields.map( normalizeField ).filter( Boolean ),
+		} ) )
+		.filter( ( s ) => s.fields.length > 0 );
+}
+
 export function normalizeConfig( raw ) {
 	const c = obj( raw ) || {};
 	const elements = ( Array.isArray( c.elements ) ? c.elements : [] )
@@ -227,6 +271,7 @@ export function normalizeConfig( raw ) {
 		templates: { canUse: ! ( obj( c.templates ) && c.templates.canUse === false ) },
 		globalStyles: normalizeGlobalStyles( c.globalStyles ),
 		dynamicTags: normalizeDynamicTags( c.dynamicTags ),
+		nodeFeatures: normalizeNodeFeatures( c.nodeFeatures ),
 		documentSettings: normalizeDocumentSettings( c.documentSettings ),
 		breakpoints: {
 			tablet: Number.isInteger( bp.tablet ) ? bp.tablet : DEFAULT_BREAKPOINTS.tablet,

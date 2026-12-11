@@ -77,7 +77,55 @@ class GlobalStylesTest extends WP_UnitTestCase {
 			$this->assertSame( $token, $sanitizer->color( $token ) );
 		}
 		$this->assertNull( $sanitizer->color( 'var(--evil)' ), 'other custom properties stay rejected' );
-		$this->assertSame( array( 'desktop' => array( 'fontFamily' => 'var(--wee-font-body)', 'fontSize' => 'var(--wee-size-xl)' ) ), $sanitizer->style( array( 'desktop' => array( 'fontFamily' => 'var(--wee-font-body)', 'fontSize' => 'var(--wee-size-xl)', 'fontStyle' => 'italic' ) ) ) );
+		$this->assertSame( array( 'desktop' => array( 'fontFamily' => 'var(--wee-font-body)', 'fontSize' => 'var(--wee-size-xl)', 'fontStyle' => 'italic' ) ), $sanitizer->style( array( 'desktop' => array( 'fontFamily' => 'var(--wee-font-body)', 'fontSize' => 'var(--wee-size-xl)', 'fontStyle' => 'italic', 'bogusProp' => 'x' ) ) ) );
+	}
+
+	public function test_managed_colors_override_saved_ones(): void {
+		GlobalStyles::save( array( 'colors' => array( array( 'slug' => 'primary', 'name' => 'P', 'value' => '#111111' ), array( 'slug' => 'light', 'name' => 'L', 'value' => '#eeeeee' ) ) ) );
+		$filter = static fn() => array( 'primary' => '#abcdef', 'Bad Slug!' => '#fff', 'accent' => 'not-a-colour', 'brand' => '#123456' );
+		add_filter( 'wee_builder_managed_colors', $filter );
+
+		$this->assertSame( array( 'primary' => '#abcdef', 'brand' => '#123456' ), GlobalStyles::managed(), 'bad slug and bad colour are dropped' );
+		$css = GlobalStyles::css();
+		$this->assertStringContainsString( '--wee-color-primary:#abcdef', $css );
+		$this->assertStringNotContainsString( '--wee-color-primary:#111111', $css );
+		$this->assertStringContainsString( '--wee-color-light:#eeeeee', $css, 'unmanaged colours stay' );
+		$this->assertStringContainsString( '--wee-color-brand:#123456', $css );
+
+		remove_filter( 'wee_builder_managed_colors', $filter );
+		$this->assertSame( array(), GlobalStyles::managed() );
+	}
+
+	public function test_managed_fonts_and_sizes_override_saved_ones(): void {
+		GlobalStyles::save( array(
+			'fonts' => array( array( 'slug' => 'body', 'name' => 'Body', 'stack' => 'Georgia, serif', 'lineHeight' => '1.2' ) ),
+			'sizes' => array( array( 'slug' => 'm', 'name' => 'M', 'value' => '1rem' ) ),
+		) );
+		$fonts = static fn() => array( 'body' => array( 'stack' => 'Arial, sans-serif', 'size' => '17px', 'lineHeight' => '1.6' ), 'heading' => array( 'stack' => 'Inter, sans-serif', 'variant' => '700' ), 'bad' => array( 'stack' => '' ) );
+		$sizes = static fn() => array( 'm' => '1.1rem', 'h1' => '2em', 'nope' => 'url(x)' );
+		add_filter( 'wee_builder_managed_fonts', $fonts );
+		add_filter( 'wee_builder_managed_sizes', $sizes );
+
+		$this->assertSame( array( 'body', 'heading' ), array_keys( GlobalStyles::managed_fonts() ) );
+		$this->assertSame( array( 'm' => '1.1rem', 'h1' => '2em' ), GlobalStyles::managed_sizes() );
+		$css = GlobalStyles::css();
+		$this->assertStringContainsString( '--wee-font-body:Arial, sans-serif', $css );
+		$this->assertStringNotContainsString( 'Georgia', $css );
+		$this->assertStringContainsString( '--wee-fontset-body-size:17px', $css );
+		$this->assertStringContainsString( '--wee-fontset-body-lh:1.6', $css );
+		$this->assertStringContainsString( '--wee-font-heading:Inter, sans-serif', $css );
+		$this->assertStringContainsString( '--wee-fontset-heading-weight:700', $css );
+		$this->assertStringContainsString( '--wee-size-m:1.1rem', $css );
+		$this->assertStringContainsString( '--wee-size-h1:2em', $css );
+		$this->assertStringNotContainsString( '--wee-size-m:1rem', $css );
+
+		$names = array_column( GlobalStyles::with_managed( GlobalStyles::get() )['fonts'], 'name', 'slug' );
+		$this->assertSame( 'heading', $names['heading'], 'a managed font without a name is named by its slug' );
+
+		remove_filter( 'wee_builder_managed_fonts', $fonts );
+		remove_filter( 'wee_builder_managed_sizes', $sizes );
+		$this->assertSame( array(), GlobalStyles::managed_fonts() );
+		$this->assertSame( array(), GlobalStyles::managed_sizes() );
 	}
 
 	public function test_theme_tokens(): void {

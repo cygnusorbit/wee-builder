@@ -15,7 +15,7 @@ let counter = 0;
 
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
 
-export function Modal( { title, onClose, children, className } ) {
+export function Modal( { title, onClose, children, className, bar } ) {
 	const ref = useRef( null );
 	const idRef = useRef( null );
 	if ( idRef.current === null ) {
@@ -77,9 +77,18 @@ export function Modal( { title, onClose, children, className } ) {
 				aria-labelledby={ idRef.current }
 				onKeyDown={ onKeyDown }
 			>
-				<h2 id={ idRef.current } className="wee-modal__title">
-					{ title }
-				</h2>
+				{ bar ? (
+					<div className="wee-modal__head">
+						<h2 id={ idRef.current } className="wee-modal__title">
+							{ title }
+						</h2>
+						{ bar }
+					</div>
+				) : (
+					<h2 id={ idRef.current } className="wee-modal__title">
+						{ title }
+					</h2>
+				) }
 				{ children }
 			</div>
 		</div>

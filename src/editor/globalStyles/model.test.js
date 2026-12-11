@@ -48,3 +48,18 @@ describe( 'global style helpers', () => {
 		} );
 	} );
 } );
+
+// wee-patch-208-tests
+describe( 'typography set fields on font tokens', () => {
+	const { sanitizeGlobalStyles } = require( './model' );
+	it( 'keeps valid optional fields and drops invalid ones', () => {
+		const out = sanitizeGlobalStyles( {
+			fonts: [
+				{ slug: 'h', name: 'Headings', stack: 'Inter, sans-serif', backup: "Arial, Helvetica, sans-serif", variant: '600', size: '48px', lineHeight: '1.2', letterSpacing: '-0.015em', transform: 'Uppercase' },
+				{ slug: 'b', name: 'Body', stack: 'Inter', variant: '650', size: 'url(x)', lineHeight: '99999', letterSpacing: '2', transform: 'blink' },
+			],
+		} );
+		expect( out.fonts[ 0 ] ).toEqual( { slug: 'h', name: 'Headings', stack: 'Inter, sans-serif', backup: 'Arial, Helvetica, sans-serif', variant: '600', size: '48px', lineHeight: '1.2', letterSpacing: '-0.015em', transform: 'uppercase' } );
+		expect( out.fonts[ 1 ] ).toEqual( { slug: 'b', name: 'Body', stack: 'Inter' } );
+	} );
+} );

@@ -7,13 +7,15 @@
 import { T } from './actions';
 import { record, undo as undoStep, redo as redoStep, emptyHistory } from './history';
 import {
-	DEVICES, coerceTree, locate, collectIds, removeNode, insertNode, updateNode,
+	DEVICES, STATES, coerceTree, locate, collectIds, removeNode, insertNode, updateNode,
 	cloneWithNewIds, makeNode, subtreeDepth, countNodes,
 } from '../model/tree';
 import { ROOT, MAX_DEPTH, MAX_NODES, canContain, subtreeAllowed } from '../model/hierarchy';
 import { createIdFactory, ID_PATTERN } from '../support/ids';
 import { buildPreset, randomId } from '../model/layoutPresets';
 import { createBulkReducer, syncSelection } from './bulk';
+import { renameClassInTree, deleteClassInTree } from '../style/classes';
+import { cleanInteractions } from '../model/interactions';
 
 /**
  * Dynamic bindings `{ fieldKey: { tag, args } }` (same rules as
@@ -46,7 +48,7 @@ export function cleanDynamic( raw ) {
 	return out;
 }
 
-const PANEL_TABS = [ 'elements', 'settings', 'site' ];
+const PANEL_TABS = [ 'elements', 'settings', 'interactions' ];
 const SETTINGS_TABS = [ 'content', 'style', 'advanced' ];
 const TOAST_LIMIT = 5;
 
@@ -307,7 +309,7 @@ export function createReducer( { elementMap = {}, rng = randomId } = {} ) {
 				} ) );
 
 			case T.UPDATE_STYLE:
-				if ( ! isObj( action.patch ) || ! DEVICES.includes( action.device ) ) {
+				if ( ! isObj( action.patch ) || ! ( DEVICES.includes( action.device ) || STATES.includes( action.device ) ) ) {
 					return state;
 				}
 				return patchNode(
@@ -330,9 +332,42 @@ export function createReducer( { elementMap = {}, rng = randomId } = {} ) {
 						} else {
 							delete style[ action.device ];
 						}
-						return { ...node, style };
+						if ( ! isObj( action.off ) ) {
+							return { ...node, style };
+						}
+						// wee-patch-155: hidden layers, kept per "<device>:<prop>".
+						const layersOff = { ...( isObj( node.advanced && node.advanced.layersOff ) ? node.advanced.layersOff : {} ) };
+						for ( const [ k, list ] of Object.entries( action.off ) ) {
+							const items = Array.isArray( list )
+								? list.filter( ( h ) => isObj( h ) && Number.isInteger( h.i ) && h.i >= 0 && typeof h.v === 'string' && h.v !== '' ).slice( 0, 12 )
+								: [];
+							if ( items.length ) {
+								layersOff[ action.device + ':' + k ] = items;
+							} else {
+								delete layersOff[ action.device + ':' + k ];
+							}
+						}
+						const advanced = { hideOn: [], cssId: '', cssClass: '', ...node.advanced };
+						if ( Object.keys( layersOff ).length ) {
+							advanced.layersOff = layersOff;
+						} else {
+							delete advanced.layersOff;
+						}
+						return { ...node, style, advanced };
 					}
 				);
+
+			case T.RENAME_CLASS:
+				if ( typeof action.from !== 'string' || typeof action.to !== 'string' ) {
+					return state;
+				}
+				return commit( state, renameClassInTree( state.tree, action.from, action.to ), null, at );
+
+			case T.DELETE_CLASS:
+				if ( typeof action.name !== 'string' || ! action.name ) {
+					return state;
+				}
+				return commit( state, deleteClassInTree( state.tree, action.name ), null, at );
 
 			case T.UPDATE_ADVANCED:
 				if ( ! isObj( action.patch ) ) {
@@ -356,6 +391,29 @@ export function createReducer( { elementMap = {}, rng = randomId } = {} ) {
 							next.dynamic = dyn;
 						} else {
 							delete next.dynamic;
+						}
+					}
+					if ( Object.prototype.hasOwnProperty.call( p, 'interactions' ) ) {
+						const list = cleanInteractions( p.interactions );
+						if ( list.length ) {
+							next.interactions = list;
+						} else {
+							delete next.interactions;
+						}
+					}
+					if ( isObj( p.fx ) ) {
+						const fx = { ...( isObj( next.fx ) ? next.fx : {} ) };
+						for ( const [ k, v ] of Object.entries( p.fx ) ) {
+							if ( v === null || v === undefined || v === '' || v === false || ( isObj( v ) && ! v.url ) ) {
+								delete fx[ k ];
+							} else {
+								fx[ k ] = v;
+							}
+						}
+						if ( Object.keys( fx ).length ) {
+							next.fx = fx;
+						} else {
+							delete next.fx;
 						}
 					}
 					return { ...node, advanced: next };

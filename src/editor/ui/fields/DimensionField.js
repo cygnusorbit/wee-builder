@@ -10,6 +10,8 @@
 import { useId } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { FieldWrap } from './FieldWrap';
+import { SideIcon } from './BoxField';
+import { Dropdown } from './Dropdown';
 import { UNITS, splitLength, joinLength } from './units';
 import { useGlobalStyles } from '../../globalStyles/context';
 import { tokenValue } from '../../globalStyles/model';
@@ -64,8 +66,9 @@ export function DimensionField( { field, value, onChange, placeholder, indicator
 	const parts = splitLength( value, units );
 	const hint = splitLength( placeholder, units );
 	return (
-		<FieldWrap id={ id } label={ field.label } help={ field.help } indicator={ indicator }>
+		<FieldWrap className={ field.half ? 'wee-field--half' : 'wee-field--row' } id={ id } label={ field.label } help={ field.help } indicator={ indicator }>
 			<span className="wee-dimension">
+				{ field.sideIcon ? <SideIcon side={ field.sideIcon } /> : null }
 				<input
 					id={ id }
 					className="wee-input"
@@ -78,18 +81,13 @@ export function DimensionField( { field, value, onChange, placeholder, indicator
 					onChange={ ( e ) => onChange( joinLength( e.target.value, parts.unit ) ) }
 				/>
 				{ units.length > 1 || units[ 0 ] !== '' ? (
-					<select
-						className="wee-select wee-dimension__unit"
-						aria-label={ field.label + ' ' + __( 'unit', 'wee-builder' ) }
+					<Dropdown
+						className="wee-dimension__unit"
+						ariaLabel={ field.label + ' ' + __( 'unit', 'wee-builder' ) }
 						value={ parts.unit }
-						onChange={ ( e ) => onChange( joinLength( parts.number, e.target.value ) ) }
-					>
-						{ units.map( ( u ) => (
-							<option key={ u } value={ u }>
-								{ u || '—' }
-							</option>
-						) ) }
-					</select>
+						onChange={ ( v ) => onChange( joinLength( parts.number, v ) ) }
+						options={ units.map( ( u ) => ( { value: u, label: u || '—' } ) ) }
+					/>
 				) : null }
 			</span>
 			{ field.presets === 'sizes' ? <SizePresets value={ value } onChange={ onChange } /> : null }

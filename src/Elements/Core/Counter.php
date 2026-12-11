@@ -93,6 +93,12 @@ final class Counter extends Element {
 				'type'    => 'text',
 				'default' => __( 'Happy clients', 'wee-builder' ),
 			),
+			array(
+				'key'     => 'icon',
+				'label'   => __( 'Icon', 'wee-builder' ),
+				'type'    => 'icon',
+				'default' => '',
+			),
 		);
 	}
 
@@ -127,7 +133,10 @@ final class Counter extends Element {
 			. '<span class="wee-counter__number" data-wee-counter-start="' . $start . '" data-wee-counter-end="' . $end . '" data-wee-counter-duration="' . $duration . '">' . $end . '</span>'
 			. ( '' !== $suffix ? '<span class="wee-counter__suffix">' . esc_html( $suffix ) . '</span>' : '' );
 
-		return '<div class="wee-counter"><div class="wee-counter__value">' . $value . '</div>'
+		$slug = $this->string( $node, 'icon' );
+		$svg  = '' !== $slug ? Icon::svg( $slug ) : '';
+
+		return '<div class="wee-counter"><div class="wee-counter__value">' . ( '' !== $svg ? '<span class="wee-counter__icon" aria-hidden="true">' . $svg . '</span>' : '' ) . $value . '</div>'
 			. ( '' !== $title ? '<div class="wee-counter__title">' . esc_html( $title ) . '</div>' : '' )
 			. '</div>';
 	}

@@ -29,7 +29,7 @@ export function clampNumber( raw, field ) {
 export function NumberField( { field, value, onChange } ) {
 	const id = useId();
 	return (
-		<FieldWrap id={ id } label={ field.label } help={ field.help }>
+		<FieldWrap className="wee-field--row" id={ id } label={ field.label } help={ field.help }>
 			<span className="wee-number">
 				<input
 					id={ id }

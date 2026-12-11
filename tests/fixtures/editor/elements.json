@@ -13,12 +13,17 @@
 			"tag": "div",
 			"contentWidth": "boxed",
 			"columnGap": 20,
-			"rowGap": 20
+			"rowGap": 20,
+			"link": {
+				"url": "",
+				"target": "",
+				"rel": ""
+			}
 		},
 		"schema": [
 			{
 				"key": "tag",
-				"label": "HTML tag",
+				"label": "Tag",
 				"type": "select",
 				"default": "div",
 				"options": [
@@ -87,6 +92,16 @@
 				"max": 120,
 				"step": 1,
 				"unit": "px"
+			},
+			{
+				"key": "link",
+				"label": "Link",
+				"type": "link",
+				"default": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
 			}
 		],
 		"styleGroups": [
@@ -94,7 +109,12 @@
 			"size",
 			"flex",
 			"background",
-			"border"
+			"border",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"grid"
 		]
 	},
 	{
@@ -112,6 +132,11 @@
 			"widthTablet": "",
 			"widthMobile": "",
 			"tag": "div",
+			"link": {
+				"url": "",
+				"target": "",
+				"rel": ""
+			},
 			"verticalAlign": "start",
 			"spacing": 0
 		},
@@ -294,15 +319,49 @@
 			},
 			{
 				"key": "tag",
-				"label": "HTML tag",
+				"label": "Tag",
 				"type": "select",
 				"default": "div",
 				"options": [
 					{
 						"value": "div",
 						"label": "div"
+					},
+					{
+						"value": "section",
+						"label": "section"
+					},
+					{
+						"value": "header",
+						"label": "header"
+					},
+					{
+						"value": "footer",
+						"label": "footer"
+					},
+					{
+						"value": "main",
+						"label": "main"
+					},
+					{
+						"value": "article",
+						"label": "article"
+					},
+					{
+						"value": "aside",
+						"label": "aside"
 					}
 				]
+			},
+			{
+				"key": "link",
+				"label": "Link",
+				"type": "link",
+				"default": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
 			},
 			{
 				"key": "verticalAlign",
@@ -342,7 +401,13 @@
 		"styleGroups": [
 			"spacing",
 			"background",
-			"border"
+			"border",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"grid"
 		]
 	},
 	{
@@ -355,18 +420,20 @@
 		"childWrapper": null,
 		"defaults": {
 			"text": "Add your heading",
-			"level": "2"
+			"level": "2",
+			"url": "",
+			"target": false
 		},
 		"schema": [
 			{
 				"key": "text",
-				"label": "Text",
-				"type": "text",
+				"label": "Title",
+				"type": "richtext",
 				"default": "Add your heading"
 			},
 			{
 				"key": "level",
-				"label": "Heading level",
+				"label": "Tag",
 				"type": "select",
 				"default": "2",
 				"options": [
@@ -393,15 +460,39 @@
 					{
 						"value": "6",
 						"label": "H6"
+					},
+					{
+						"value": "span",
+						"label": "span"
 					}
 				]
+			},
+			{
+				"key": "url",
+				"label": "Link",
+				"type": "url",
+				"default": ""
+			},
+			{
+				"key": "target",
+				"label": "Open in new tab",
+				"type": "toggle",
+				"default": false
 			}
 		],
 		"styleGroups": [
 			"spacing",
 			"typography",
 			"color",
-			"align"
+			"align",
+			"background",
+			"border",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	},
 	{
@@ -413,21 +504,61 @@
 		"explicitParentOnly": false,
 		"childWrapper": null,
 		"defaults": {
-			"html": "Add your text here."
+			"html": "Add your text here.",
+			"tag": "p",
+			"link": {
+				"url": "",
+				"target": "",
+				"rel": ""
+			}
 		},
 		"schema": [
 			{
 				"key": "html",
-				"label": "Text",
+				"label": "Paragraph",
 				"type": "richtext",
 				"default": "Add your text here."
+			},
+			{
+				"key": "tag",
+				"label": "Tag",
+				"type": "select",
+				"default": "p",
+				"options": [
+					{
+						"value": "p",
+						"label": "p"
+					},
+					{
+						"value": "span",
+						"label": "span"
+					}
+				]
+			},
+			{
+				"key": "link",
+				"label": "Link",
+				"type": "link",
+				"default": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
 			}
 		],
 		"styleGroups": [
 			"spacing",
 			"typography",
 			"color",
-			"align"
+			"align",
+			"background",
+			"border",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	},
 	{
@@ -447,8 +578,8 @@
 		"schema": [
 			{
 				"key": "text",
-				"label": "Text",
-				"type": "text",
+				"label": "Button text",
+				"type": "richtext",
 				"default": "Click here"
 			},
 			{
@@ -494,7 +625,13 @@
 			"color",
 			"background",
 			"border",
-			"align"
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	},
 	{
@@ -511,7 +648,12 @@
 				"url": "",
 				"alt": ""
 			},
-			"size": "large"
+			"size": "large",
+			"link": {
+				"url": "",
+				"target": "",
+				"rel": ""
+			}
 		},
 		"schema": [
 			{
@@ -547,13 +689,28 @@
 						"label": "Full size"
 					}
 				]
+			},
+			{
+				"key": "link",
+				"label": "Link",
+				"type": "link",
+				"default": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
 			}
 		],
 		"styleGroups": [
 			"spacing",
 			"size",
 			"border",
-			"align"
+			"align",
+			"background",
+			"position",
+			"transform",
+			"effects",
+			"shadow"
 		]
 	},
 	{
@@ -566,7 +723,12 @@
 		"childWrapper": null,
 		"defaults": {
 			"slug": "star",
-			"size": 24
+			"size": 24,
+			"link": {
+				"url": "",
+				"target": "",
+				"rel": ""
+			}
 		},
 		"schema": [
 			{
@@ -584,12 +746,29 @@
 				"max": 512,
 				"step": 1,
 				"unit": "px"
+			},
+			{
+				"key": "link",
+				"label": "Link",
+				"type": "link",
+				"default": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
 			}
 		],
 		"styleGroups": [
 			"spacing",
 			"color",
-			"align"
+			"align",
+			"background",
+			"border",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow"
 		]
 	},
 	{
@@ -603,7 +782,13 @@
 		"defaults": {},
 		"schema": [],
 		"styleGroups": [
-			"size"
+			"size",
+			"background",
+			"border",
+			"position",
+			"transform",
+			"effects",
+			"shadow"
 		]
 	},
 	{
@@ -614,12 +799,26 @@
 		"allowedChildren": null,
 		"explicitParentOnly": false,
 		"childWrapper": null,
-		"defaults": {},
-		"schema": [],
+		"defaults": {
+			"icon": ""
+		},
+		"schema": [
+			{
+				"key": "icon",
+				"label": "Icon in the middle",
+				"type": "icon",
+				"default": ""
+			}
+		],
 		"styleGroups": [
 			"spacing",
 			"border",
-			"size"
+			"size",
+			"background",
+			"position",
+			"transform",
+			"effects",
+			"shadow"
 		]
 	},
 	{
@@ -738,7 +937,13 @@
 			"color",
 			"background",
 			"border",
-			"align"
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	},
 	{
@@ -839,7 +1044,13 @@
 			"color",
 			"background",
 			"border",
-			"align"
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	},
 	{
@@ -856,7 +1067,8 @@
 			"duration": 2000,
 			"prefix": "",
 			"suffix": "",
-			"title": "Happy clients"
+			"title": "Happy clients",
+			"icon": ""
 		},
 		"schema": [
 			{
@@ -904,6 +1116,12 @@
 				"label": "Title",
 				"type": "text",
 				"default": "Happy clients"
+			},
+			{
+				"key": "icon",
+				"label": "Icon",
+				"type": "icon",
+				"default": ""
 			}
 		],
 		"styleGroups": [
@@ -912,7 +1130,13 @@
 			"color",
 			"background",
 			"border",
-			"align"
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	},
 	{
@@ -942,7 +1166,8 @@
 				}
 			],
 			"size": 24,
-			"newTab": true
+			"newTab": true,
+			"tooltip": "none"
 		},
 		"schema": [
 			{
@@ -1055,12 +1280,47 @@
 				"label": "Open links in a new tab",
 				"type": "toggle",
 				"default": true
+			},
+			{
+				"key": "tooltip",
+				"label": "Tooltip",
+				"type": "select",
+				"default": "none",
+				"options": [
+					{
+						"value": "none",
+						"label": "None"
+					},
+					{
+						"value": "top",
+						"label": "Top"
+					},
+					{
+						"value": "right",
+						"label": "Right"
+					},
+					{
+						"value": "bottom",
+						"label": "Bottom"
+					},
+					{
+						"value": "left",
+						"label": "Left"
+					}
+				]
 			}
 		],
 		"styleGroups": [
 			"spacing",
 			"color",
-			"align"
+			"align",
+			"background",
+			"border",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow"
 		]
 	},
 	{
@@ -1097,7 +1357,15 @@
 			"spacing",
 			"typography",
 			"color",
-			"align"
+			"align",
+			"background",
+			"border",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	},
 	{
@@ -1151,7 +1419,14 @@
 			"spacing",
 			"typography",
 			"size",
-			"align"
+			"align",
+			"background",
+			"border",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	},
 	{
@@ -1177,7 +1452,12 @@
 					"content": "Add your content here."
 				}
 			],
-			"orientation": "horizontal"
+			"orientation": "horizontal",
+			"autoplay": false,
+			"interval": 5000,
+			"mobileMode": "accordion",
+			"mobileAt": "medium",
+			"sticky": false
 		},
 		"schema": [
 			{
@@ -1231,6 +1511,68 @@
 						"label": "Vertical"
 					}
 				]
+			},
+			{
+				"key": "autoplay",
+				"label": "Auto rotate tabs",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "interval",
+				"label": "Rotation interval",
+				"type": "number",
+				"default": 5000,
+				"min": 1000,
+				"max": 20000,
+				"step": 500,
+				"unit": "ms"
+			},
+			{
+				"key": "mobileMode",
+				"label": "On small screens",
+				"type": "select",
+				"default": "accordion",
+				"options": [
+					{
+						"value": "accordion",
+						"label": "Accordion (one open)"
+					},
+					{
+						"value": "toggle",
+						"label": "Toggles (several open)"
+					},
+					{
+						"value": "carousel",
+						"label": "Carousel (swipe the tabs)"
+					},
+					{
+						"value": "tabs",
+						"label": "Keep the tabs"
+					}
+				]
+			},
+			{
+				"key": "mobileAt",
+				"label": "Small screens are",
+				"type": "select",
+				"default": "medium",
+				"options": [
+					{
+						"value": "medium",
+						"label": "1024px wide and less"
+					},
+					{
+						"value": "small",
+						"label": "640px wide and less"
+					}
+				]
+			},
+			{
+				"key": "sticky",
+				"label": "Sticky tabs (carousel)",
+				"type": "toggle",
+				"default": false
 			}
 		],
 		"styleGroups": [
@@ -1238,7 +1580,13 @@
 			"typography",
 			"color",
 			"background",
-			"border"
+			"border",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	},
 	{
@@ -1266,7 +1614,9 @@
 			],
 			"singleOpen": true,
 			"firstOpen": true,
-			"icon": "chevron"
+			"icon": "chevron",
+			"rotate": true,
+			"faq": false
 		},
 		"schema": [
 			{
@@ -1336,6 +1686,18 @@
 						"label": "None"
 					}
 				]
+			},
+			{
+				"key": "rotate",
+				"label": "Rotate the icon when open",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "faq",
+				"label": "Add FAQ schema (search engines)",
+				"type": "toggle",
+				"default": false
 			}
 		],
 		"styleGroups": [
@@ -1343,7 +1705,13 @@
 			"typography",
 			"color",
 			"background",
-			"border"
+			"border",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	},
 	{
@@ -1432,7 +1800,14 @@
 			"typography",
 			"color",
 			"background",
-			"align"
+			"align",
+			"border",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	},
 	{
@@ -1649,7 +2024,4063 @@
 			"typography",
 			"color",
 			"background",
-			"border"
+			"border",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "badge",
+		"label": "Badge",
+		"category": "widgets",
+		"icon": "badge",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"text": "New",
+			"variant": "soft",
+			"icon": "",
+			"pill": true
+		},
+		"schema": [
+			{
+				"key": "text",
+				"label": "Text",
+				"type": "text",
+				"default": "New"
+			},
+			{
+				"key": "variant",
+				"label": "Style",
+				"type": "select",
+				"default": "soft",
+				"options": [
+					{
+						"value": "solid",
+						"label": "Solid"
+					},
+					{
+						"value": "soft",
+						"label": "Soft"
+					},
+					{
+						"value": "outline",
+						"label": "Outline"
+					}
+				]
+			},
+			{
+				"key": "icon",
+				"label": "Icon",
+				"type": "icon",
+				"default": ""
+			},
+			{
+				"key": "pill",
+				"label": "Pill shape",
+				"type": "toggle",
+				"default": true
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "progress-bar",
+		"label": "Progress bar",
+		"category": "widgets",
+		"icon": "progress-bar",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"title": "Skill",
+			"value": 75,
+			"showValue": true,
+			"striped": false,
+			"valuePos": "above",
+			"showMax": false,
+			"maxPos": "on"
+		},
+		"schema": [
+			{
+				"key": "title",
+				"label": "Label",
+				"type": "text",
+				"default": "Skill"
+			},
+			{
+				"key": "value",
+				"label": "Value",
+				"type": "number",
+				"default": 75,
+				"min": 0,
+				"max": 100,
+				"step": 1,
+				"unit": "%"
+			},
+			{
+				"key": "showValue",
+				"label": "Show the value",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "striped",
+				"label": "Striped",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "valuePos",
+				"label": "Value position",
+				"type": "select",
+				"default": "above",
+				"options": [
+					{
+						"value": "above",
+						"label": "Above the bar"
+					},
+					{
+						"value": "on",
+						"label": "On the bar"
+					},
+					{
+						"value": "below",
+						"label": "Below the bar"
+					}
+				]
+			},
+			{
+				"key": "showMax",
+				"label": "Show the maximum value (100%)",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "maxPos",
+				"label": "Maximum value position",
+				"type": "select",
+				"default": "on",
+				"options": [
+					{
+						"value": "above",
+						"label": "Above the bar"
+					},
+					{
+						"value": "on",
+						"label": "On the bar"
+					},
+					{
+						"value": "below",
+						"label": "Below the bar"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "icon-list",
+		"label": "Icon list",
+		"category": "widgets",
+		"icon": "icon-list",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"items": [
+				{
+					"icon": "check",
+					"text": "Unlimited projects",
+					"link": {
+						"url": "",
+						"target": "",
+						"rel": ""
+					}
+				},
+				{
+					"icon": "check",
+					"text": "Priority support",
+					"link": {
+						"url": "",
+						"target": "",
+						"rel": ""
+					}
+				},
+				{
+					"icon": "check",
+					"text": "Free updates",
+					"link": {
+						"url": "",
+						"target": "",
+						"rel": ""
+					}
+				}
+			],
+			"layout": "stack"
+		},
+		"schema": [
+			{
+				"key": "items",
+				"label": "Items",
+				"type": "repeater",
+				"default": [
+					{
+						"icon": "check",
+						"text": "Unlimited projects",
+						"link": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						}
+					},
+					{
+						"icon": "check",
+						"text": "Priority support",
+						"link": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						}
+					},
+					{
+						"icon": "check",
+						"text": "Free updates",
+						"link": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						}
+					}
+				],
+				"min": 1,
+				"max": 30,
+				"item_schema": [
+					{
+						"key": "icon",
+						"label": "Icon",
+						"type": "icon",
+						"default": "check"
+					},
+					{
+						"key": "text",
+						"label": "Text",
+						"type": "text",
+						"default": "List item"
+					},
+					{
+						"key": "link",
+						"label": "Link",
+						"type": "link",
+						"default": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						}
+					}
+				],
+				"title_key": "text"
+			},
+			{
+				"key": "layout",
+				"label": "Layout",
+				"type": "select",
+				"default": "stack",
+				"options": [
+					{
+						"value": "stack",
+						"label": "Stacked"
+					},
+					{
+						"value": "inline",
+						"label": "Inline"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "code-block",
+		"label": "Code block",
+		"category": "widgets",
+		"icon": "code-block",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"code": "npm install wee-builder\nnpm run build",
+			"filename": "",
+			"copy": true,
+			"wrap": false,
+			"lineNumbers": false,
+			"copyText": ""
+		},
+		"schema": [
+			{
+				"key": "code",
+				"label": "Code",
+				"type": "textarea",
+				"default": "npm install wee-builder\nnpm run build"
+			},
+			{
+				"key": "filename",
+				"label": "File name",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "copy",
+				"label": "Show the Copy button",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "wrap",
+				"label": "Wrap long lines",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "lineNumbers",
+				"label": "Line numbers",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "copyText",
+				"label": "Copy button text",
+				"type": "text",
+				"default": ""
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "countdown",
+		"label": "Countdown",
+		"category": "widgets",
+		"icon": "countdown",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"target": "2026-12-14 09:38",
+			"expired": "The offer has ended.",
+			"labels": true,
+			"weeks": false,
+			"heading": "",
+			"subheading": "",
+			"linkText": "",
+			"link": {
+				"url": "",
+				"target": "",
+				"rel": ""
+			},
+			"timezone": "site"
+		},
+		"schema": [
+			{
+				"key": "target",
+				"label": "End date (YYYY-MM-DD HH:MM, site time)",
+				"type": "text",
+				"default": "2026-12-14 09:38"
+			},
+			{
+				"key": "expired",
+				"label": "Text when finished",
+				"type": "text",
+				"default": "The offer has ended."
+			},
+			{
+				"key": "labels",
+				"label": "Show the unit labels",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "weeks",
+				"label": "Show weeks",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "heading",
+				"label": "Heading",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "subheading",
+				"label": "Subheading",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "linkText",
+				"label": "Link text",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "link",
+				"label": "Link",
+				"type": "link",
+				"default": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
+			},
+			{
+				"key": "timezone",
+				"label": "Time zone",
+				"type": "select",
+				"default": "site",
+				"options": [
+					{
+						"value": "site",
+						"label": "Site time zone"
+					},
+					{
+						"value": "user",
+						"label": "Visitor time zone"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "testimonial",
+		"label": "Testimonial",
+		"category": "widgets",
+		"icon": "testimonial",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"quote": "This tool saved us weeks of work.",
+			"name": "Alex Morgan",
+			"role": "Designer, Studio Nine",
+			"avatar": {
+				"id": 0,
+				"url": "",
+				"alt": ""
+			},
+			"rating": 5
+		},
+		"schema": [
+			{
+				"key": "quote",
+				"label": "Quote",
+				"type": "textarea",
+				"default": "This tool saved us weeks of work."
+			},
+			{
+				"key": "name",
+				"label": "Name",
+				"type": "text",
+				"default": "Alex Morgan"
+			},
+			{
+				"key": "role",
+				"label": "Role / company",
+				"type": "text",
+				"default": "Designer, Studio Nine"
+			},
+			{
+				"key": "avatar",
+				"label": "Photo",
+				"type": "image",
+				"default": {
+					"id": 0,
+					"url": "",
+					"alt": ""
+				}
+			},
+			{
+				"key": "rating",
+				"label": "Stars (0 = none)",
+				"type": "number",
+				"default": 5,
+				"min": 0,
+				"max": 5,
+				"step": 1
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "pricing-plan",
+		"label": "Pricing plan",
+		"category": "widgets",
+		"icon": "pricing-plan",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"name": "Starter",
+			"currency": "$",
+			"monthly": "19",
+			"yearly": "190",
+			"badge": "",
+			"featured": false,
+			"features": [
+				{
+					"text": "1 site"
+				},
+				{
+					"text": "Email support"
+				},
+				{
+					"text": "Updates for 1 year"
+				}
+			],
+			"buttonText": "Get started",
+			"buttonLink": {
+				"url": "",
+				"target": "",
+				"rel": ""
+			}
+		},
+		"schema": [
+			{
+				"key": "name",
+				"label": "Plan name",
+				"type": "text",
+				"default": "Starter"
+			},
+			{
+				"key": "currency",
+				"label": "Currency symbol",
+				"type": "text",
+				"default": "$"
+			},
+			{
+				"key": "monthly",
+				"label": "Price per month",
+				"type": "text",
+				"default": "19"
+			},
+			{
+				"key": "yearly",
+				"label": "Price per year (empty = same as monthly)",
+				"type": "text",
+				"default": "190"
+			},
+			{
+				"key": "badge",
+				"label": "Badge",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "featured",
+				"label": "Highlight this plan",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "features",
+				"label": "Features",
+				"type": "repeater",
+				"default": [
+					{
+						"text": "1 site"
+					},
+					{
+						"text": "Email support"
+					},
+					{
+						"text": "Updates for 1 year"
+					}
+				],
+				"min": 0,
+				"max": 30,
+				"item_schema": [
+					{
+						"key": "text",
+						"label": "Feature",
+						"type": "text",
+						"default": "Feature"
+					}
+				],
+				"title_key": "text"
+			},
+			{
+				"key": "buttonText",
+				"label": "Button text",
+				"type": "text",
+				"default": "Get started"
+			},
+			{
+				"key": "buttonLink",
+				"label": "Button link",
+				"type": "link",
+				"default": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "pricing-toggle",
+		"label": "Pricing toggle",
+		"category": "widgets",
+		"icon": "pricing-toggle",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"monthlyLabel": "Monthly",
+			"yearlyLabel": "Yearly",
+			"save": "Save 20%"
+		},
+		"schema": [
+			{
+				"key": "monthlyLabel",
+				"label": "Monthly label",
+				"type": "text",
+				"default": "Monthly"
+			},
+			{
+				"key": "yearlyLabel",
+				"label": "Yearly label",
+				"type": "text",
+				"default": "Yearly"
+			},
+			{
+				"key": "save",
+				"label": "Save note",
+				"type": "text",
+				"default": "Save 20%"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "data-table",
+		"label": "Table",
+		"category": "widgets",
+		"icon": "data-table",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"rows": "Feature | Free | Pro\nTemplates | 10 | 200\nSupport | Forum | Priority",
+			"header": true,
+			"striped": true
+		},
+		"schema": [
+			{
+				"key": "rows",
+				"label": "Rows (one per line, cells split by |)",
+				"type": "textarea",
+				"default": "Feature | Free | Pro\nTemplates | 10 | 200\nSupport | Forum | Priority"
+			},
+			{
+				"key": "header",
+				"label": "First row is the header",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "striped",
+				"label": "Striped rows",
+				"type": "toggle",
+				"default": true
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "share-buttons",
+		"label": "Share buttons",
+		"category": "widgets",
+		"icon": "share-buttons",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"x": true,
+			"facebook": true,
+			"linkedin": true,
+			"email": true,
+			"copy": true
+		},
+		"schema": [
+			{
+				"key": "x",
+				"label": "X",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "facebook",
+				"label": "Facebook",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "linkedin",
+				"label": "LinkedIn",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "email",
+				"label": "Email",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "copy",
+				"label": "Copy link",
+				"type": "toggle",
+				"default": true
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "browser-frame",
+		"label": "Browser frame",
+		"category": "widgets",
+		"icon": "browser-frame",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"image": {
+				"id": 0,
+				"url": "",
+				"alt": ""
+			},
+			"address": "example.com",
+			"theme": "light"
+		},
+		"schema": [
+			{
+				"key": "image",
+				"label": "Screenshot",
+				"type": "image",
+				"default": {
+					"id": 0,
+					"url": "",
+					"alt": ""
+				}
+			},
+			{
+				"key": "address",
+				"label": "Address bar text",
+				"type": "text",
+				"default": "example.com"
+			},
+			{
+				"key": "theme",
+				"label": "Theme",
+				"type": "select",
+				"default": "light",
+				"options": [
+					{
+						"value": "light",
+						"label": "Light"
+					},
+					{
+						"value": "dark",
+						"label": "Dark"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "marquee",
+		"label": "Marquee",
+		"category": "widgets",
+		"icon": "marquee",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"items": [
+				{
+					"text": "Design"
+				},
+				{
+					"text": "Build"
+				},
+				{
+					"text": "Launch"
+				},
+				{
+					"text": "Grow"
+				}
+			],
+			"speed": 20,
+			"direction": "left",
+			"pause": true
+		},
+		"schema": [
+			{
+				"key": "items",
+				"label": "Items",
+				"type": "repeater",
+				"default": [
+					{
+						"text": "Design"
+					},
+					{
+						"text": "Build"
+					},
+					{
+						"text": "Launch"
+					},
+					{
+						"text": "Grow"
+					}
+				],
+				"min": 1,
+				"max": 30,
+				"item_schema": [
+					{
+						"key": "text",
+						"label": "Text",
+						"type": "text",
+						"default": "Item"
+					}
+				],
+				"title_key": "text"
+			},
+			{
+				"key": "speed",
+				"label": "Seconds per loop",
+				"type": "number",
+				"default": 20,
+				"min": 4,
+				"max": 120,
+				"step": 1,
+				"unit": "s"
+			},
+			{
+				"key": "direction",
+				"label": "Direction",
+				"type": "select",
+				"default": "left",
+				"options": [
+					{
+						"value": "left",
+						"label": "Left"
+					},
+					{
+						"value": "right",
+						"label": "Right"
+					}
+				]
+			},
+			{
+				"key": "pause",
+				"label": "Pause on hover",
+				"type": "toggle",
+				"default": true
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "before-after",
+		"label": "Before / after",
+		"category": "widgets",
+		"icon": "before-after",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"before": {
+				"id": 0,
+				"url": "",
+				"alt": ""
+			},
+			"after": {
+				"id": 0,
+				"url": "",
+				"alt": ""
+			},
+			"start": 50,
+			"labelBefore": "",
+			"labelAfter": "",
+			"labelPlacement": "image-centered",
+			"labelHover": "together",
+			"handle": "default",
+			"orientation": "horizontal",
+			"movement": "drag_click"
+		},
+		"schema": [
+			{
+				"key": "before",
+				"label": "Before image",
+				"type": "image",
+				"default": {
+					"id": 0,
+					"url": "",
+					"alt": ""
+				}
+			},
+			{
+				"key": "after",
+				"label": "After image",
+				"type": "image",
+				"default": {
+					"id": 0,
+					"url": "",
+					"alt": ""
+				}
+			},
+			{
+				"key": "start",
+				"label": "Start position",
+				"type": "number",
+				"default": 50,
+				"min": 0,
+				"max": 100,
+				"step": 1,
+				"unit": "%"
+			},
+			{
+				"key": "labelBefore",
+				"label": "Before label",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "labelAfter",
+				"label": "After label",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "labelPlacement",
+				"label": "Label placement",
+				"type": "select",
+				"default": "image-centered",
+				"options": [
+					{
+						"value": "image-centered",
+						"label": "Image Centered"
+					},
+					{
+						"value": "image-up-down",
+						"label": "Image Up & Down"
+					},
+					{
+						"value": "out-image-up-down",
+						"label": "Outside Image Up & Down"
+					}
+				]
+			},
+			{
+				"key": "labelHover",
+				"label": "Labels on hover",
+				"type": "select",
+				"default": "together",
+				"options": [
+					{
+						"value": "together",
+						"label": "Show both"
+					},
+					{
+						"value": "individual",
+						"label": "Show the one under the pointer"
+					}
+				]
+			},
+			{
+				"key": "handle",
+				"label": "Handle design",
+				"type": "select",
+				"default": "default",
+				"options": [
+					{
+						"value": "default",
+						"label": "Circle With Arrows"
+					},
+					{
+						"value": "square",
+						"label": "Square With Arrows"
+					},
+					{
+						"value": "rectangle",
+						"label": "Rectangle With Arrows"
+					},
+					{
+						"value": "arrows",
+						"label": "Arrows"
+					},
+					{
+						"value": "diamond",
+						"label": "Diamond"
+					},
+					{
+						"value": "circle",
+						"label": "Single Circle"
+					}
+				]
+			},
+			{
+				"key": "orientation",
+				"label": "Handle orientation",
+				"type": "select",
+				"default": "horizontal",
+				"options": [
+					{
+						"value": "horizontal",
+						"label": "Horizontal (drag left and right)"
+					},
+					{
+						"value": "vertical",
+						"label": "Vertical (drag up and down)"
+					}
+				]
+			},
+			{
+				"key": "movement",
+				"label": "Handle movement",
+				"type": "select",
+				"default": "drag_click",
+				"options": [
+					{
+						"value": "drag_click",
+						"label": "Drag & Click"
+					},
+					{
+						"value": "drag",
+						"label": "Drag Only"
+					},
+					{
+						"value": "hover",
+						"label": "Hover"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "video",
+		"label": "Video",
+		"category": "widgets",
+		"icon": "video",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"url": "",
+			"poster": {
+				"id": 0,
+				"url": "",
+				"alt": ""
+			},
+			"ratio": "16-9",
+			"loop": false,
+			"start": 0,
+			"end": 0,
+			"autoplay": false,
+			"mute": false,
+			"controls": true
+		},
+		"schema": [
+			{
+				"key": "url",
+				"label": "Video URL (YouTube, Vimeo or .mp4)",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "poster",
+				"label": "Cover image",
+				"type": "image",
+				"default": {
+					"id": 0,
+					"url": "",
+					"alt": ""
+				}
+			},
+			{
+				"key": "ratio",
+				"label": "Shape",
+				"type": "select",
+				"default": "16-9",
+				"options": [
+					{
+						"value": "16-9",
+						"label": "16:9"
+					},
+					{
+						"value": "4-3",
+						"label": "4:3"
+					},
+					{
+						"value": "1-1",
+						"label": "1:1"
+					},
+					{
+						"value": "9-16",
+						"label": "9:16"
+					}
+				]
+			},
+			{
+				"key": "loop",
+				"label": "Loop (file only)",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "start",
+				"label": "Start time (seconds)",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 86400,
+				"step": 1,
+				"unit": "s"
+			},
+			{
+				"key": "end",
+				"label": "End time (seconds, 0 = end)",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 86400,
+				"step": 1,
+				"unit": "s"
+			},
+			{
+				"key": "autoplay",
+				"label": "Autoplay (file only, muted)",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "mute",
+				"label": "Mute",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "controls",
+				"label": "Show player controls",
+				"type": "toggle",
+				"default": true
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "announcement-bar",
+		"label": "Announcement bar",
+		"category": "widgets",
+		"icon": "announcement-bar",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"text": "Launch week: 30% off every plan.",
+			"linkText": "See the offer",
+			"link": {
+				"url": "",
+				"target": "",
+				"rel": ""
+			},
+			"dismissible": true
+		},
+		"schema": [
+			{
+				"key": "text",
+				"label": "Message",
+				"type": "text",
+				"default": "Launch week: 30% off every plan."
+			},
+			{
+				"key": "linkText",
+				"label": "Link text",
+				"type": "text",
+				"default": "See the offer"
+			},
+			{
+				"key": "link",
+				"label": "Link",
+				"type": "link",
+				"default": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
+			},
+			{
+				"key": "dismissible",
+				"label": "Let visitors close it",
+				"type": "toggle",
+				"default": true
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "timeline",
+		"label": "Timeline",
+		"category": "widgets",
+		"icon": "timeline",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"items": [
+				{
+					"date": "2024",
+					"title": "Step 1",
+					"text": "Describe what happened."
+				},
+				{
+					"date": "2025",
+					"title": "Step 2",
+					"text": "Describe what happened."
+				},
+				{
+					"date": "2026",
+					"title": "Step 3",
+					"text": "Describe what happened."
+				}
+			]
+		},
+		"schema": [
+			{
+				"key": "items",
+				"label": "Steps",
+				"type": "repeater",
+				"default": [
+					{
+						"date": "2024",
+						"title": "Step 1",
+						"text": "Describe what happened."
+					},
+					{
+						"date": "2025",
+						"title": "Step 2",
+						"text": "Describe what happened."
+					},
+					{
+						"date": "2026",
+						"title": "Step 3",
+						"text": "Describe what happened."
+					}
+				],
+				"min": 1,
+				"max": 30,
+				"item_schema": [
+					{
+						"key": "date",
+						"label": "Date",
+						"type": "text",
+						"default": ""
+					},
+					{
+						"key": "title",
+						"label": "Title",
+						"type": "text",
+						"default": "Step"
+					},
+					{
+						"key": "text",
+						"label": "Text",
+						"type": "textarea",
+						"default": ""
+					}
+				],
+				"title_key": "title"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "scroll-progress",
+		"label": "Scroll progress",
+		"category": "widgets",
+		"icon": "scroll-progress",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"edge": "top",
+			"height": 4
+		},
+		"schema": [
+			{
+				"key": "edge",
+				"label": "Edge",
+				"type": "select",
+				"default": "top",
+				"options": [
+					{
+						"value": "top",
+						"label": "Top"
+					},
+					{
+						"value": "bottom",
+						"label": "Bottom"
+					}
+				]
+			},
+			{
+				"key": "height",
+				"label": "Height",
+				"type": "number",
+				"default": 4,
+				"min": 2,
+				"max": 16,
+				"step": 1,
+				"unit": "px"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "custom-cursor",
+		"label": "Custom cursor",
+		"category": "widgets",
+		"icon": "custom-cursor",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"size": 36
+		},
+		"schema": [
+			{
+				"key": "size",
+				"label": "Ring size",
+				"type": "number",
+				"default": 36,
+				"min": 16,
+				"max": 96,
+				"step": 1,
+				"unit": "px"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "color-scheme-toggle",
+		"label": "Dark mode toggle",
+		"category": "widgets",
+		"icon": "color-scheme-toggle",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"lightLabel": "Light",
+			"darkLabel": "Dark"
+		},
+		"schema": [
+			{
+				"key": "lightLabel",
+				"label": "Label in dark mode",
+				"type": "text",
+				"default": "Light"
+			},
+			{
+				"key": "darkLabel",
+				"label": "Label in light mode",
+				"type": "text",
+				"default": "Dark"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "alert",
+		"label": "Alert",
+		"category": "widgets",
+		"icon": "alert",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"kind": "general",
+			"text": "This is an alert message.",
+			"showIcon": true,
+			"dismiss": "boxed"
+		},
+		"schema": [
+			{
+				"key": "kind",
+				"label": "Alert type",
+				"type": "select",
+				"default": "general",
+				"options": [
+					{
+						"value": "general",
+						"label": "General"
+					},
+					{
+						"value": "error",
+						"label": "Error"
+					},
+					{
+						"value": "success",
+						"label": "Success"
+					},
+					{
+						"value": "notice",
+						"label": "Notice"
+					}
+				]
+			},
+			{
+				"key": "text",
+				"label": "Message",
+				"type": "richtext",
+				"default": "This is an alert message."
+			},
+			{
+				"key": "showIcon",
+				"label": "Show icon",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "dismiss",
+				"label": "Dismiss button",
+				"type": "select",
+				"default": "boxed",
+				"options": [
+					{
+						"value": "boxed",
+						"label": "Boxed"
+					},
+					{
+						"value": "floated",
+						"label": "Floated"
+					},
+					{
+						"value": "no",
+						"label": "None"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "audio",
+		"label": "Audio",
+		"category": "widgets",
+		"icon": "audio",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"src": "",
+			"loop": false,
+			"autoplay": false,
+			"preload": "metadata"
+		},
+		"schema": [
+			{
+				"key": "src",
+				"label": "Audio file address (MP3, OGG, WAV)",
+				"type": "url",
+				"default": ""
+			},
+			{
+				"key": "loop",
+				"label": "Loop",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "autoplay",
+				"label": "Autoplay (most browsers block it with sound)",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "preload",
+				"label": "Preload",
+				"type": "select",
+				"default": "metadata",
+				"options": [
+					{
+						"value": "metadata",
+						"label": "Metadata"
+					},
+					{
+						"value": "auto",
+						"label": "Auto"
+					},
+					{
+						"value": "none",
+						"label": "None"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "dropcap",
+		"label": "Dropcap",
+		"category": "widgets",
+		"icon": "dropcap",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.",
+			"boxed": false,
+			"radius": 0
+		},
+		"schema": [
+			{
+				"key": "text",
+				"label": "Paragraph",
+				"type": "textarea",
+				"default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante."
+			},
+			{
+				"key": "boxed",
+				"label": "Boxed",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "radius",
+				"label": "Box corner radius",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 50,
+				"step": 1,
+				"unit": "px"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "person",
+		"label": "Person",
+		"category": "widgets",
+		"icon": "person",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"image": {
+				"id": 0,
+				"url": "",
+				"alt": ""
+			},
+			"name": "Jane Doe",
+			"title": "Founder",
+			"text": "",
+			"items": [],
+			"newTab": true,
+			"align": "left",
+			"iconPosition": "top"
+		},
+		"schema": [
+			{
+				"key": "image",
+				"label": "Picture",
+				"type": "image",
+				"default": {
+					"id": 0,
+					"url": "",
+					"alt": ""
+				}
+			},
+			{
+				"key": "name",
+				"label": "Name",
+				"type": "text",
+				"default": "Jane Doe"
+			},
+			{
+				"key": "title",
+				"label": "Title",
+				"type": "text",
+				"default": "Founder"
+			},
+			{
+				"key": "text",
+				"label": "Text",
+				"type": "richtext",
+				"default": ""
+			},
+			{
+				"key": "items",
+				"label": "Social links",
+				"type": "repeater",
+				"default": [],
+				"min": 0,
+				"max": 20,
+				"item_schema": [
+					{
+						"key": "network",
+						"label": "Network",
+						"type": "select",
+						"default": "facebook",
+						"options": [
+							{
+								"value": "facebook",
+								"label": "Facebook"
+							},
+							{
+								"value": "x",
+								"label": "X"
+							},
+							{
+								"value": "instagram",
+								"label": "Instagram"
+							},
+							{
+								"value": "linkedin",
+								"label": "LinkedIn"
+							},
+							{
+								"value": "youtube",
+								"label": "YouTube"
+							},
+							{
+								"value": "tiktok",
+								"label": "TikTok"
+							},
+							{
+								"value": "github",
+								"label": "GitHub"
+							},
+							{
+								"value": "pinterest",
+								"label": "Pinterest"
+							},
+							{
+								"value": "whatsapp",
+								"label": "WhatsApp"
+							},
+							{
+								"value": "telegram",
+								"label": "Telegram"
+							},
+							{
+								"value": "email",
+								"label": "E-mail"
+							},
+							{
+								"value": "rss",
+								"label": "RSS"
+							}
+						]
+					},
+					{
+						"key": "url",
+						"label": "Link",
+						"type": "url",
+						"default": ""
+					},
+					{
+						"key": "label",
+						"label": "Accessible label",
+						"type": "text",
+						"default": ""
+					}
+				],
+				"title_key": "network"
+			},
+			{
+				"key": "newTab",
+				"label": "Open social links in a new tab",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "align",
+				"label": "Content alignment",
+				"type": "select",
+				"default": "left",
+				"options": [
+					{
+						"value": "left",
+						"label": "Left"
+					},
+					{
+						"value": "center",
+						"label": "Center"
+					},
+					{
+						"value": "right",
+						"label": "Right"
+					}
+				]
+			},
+			{
+				"key": "iconPosition",
+				"label": "Social icon position",
+				"type": "select",
+				"default": "top",
+				"options": [
+					{
+						"value": "top",
+						"label": "Top"
+					},
+					{
+						"value": "bottom",
+						"label": "Bottom"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "popover",
+		"label": "Popover",
+		"category": "widgets",
+		"icon": "popover",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"trigger": "Hover me",
+			"title": "Popover title",
+			"content": "Some helpful text.",
+			"placement": "top"
+		},
+		"schema": [
+			{
+				"key": "trigger",
+				"label": "Triggering text",
+				"type": "text",
+				"default": "Hover me"
+			},
+			{
+				"key": "title",
+				"label": "Popover heading",
+				"type": "text",
+				"default": "Popover title"
+			},
+			{
+				"key": "content",
+				"label": "Popover text",
+				"type": "textarea",
+				"default": "Some helpful text."
+			},
+			{
+				"key": "placement",
+				"label": "Popover position",
+				"type": "select",
+				"default": "top",
+				"options": [
+					{
+						"value": "top",
+						"label": "Top"
+					},
+					{
+						"value": "right",
+						"label": "Right"
+					},
+					{
+						"value": "bottom",
+						"label": "Bottom"
+					},
+					{
+						"value": "left",
+						"label": "Left"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "section-separator",
+		"label": "Section Separator",
+		"category": "widgets",
+		"icon": "section-separator",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"shape": "triangle",
+			"height": 40,
+			"flip": false
+		},
+		"schema": [
+			{
+				"key": "shape",
+				"label": "Style",
+				"type": "select",
+				"default": "triangle",
+				"options": [
+					{
+						"value": "triangle",
+						"label": "Triangle"
+					},
+					{
+						"value": "big-triangle",
+						"label": "Big triangle"
+					},
+					{
+						"value": "slant-left",
+						"label": "Slant left"
+					},
+					{
+						"value": "slant-right",
+						"label": "Slant right"
+					},
+					{
+						"value": "curved",
+						"label": "Curved"
+					},
+					{
+						"value": "waves",
+						"label": "Waves"
+					}
+				]
+			},
+			{
+				"key": "height",
+				"label": "Height",
+				"type": "number",
+				"default": 40,
+				"min": 10,
+				"max": 300,
+				"step": 1,
+				"unit": "px"
+			},
+			{
+				"key": "flip",
+				"label": "Flip upside down",
+				"type": "toggle",
+				"default": false
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "tag-cloud",
+		"label": "Tag Cloud",
+		"category": "widgets",
+		"icon": "tag-cloud",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"taxonomy": "post_tag",
+			"number": 20,
+			"orderby": "count",
+			"showCount": false
+		},
+		"schema": [
+			{
+				"key": "taxonomy",
+				"label": "Taxonomy",
+				"type": "select",
+				"default": "post_tag",
+				"options": [
+					{
+						"value": "post_tag",
+						"label": "Tags"
+					},
+					{
+						"value": "category",
+						"label": "Categories"
+					}
+				]
+			},
+			{
+				"key": "number",
+				"label": "Number of tags",
+				"type": "number",
+				"default": 20,
+				"min": 1,
+				"max": 100,
+				"step": 1
+			},
+			{
+				"key": "orderby",
+				"label": "Order by",
+				"type": "select",
+				"default": "count",
+				"options": [
+					{
+						"value": "count",
+						"label": "Most used"
+					},
+					{
+						"value": "name",
+						"label": "Name"
+					}
+				]
+			},
+			{
+				"key": "showCount",
+				"label": "Show post count",
+				"type": "toggle",
+				"default": false
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "tagline-box",
+		"label": "Tagline Box",
+		"category": "widgets",
+		"icon": "tagline-box",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"title": "Ready to get started?",
+			"description": "Tell visitors what they get and why it matters.",
+			"buttonText": "Get started",
+			"buttonLink": {
+				"url": "",
+				"target": "",
+				"rel": ""
+			},
+			"highlight": "left"
+		},
+		"schema": [
+			{
+				"key": "title",
+				"label": "Title",
+				"type": "text",
+				"default": "Ready to get started?"
+			},
+			{
+				"key": "description",
+				"label": "Description",
+				"type": "textarea",
+				"default": "Tell visitors what they get and why it matters."
+			},
+			{
+				"key": "buttonText",
+				"label": "Button text",
+				"type": "text",
+				"default": "Get started"
+			},
+			{
+				"key": "buttonLink",
+				"label": "Button link",
+				"type": "link",
+				"default": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
+			},
+			{
+				"key": "highlight",
+				"label": "Highlight border",
+				"type": "select",
+				"default": "left",
+				"options": [
+					{
+						"value": "none",
+						"label": "None"
+					},
+					{
+						"value": "left",
+						"label": "Left"
+					},
+					{
+						"value": "right",
+						"label": "Right"
+					},
+					{
+						"value": "top",
+						"label": "Top"
+					},
+					{
+						"value": "bottom",
+						"label": "Bottom"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "counter-circle",
+		"label": "Counter Circle",
+		"category": "widgets",
+		"icon": "counter-circle",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"value": 75,
+			"label": "",
+			"title": "",
+			"size": 160,
+			"thickness": 8,
+			"speed": 1500
+		},
+		"schema": [
+			{
+				"key": "value",
+				"label": "Filled amount",
+				"type": "number",
+				"default": 75,
+				"min": 0,
+				"max": 100,
+				"step": 1,
+				"unit": "%"
+			},
+			{
+				"key": "label",
+				"label": "Text inside (empty shows the number)",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "title",
+				"label": "Title below",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "size",
+				"label": "Size",
+				"type": "number",
+				"default": 160,
+				"min": 60,
+				"max": 600,
+				"step": 1,
+				"unit": "px"
+			},
+			{
+				"key": "thickness",
+				"label": "Ring thickness",
+				"type": "number",
+				"default": 8,
+				"min": 1,
+				"max": 40,
+				"step": 1,
+				"unit": "px"
+			},
+			{
+				"key": "speed",
+				"label": "Animation speed",
+				"type": "number",
+				"default": 1500,
+				"min": 0,
+				"max": 10000,
+				"step": 1,
+				"unit": "ms"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "faq",
+		"label": "FAQ",
+		"category": "widgets",
+		"icon": "faq",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"items": [
+				{
+					"question": "What is included?",
+					"answer": "Everything you need to get started.",
+					"category": "General"
+				},
+				{
+					"question": "Can I change plans later?",
+					"answer": "Yes, at any time.",
+					"category": "Billing"
+				}
+			],
+			"filters": "yes",
+			"singleOpen": true,
+			"showImage": false,
+			"schema": true
+		},
+		"schema": [
+			{
+				"key": "items",
+				"label": "Questions",
+				"type": "repeater",
+				"default": [
+					{
+						"question": "What is included?",
+						"answer": "Everything you need to get started.",
+						"category": "General"
+					},
+					{
+						"question": "Can I change plans later?",
+						"answer": "Yes, at any time.",
+						"category": "Billing"
+					}
+				],
+				"min": 0,
+				"max": 60,
+				"item_schema": [
+					{
+						"key": "question",
+						"label": "Question",
+						"type": "text",
+						"default": ""
+					},
+					{
+						"key": "answer",
+						"label": "Answer",
+						"type": "richtext",
+						"default": ""
+					},
+					{
+						"key": "category",
+						"label": "Category (for the filters)",
+						"type": "text",
+						"default": ""
+					},
+					{
+						"key": "image",
+						"label": "Picture",
+						"type": "image",
+						"default": {
+							"id": 0,
+							"url": "",
+							"alt": ""
+						}
+					}
+				],
+				"title_key": "question"
+			},
+			{
+				"key": "filters",
+				"label": "Filters",
+				"type": "select",
+				"default": "yes",
+				"options": [
+					{
+						"value": "yes",
+						"label": "Show"
+					},
+					{
+						"value": "yes_without_all",
+						"label": "Show without \"All\""
+					},
+					{
+						"value": "no",
+						"label": "Hide"
+					}
+				]
+			},
+			{
+				"key": "singleOpen",
+				"label": "Only one open at a time",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "showImage",
+				"label": "Show pictures",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "schema",
+				"label": "Add FAQ structured data (search engines)",
+				"type": "toggle",
+				"default": true
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "flip-box",
+		"label": "Flip Box",
+		"category": "widgets",
+		"icon": "flip-box",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"icon": "star",
+			"frontTitle": "Front side",
+			"frontText": "Hover to see the back.",
+			"backTitle": "Back side",
+			"backText": "More details go here.",
+			"buttonText": "",
+			"buttonLink": {
+				"url": "",
+				"target": "",
+				"rel": ""
+			},
+			"direction": "right",
+			"effect": "classic",
+			"minHeight": 260
+		},
+		"schema": [
+			{
+				"key": "icon",
+				"label": "Front icon",
+				"type": "icon",
+				"default": "star"
+			},
+			{
+				"key": "frontTitle",
+				"label": "Front heading",
+				"type": "text",
+				"default": "Front side"
+			},
+			{
+				"key": "frontText",
+				"label": "Front text",
+				"type": "textarea",
+				"default": "Hover to see the back."
+			},
+			{
+				"key": "backTitle",
+				"label": "Back heading",
+				"type": "text",
+				"default": "Back side"
+			},
+			{
+				"key": "backText",
+				"label": "Back text",
+				"type": "textarea",
+				"default": "More details go here."
+			},
+			{
+				"key": "buttonText",
+				"label": "Back button text",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "buttonLink",
+				"label": "Back button link",
+				"type": "link",
+				"default": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				}
+			},
+			{
+				"key": "direction",
+				"label": "Flip direction",
+				"type": "select",
+				"default": "right",
+				"options": [
+					{
+						"value": "right",
+						"label": "Flip Right"
+					},
+					{
+						"value": "left",
+						"label": "Flip Left"
+					},
+					{
+						"value": "up",
+						"label": "Flip Up"
+					},
+					{
+						"value": "down",
+						"label": "Flip Down"
+					}
+				]
+			},
+			{
+				"key": "effect",
+				"label": "Flip effect",
+				"type": "select",
+				"default": "classic",
+				"options": [
+					{
+						"value": "classic",
+						"label": "Classic"
+					},
+					{
+						"value": "3d",
+						"label": "3d"
+					}
+				]
+			},
+			{
+				"key": "minHeight",
+				"label": "Minimum height",
+				"type": "number",
+				"default": 260,
+				"min": 80,
+				"max": 1000,
+				"step": 1,
+				"unit": "px"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "gallery",
+		"label": "Gallery",
+		"category": "widgets",
+		"icon": "gallery",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"items": [],
+			"limit": -1,
+			"moreText": "Load More",
+			"pagination": "button",
+			"layout": "grid",
+			"columns": 3,
+			"spacing": 10,
+			"pictureSize": "auto",
+			"hover": "none",
+			"lightboxText": "none"
+		},
+		"schema": [
+			{
+				"key": "items",
+				"label": "Pictures",
+				"type": "repeater",
+				"default": [],
+				"min": 0,
+				"max": 100,
+				"item_schema": [
+					{
+						"key": "image",
+						"label": "Picture",
+						"type": "image",
+						"default": {
+							"id": 0,
+							"url": "",
+							"alt": ""
+						}
+					},
+					{
+						"key": "title",
+						"label": "Title",
+						"type": "text",
+						"default": ""
+					},
+					{
+						"key": "caption",
+						"label": "Caption",
+						"type": "text",
+						"default": ""
+					}
+				],
+				"title_key": "caption"
+			},
+			{
+				"key": "limit",
+				"label": "Number of items (-1 = all)",
+				"type": "number",
+				"default": -1,
+				"min": -1,
+				"max": 100,
+				"step": 1
+			},
+			{
+				"key": "moreText",
+				"label": "Load More button text",
+				"type": "text",
+				"default": "Load More"
+			},
+			{
+				"key": "pagination",
+				"label": "Pagination type",
+				"type": "select",
+				"default": "button",
+				"options": [
+					{
+						"value": "button",
+						"label": "Load More Button"
+					},
+					{
+						"value": "infinite",
+						"label": "Infinite Scrolling"
+					}
+				]
+			},
+			{
+				"key": "layout",
+				"label": "Layout",
+				"type": "select",
+				"default": "grid",
+				"options": [
+					{
+						"value": "grid",
+						"label": "Grid"
+					},
+					{
+						"value": "masonry",
+						"label": "Masonry"
+					}
+				]
+			},
+			{
+				"key": "columns",
+				"label": "Columns",
+				"type": "number",
+				"default": 3,
+				"min": 1,
+				"max": 6,
+				"step": 1
+			},
+			{
+				"key": "spacing",
+				"label": "Column spacing",
+				"type": "number",
+				"default": 10,
+				"min": 0,
+				"max": 300,
+				"step": 1,
+				"unit": "px"
+			},
+			{
+				"key": "pictureSize",
+				"label": "Picture size",
+				"type": "select",
+				"default": "auto",
+				"options": [
+					{
+						"value": "auto",
+						"label": "Auto"
+					},
+					{
+						"value": "fixed",
+						"label": "Fixed"
+					}
+				]
+			},
+			{
+				"key": "hover",
+				"label": "Hover effect",
+				"type": "select",
+				"default": "none",
+				"options": [
+					{
+						"value": "none",
+						"label": "None"
+					},
+					{
+						"value": "zoomin",
+						"label": "Zoom In"
+					},
+					{
+						"value": "zoomout",
+						"label": "Zoom Out"
+					},
+					{
+						"value": "liftup",
+						"label": "Lift Up"
+					}
+				]
+			},
+			{
+				"key": "lightboxText",
+				"label": "Lightbox text",
+				"type": "select",
+				"default": "none",
+				"options": [
+					{
+						"value": "none",
+						"label": "None"
+					},
+					{
+						"value": "titles",
+						"label": "Titles"
+					},
+					{
+						"value": "captions",
+						"label": "Captions"
+					},
+					{
+						"value": "title_and_caption",
+						"label": "Titles & Captions"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "modal",
+		"label": "Modal",
+		"category": "widgets",
+		"icon": "modal",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"buttonText": "Open",
+			"title": "Modal heading",
+			"content": "Your content goes here.",
+			"size": "small",
+			"closeText": "Close"
+		},
+		"schema": [
+			{
+				"key": "buttonText",
+				"label": "Button text",
+				"type": "text",
+				"default": "Open"
+			},
+			{
+				"key": "title",
+				"label": "Heading",
+				"type": "text",
+				"default": "Modal heading"
+			},
+			{
+				"key": "content",
+				"label": "Content",
+				"type": "richtext",
+				"default": "Your content goes here."
+			},
+			{
+				"key": "size",
+				"label": "Size",
+				"type": "select",
+				"default": "small",
+				"options": [
+					{
+						"value": "small",
+						"label": "Small"
+					},
+					{
+						"value": "large",
+						"label": "Large"
+					}
+				]
+			},
+			{
+				"key": "closeText",
+				"label": "Footer close button text (empty hides it)",
+				"type": "text",
+				"default": "Close"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "carousel",
+		"label": "Carousel",
+		"category": "widgets",
+		"icon": "carousel",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"items": [],
+			"columns": 4,
+			"gap": 20,
+			"showTitle": false,
+			"arrows": true,
+			"autoplay": false,
+			"speed": 2500
+		},
+		"schema": [
+			{
+				"key": "items",
+				"label": "Slides",
+				"type": "repeater",
+				"default": [],
+				"min": 0,
+				"max": 60,
+				"item_schema": [
+					{
+						"key": "image",
+						"label": "Picture",
+						"type": "image",
+						"default": {
+							"id": 0,
+							"url": "",
+							"alt": ""
+						}
+					},
+					{
+						"key": "title",
+						"label": "Title",
+						"type": "text",
+						"default": ""
+					},
+					{
+						"key": "link",
+						"label": "Link",
+						"type": "url",
+						"default": ""
+					}
+				],
+				"title_key": "title"
+			},
+			{
+				"key": "columns",
+				"label": "Visible slides",
+				"type": "number",
+				"default": 4,
+				"min": 1,
+				"max": 6,
+				"step": 1
+			},
+			{
+				"key": "gap",
+				"label": "Space between",
+				"type": "number",
+				"default": 20,
+				"min": 0,
+				"max": 100,
+				"step": 1,
+				"unit": "px"
+			},
+			{
+				"key": "showTitle",
+				"label": "Show titles",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "arrows",
+				"label": "Show arrows",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "autoplay",
+				"label": "Autoplay",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "speed",
+				"label": "Autoplay speed",
+				"type": "number",
+				"default": 2500,
+				"min": 500,
+				"max": 20000,
+				"step": 1,
+				"unit": "ms"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "chart",
+		"label": "Chart",
+		"category": "widgets",
+		"icon": "chart",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"chartType": "bar",
+			"title": "",
+			"labels": "Jan, Feb, Mar, Apr, May",
+			"datasets": [
+				{
+					"label": "Sales",
+					"values": "12, 19, 9, 15, 22",
+					"color": ""
+				}
+			],
+			"legend": "top",
+			"tooltips": true,
+			"height": 320
+		},
+		"schema": [
+			{
+				"key": "chartType",
+				"label": "Chart type",
+				"type": "select",
+				"default": "bar",
+				"options": [
+					{
+						"value": "bar",
+						"label": "Bar"
+					},
+					{
+						"value": "hbar",
+						"label": "Horizontal bar"
+					},
+					{
+						"value": "line",
+						"label": "Line"
+					},
+					{
+						"value": "area",
+						"label": "Area"
+					},
+					{
+						"value": "pie",
+						"label": "Pie"
+					},
+					{
+						"value": "doughnut",
+						"label": "Doughnut"
+					}
+				]
+			},
+			{
+				"key": "title",
+				"label": "Title",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "labels",
+				"label": "Labels (comma separated)",
+				"type": "text",
+				"default": "Jan, Feb, Mar, Apr, May"
+			},
+			{
+				"key": "datasets",
+				"label": "Data sets",
+				"type": "repeater",
+				"default": [
+					{
+						"label": "Sales",
+						"values": "12, 19, 9, 15, 22",
+						"color": ""
+					}
+				],
+				"min": 1,
+				"max": 8,
+				"item_schema": [
+					{
+						"key": "label",
+						"label": "Name",
+						"type": "text",
+						"default": ""
+					},
+					{
+						"key": "values",
+						"label": "Values (comma separated)",
+						"type": "text",
+						"default": ""
+					},
+					{
+						"key": "color",
+						"label": "Colour",
+						"type": "color",
+						"default": ""
+					}
+				],
+				"title_key": "label"
+			},
+			{
+				"key": "legend",
+				"label": "Legend position",
+				"type": "select",
+				"default": "top",
+				"options": [
+					{
+						"value": "top",
+						"label": "Top"
+					},
+					{
+						"value": "right",
+						"label": "Right"
+					},
+					{
+						"value": "bottom",
+						"label": "Bottom"
+					},
+					{
+						"value": "left",
+						"label": "Left"
+					},
+					{
+						"value": "off",
+						"label": "Off"
+					}
+				]
+			},
+			{
+				"key": "tooltips",
+				"label": "Show tooltips",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "height",
+				"label": "Height",
+				"type": "number",
+				"default": 320,
+				"min": 150,
+				"max": 900,
+				"step": 1,
+				"unit": "px"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "user-login",
+		"label": "User Login",
+		"category": "widgets",
+		"icon": "user-login",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"form": "login",
+			"heading": "",
+			"redirect": "",
+			"links": true,
+			"align": "center",
+			"layout": "stacked",
+			"showLabels": false,
+			"showPlaceholders": true,
+			"showRemember": false
+		},
+		"schema": [
+			{
+				"key": "form",
+				"label": "Form",
+				"type": "select",
+				"default": "login",
+				"options": [
+					{
+						"value": "login",
+						"label": "Login"
+					},
+					{
+						"value": "register",
+						"label": "Register"
+					},
+					{
+						"value": "lost",
+						"label": "Lost password"
+					}
+				]
+			},
+			{
+				"key": "heading",
+				"label": "Heading",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "redirect",
+				"label": "Redirect after login (address)",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "links",
+				"label": "Show register / lost password links",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "align",
+				"label": "Text align",
+				"type": "select",
+				"default": "center",
+				"options": [
+					{
+						"value": "center",
+						"label": "Center"
+					},
+					{
+						"value": "textflow",
+						"label": "Text Flow"
+					}
+				]
+			},
+			{
+				"key": "layout",
+				"label": "Field layout",
+				"type": "select",
+				"default": "stacked",
+				"options": [
+					{
+						"value": "stacked",
+						"label": "Stacked"
+					},
+					{
+						"value": "floated",
+						"label": "Floated"
+					}
+				]
+			},
+			{
+				"key": "showLabels",
+				"label": "Show labels",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "showPlaceholders",
+				"label": "Show placeholders",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "showRemember",
+				"label": "Show \"Remember me\"",
+				"type": "toggle",
+				"default": false
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "openstreetmap",
+		"label": "OpenStreetMap",
+		"category": "widgets",
+		"icon": "openstreetmap",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"lat": "13.7563",
+			"lng": "100.5018",
+			"zoom": 13,
+			"height": 400,
+			"mapStyle": "osm-carto",
+			"marker": true,
+			"popup": "",
+			"scrollZoom": false
+		},
+		"schema": [
+			{
+				"key": "lat",
+				"label": "Latitude",
+				"type": "text",
+				"default": "13.7563"
+			},
+			{
+				"key": "lng",
+				"label": "Longitude",
+				"type": "text",
+				"default": "100.5018"
+			},
+			{
+				"key": "zoom",
+				"label": "Zoom",
+				"type": "number",
+				"default": 13,
+				"min": 1,
+				"max": 19,
+				"step": 1
+			},
+			{
+				"key": "height",
+				"label": "Height",
+				"type": "number",
+				"default": 400,
+				"min": 150,
+				"max": 1200,
+				"step": 1,
+				"unit": "px"
+			},
+			{
+				"key": "mapStyle",
+				"label": "Map style",
+				"type": "select",
+				"default": "osm-carto",
+				"options": [
+					{
+						"value": "osm-carto",
+						"label": "OSM Carto"
+					},
+					{
+						"value": "osm-fr",
+						"label": "OSM France"
+					},
+					{
+						"value": "osm-de",
+						"label": "OSM Deutschland"
+					},
+					{
+						"value": "stamen-toner",
+						"label": "Stamen Toner"
+					},
+					{
+						"value": "stamen-terrain",
+						"label": "Stamen Terrain"
+					},
+					{
+						"value": "stamen-watercolor",
+						"label": "Stamen Watercolor"
+					},
+					{
+						"value": "topomap",
+						"label": "Topography"
+					},
+					{
+						"value": "carto-db",
+						"label": "Carto Light"
+					},
+					{
+						"value": "carto-dark",
+						"label": "Carto Dark"
+					},
+					{
+						"value": "esri-world",
+						"label": "Esri World Street"
+					},
+					{
+						"value": "esri-imagery",
+						"label": "Esri Imagery"
+					},
+					{
+						"value": "esri-topo",
+						"label": "Esri Topo Map"
+					},
+					{
+						"value": "mb-streets-v12",
+						"label": "Mapbox Streets"
+					},
+					{
+						"value": "mb-outdoors-v12",
+						"label": "Mapbox Outdoors"
+					},
+					{
+						"value": "mb-light-v11",
+						"label": "Mapbox Light"
+					},
+					{
+						"value": "mb-dark-v11",
+						"label": "Mapbox Dark"
+					},
+					{
+						"value": "mb-satellite-streets-v12",
+						"label": "Mapbox Satellite Streets"
+					}
+				]
+			},
+			{
+				"key": "marker",
+				"label": "Show marker",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "popup",
+				"label": "Marker popup text",
+				"type": "textarea",
+				"default": ""
+			},
+			{
+				"key": "scrollZoom",
+				"label": "Zoom with the mouse wheel",
+				"type": "toggle",
+				"default": false
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "google-map",
+		"label": "Google Map",
+		"category": "widgets",
+		"icon": "google-map",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"address": "Bangkok, Thailand",
+			"zoom": 14,
+			"height": 400,
+			"mapType": "roadmap",
+			"api": "js"
+		},
+		"schema": [
+			{
+				"key": "address",
+				"label": "Address (one per line for several markers)",
+				"type": "textarea",
+				"default": "Bangkok, Thailand"
+			},
+			{
+				"key": "zoom",
+				"label": "Zoom",
+				"type": "number",
+				"default": 14,
+				"min": 1,
+				"max": 21,
+				"step": 1
+			},
+			{
+				"key": "height",
+				"label": "Height",
+				"type": "number",
+				"default": 400,
+				"min": 150,
+				"max": 1200,
+				"step": 1,
+				"unit": "px"
+			},
+			{
+				"key": "mapType",
+				"label": "Map type",
+				"type": "select",
+				"default": "roadmap",
+				"options": [
+					{
+						"value": "roadmap",
+						"label": "Roadmap"
+					},
+					{
+						"value": "satellite",
+						"label": "Satellite"
+					},
+					{
+						"value": "hybrid",
+						"label": "Hybrid"
+					},
+					{
+						"value": "terrain",
+						"label": "Terrain"
+					}
+				]
+			},
+			{
+				"key": "api",
+				"label": "Google API type",
+				"type": "select",
+				"default": "js",
+				"options": [
+					{
+						"value": "js",
+						"label": "JS API"
+					},
+					{
+						"value": "embed",
+						"label": "Embed API"
+					},
+					{
+						"value": "static",
+						"label": "Static API"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "instagram",
+		"label": "Instagram",
+		"category": "widgets",
+		"icon": "instagram",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"number": 6,
+			"columns": 3,
+			"gap": 8,
+			"captions": false,
+			"newTab": true
+		},
+		"schema": [
+			{
+				"key": "number",
+				"label": "Number of posts",
+				"type": "number",
+				"default": 6,
+				"min": 1,
+				"max": 50,
+				"step": 1
+			},
+			{
+				"key": "columns",
+				"label": "Columns",
+				"type": "number",
+				"default": 3,
+				"min": 1,
+				"max": 8,
+				"step": 1
+			},
+			{
+				"key": "gap",
+				"label": "Space between",
+				"type": "number",
+				"default": 8,
+				"min": 0,
+				"max": 60,
+				"step": 1,
+				"unit": "px"
+			},
+			{
+				"key": "captions",
+				"label": "Show captions on hover",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "newTab",
+				"label": "Open posts in a new tab",
+				"type": "toggle",
+				"default": true
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "portfolio",
+		"label": "Portfolio",
+		"category": "widgets",
+		"icon": "portfolio",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"categories": "",
+			"number": 10,
+			"columns": 3,
+			"spacing": 30,
+			"imageSize": "full",
+			"textLayout": "unboxed",
+			"content": "excerpt",
+			"excerptLength": 10,
+			"stripHtml": true,
+			"titleDisplay": "all",
+			"align": "left",
+			"pagination": "pagination"
+		},
+		"schema": [
+			{
+				"key": "categories",
+				"label": "Categories (slugs, comma separated; empty = all)",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "number",
+				"label": "Items per page (-1 = all, 0 = Settings > Reading)",
+				"type": "number",
+				"default": 10,
+				"min": -1,
+				"max": 50,
+				"step": 1
+			},
+			{
+				"key": "columns",
+				"label": "Columns",
+				"type": "number",
+				"default": 3,
+				"min": 1,
+				"max": 6,
+				"step": 1
+			},
+			{
+				"key": "spacing",
+				"label": "Column spacing",
+				"type": "number",
+				"default": 30,
+				"min": 0,
+				"max": 300,
+				"step": 1,
+				"unit": "px"
+			},
+			{
+				"key": "imageSize",
+				"label": "Featured image size",
+				"type": "select",
+				"default": "full",
+				"options": [
+					{
+						"value": "cropped",
+						"label": "Fixed"
+					},
+					{
+						"value": "full",
+						"label": "Auto"
+					}
+				]
+			},
+			{
+				"key": "textLayout",
+				"label": "Text layout",
+				"type": "select",
+				"default": "unboxed",
+				"options": [
+					{
+						"value": "no_text",
+						"label": "No Text"
+					},
+					{
+						"value": "boxed",
+						"label": "Boxed"
+					},
+					{
+						"value": "unboxed",
+						"label": "Unboxed"
+					}
+				]
+			},
+			{
+				"key": "content",
+				"label": "Text display",
+				"type": "select",
+				"default": "excerpt",
+				"options": [
+					{
+						"value": "full_content",
+						"label": "Full Content"
+					},
+					{
+						"value": "excerpt",
+						"label": "Excerpt"
+					},
+					{
+						"value": "no_text",
+						"label": "No Text"
+					}
+				]
+			},
+			{
+				"key": "excerptLength",
+				"label": "Excerpt length (words)",
+				"type": "number",
+				"default": 10,
+				"min": 0,
+				"max": 500,
+				"step": 1
+			},
+			{
+				"key": "stripHtml",
+				"label": "Strip HTML from excerpt",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "titleDisplay",
+				"label": "Title display",
+				"type": "select",
+				"default": "all",
+				"options": [
+					{
+						"value": "all",
+						"label": "Title and Categories"
+					},
+					{
+						"value": "title",
+						"label": "Only Title"
+					},
+					{
+						"value": "cats",
+						"label": "Only Categories"
+					},
+					{
+						"value": "none",
+						"label": "None"
+					}
+				]
+			},
+			{
+				"key": "align",
+				"label": "Text alignment",
+				"type": "select",
+				"default": "left",
+				"options": [
+					{
+						"value": "left",
+						"label": "Left"
+					},
+					{
+						"value": "center",
+						"label": "Center"
+					},
+					{
+						"value": "right",
+						"label": "Right"
+					}
+				]
+			},
+			{
+				"key": "pagination",
+				"label": "Pagination type",
+				"type": "select",
+				"default": "pagination",
+				"options": [
+					{
+						"value": "pagination",
+						"label": "Pagination"
+					},
+					{
+						"value": "infinite_scroll",
+						"label": "Infinite Scroll"
+					},
+					{
+						"value": "load_more_button",
+						"label": "Load More Button"
+					},
+					{
+						"value": "none",
+						"label": "None"
+					}
+				]
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "stripe-button",
+		"label": "Stripe Button",
+		"category": "widgets",
+		"icon": "stripe-button",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"buttonText": "Buy now",
+			"product": "My product",
+			"amount": "10",
+			"currency": "usd",
+			"quantity": 1,
+			"successUrl": "",
+			"cancelUrl": ""
+		},
+		"schema": [
+			{
+				"key": "buttonText",
+				"label": "Button text",
+				"type": "text",
+				"default": "Buy now"
+			},
+			{
+				"key": "product",
+				"label": "Product name",
+				"type": "text",
+				"default": "My product"
+			},
+			{
+				"key": "amount",
+				"label": "Price (for example 19.99)",
+				"type": "text",
+				"default": "10"
+			},
+			{
+				"key": "currency",
+				"label": "Currency",
+				"type": "select",
+				"default": "usd",
+				"options": [
+					{
+						"value": "usd",
+						"label": "USD"
+					},
+					{
+						"value": "eur",
+						"label": "EUR"
+					},
+					{
+						"value": "gbp",
+						"label": "GBP"
+					},
+					{
+						"value": "thb",
+						"label": "THB"
+					},
+					{
+						"value": "aud",
+						"label": "AUD"
+					},
+					{
+						"value": "cad",
+						"label": "CAD"
+					},
+					{
+						"value": "sgd",
+						"label": "SGD"
+					},
+					{
+						"value": "jpy",
+						"label": "JPY"
+					},
+					{
+						"value": "chf",
+						"label": "CHF"
+					},
+					{
+						"value": "sek",
+						"label": "SEK"
+					},
+					{
+						"value": "nzd",
+						"label": "NZD"
+					},
+					{
+						"value": "hkd",
+						"label": "HKD"
+					},
+					{
+						"value": "myr",
+						"label": "MYR"
+					},
+					{
+						"value": "idr",
+						"label": "IDR"
+					},
+					{
+						"value": "inr",
+						"label": "INR"
+					}
+				]
+			},
+			{
+				"key": "quantity",
+				"label": "Quantity",
+				"type": "number",
+				"default": 1,
+				"min": 1,
+				"max": 100,
+				"step": 1
+			},
+			{
+				"key": "successUrl",
+				"label": "Page after payment (address)",
+				"type": "text",
+				"default": ""
+			},
+			{
+				"key": "cancelUrl",
+				"label": "Page if cancelled (address)",
+				"type": "text",
+				"default": ""
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
 		]
 	}
 ]

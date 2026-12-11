@@ -19,7 +19,7 @@ class ElementsRegistryTest extends WP_UnitTestCase {
 		Registry::reset();
 
 		$this->assertSame(
-			array( 'container', 'column', 'heading', 'text', 'button', 'image', 'icon', 'spacer', 'divider', 'image-box', 'icon-box', 'counter', 'social-icons', 'site-logo', 'search', 'tabs', 'accordion', 'nav-menu', 'posts-grid' ),
+			array( 'container', 'column', 'heading', 'text', 'button', 'image', 'icon', 'spacer', 'divider', 'image-box', 'icon-box', 'counter', 'social-icons', 'site-logo', 'search', 'tabs', 'accordion', 'nav-menu', 'posts-grid', 'badge', 'progress-bar', 'icon-list', 'code-block', 'countdown', 'testimonial', 'pricing-plan', 'pricing-toggle', 'data-table', 'share-buttons', 'browser-frame', 'marquee', 'before-after', 'video', 'announcement-bar', 'timeline', 'scroll-progress', 'custom-cursor', 'color-scheme-toggle', 'alert', 'audio', 'dropcap', 'person', 'popover', 'section-separator', 'tag-cloud', 'tagline-box', 'counter-circle', 'faq', 'flip-box', 'gallery', 'modal', 'carousel', 'chart', 'user-login', 'openstreetmap', 'google-map', 'instagram', 'portfolio', 'stripe-button' ),
 			Registry::instance()->types()
 		);
 		$this->assertSame( Registry::instance(), Registry::instance() );
@@ -56,7 +56,7 @@ class ElementsRegistryTest extends WP_UnitTestCase {
 		foreach ( Registry::instance()->all() as $type => $element ) {
 			$this->assertSame( $type, $element->type() );
 			$this->assertNotSame( '', $element->label() );
-			$this->assertContains( $element->category(), array( 'layout', 'basic', 'media', 'site' ) );
+			$this->assertContains( $element->category(), array( 'layout', 'basic', 'media', 'site', 'widgets' ) );
 			$this->assertIsArray( $element->style_groups() );
 
 			foreach ( $element->schema() as $field ) {

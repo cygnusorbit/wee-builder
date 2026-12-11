@@ -30,9 +30,29 @@ final class Text extends Element {
 		return array(
 			array(
 				'key'     => 'html',
-				'label'   => __( 'Text', 'wee-builder' ),
+				'label'   => __( 'Paragraph', 'wee-builder' ),
 				'type'    => 'richtext',
 				'default' => __( 'Add your text here.', 'wee-builder' ),
+			),
+			array(
+				'key'     => 'tag',
+				'label'   => __( 'Tag', 'wee-builder' ),
+				'type'    => 'select',
+				'options' => array(
+					'p'    => 'p',
+					'span' => 'span',
+				),
+				'default' => 'p',
+			),
+			array(
+				'key'     => 'link',
+				'label'   => __( 'Link', 'wee-builder' ),
+				'type'    => 'link',
+				'default' => array(
+					'url'    => '',
+					'target' => '',
+					'rel'    => '',
+				),
 			),
 		);
 	}
@@ -42,6 +62,15 @@ final class Text extends Element {
 	}
 
 	public function render( array $node, string $children_html ): string {
-		return '<p class="wee-text">' . RichText::kses( $this->string( $node, 'html' ) ) . '</p>';
+		/* wee-patch-149 */
+		$tag   = 'span' === $this->string( $node, 'tag' ) ? 'span' : 'p';
+		$attrs = $this->link_attrs( $this->content( $node, 'link' ) );
+		$html  = RichText::kses( $this->string( $node, 'html' ) );
+
+		if ( '' !== $attrs ) {
+			$html = '<a' . $attrs . '>' . (string) preg_replace( '#</?a\b[^>]*>#i', '', $html ) . '</a>';
+		}
+
+		return '<' . $tag . ' class="wee-text">' . $html . '</' . $tag . '>';
 	}
 }

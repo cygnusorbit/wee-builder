@@ -28,6 +28,7 @@ final class RichText {
 	 * @param string $html Raw HTML.
 	 */
 	public static function kses( string $html ): string {
+		$html = (string) preg_replace( '#<(script|style)\b[^>]*>.*?</\1\s*>#is', '', $html );
 		$keep_href = static fn( $uris ): array => array_values( array_diff( (array) $uris, array( 'href' ) ) );
 
 		add_filter( 'wp_kses_uri_attributes', $keep_href, PHP_INT_MAX );

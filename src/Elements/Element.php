@@ -18,6 +18,8 @@
 
 namespace WeeBuilder\Elements;
 
+use WeeBuilder\Support\SafeUrl;
+
 defined( 'ABSPATH' ) || exit;
 
 abstract class Element {
@@ -254,5 +256,28 @@ abstract class Element {
 		$value = $this->content( $node, $key );
 
 		return is_string( $value ) ? $value : '';
+	}
+
+	/**
+	 * Attributes for an <a> (wee-patch-149) from a link field ({url,target,rel}); '' when empty.
+	 */
+	protected function link_attrs( mixed $value ): string {
+		if ( ! is_array( $value ) || ! isset( $value['url'] ) || ! is_string( $value['url'] ) ) {
+			return '';
+		}
+
+		$url = SafeUrl::clean( $value['url'] );
+
+		if ( '' === $url ) {
+			return '';
+		}
+
+		$out = ' href="' . esc_url( $url ) . '"';
+
+		if ( isset( $value['target'] ) && '_blank' === $value['target'] ) {
+			$out .= ' target="_blank" rel="noopener noreferrer"';
+		}
+
+		return $out;
 	}
 }

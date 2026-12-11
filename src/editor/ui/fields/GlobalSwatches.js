@@ -18,13 +18,22 @@ export function colorSwatches( gs ) {
 	if ( ! gs ) {
 		return [];
 	}
+	const managed = gs.managed || {};
+	const labels = gs.managedLabels || {};
 	const own = gs.state.data.colors.map( ( c ) => ( {
 		key: 'wee-' + c.slug,
 		value: tokenValue( 'colors', c.slug ),
-		name: c.name,
-		color: c.value,
+		name: labels[ c.slug ] || c.name,
+		color: managed[ c.slug ] || c.value,
 		theme: false,
 	} ) );
+	// Colours that only the Options page defines (e.g. link, heading) are offered too.
+	Object.keys( managed ).forEach( ( slug ) => {
+		const name = labels[ slug ] || slug;
+		if ( ! gs.state.data.colors.some( ( c ) => c.slug === slug ) && ! own.some( ( o ) => o.name === name ) ) {
+			own.push( { key: 'wee-' + slug, value: tokenValue( 'colors', slug ), name, color: managed[ slug ], theme: false } );
+		}
+	} );
 	const theme = gs.state.data.showThemeColors
 		? gs.theme.colors.map( ( c ) => ( { key: 'wp-' + c.slug, value: c.value, name: c.name, color: c.color || c.value, theme: true } ) )
 		: [];
@@ -60,7 +69,7 @@ export function GlobalSwatches( { value, onChange, swatches } ) {
 						className={ 'wee-swatch-button' + ( value === s.value ? ' is-selected' : '' ) + ( s.theme ? ' is-theme' : '' ) }
 						aria-label={ label }
 						aria-pressed={ value === s.value ? 'true' : 'false' }
-						title={ label }
+						title={ label + ' \u00b7 ' + s.color }
 						onClick={ () => onChange( s.value ) }
 					>
 						<span className="wee-swatch" style={ { background: s.color } } aria-hidden="true" />

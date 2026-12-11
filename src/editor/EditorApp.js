@@ -28,6 +28,7 @@ import { GlobalStylesProvider } from './globalStyles/context';
 import { createTemplatesStore } from './templates/store';
 import { TemplatesProvider } from './templates/context';
 import { SaveTemplateDialog } from './ui/templates/SaveTemplateDialog';
+import { LibraryModal } from './ui/templates/LibraryModal';
 import { LinkDialog } from './ui/LinkDialog';
 
 function Layout( { onSave, onKey, win, clipboard, bridgeRef, lock } ) {
@@ -38,6 +39,10 @@ function Layout( { onSave, onKey, win, clipboard, bridgeRef, lock } ) {
 	// Node id whose container is being saved as a template (P4b).
 	const [ saveFor, setSaveFor ] = useState( null );
 	const closeSave = useCallback( () => setSaveFor( null ), [] );
+	// The template Library modal (top bar button).
+	const [ libraryOpen, setLibraryOpen ] = useState( false );
+	const openLibrary = useCallback( () => setLibraryOpen( true ), [] );
+	const closeLibrary = useCallback( () => setLibraryOpen( false ), [] );
 	// Rich text link being edited on the canvas (P5): { id, href, newTab, hasLink }.
 	const [ linkFor, setLinkFor ] = useState( null );
 	const answerLink = useCallback(
@@ -55,12 +60,13 @@ function Layout( { onSave, onKey, win, clipboard, bridgeRef, lock } ) {
 	);
 	return (
 		<div className={ 'wee-editor' + ( navigatorOpen ? ' has-navigator' : '' ) + ( dragging ? ' is-dragging' : '' ) + ( lock && lock.locked ? ' is-locked' : '' ) }>
-			<TopBar onSave={ onSave } />
+			<TopBar onSave={ onSave } onLibrary={ openLibrary } />
 			<Panel />
 			<Canvas onCanvasKey={ onKey } onContextMenu={ setMenu } onLinkRequest={ setLinkFor } hostWindow={ win } clipboard={ clipboard } bridgeRef={ bridgeRef } />
 			{ navigatorOpen ? <Navigator onContextMenu={ setMenu } /> : null }
 			<ContextMenu menu={ menu } onClose={ closeMenu } clipboard={ clipboard } onSaveTemplate={ setSaveFor } />
 			{ saveFor ? <SaveTemplateDialog nodeId={ saveFor } onClose={ closeSave } /> : null }
+			{ libraryOpen ? <LibraryModal onClose={ closeLibrary } /> : null }
 			{ linkFor ? <LinkDialog request={ linkFor } onAnswer={ answerLink } /> : null }
 			<LockBanner lock={ lock } />
 			<DragGhost />
@@ -197,7 +203,7 @@ export function App( { store, config, api, win } ) {
 
 	return (
 		<StoreProvider store={ store } config={ config } api={ api }>
-			<GlobalStylesProvider store={ gsStore } theme={ gs.theme } canEdit={ gs.canEdit }>
+			<GlobalStylesProvider store={ gsStore } theme={ gs.theme } canEdit={ gs.canEdit } managed={ gs.managed } managedLabels={ gs.managedLabels }>
 				<TemplatesProvider store={ templatesStore }>
 					<DragHubContext.Provider value={ hub }>
 						<Layout onSave={ () => save() } onKey={ onKey } win={ host } clipboard={ clipboard } bridgeRef={ bridgeRef } lock={ lock } />

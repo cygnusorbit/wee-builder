@@ -51,6 +51,9 @@ final class Sanitizer {
 		'b'      => array(),
 		'i'      => array(),
 		'u'      => array(),
+		's'      => array(),
+		'sub'    => array(),
+		'sup'    => array(),
 		'br'     => array(),
 		'span'   => array( 'class' => true ),
 	);
@@ -61,6 +64,13 @@ final class Sanitizer {
 	 * @var string[]
 	 */
 	public const DEVICES = array( 'desktop', 'tablet', 'mobile' );
+
+	/**
+	 * Interaction states kept in `style` next to the devices.
+	 *
+	 * @var string[]
+	 */
+	public const STATES = array( 'hover', 'focus', 'active' );
 
 	/**
 	 * Allowed link rel tokens.
@@ -331,7 +341,7 @@ final class Sanitizer {
 
 		$out = array();
 
-		foreach ( self::DEVICES as $device ) {
+		foreach ( array_merge( self::DEVICES, self::STATES ) as $device ) {
 			if ( ! isset( $style[ $device ] ) || ! is_array( $style[ $device ] ) ) {
 				continue;
 			}
@@ -391,6 +401,132 @@ final class Sanitizer {
 
 		if ( array() !== $dynamic ) {
 			$out['dynamic'] = $dynamic;
+		}
+
+		$layers_off = self::layers_off( $advanced['layersOff'] ?? array() );
+
+		if ( array() !== $layers_off ) {
+			$out['layersOff'] = $layers_off;
+		}
+
+		$fx = NodeFeatures::sanitize( $advanced['fx'] ?? array(), $this );
+
+		if ( array() !== $fx ) {
+			$out['fx'] = $fx;
+		}
+
+		$interactions = Interactions::sanitize( $advanced['interactions'] ?? array() );
+
+		if ( array() !== $interactions ) {
+			$out['interactions'] = $interactions;
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Swaps each vetted `url(...)` (same rule as Compiler::SAFE_BG_URL) for a plain token so
+	 * the character checks can run; an unvetted url() stays and is rejected by them.
+	 *
+	 * @param string               $value Trimmed layer.
+	 * @param array<string,string> $urls  Receives token => url(...).
+	 * @return string
+	 */
+	private static function protect_bg_urls( string $value, array &$urls ): string {
+		$out = preg_replace_callback(
+			'/url\(([^()]*)\)/i',
+			static function ( array $m ) use ( &$urls ): string {
+				$inner = trim( $m[1], " \t" );
+
+				if ( strlen( $inner ) > Compiler::MAX_BG_URL || false !== strpos( $inner, '/*' ) || 1 !== preg_match( Compiler::SAFE_BG_URL, $inner ) ) {
+					return $m[0];
+				}
+
+				$token          = 'weeurl' . count( $urls ) . 'x';
+				$urls[ $token ] = 'url(' . $inner . ')';
+
+				return $token;
+			},
+			$value
+		);
+
+		return null === $out ? $value : $out;
+	}
+
+	/**
+	 * Hidden style layers: `{ "<device>:<prop>": [ { i, v } ] }`. Editor state only: the
+	 * CSS value holds the visible layers, and these are put back into it by the editor
+	 * when a layer is shown again (and then pass the compiler's own value checks).
+	 * Up to 24 keys, 12 layers each, 200 characters per layer; a layer with a forbidden
+	 * character or word, or unbalanced parentheses, is dropped.
+	 *
+	 * @param mixed $raw Raw value.
+	 * @return array<string,array<int,array{i:int,v:string}>>
+	 */
+	public static function layers_off( mixed $raw ): array {
+		if ( ! is_array( $raw ) ) {
+			return array();
+		}
+
+		$out = array();
+
+		foreach ( $raw as $key => $items ) {
+			if ( count( $out ) >= 24 ) {
+				break;
+			}
+
+			if ( ! is_string( $key ) || 1 !== preg_match( '/\A[a-z]{3,7}:[A-Za-z]{1,30}\z/', $key ) || ! is_array( $items ) ) {
+				continue;
+			}
+
+			$clean = array();
+
+			foreach ( $items as $item ) {
+				if ( count( $clean ) >= 12 ) {
+					break;
+				}
+
+				if ( ! is_array( $item ) || ! isset( $item['i'], $item['v'] ) || ! is_int( $item['i'] ) || ! is_string( $item['v'] ) ) {
+					continue;
+				}
+
+				$value = trim( $item['v'] );
+
+				// A hidden background overlay may be an image: vetted url() only, same rule as the compiler.
+				$is_bg = '' !== $key && substr( $key, -16 ) === ':backgroundImage';
+				$max   = $is_bg ? 2100 : 200;
+
+				if ( $item['i'] < 0 || $item['i'] > 50 || '' === $value || strlen( $value ) > $max ) {
+					continue;
+				}
+
+				$urls = array();
+
+				if ( $is_bg ) {
+					$value = self::protect_bg_urls( $value, $urls );
+				}
+
+				if ( 1 === preg_match( '/[\x00-\x1F\x7F;{}<>\\\\"\'\[\]]|\/\*|url\(|expression\(|@import/i', $value ) ) {
+					continue;
+				}
+
+				if ( substr_count( $value, '(' ) !== substr_count( $value, ')' ) ) {
+					continue;
+				}
+
+				if ( array() !== $urls ) {
+					$value = strtr( $value, $urls );
+				}
+
+				$clean[] = array(
+					'i' => $item['i'],
+					'v' => $value,
+				);
+			}
+
+			if ( array() !== $clean ) {
+				$out[ $key ] = $clean;
+			}
 		}
 
 		return $out;

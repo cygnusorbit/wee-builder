@@ -1,0 +1,13 @@
+{
+	"selector": ".t3",
+	"style": {
+		"desktop": {
+			"transform": "translate3d(0px, 4px, 10px) rotateX(10deg) rotateY(0deg) rotateZ(5deg) scale3d(1, 1, 1.2)",
+			"transformOrigin": "50% 50% 0px",
+			"perspective": "800px",
+			"perspectiveOrigin": "50% 50%",
+			"mixBlendMode": "soft-light"
+		}
+	},
+	"css": ".t3{mix-blend-mode:soft-light;transform:translate3d(0px, 4px, 10px) rotateX(10deg) rotateY(0deg) rotateZ(5deg) scale3d(1, 1, 1.2);transform-origin:50% 50% 0px;perspective:800px;perspective-origin:50% 50%}"
+}

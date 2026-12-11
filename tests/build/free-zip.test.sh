@@ -46,7 +46,7 @@ check_absent 'Pro directory' '(^|/)pro/'
 check_absent 'tests directory' '(^|/)tests/'
 check_absent 'node_modules' 'node_modules'
 check_absent '.github' '(^|/)\.github(/|$)'
-check_absent '.wp-env.json' '(^|/)\.wp-env\.json$'
+check_absent '.wp-env*.json' '(^|/)\.wp-env[^/]*\.json$'
 check_absent '.patch-backups' '\.patch-backups'
 check_absent '.retired' '\.retired'
 

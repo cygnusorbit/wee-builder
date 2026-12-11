@@ -3,6 +3,7 @@
  */
 import { useId } from '@wordpress/element';
 import { FieldWrap } from './FieldWrap';
+import { Dropdown } from './Dropdown';
 import { normalizeOptions } from '../../support/config';
 
 export function SelectField( { field, value, onChange, indicator, placeholder } ) {
@@ -11,15 +12,8 @@ export function SelectField( { field, value, onChange, indicator, placeholder } 
 	const current = value === undefined || value === null ? '' : String( value );
 	const known = options.some( ( o ) => o.value === current );
 	return (
-		<FieldWrap id={ id } label={ field.label } help={ field.help } indicator={ indicator }>
-			<select id={ id } className="wee-select" value={ current } onChange={ ( event ) => onChange( event.target.value ) }>
-				{ ! known ? <option value={ current }>{ placeholder || current || '—' }</option> : null }
-				{ options.map( ( o ) => (
-					<option key={ o.value } value={ o.value }>
-						{ o.label }
-					</option>
-				) ) }
-			</select>
+		<FieldWrap className="wee-field--row" id={ id } label={ field.label } help={ field.help } indicator={ indicator }>
+			<Dropdown id={ id } value={ current } onChange={ onChange } options={ known ? options : [ { value: current, label: placeholder || current || '—' }, ...options ] } />
 		</FieldWrap>
 	);
 }

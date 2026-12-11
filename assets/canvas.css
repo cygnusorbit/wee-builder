@@ -17,8 +17,12 @@ body.wee-canvas-body {
 	-webkit-user-select: none;
 	-moz-user-select: none;
 	user-select: none;
-	/* Top gutter: room for the selection toolbar (24px) above the first node. */
-	padding: 32px 0 64px;
+	/* Flush with the frame like Elementor; the toolbar renders inside the node. */
+	padding: 0;
+	/* Same page colours as the live page (theme BuilderPages): the global bg and text tokens. */
+	background: var(--wee-color-bg, #fff);
+	color: var(--wee-color-text, inherit);
+	font-family: var(--wee-font-body, inherit);
 }
 
 #wee-canvas-root {

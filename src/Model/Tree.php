@@ -84,12 +84,30 @@ final class Tree {
 	private int $count = 0;
 
 	/**
+	 * Seed mixed into generated ids so two documents (a page and a header
+	 * template) never share the same position-based ids / CSS classes.
+	 */
+	private string $seed = '';
+
+	/**
 	 * @param Registry|null  $registry  Element registry (default: shared one).
 	 * @param Sanitizer|null $sanitizer Sanitizer.
 	 */
 	public function __construct( ?Registry $registry = null, ?Sanitizer $sanitizer = null ) {
 		$this->registry  = $registry ?? Registry::instance();
 		$this->sanitizer = $sanitizer ?? new Sanitizer();
+	}
+
+	/**
+	 * Seed generated ids (for example `p42` for post 42). Explicit valid ids
+	 * are always kept; an empty seed keeps the old position-only ids.
+	 *
+	 * @param string $seed Document key.
+	 */
+	public function seed( string $seed ): self {
+		$this->seed = $seed;
+
+		return $this;
 	}
 
 	/**
@@ -429,7 +447,7 @@ final class Tree {
 		$attempt = 0;
 
 		do {
-			$id = 'n_' . substr( md5( 'wee|' . $path . '|' . $attempt ), 0, 8 );
+			$id = 'n_' . substr( md5( ( '' === $this->seed ? 'wee|' : 'wee|' . $this->seed . '|' ) . $path . '|' . $attempt ), 0, 8 );
 			++$attempt;
 		} while ( isset( $this->used[ $id ] ) || isset( $this->reserved[ $id ] ) );
 

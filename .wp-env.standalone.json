@@ -3,7 +3,7 @@
 	"port": 8860,
 	"testsPort": 8861,
 	"phpVersion": "8.1",
-	"plugins": [ ".", "../wee-builder-pro" ],
+	"plugins": [ ".", "../wee-builder-pro", "https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip" ],
 	"themes": [ "../weelloow" ],
 	"config": {
 		"WP_DEBUG": true,
