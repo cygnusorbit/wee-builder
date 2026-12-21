@@ -13,6 +13,32 @@ import { __, sprintf } from '@wordpress/i18n';
 import { useState, useId } from '@wordpress/element';
 import { itemSchema, repeaterLimits, defaultItem, sanitizeRepeater } from '../../model/sanitizeField';
 import { uiIcon } from '../../icons/ui-icons';
+import { mediaLibrary } from './ImageField';
+
+/**
+ * Items for a bulk pick: one default item per attachment, with the picture in `imageKey` and
+ * title / caption / alt filled from the media item when the item schema has those fields.
+ *
+ * @param {Object} field    Repeater field.
+ * @param {string} imageKey Key of the image field.
+ * @param {Array}  picked   Attachment JSON objects.
+ * @param {number} room     How many more items fit.
+ * @return {Array} New items.
+ */
+export function bulkItems( field, imageKey, picked, room ) {
+	const keys = itemSchema( field ).map( ( f ) => f.key );
+	return picked.slice( 0, Math.max( 0, room ) ).map( ( a ) => {
+		const item = defaultItem( field );
+		item[ imageKey ] = { id: Number( a.id ) || 0, url: String( a.url || '' ), alt: String( a.alt || '' ) };
+		if ( keys.includes( 'title' ) ) {
+			item.title = String( a.title || '' );
+		}
+		if ( keys.includes( 'caption' ) ) {
+			item.caption = String( a.caption || '' );
+		}
+		return item;
+	} );
+}
 
 /**
  * Header text of an item.
@@ -102,12 +128,25 @@ export function createRepeaterField( FieldComponent ) {
 		const limits = repeaterLimits( field );
 		// Open state per position; moved along with the items.
 		const [ open, setOpen ] = useState( () => items.map( () => false ) );
+		const [ confirmClear, setConfirmClear ] = useState( false );
 		const isOpen = ( i ) => !! open[ i ];
 		const commit = ( next, nextOpen ) => {
 			setOpen( nextOpen );
 			onChange( next );
 		};
 		const flags = items.map( ( x, i ) => isOpen( i ) );
+		const media = field.bulk_image ? mediaLibrary() : null;
+		const pickMany = () => {
+			const frame = media( { title: __( 'Bulk Upload', 'wee-builder' ), multiple: 'add', library: { type: 'image' }, button: { text: __( 'Add to gallery', 'wee-builder' ) } } );
+			frame.on( 'select', () => {
+				const picked = frame.state().get( 'selection' ).toJSON();
+				const added = bulkItems( field, field.bulk_image, picked, limits.max - items.length );
+				if ( added.length ) {
+					commit( [ ...items, ...added ], [ ...flags, ...added.map( () => false ) ] );
+				}
+			} );
+			frame.open();
+		};
 		return (
 			<fieldset className="wee-field wee-repeater">
 				<legend className="wee-field__label">{ field.label }</legend>
@@ -135,6 +174,7 @@ export function createRepeaterField( FieldComponent ) {
 				) : (
 					<p className="wee-panel__empty">{ __( 'No items yet.', 'wee-builder' ) }</p>
 				) }
+				<div className="wee-repeater__bar">
 				<button
 					type="button"
 					className="wee-button wee-repeater__add"
@@ -144,6 +184,54 @@ export function createRepeaterField( FieldComponent ) {
 					{ uiIcon( 'plus' ) }
 					<span>{ __( 'Add Item', 'wee-builder' ) }</span>
 				</button>
+				{ media ? (
+					<button type="button" className="wee-button wee-repeater__add wee-repeater__bulk" disabled={ items.length >= limits.max } onClick={ pickMany }>
+						{ uiIcon( 'plus' ) }
+						<span>{ __( 'Bulk Upload', 'wee-builder' ) }</span>
+					</button>
+				) : null }
+				{ field.bulk_image ? (
+					<button type="button" className="wee-button wee-repeater__add wee-repeater__clear" disabled={ items.length <= limits.min } onClick={ () => setConfirmClear( true ) }>
+						{ uiIcon( 'trash' ) }
+						<span>{ __( 'Clear All', 'wee-builder' ) }</span>
+					</button>
+				) : null }
+				</div>
+				{ confirmClear ? (
+					// eslint-disable-next-line jsx-a11y/no-static-element-interactions -- backdrop click and Esc cancel; the dialog itself is keyboard reachable.
+					<div
+						className="wee-repeater__confirm-backdrop"
+						onClick={ () => setConfirmClear( false ) }
+						onKeyDown={ ( e ) => {
+							if ( e.key === 'Escape' ) {
+								e.stopPropagation();
+								setConfirmClear( false );
+							}
+						} }
+					>
+						{ /* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */ }
+						<div className="wee-repeater__confirm" role="alertdialog" aria-modal="true" aria-labelledby="wee-clear-title" aria-describedby="wee-clear-desc" onClick={ ( e ) => e.stopPropagation() }>
+							<h3 id="wee-clear-title" className="wee-repeater__confirm-title">{ __( 'Delete all pictures?', 'wee-builder' ) }</h3>
+							<p id="wee-clear-desc" className="wee-repeater__confirm-text">
+								{ sprintf( /* translators: %d: number of pictures */ __( 'This removes all %d pictures from this gallery. You can undo it with the Undo button until you leave the editor.', 'wee-builder' ), items.length - limits.min ) }
+							</p>
+							<div className="wee-repeater__confirm-actions">
+								{ /* eslint-disable-next-line jsx-a11y/no-autofocus -- the safe choice gets focus in a destructive prompt. */ }
+								<button type="button" className="wee-button" autoFocus onClick={ () => setConfirmClear( false ) }>{ __( 'Cancel', 'wee-builder' ) }</button>
+								<button
+									type="button"
+									className="wee-button wee-repeater__confirm-delete"
+									onClick={ () => {
+										commit( items.slice( 0, limits.min ), flags.slice( 0, limits.min ) );
+										setConfirmClear( false );
+									} }
+								>
+									{ __( 'Delete all', 'wee-builder' ) }
+								</button>
+							</div>
+						</div>
+					</div>
+				) : null }
 			</fieldset>
 		);
 	};

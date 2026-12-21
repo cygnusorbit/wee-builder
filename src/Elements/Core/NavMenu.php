@@ -74,7 +74,14 @@ final class NavMenu extends Element {
 			}
 		}
 
-		return $options;
+		/**
+		 * Filters the menus the Nav Menu element accepts (Studio previews add not-yet-created ones).
+		 *
+		 * @param array<string,string> $options Menu id => name.
+		 */
+		$filtered = apply_filters( 'wee_builder_nav_menu_options', $options );
+
+		return is_array( $filtered ) ? $filtered : $options;
 	}
 
 	public function schema(): array {
@@ -96,6 +103,24 @@ final class NavMenu extends Element {
 					'vertical'   => __( 'Vertical', 'wee-builder' ),
 				),
 				'default' => 'horizontal',
+			),
+			array(
+				'key'     => 'itemStyle',
+				'label'   => __( 'Link style', 'wee-builder' ),
+				'type'    => 'select',
+				'options' => array(
+					'plain'     => __( 'Plain', 'wee-builder' ),
+					'chips'     => __( 'Chips (bordered, highlight current)', 'wee-builder' ),
+					'underline' => __( 'Underline current', 'wee-builder' ),
+					'bar'       => __( 'Bar (full-height cells, muted until current)', 'wee-builder' ),
+				),
+				'default' => 'plain',
+			),
+			array(
+				'key'     => 'carets',
+				'label'   => __( 'Arrows on items with a sub-menu', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => false,
 			),
 			array(
 				'key'     => 'breakpoint',
@@ -127,7 +152,7 @@ final class NavMenu extends Element {
 	}
 
 	public function style_groups(): array {
-		return array( 'spacing', 'typography', 'color', 'background', 'align' );
+		return array( 'spacing', 'typography', 'color', 'background', 'align', 'navmenu' );
 	}
 
 	public function scripts(): array {
@@ -147,11 +172,25 @@ final class NavMenu extends Element {
 	public function render( array $node, string $children_html ): string {
 		$menu = $this->string( $node, 'menu' );
 
-		if ( '' === $menu || ! ctype_digit( $menu ) || ! is_nav_menu( (int) $menu ) ) {
+		$id      = 'wee-nav-menu-' . ( isset( $node['id'] ) && is_string( $node['id'] ) ? $node['id'] : 'x' );
+		$preview = '';
+
+		if ( '' !== $menu && ( ! ctype_digit( $menu ) || ! is_nav_menu( (int) $menu ) ) ) {
+			/**
+			 * Markup of a not-yet-created menu (kit previews in Studio).
+			 *
+			 * @param string $html Markup.
+			 * @param string $menu The menu value, e.g. "kit:main".
+			 * @param string $id   List id.
+			 * @param bool   $bar  Bar item style.
+			 */
+			$preview = (string) apply_filters( 'wee_builder_nav_menu_preview', '', $menu, $id, 'bar' === $this->string( $node, 'itemStyle' ) );
+		}
+
+		if ( '' === $preview && ( '' === $menu || ! ctype_digit( $menu ) || ! is_nav_menu( (int) $menu ) ) ) {
 			return '';
 		}
 
-		$id     = 'wee-nav-menu-' . ( isset( $node['id'] ) && is_string( $node['id'] ) ? $node['id'] : 'x' );
 		$depth  = $this->content( $node, 'depth' );
 		$depth  = is_int( $depth ) ? max( 1, min( 4, $depth ) ) : 3;
 		$layout = $this->string( $node, 'layout' );
@@ -159,7 +198,16 @@ final class NavMenu extends Element {
 		$bp     = $this->string( $node, 'breakpoint' );
 		$bp     = in_array( $bp, self::BREAKPOINTS, true ) ? $bp : 'mobile';
 		$label  = trim( $this->string( $node, 'ariaLabel' ) );
-		$list   = wp_nav_menu(
+		$bar    = 'bar' === $this->string( $node, 'itemStyle' );
+		$label_cb = static function ( $title ) {
+			return '<span class="wee-nav-menu__label">' . $title . '</span>';
+		};
+
+		if ( $bar ) {
+			add_filter( 'nav_menu_item_title', $label_cb, 99 );
+		}
+
+		$list   = '' !== $preview ? $preview : wp_nav_menu(
 			array(
 				'menu'            => (int) $menu,
 				'echo'            => false,
@@ -174,14 +222,21 @@ final class NavMenu extends Element {
 			)
 		);
 
+		if ( $bar ) {
+			remove_filter( 'nav_menu_item_title', $label_cb, 99 );
+		}
+
 		if ( ! is_string( $list ) || '' === trim( $list ) ) {
 			return '';
 		}
 
-		$toggle = 'none' === $bp ? '' : '<button type="button" class="wee-nav-menu__toggle" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '">'
+		$item       = $this->string( $node, 'itemStyle' );
+		$item_class = in_array( $item, array( 'chips', 'underline', 'bar' ), true ) ? ' wee-nav-menu--items-' . $item : '';
+		$item_class .= true === $this->content( $node, 'carets' ) ? ' wee-nav-menu--carets' : '';
+		$toggle     = 'none' === $bp ? '' : '<button type="button" class="wee-nav-menu__toggle" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '">'
 			. Icon::svg( 'menu' ) . '<span class="wee-sr-only">' . esc_html__( 'Menu', 'wee-builder' ) . '</span></button>';
 
-		return '<nav class="wee-nav-menu wee-nav-menu--' . $layout . ' wee-nav-menu--bp-' . $bp . '" aria-label="' . esc_attr( '' !== $label ? $label : __( 'Menu', 'wee-builder' ) ) . '" data-wee-nav-menu>'
+		return '<nav class="wee-nav-menu wee-nav-menu--' . $layout . ' wee-nav-menu--bp-' . $bp . $item_class . '" aria-label="' . esc_attr( '' !== $label ? $label : __( 'Menu', 'wee-builder' ) ) . '" data-wee-nav-menu>'
 			. $toggle . $list . '</nav>';
 	}
 }

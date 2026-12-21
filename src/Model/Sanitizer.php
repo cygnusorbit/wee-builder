@@ -70,7 +70,7 @@ final class Sanitizer {
 	 *
 	 * @var string[]
 	 */
-	public const STATES = array( 'hover', 'focus', 'active' );
+	public const STATES = array( 'hover', 'focus', 'active', 'slide' );
 
 	/**
 	 * Allowed link rel tokens.
@@ -171,6 +171,9 @@ final class Sanitizer {
 
 			case 'repeater':
 				return $this->repeater( $field, $value, $default );
+
+			case 'widget': // wee-patch-880: an add-on field widget keeps its value as a string (for example JSON).
+				return is_string( $value ) ? sanitize_textarea_field( $this->cap( $value ) ) : $default;
 		}
 
 		return $default;
@@ -415,6 +418,12 @@ final class Sanitizer {
 			$out['fx'] = $fx;
 		}
 
+		$fx_off = Interactions::sanitize_fx_off( $advanced['fxOff'] ?? array() ); // wee-patch-314.
+
+		if ( array() !== $fx_off ) {
+			$out['fxOff'] = $fx_off;
+		}
+
 		$interactions = Interactions::sanitize( $advanced['interactions'] ?? array() );
 
 		if ( array() !== $interactions ) {
@@ -572,7 +581,13 @@ final class Sanitizer {
 					}
 
 					if ( is_string( $name ) && 1 === preg_match( '/\A[a-z][a-z0-9_]{0,30}\z/', $name ) && ( is_string( $value ) || is_int( $value ) ) ) {
-						$args[ $name ] = substr( sanitize_text_field( (string) $value ), 0, 200 );
+						$text          = (string) $value;
+						$args[ $name ] = substr( sanitize_text_field( $text ), 0, 200 );
+
+						// A prefix, suffix or separator may start or end with a space ("Explore ", " · "): sanitize_text_field trims it, so put one back.
+						if ( in_array( $name, array( 'before', 'after', 'separator' ), true ) && '' !== $text ) {
+							$args[ $name ] = '' === $args[ $name ] ? ' ' : ( 1 === preg_match( '/\A\s/', $text ) ? ' ' : '' ) . $args[ $name ] . ( 1 === preg_match( '/\s\z/', $text ) ? ' ' : '' );
+						}
 					}
 				}
 			}

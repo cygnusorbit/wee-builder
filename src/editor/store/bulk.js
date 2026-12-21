@@ -15,6 +15,7 @@ import {
 } from '../model/tree';
 import { ROOT, MAX_DEPTH, MAX_NODES, canContain } from '../model/hierarchy';
 import { topLevelIds, sameParent } from '../model/selection';
+import { MOTION_FX_KEYS } from '../model/interactions';
 
 const isObj = ( v ) => v && typeof v === 'object' && ! Array.isArray( v );
 const list = ( v ) => ( Array.isArray( v ) ? v : [] );
@@ -167,7 +168,7 @@ export function createBulkReducer( { elementMap, factoryFor, fits, commit, nodeF
 		const p = isObj( action.patch ) ? action.patch : {};
 		const hide = isObj( p.hide ) && DEVICES.includes( p.hide.device ) ? p.hide : null;
 		const ids = list( action.ids ).filter( ( id ) => locate( state.tree, id ) );
-		if ( ! ids.length || ( ! hide && typeof p.cssClass !== 'string' ) ) {
+		if ( ! ids.length || ( ! hide && typeof p.cssClass !== 'string' && p.clearMotion !== true ) ) {
 			return state;
 		}
 		let tree = state.tree;
@@ -178,14 +179,26 @@ export function createBulkReducer( { elementMap, factoryFor, fits, commit, nodeF
 				if ( hide ) {
 					hideOn = hide.on ? [ ...hideOn, hide.device ] : hideOn.filter( ( d ) => d !== hide.device );
 				}
-				return {
-					...n,
-					advanced: {
-						...adv,
-						hideOn: DEVICES.filter( ( d ) => hideOn.includes( d ) ),
-						cssClass: typeof p.cssClass === 'string' ? p.cssClass : adv.cssClass,
-					},
+				const next = {
+					...adv,
+					hideOn: DEVICES.filter( ( d ) => hideOn.includes( d ) ),
+					cssClass: typeof p.cssClass === 'string' ? p.cssClass : adv.cssClass,
 				};
+				if ( p.clearMotion === true ) {
+					// wee-patch-314: every interaction and motion effect of the node.
+					delete next.interactions;
+					delete next.fxOff;
+					if ( isObj( next.fx ) ) {
+						const fx = { ...next.fx };
+						MOTION_FX_KEYS.forEach( ( k ) => delete fx[ k ] );
+						if ( Object.keys( fx ).length ) {
+							next.fx = fx;
+						} else {
+							delete next.fx;
+						}
+					}
+				}
+				return { ...n, advanced: next };
 			} );
 		} );
 		if ( JSON.stringify( tree ) === JSON.stringify( state.tree ) ) {

@@ -54,6 +54,12 @@ final class Text extends Element {
 					'rel'    => '',
 				),
 			),
+			array(
+				'key'     => 'linkColor',
+				'label'   => __( 'Link colour (links inside the text)', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
 		);
 	}
 
@@ -71,6 +77,9 @@ final class Text extends Element {
 			$html = '<a' . $attrs . '>' . (string) preg_replace( '#</?a\b[^>]*>#i', '', $html ) . '</a>';
 		}
 
-		return '<' . $tag . ' class="wee-text">' . $html . '</' . $tag . '>';
+		$lc    = trim( $this->string( $node, 'linkColor' ) );
+		$lc_ok = '' !== $lc && preg_match( '/^(#[0-9a-f]{3,8}|rgba?\([0-9., %]+\)|var\(--[a-z0-9-]+\)|inherit|currentcolor)$/i', $lc );
+
+		return '<' . $tag . ' class="wee-text' . ( $lc_ok ? ' wee-text--lc' : '' ) . '"' . ( $lc_ok ? ' style="--wee-link:' . esc_attr( $lc ) . '"' : '' ) . '>' . $html . '</' . $tag . '>';
 	}
 }

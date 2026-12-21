@@ -51,6 +51,23 @@ final class GoogleFonts {
 	}
 
 	/**
+	 * Google families that ship a width (wdth) axis, with the axis range to
+	 * request, so `font-stretch` has a real width axis to work with (a static
+	 * 400 face ignores it) and every weight is the real face, not a faux bold.
+	 * The fonts are imported per CSS chunk (tokens, page), so this cannot depend
+	 * on the chunk that sets `font-stretch`.
+	 *
+	 * @var array<string,string>
+	 */
+	private const WIDTH_AXES = array(
+		'Archivo'    => 'wdth,wght@62..125,100..900',
+		'Roboto Flex' => 'wdth,wght@25..151,100..1000',
+		'Anybody'    => 'wdth,wght@50..150,100..900',
+		'Encode Sans' => 'wdth,wght@75..125,100..900',
+		'Plus Jakarta Sans' => 'wght@200..800',
+	);
+
+	/**
 	 * `@import` for the Google families the CSS uses, or ''.
 	 *
 	 * @param string $css Compiled CSS.
@@ -88,7 +105,13 @@ final class GoogleFonts {
 		$query = array();
 
 		foreach ( array_keys( $used ) as $name ) {
-			$query[] = 'family=' . str_replace( ' ', '+', (string) $name );
+			$family = 'family=' . str_replace( ' ', '+', (string) $name );
+
+			if ( isset( self::WIDTH_AXES[ $name ] ) ) {
+				$family .= ':' . self::WIDTH_AXES[ $name ];
+			}
+
+			$query[] = $family;
 		}
 
 		return '@import url("https://fonts.googleapis.com/css2?' . implode( '&', $query ) . '&display=swap");';

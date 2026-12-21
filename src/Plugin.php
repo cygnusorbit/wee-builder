@@ -75,6 +75,19 @@ final class Plugin {
 			add_action( 'rest_api_init', array( Rest\AiController::class, 'register_routes' ) );
 		}
 
+		// MCP phase 0: abilities for AI clients (core Abilities API).
+		Abilities\Registry::hooks();
+		Abilities\Guard::hooks();
+		Abilities\ReadAbilities::hooks();
+		Abilities\WriteAbilities::hooks();
+		Abilities\RenderAbilities::hooks();
+		Abilities\StyleAbilities::hooks();
+		Abilities\MenuAbilities::hooks();
+		Abilities\MediaAbilities::hooks(); // wee-patch-427
+		Abilities\ExtrasAbilities::hooks(); // wee-patch-425
+		Abilities\SiteAbilities::hooks(); // wee-patch-435
+		Abilities\EditabilityAbilities::hooks(); // wee-patch-441
+
 		// P4b: template library (post type + REST).
 		Templates\PostType::hooks();
 		if ( false === has_action( 'rest_api_init', array( Rest\TemplatesController::class, 'register_routes' ) ) ) {
@@ -85,6 +98,7 @@ final class Plugin {
 		Canvas\CanvasPage::hooks();
 		Admin\EditorPage::hooks();
 		Admin\Entry::hooks();
+		Admin\PageRail::hooks(); // wee-patch-398
 		// P3: post lock refresh route.
 		Admin\PostLock::hooks();
 		// Font files for the Custom Fonts of the global styles.
@@ -94,6 +108,9 @@ final class Plugin {
 			Admin\Shell::hooks();
 			Admin\TokensPage::hooks();
 			Admin\AiPage::hooks();
+			Admin\ExtrasPage::hooks(); // wee-patch-417
+			Extras\Site::hooks();
+			Extras\CounterShortcode::hooks(); // wee-patch-795
 		} catch ( \Throwable $e ) {
 			error_log( 'Wee-Builder admin shell not loaded: ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		}

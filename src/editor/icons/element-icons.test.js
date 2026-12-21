@@ -24,8 +24,8 @@ describe( 'element icons', () => {
 		expect( Object.keys( icons.ELEMENT_ICONS ).sort() ).toEqual(
 			[
 				'accordion', 'announcement-bar', 'badge', 'before-after', 'browser-frame', 'button', 'code-block', 'color-scheme-toggle', 'column', 'container', 'countdown', 'counter', 'custom-cursor',
-				'data-table', 'divider', 'heading', 'icon', 'icon-box', 'icon-list', 'image', 'image-box', 'marquee', 'nav-menu', 'posts-grid', 'pricing-plan',
-				'pricing-toggle', 'progress-bar', 'scroll-progress', 'search', 'share-buttons', 'site-logo', 'social-icons', 'spacer', 'tabs', 'testimonial', 'text', 'timeline', 'video',
+				'data-table', 'divider', 'download-button', 'floating-objects', 'heading', 'icon', 'icon-box', 'icon-list', 'image', 'image-box', 'marquee', 'nav-menu', 'posts-grid', 'pricing-list', 'pricing-plan',
+				'pricing-toggle', 'progress-bar', 'scroll-progress', 'search', 'section-rail', 'share-buttons', 'site-logo', 'social-icons', 'spacer', 'tabs', 'testimonial', 'text', 'timeline', 'video',
 			]
 		);
 		expect( icons.elementIcon( 'heading' ) ).toBe( icons.headingIcon );

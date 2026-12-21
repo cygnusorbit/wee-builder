@@ -5,6 +5,7 @@
  */
 import { createElement } from '@wordpress/element';
 import { EXTRA_ELEMENT_ICONS, CORE_ICON_OVERRIDES } from './extra-element-icons';
+import { AVADA_ELEMENT_ICONS } from './avada-element-icons';
 
 const svg = ( ...children ) =>
 	createElement(
@@ -132,6 +133,7 @@ export const ELEMENT_ICONS = {
 	'pricing-plan': widgetIcon,
 	'pricing-toggle': widgetIcon,
 	'data-table': tableIcon,
+	'pricing-list': tableIcon,
 	'share-buttons': shareIcon,
 	'browser-frame': frameIcon,
 	marquee: listIcon,
@@ -140,6 +142,9 @@ export const ELEMENT_ICONS = {
 	'announcement-bar': widgetIcon,
 	timeline: timelineIcon,
 	'scroll-progress': barIcon,
+	'section-rail': barIcon,
+	'floating-objects': widgetIcon,
+	'download-button': buttonIcon,
 	'custom-cursor': widgetIcon,
 	'color-scheme-toggle': widgetIcon,
 	tabs: tabsIcon,
@@ -162,5 +167,8 @@ export function elementIcon( type ) {
 	if ( has( ELEMENT_ICONS ) ) {
 		return ELEMENT_ICONS[ type ];
 	}
-	return has( EXTRA_ELEMENT_ICONS ) ? EXTRA_ELEMENT_ICONS[ type ] : containerIcon;
+	if ( has( EXTRA_ELEMENT_ICONS ) ) {
+		return EXTRA_ELEMENT_ICONS[ type ];
+	}
+	return has( AVADA_ELEMENT_ICONS ) ? AVADA_ELEMENT_ICONS[ type ] : containerIcon;
 }

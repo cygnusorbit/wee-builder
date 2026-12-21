@@ -22,6 +22,7 @@ export const T = Object.freeze( {
 	UNDO: 'UNDO',
 	REDO: 'REDO',
 	MARK_SAVED: 'MARK_SAVED',
+	SET_POST_STATUS: 'SET_POST_STATUS',
 	SET_SAVING: 'SET_SAVING',
 	TOAST: 'TOAST',
 	DISMISS_TOAST: 'DISMISS_TOAST',
@@ -60,6 +61,8 @@ export const undo = () => ( { type: T.UNDO } );
 export const redo = () => ( { type: T.REDO } );
 /** revision: state.revision when the save started; tree: server's tree. */
 export const markSaved = ( revision, tree ) => ( { type: T.MARK_SAVED, revision, tree } );
+/** The post status after Publish / Save Draft (and the matching view link). */
+export const setPostStatus = ( status, viewUrl ) => ( { type: T.SET_POST_STATUS, status: String( status ), viewUrl: viewUrl ? String( viewUrl ) : '' } );
 export const setSaving = ( saving, error ) => ( { type: T.SET_SAVING, saving: !! saving, error: error || null } );
 export const toast = ( message, kind ) => ( { type: T.TOAST, message: String( message ), kind: kind || 'info' } );
 export const dismissToast = ( id ) => ( { type: T.DISMISS_TOAST, id } );

@@ -11,6 +11,7 @@
 
 namespace WeeBuilder\Elements\Core;
 
+use WeeBuilder\Assets;
 use WeeBuilder\Support\RichText;
 
 defined( 'ABSPATH' ) || exit;
@@ -91,6 +92,10 @@ final class Faq extends WidgetBase {
 			$this->f_toggle( 'showImage', __( 'Show pictures', 'wee-builder' ), false ),
 			$this->f_toggle( 'schema', __( 'Add FAQ structured data (search engines)', 'wee-builder' ), true ),
 		);
+	}
+
+	public function scripts(): array {
+		return array( Assets::ACCORDION ); // wee-patch-796: slide open/close.
 	}
 
 	public function render( array $node, string $children_html ): string {

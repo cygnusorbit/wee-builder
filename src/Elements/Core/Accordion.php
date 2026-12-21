@@ -74,6 +74,35 @@ final class Accordion extends PanelItems {
 				'default' => 'chevron',
 			),
 			array(
+				'key'     => 'variant',
+				'label'   => __( 'Style', 'wee-builder' ),
+				'type'    => 'select',
+				'options' => array(
+					'lines' => __( 'Lines', 'wee-builder' ),
+					'boxed' => __( 'Boxed', 'wee-builder' ),
+				),
+				'default' => 'lines',
+			),
+			array(
+				'key'     => 'titleFont',
+				'label'   => __( 'Title font', 'wee-builder' ),
+				'type'    => 'select',
+				'options' => array(
+					'inherit' => __( 'Same as text', 'wee-builder' ),
+					'heading' => __( 'Heading font', 'wee-builder' ),
+				),
+				'default' => 'inherit',
+			),
+			array(
+				'key'     => 'openItem',
+				'label'   => __( 'Open item number (0 = use the first-open setting)', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 50,
+				'step'    => 1,
+				'default' => 0,
+			),
+			array(
 				'key'     => 'rotate',
 				'label'   => __( 'Rotate the icon when open', 'wee-builder' ),
 				'type'    => 'toggle',
@@ -106,16 +135,20 @@ final class Accordion extends PanelItems {
 		$first  = true === $this->content( $node, 'firstOpen' );
 		$name   = $single ? ' name="' . esc_attr( 'wee-acc-' . ( isset( $node['id'] ) && is_string( $node['id'] ) ? $node['id'] : 'x' ) ) . '"' : '';
 		$html   = '';
+		$open_n = $this->content( $node, 'openItem' );
+		$open_n = is_int( $open_n ) && $open_n > 0 ? $open_n : 0;
 
 		foreach ( $items as $i => $item ) {
-			$html .= '<details class="wee-accordion__item"' . $name . ( $first && 0 === $i ? ' open' : '' ) . '>'
+			$html .= '<details class="wee-accordion__item"' . $name . ( ( $open_n > 0 ? $open_n - 1 === $i : $first && 0 === $i ) ? ' open' : '' ) . '>'
 				. '<summary class="wee-accordion__title"><span class="wee-accordion__label">' . esc_html( $item['title'] ) . '</span>' . $svg . '</summary>'
 				. '<div class="wee-accordion__content">' . $item['html'] . '</div>'
 				. '</details>';
 		}
 
 		/* wee-patch-150 */
-		$class = 'wee-accordion wee-accordion--icon-' . $icon . ( false === $this->content( $node, 'rotate' ) ? ' wee-accordion--no-rotate' : '' );
+		$class = 'wee-accordion wee-accordion--icon-' . $icon . ( false === $this->content( $node, 'rotate' ) ? ' wee-accordion--no-rotate' : '' )
+			. ( 'boxed' === $this->string( $node, 'variant' ) ? ' wee-accordion--boxed' : '' )
+			. ( 'heading' === $this->string( $node, 'titleFont' ) ? ' wee-accordion--title-heading' : '' );
 		$faq   = '';
 
 		if ( true === $this->content( $node, 'faq' ) ) {

@@ -215,6 +215,12 @@ final class Renderer {
 		$hide_on  = is_array( $advanced['hideOn'] ?? null ) ? $advanced['hideOn'] : array();
 		$classes  = array_merge( array( self::NODE_CLASS_PREFIX . $node['id'] ), Sanitizer::css_classes( $advanced['cssClass'] ?? '' ) );
 		$css_id   = Sanitizer::css_id( $advanced['cssId'] ?? '' );
+		if ( in_array( 'wee-slider', $classes, true ) || ( 'container' === $node['type'] && ! empty( $node['content']['slider'] ) ) ) { // wee-patch-814, 920.
+			$this->scripts[ \WeeBuilder\Assets::CAROUSEL ] = true;
+		}
+		if ( in_array( 'wee-toc', $classes, true ) ) { // wee-patch-860.
+			$this->scripts[ \WeeBuilder\Assets::TOC ] = true;
+		}
 		$selector = self::selector( $node['id'] );
 		$style    = $this->merge_style( $element->computed_style( $node ), $node['style'] );
 
@@ -231,6 +237,7 @@ final class Renderer {
 		$data     = array();
 
 		$fx     = isset( $advanced['fx'] ) && is_array( $advanced['fx'] ) ? $advanced['fx'] : array();
+		$fx     = Interactions::fx_without( $fx, Interactions::sanitize_fx_off( $advanced['fxOff'] ?? array() ) ); // wee-patch-314.
 		$layout = null !== $element->allowed_children();
 
 		foreach ( NodeFeatures::scripts( $fx ) as $handle ) {
@@ -262,7 +269,7 @@ final class Renderer {
 			$this->css .= Compiler::hide( $selector, $hide_on );
 		}
 
-		$interactions = Interactions::sanitize( $advanced['interactions'] ?? array() );
+		$interactions = Interactions::active( Interactions::sanitize( $advanced['interactions'] ?? array() ) );
 
 		if ( array() !== $interactions ) {
 			$this->scripts[ \WeeBuilder\Assets::INTERACTIONS ] = true;
@@ -300,6 +307,17 @@ final class Renderer {
 	 * @param array<string,string>  $data    Editor data attributes (name => value); they replace same-named ones.
 	 */
 	private function augment( string $html, array $classes, string $css_id, array $data = array() ): string {
+		// wee-patch-864: keep one-time leading <style> blocks out of the "first tag" search.
+		$lead = '';
+		while ( 1 === preg_match( '/^\s*<style\b[^>]*>.*?<\/style>/is', $html, $style_match ) ) {
+			$lead .= $style_match[0];
+			$html  = substr( $html, strlen( $style_match[0] ) );
+		}
+
+		if ( '' !== $lead ) {
+			return $lead . $this->augment( $html, $classes, $css_id, $data );
+		}
+
 		$class_list = implode( ' ', $classes );
 		$data_attrs = '';
 

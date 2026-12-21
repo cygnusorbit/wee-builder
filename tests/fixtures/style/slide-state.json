@@ -1,0 +1,8 @@
+{
+	"selector": ".s",
+	"style": {
+		"desktop": { "color": "#111111" },
+		"slide": { "color": "#ffffff", "backgroundColor": "#1dbe61" }
+	},
+	"css": ".s{color:#111111}.s.is-slide-active,.is-slide-active .s{color:#ffffff;background-color:#1dbe61}"
+}

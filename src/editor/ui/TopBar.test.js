@@ -11,7 +11,8 @@ describe( 'TopBar', () => {
 		const r = renderEditor( createElement( TopBar, { onSave: () => {} } ), { tree: sampleTree() } );
 		expect( r.container.querySelector( 'h1' ).textContent ).toBe( 'Test page' );
 		expect( byLabel( r.container, 'Exit editor' ).getAttribute( 'href' ) ).toBe( 'http://localhost/wp-admin/edit.php?post_type=page' );
-		const preview = byLabel( r.container, 'Preview (opens in a new tab)' );
+		click( byLabel( r.container, 'More save options' ) );
+		const preview = byLabel( r.container, 'View Page (opens in a new tab)' );
 		expect( preview.getAttribute( 'target' ) ).toBe( '_blank' );
 		expect( preview.getAttribute( 'rel' ) ).toBe( 'noopener noreferrer' );
 		r.unmount();
@@ -57,16 +58,16 @@ describe( 'TopBar', () => {
 		expect( btn().textContent ).toBe( 'Saving…' );
 		act( () => r.store.dispatch( setSaving( false, 'x' ) ) );
 		expect( btn().textContent ).toBe( 'Retry save' );
-		expect( saveButtonState( { dirty: true }, 'draft' ).label ).toBe( 'Save' );
+		expect( saveButtonState( { dirty: true }, 'draft' ).label ).toBe( 'Publish' );
 		r.unmount();
 	} );
 
-	it( 'says Update for live posts and Save for unpublished ones', () => {
+	it( 'says Update for live posts and Publish for unpublished ones', () => {
 		[ 'publish', 'future', 'private' ].forEach( ( status ) =>
 			expect( saveButtonState( { dirty: true }, status ).label ).toBe( 'Update' )
 		);
 		[ 'draft', 'auto-draft', 'pending' ].forEach( ( status ) =>
-			expect( saveButtonState( { dirty: true }, status ).label ).toBe( 'Save' )
+			expect( saveButtonState( { dirty: true }, status ).label ).toBe( 'Publish' )
 		);
 	} );
 

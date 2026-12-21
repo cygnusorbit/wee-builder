@@ -63,6 +63,8 @@
 							"type": "heading",
 							"content": {
 								"text": "Welcome to Wee-Builder",
+								"highlight": "",
+								"highlightColor": "",
 								"level": "1",
 								"url": "",
 								"target": false
@@ -93,7 +95,8 @@
 									"url": "",
 									"target": "",
 									"rel": ""
-								}
+								},
+								"linkColor": ""
 							},
 							"style": {
 								"desktop": {
@@ -111,6 +114,7 @@
 							"type": "button",
 							"content": {
 								"text": "Get started",
+								"icon": "",
 								"url": "https://example.com/start",
 								"target": true,
 								"rel": "nofollow"

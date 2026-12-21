@@ -29,15 +29,22 @@ export function autosaveAllowed( status ) {
  * @param {number}   [options.delay] Delay in ms.
  * @param {string}   [options.status] Post status; when given and not in
  *                                    AUTOSAVE_STATUSES, autosave is off.
+ * @param {Function} [options.getStatus] () => current status; looked up at
+ *                                    every save, so Publish / Save Draft take
+ *                                    effect without restarting autosave.
  * @return {Function} stop().
  */
-export function startAutosave( { store, save, delay = AUTOSAVE_MS, status } ) {
-	if ( status !== undefined && ! autosaveAllowed( status ) ) {
+export function startAutosave( { store, save, delay = AUTOSAVE_MS, status, getStatus } ) {
+	if ( typeof getStatus !== 'function' && status !== undefined && ! autosaveAllowed( status ) ) {
 		return () => {};
 	}
 
 	const later = debounce( () => {
 		const state = store.getState();
+		const current = typeof getStatus === 'function' ? getStatus() : status;
+		if ( current !== undefined && ! autosaveAllowed( current ) ) {
+			return;
+		}
 		if ( state.dirty && ! state.saving ) {
 			save();
 		}

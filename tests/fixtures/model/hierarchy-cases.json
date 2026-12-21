@@ -140,6 +140,16 @@
 			"explicitParentOnly": false,
 			"childWrapper": null
 		},
+		"pricing-table": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"pricing-list": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
 		"data-table": {
 			"allowedChildren": null,
 			"explicitParentOnly": false,
@@ -296,6 +306,75 @@
 			"childWrapper": null
 		},
 		"stripe-button": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"section-rail": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"floating-objects": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"download-button": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"mega-menu": {
+			"allowedChildren": [
+				"*"
+			],
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"language-switcher": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"sticky-bar": {
+			"allowedChildren": [
+				"*"
+			],
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"back-to-top": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"link-list": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"newsletter-form": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"rotating-text": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"scroll-down": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"logo-cloud": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"steps": {
 			"allowedChildren": null,
 			"explicitParentOnly": false,
 			"childWrapper": null

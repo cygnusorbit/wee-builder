@@ -50,6 +50,8 @@
 							"type": "heading",
 							"content": {
 								"text": "Column 1",
+								"highlight": "",
+								"highlightColor": "",
 								"level": "3",
 								"url": "",
 								"target": false
@@ -91,6 +93,8 @@
 							"type": "heading",
 							"content": {
 								"text": "Column 2",
+								"highlight": "",
+								"highlightColor": "",
 								"level": "3",
 								"url": "",
 								"target": false
@@ -132,6 +136,8 @@
 							"type": "heading",
 							"content": {
 								"text": "Column 3",
+								"highlight": "",
+								"highlightColor": "",
 								"level": "3",
 								"url": "",
 								"target": false

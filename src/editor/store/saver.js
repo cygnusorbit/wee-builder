@@ -4,7 +4,7 @@
  * document dirty (and autosave saves again).
  */
 import { __ } from '@wordpress/i18n';
-import { setSaving, markSaved, toast } from './actions';
+import { setSaving, markSaved, setPostStatus, toast } from './actions';
 
 const LOCKED_MESSAGE = () => __( 'Someone else is editing this page. Take over to save your changes.', 'wee-builder' );
 
@@ -22,9 +22,11 @@ const LOCKED_MESSAGE = () => __( 'Someone else is editing this page. Take over t
 export function createSaver( { store, api, postId, isBlocked, onLocked } ) {
 	let inFlight = null;
 
-	return function save() {
+	return function save( options ) {
+		// Publish / Save Draft: 'publish' or 'draft' (anything else is a plain save).
+		const status = options && ( options.status === 'publish' || options.status === 'draft' ) ? options.status : undefined;
 		if ( inFlight ) {
-			return inFlight;
+			return status ? inFlight.then( () => save( options ) ) : inFlight;
 		}
 		if ( typeof isBlocked === 'function' && isBlocked() ) {
 			store.dispatch( toast( LOCKED_MESSAGE(), 'error' ) );
@@ -34,12 +36,15 @@ export function createSaver( { store, api, postId, isBlocked, onLocked } ) {
 		store.dispatch( setSaving( true ) );
 		let request;
 		try {
-			request = Promise.resolve( api.saveDocument( postId, tree ) );
+			request = Promise.resolve( status ? api.saveDocument( postId, tree, status ) : api.saveDocument( postId, tree ) );
 		} catch ( error ) {
 			request = Promise.reject( error );
 		}
 		inFlight = request
 			.then( ( response ) => {
+				if ( response && typeof response.status === 'string' && response.status ) {
+					store.dispatch( setPostStatus( response.status, response.viewUrl ) );
+				}
 				store.dispatch( markSaved( revision, response && response.tree ) );
 				return true;
 			} )

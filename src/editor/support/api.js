@@ -74,11 +74,11 @@ export function createApi( fetcher ) {
 		 * @param {Object} tree Document tree.
 		 * @return {Promise<{tree: Object, html_length: number, saved: boolean}>} Response.
 		 */
-		saveDocument( id, tree ) {
+		saveDocument( id, tree, status ) {
 			return call( () => ( {
 				path: documentPath( id ),
 				method: 'POST',
-				data: { tree },
+				data: status ? { tree, status } : { tree },
 			} ) );
 		},
 

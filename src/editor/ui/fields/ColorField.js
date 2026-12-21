@@ -5,7 +5,7 @@
  * colours (and theme colours) as swatches that apply
  * `var(--wee-color-<slug>)`. Escape or a click outside closes it.
  */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { useId, useRef, useState, useEffect, useLayoutEffect } from '@wordpress/element';
 import { FieldWrap } from './FieldWrap';
 import { ColorPicker } from './ColorPicker';
@@ -29,6 +29,10 @@ export function ColorField( { field, value, onChange, placeholder, indicator } )
 	const text = typeof value === 'string' ? value : '';
 	const swatches = colorSwatches( useGlobalStyles() );
 	const shown = resolveColor( swatches, text || placeholder || '' );
+	// A global / theme colour shows its name, not var(--wee-color-...).
+	const tokenName = ( s ) => ( s.theme ? sprintf( /* translators: %s: colour name */ __( '%s (Theme)', 'wee-builder' ), s.name ) : s.name );
+	const linked = text ? swatches.find( ( s ) => s.value === text ) : null;
+	const linkedHint = ! text && placeholder ? swatches.find( ( s ) => s.value === placeholder ) : null;
 	const parsed = parseColor( shown );
 	const [ open, setOpen ] = useState( false );
 	const [ format, setFormat ] = useState( null );
@@ -105,11 +109,19 @@ export function ColorField( { field, value, onChange, placeholder, indicator } )
 				</button>
 				<input
 					id={ id }
-					className="wee-input"
 					type="text"
 					spellCheck="false"
-					placeholder={ placeholder || '' }
-					value={ text }
+					className={ 'wee-input' + ( linked ? ' is-token' : '' ) }
+					placeholder={ linkedHint ? tokenName( linkedHint ) : placeholder || '' }
+					value={ linked ? tokenName( linked ) : text }
+					readOnly={ !! linked }
+					title={ linked ? text : undefined }
+					onKeyDown={ ( e ) => {
+						if ( linked && ( e.key === 'Backspace' || e.key === 'Delete' ) ) {
+							e.preventDefault();
+							onChange( '' );
+						}
+					} }
 					onChange={ ( e ) => onChange( e.target.value ) }
 				/>
 				{ open ? (

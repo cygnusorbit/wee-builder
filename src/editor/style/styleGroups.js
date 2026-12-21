@@ -30,6 +30,7 @@ export function styleGroups() {
 				{ key: 'direction', label: __( 'Direction', 'wee-builder' ), type: 'select', options: opts( [ '', 'ltr', 'rtl' ] ) },
 				{ key: 'textTransform', label: __( 'Text transform', 'wee-builder' ), type: 'select', options: opts( [ '', 'none', 'uppercase', 'lowercase', 'capitalize' ] ) },
 				{ key: 'fontStyle', label: __( 'Font style', 'wee-builder' ), type: 'select', options: opts( [ '', 'normal', 'italic' ] ) },
+				{ key: 'fontStretch', label: __( 'Font width', 'wee-builder' ), type: 'select', options: opts( [ '', '75%', '87.5%', '100%', '112.5%', '125%', '150%' ] ) },
 				{ key: 'textDecoration', label: __( 'Text decoration', 'wee-builder' ), type: 'select', options: opts( [ '', 'none', 'underline', 'line-through', 'overline' ] ) },
 				{ key: 'whiteSpace', label: __( 'White space', 'wee-builder' ), type: 'select', options: opts( [ '', 'normal', 'nowrap', 'pre-wrap' ] ) },
 				{ key: 'textWrap', label: __( 'Text wrap', 'wee-builder' ), type: 'select', options: opts( [ '', 'wrap', 'balance', 'pretty', 'nowrap' ] ) },
@@ -127,6 +128,7 @@ export function styleGroups() {
 				{ key: 'backdropFilter', label: __( 'Backdrop blur', 'wee-builder' ), type: 'text', help: __( 'For example blur(12px).', 'wee-builder' ) },
 				{ key: 'mixBlendMode', label: __( 'Blend mode', 'wee-builder' ), type: 'select', options: opts( [ '', 'normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'difference', 'exclusion' ] ) },
 				{ key: 'clipPath', label: __( 'Clip path', 'wee-builder' ), type: 'text', help: __( 'For example polygon(0 0, 100% 0, 100% 90%, 0 100%).', 'wee-builder' ) },
+				{ key: 'weeHover', label: __( 'Hover progress', 'wee-builder' ), type: 'text', help: __( 'A number from 0 to 1 that child rules can read, for example scaleX(var(--wee-hover,0)). Set it in the Hover state.', 'wee-builder' ) },
 			],
 		},
 		shadow: {
@@ -167,6 +169,27 @@ export function styleGroups() {
 				{ key: 'order', label: __( 'Order', 'wee-builder' ), type: 'text' },
 			],
 		},
+		navmenu: {
+			label: __( 'Menu layout', 'wee-builder' ),
+			fields: [
+				{ key: 'weeNavGap', label: __( 'Gap between links', 'wee-builder' ), type: 'dimension', min: 0 },
+				{ key: 'weeNavPad', label: __( 'Link padding', 'wee-builder' ), type: 'text', help: __( 'Plain menus: the padding of each link, for example 0 or 6px 0. Bar menus: left and right padding, for example 10px.', 'wee-builder' ) },
+				{ key: 'weeNavLabelPad', label: __( 'Label padding', 'wee-builder' ), type: 'text', help: __( 'Bar menus. For example 2px 6px.', 'wee-builder' ) },
+				{ key: 'weeNavJustify', label: __( 'Menu alignment', 'wee-builder' ), type: 'select', options: opts( [ '', 'flex-start', 'center', 'flex-end', 'space-between' ] ) },
+				{ key: 'weeNavCaret', label: __( 'Arrow color', 'wee-builder' ), type: 'color' },
+				{ key: 'weeNavCaretGap', label: __( 'Arrow spacing', 'wee-builder' ), type: 'dimension', min: 0 },
+				{ key: 'weeNavHover', label: __( 'Link hover color', 'wee-builder' ), type: 'color', help: __( 'Colour of a link while the pointer is over it, in the bar and in the drop-down.', 'wee-builder' ) },
+				{ key: 'weeNavSubColor', label: __( 'Drop-down link color', 'wee-builder' ), type: 'color', help: __( 'Text colour inside the white drop-down panel.', 'wee-builder' ) },
+			],
+		},
+		icon: {
+			label: __( 'Icon', 'wee-builder' ),
+			fields: [ { key: 'weeIconTone', label: __( 'Duotone tint', 'wee-builder' ), type: 'color', help: __( 'Fill behind the outline when the icon style is Duotone. Empty uses the icon colour.', 'wee-builder' ) } ],
+		},
+		counter: {
+			label: __( 'Counter', 'wee-builder' ),
+			fields: [ { key: 'weeCounterWeight', label: __( 'Number weight', 'wee-builder' ), type: 'select', options: opts( [ '', '300', '400', '500', '600', '700', '800', '900' ] ) } ],
+		},
 		align: {
 			label: __( 'Alignment', 'wee-builder' ),
 			fields: [ { key: 'textAlign', label: __( 'Text align', 'wee-builder' ), type: 'select', options: opts( [ '', 'left', 'center', 'right', 'justify' ] ) } ],
@@ -174,7 +197,7 @@ export function styleGroups() {
 	};
 }
 
-export const STYLE_GROUP_KEYS = Object.freeze( [ 'spacing', 'typography', 'color', 'background', 'border', 'size', 'flex', 'align', 'position', 'transform', 'effects', 'shadow', 'textfx', 'grid' ] );
+export const STYLE_GROUP_KEYS = Object.freeze( [ 'spacing', 'typography', 'color', 'background', 'border', 'size', 'flex', 'align', 'position', 'transform', 'effects', 'shadow', 'textfx', 'grid', 'navmenu', 'counter', 'icon' ] );
 
 /**
  * The value a device inherits: tablet falls back to desktop, mobile to

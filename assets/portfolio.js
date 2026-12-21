@@ -44,7 +44,55 @@
 			} );
 	}
 
+	// Filter tabs. When every item is on the page (data-wee-pf-client) a tab hides the other
+	// items; otherwise the tab stays a normal link and the server filters.
+	function filters() {
+		var bars = document.querySelectorAll( '.wee-portfolio__filters' );
+		for ( var i = 0; i < bars.length; i++ ) {
+			( function ( bar ) {
+				bar.addEventListener( 'click', function ( e ) {
+					var tab = e.target.closest ? e.target.closest( '[data-wee-pf-filter]' ) : null;
+					var root = bar.closest( '.wee-portfolio' );
+					if ( ! tab || ! root || ! root.hasAttribute( 'data-wee-pf-client' ) ) {
+						return;
+					}
+					e.preventDefault();
+					var slug = tab.getAttribute( 'data-wee-pf-filter' );
+					var items = root.querySelectorAll( '.wee-portfolio__item' );
+					var tabs = bar.querySelectorAll( '[data-wee-pf-filter]' );
+					var k;
+					for ( k = 0; k < items.length; k++ ) {
+						var terms = ' ' + ( items[ k ].getAttribute( 'data-wee-pf-terms' ) || '' ) + ' ';
+						items[ k ].hidden = slug !== '' && terms.indexOf( ' ' + slug + ' ' ) < 0;
+					}
+					for ( k = 0; k < tabs.length; k++ ) {
+						var on = tabs[ k ] === tab;
+						tabs[ k ].classList.toggle( 'is-active', on );
+						if ( on ) {
+							tabs[ k ].setAttribute( 'aria-current', 'true' );
+						} else {
+							tabs[ k ].removeAttribute( 'aria-current' );
+						}
+					}
+				} );
+			} )( bars[ i ] );
+		}
+	}
+
+	function arrows() {
+		document.addEventListener( 'click', function ( e ) {
+			var b = e.target.closest ? e.target.closest( '[data-wee-pf-dir]' ) : null;
+			var root = b && b.closest( '.wee-portfolio' );
+			var grid = root && root.querySelector( '.wee-portfolio__grid' );
+			if ( grid ) {
+				grid.scrollBy( { left: parseInt( b.getAttribute( 'data-wee-pf-dir' ), 10 ) * grid.clientWidth * 0.9, behavior: 'smooth' } );
+			}
+		} );
+	}
+
 	function boot() {
+		filters();
+		arrows();
 		var list = document.querySelectorAll( '[data-wee-pf-more]' );
 		for ( var i = 0; i < list.length; i++ ) {
 			( function ( btn ) {

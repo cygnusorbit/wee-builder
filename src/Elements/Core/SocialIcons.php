@@ -137,6 +137,12 @@ final class SocialIcons extends Element {
 				'default' => 24,
 			),
 			array(
+				'key'     => 'fill',
+				'label'   => __( 'Links fill the box (centred, whole area clickable)', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
+			array(
 				'key'     => 'newTab',
 				'label'   => __( 'Open links in a new tab', 'wee-builder' ),
 				'type'    => 'toggle',
@@ -165,7 +171,9 @@ final class SocialIcons extends Element {
 	public function computed_style( array $node ): array {
 		$size = $this->content( $node, 'size' );
 
-		return is_int( $size ) && $size >= 12 && $size <= 96 ? array( 'desktop' => array( 'fontSize' => $size . 'px' ) ) : array();
+		$size = is_numeric( $size ) ? (int) round( (float) $size ) : 0; // wee-patch-467
+
+		return $size >= 12 && $size <= 96 ? array( 'desktop' => array( 'fontSize' => $size . 'px' ) ) : array();
 	}
 
 	/**
@@ -212,6 +220,8 @@ final class SocialIcons extends Element {
 		$tip = $this->content( $node, 'tooltip' );
 		$tip = is_string( $tip ) && in_array( $tip, array( 'top', 'right', 'bottom', 'left' ), true ) ? ' wee-social-icons--tip-' . $tip : '';
 
-		return '' === $html ? '' : '<ul class="wee-social-icons' . $tip . '">' . $html . '</ul>';
+		$fill = true === $this->content( $node, 'fill' ) ? ' wee-social-icons--fill' : '';
+
+		return '' === $html ? '' : '<ul class="wee-social-icons' . $tip . $fill . '">' . $html . '</ul>';
 	}
 }

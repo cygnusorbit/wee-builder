@@ -45,7 +45,7 @@ final class EditorConfig {
 	/**
 	 * Schema keys passed to the editor.
 	 */
-	private const FIELD_KEYS = array( 'key', 'label', 'type', 'default', 'options', 'min', 'max', 'step', 'unit', 'help', 'tab', 'item_schema', 'title_key' );
+	private const FIELD_KEYS = array( 'key', 'label', 'type', 'default', 'options', 'min', 'max', 'step', 'unit', 'help', 'tab', 'item_schema', 'title_key', 'bulk_image', 'widget' ); // wee-patch-880
 
 	/**
 	 * Canvas device frames (desktop is fluid with a minimum width).
@@ -78,6 +78,7 @@ final class EditorConfig {
 	public static function build( WP_Post $post, ?Registry $registry = null ): array {
 		$published = in_array( $post->post_status, array( 'publish', 'future', 'private' ), true );
 		$view_url  = $published ? get_permalink( $post ) : get_preview_post_link( $post );
+		$view_url  = apply_filters( 'wee_builder_view_url', $view_url, $post ); // wee-patch-867
 
 		return array(
 			'postId'       => (int) $post->ID,
@@ -275,7 +276,7 @@ final class EditorConfig {
 			}
 			$out['item_schema'] = $items;
 		} else {
-			unset( $out['item_schema'], $out['title_key'] );
+			unset( $out['item_schema'], $out['title_key'], $out['bulk_image'] );
 		}
 
 		return $out;

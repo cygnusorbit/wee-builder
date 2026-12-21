@@ -191,6 +191,17 @@ final class Compiler {
 		'perspective' => 'perspective',
 		'perspectiveOrigin' => 'perspective-origin',
 		'transition' => 'transition',
+		'weeHover' => '--wee-hover',
+		'weeNavGap' => '--wee-nav-gap',
+		'weeNavCaret' => '--wee-nav-caret',
+		'weeNavPad' => '--wee-nav-pad',
+		'weeNavJustify' => '--wee-nav-justify',
+		'weeNavLabelPad' => '--wee-nav-label-pad',
+		'weeNavCaretGap' => '--wee-nav-caret-gap',
+		'weeNavHover' => '--wee-nav-hover',
+		'weeNavSubColor' => '--wee-nav-sub-color',
+		'weeCounterWeight' => '--wee-counter-weight',
+		'weeIconTone' => '--wee-icon-tone',
 		'cursor' => 'cursor',
 		'pointerEvents' => 'pointer-events',
 		'clipPath' => 'clip-path',
@@ -216,6 +227,7 @@ final class Compiler {
 		'columns' => 'column-count',
 		'direction' => 'direction',
 		'fontStyle' => 'font-style',
+		'fontStretch' => 'font-stretch',
 		'whiteSpace' => 'white-space',
 		'textWrap' => 'text-wrap',
 		'listStyle' => 'list-style',
@@ -247,6 +259,21 @@ final class Compiler {
 	 * @var string[]
 	 */
 	private const SIDES = array( 'top', 'right', 'bottom', 'left' );
+
+	/**
+	 * What a `style` object may hold. wee-patch-440.
+	 *
+	 * @return array{devices:string[],states:string[],box:string[],sides:string[],properties:array<string,string>}
+	 */
+	public static function catalog(): array {
+		return array(
+			'devices'    => self::DEVICES,
+			'states'     => array_merge( array_keys( self::STATES ), array( 'slide' ) ),
+			'box'        => self::BOX_PROPERTIES,
+			'sides'      => self::SIDES,
+			'properties' => self::PROPERTIES,
+		);
+	}
 
 	/**
 	 * Substrings that make a value unsafe (matched exactly).
@@ -320,6 +347,15 @@ final class Compiler {
 
 			if ( array() !== $declarations ) {
 				$css .= $selector . $suffix . '{' . implode( ';', $declarations ) . '}';
+			}
+		}
+
+		// wee-patch-920: "Active slide" state - the node itself or anything inside the current slider card.
+		if ( isset( $weeStyle['slide'] ) && is_array( $weeStyle['slide'] ) ) {
+			$declarations = self::declarations( $weeStyle['slide'] );
+
+			if ( array() !== $declarations ) {
+				$css .= $selector . '.is-slide-active,.is-slide-active ' . $selector . '{' . implode( ';', $declarations ) . '}';
 			}
 		}
 

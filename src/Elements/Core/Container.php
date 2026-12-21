@@ -83,6 +83,12 @@ final class Container extends Element {
 				'unit'    => 'px',
 				'default' => ColumnCss::DEFAULT_GAP,
 			),
+			array( // wee-patch-922 (fixes 920): cards side by side, swipe/drag/arrow keys; style the current card with the "Active slide" state.
+				'key'     => 'slider',
+				'label'   => __( 'Scrolling slider row', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
 			array(
 				'key'     => 'link',
 				'label'   => __( 'Link', 'wee-builder' ),
@@ -127,6 +133,6 @@ final class Container extends Element {
 		$attrs = $this->link_attrs( $this->content( $node, 'link' ) );
 		$tag   = '' !== $attrs ? 'a' : $tag;
 
-		return '<' . $tag . ' class="wee-container wee-container--' . $width . '"' . $attrs . '>' . $children_html . '</' . $tag . '>';
+		return '<' . $tag . ' class="wee-container wee-container--' . $width . ( true === $this->content( $node, 'slider' ) ? ' wee-slider' : '' ) . '"' . $attrs . '>' . $children_html . '</' . $tag . '>';
 	}
 }

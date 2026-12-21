@@ -31,9 +31,9 @@ describe( 'lucide icon map', () => {
 	} );
 
 	it( 'contains only geometry elements and attributes', () => {
-		const tag = /<(\w+)((?:\s+[a-z-]+="[^"<>]*")*)\s*\/>/g;
+		const tag = /<(\w+)((?:\s+[a-z0-9-]+="[^"<>]*")*)\s*\/>/g;
 		const allowedTags = [ 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'ellipse' ];
-		const allowedAttrs = [ 'd', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'width', 'height', 'points' ];
+		const allowedAttrs = [ 'd', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'width', 'height', 'points', 'fill', 'stroke' ];
 		for ( const slug of slugs ) {
 			const markup = ICONS[ slug ];
 			expect( markup.replace( tag, '' ) ).toBe( '' );

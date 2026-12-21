@@ -3,7 +3,7 @@
  * keyboard shortcuts ("?"), preview link and the Save/Update button.
  */
 import { __ } from '@wordpress/i18n';
-import { useState, useCallback } from '@wordpress/element';
+import { useState, useCallback, useRef, useEffect } from '@wordpress/element';
 import { ShortcutsPopover } from './ShortcutsPopover';
 import { useSelect, useDispatch, useConfig } from '../store/context';
 import { setDevice, undo, redo, toggleNavigator } from '../store/actions';
@@ -25,7 +25,9 @@ export function deviceName( device ) {
 export const PUBLISHED_STATUSES = Object.freeze( [ 'publish', 'future', 'private' ] );
 
 /**
- * Save button label and whether it can be pressed.
+ * Main button label and whether it can be pressed. A live page says "Update"
+ * (pressable while there are changes); a page that is not live says "Publish"
+ * (always pressable: publishing needs no change).
  *
  * @param {Object} s      State.
  * @param {string} status Post status.
@@ -38,13 +40,10 @@ export function saveButtonState( s, status ) {
 	if ( s.saveError ) {
 		return { label: __( 'Retry save', 'wee-builder' ), disabled: false };
 	}
-	if ( ! s.dirty ) {
-		return { label: __( 'Saved', 'wee-builder' ), disabled: true };
+	if ( PUBLISHED_STATUSES.includes( status ) ) {
+		return s.dirty ? { label: __( 'Update', 'wee-builder' ), disabled: false } : { label: __( 'Saved', 'wee-builder' ), disabled: true };
 	}
-	return {
-		label: PUBLISHED_STATUSES.includes( status ) ? __( 'Update', 'wee-builder' ) : __( 'Save', 'wee-builder' ),
-		disabled: false,
-	};
+	return { label: __( 'Publish', 'wee-builder' ), disabled: false };
 }
 
 function IconButton( { icon, label, onClick, disabled, pressed } ) {
@@ -63,7 +62,119 @@ function IconButton( { icon, label, onClick, disabled, pressed } ) {
 	);
 }
 
-export function TopBar( { onSave, onLibrary } ) {
+/**
+ * The split save button: main action + a chevron menu (Save Draft, Save as
+ * Template, View Page). Escape and a click outside close the menu; Up/Down move
+ * between the items.
+ */
+export function SplitSave( { save, saveError, saving, published, viewUrl, onSave, onSaveTemplate } ) {
+	const [ open, setOpen ] = useState( false );
+	const ref = useRef( null );
+
+	useEffect( () => {
+		if ( ! open ) {
+			return undefined;
+		}
+		const node = ref.current;
+		const doc = node ? node.ownerDocument : document;
+		const first = node && node.querySelector( '[role="menuitem"]' );
+		if ( first ) {
+			first.focus();
+		}
+		const onDown = ( event ) => {
+			if ( node && ! node.contains( event.target ) ) {
+				setOpen( false );
+			}
+		};
+		doc.addEventListener( 'mousedown', onDown );
+		return () => doc.removeEventListener( 'mousedown', onDown );
+	}, [ open ] );
+
+	const onKeyDown = ( event ) => {
+		if ( ! open || ! ref.current ) {
+			return;
+		}
+		if ( event.key === 'Escape' || event.key === 'Esc' ) {
+			event.preventDefault();
+			event.stopPropagation();
+			setOpen( false );
+			const toggle = ref.current.querySelector( '.wee-split__toggle' );
+			if ( toggle ) {
+				toggle.focus();
+			}
+			return;
+		}
+		if ( event.key === 'ArrowDown' || event.key === 'ArrowUp' ) {
+			event.preventDefault();
+			const items = Array.from( ref.current.querySelectorAll( '[role="menuitem"]' ) );
+			const at = items.indexOf( ref.current.ownerDocument.activeElement );
+			const step = event.key === 'ArrowDown' ? 1 : -1;
+			const next = items[ ( at + step + items.length ) % items.length ];
+			if ( next ) {
+				next.focus();
+			}
+		}
+	};
+
+	const run = ( fn ) => () => {
+		setOpen( false );
+		fn();
+	};
+
+	return (
+		<div className="wee-split" ref={ ref } onKeyDown={ onKeyDown }>
+			<button
+				type="button"
+				className={ 'wee-save wee-split__main' + ( save.disabled ? '' : ' is-primary' ) + ( saveError ? ' has-error' : '' ) }
+				disabled={ save.disabled }
+				onClick={ () => onSave( published || saveError ? undefined : { status: 'publish' } ) }
+			>
+				{ save.label }
+			</button>
+			<button
+				type="button"
+				className={ 'wee-save wee-split__toggle' + ( save.disabled ? '' : ' is-primary' ) + ( saveError ? ' has-error' : '' ) }
+				aria-label={ __( 'More save options', 'wee-builder' ) }
+				aria-haspopup="menu"
+				aria-expanded={ open ? 'true' : 'false' }
+				disabled={ saving }
+				onClick={ () => setOpen( ! open ) }
+			>
+				{ uiIcon( 'chevron' ) }
+			</button>
+			{ open ? (
+				<div className="wee-split__menu" role="menu" aria-label={ __( 'Save options', 'wee-builder' ) }>
+					<button type="button" role="menuitem" className="wee-split__item" onClick={ run( () => onSave( { status: 'draft' } ) ) }>
+						{ uiIcon( 'draft' ) }
+						<span>{ published ? __( 'Switch to Draft', 'wee-builder' ) : __( 'Save Draft', 'wee-builder' ) }</span>
+					</button>
+					{ onSaveTemplate ? (
+						<button type="button" role="menuitem" className="wee-split__item" onClick={ run( onSaveTemplate ) }>
+							{ uiIcon( 'folder' ) }
+							<span>{ __( 'Save as Template', 'wee-builder' ) }</span>
+						</button>
+					) : null }
+					{ viewUrl ? (
+						<a
+							role="menuitem"
+							className="wee-split__item"
+							href={ viewUrl }
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={ __( 'View Page (opens in a new tab)', 'wee-builder' ) }
+							onClick={ () => setOpen( false ) }
+						>
+							{ uiIcon( 'eye' ) }
+							<span>{ __( 'View Page', 'wee-builder' ) }</span>
+						</a>
+					) : null }
+				</div>
+			) : null }
+		</div>
+	);
+}
+
+export function TopBar( { onSave, onLibrary, onSearch, onSaveTemplate } ) {
 	const config = useConfig();
 	const dispatch = useDispatch();
 	const device = useSelect( ( s ) => s.device );
@@ -73,7 +184,9 @@ export function TopBar( { onSave, onLibrary } ) {
 	const saving = useSelect( ( s ) => s.saving );
 	const saveError = useSelect( ( s ) => s.saveError );
 	const dirty = useSelect( ( s ) => s.dirty );
-	const save = saveButtonState( { saving, saveError, dirty }, config.status );
+	const postStatus = useSelect( ( s ) => s.postStatus ) || config.status;
+	const viewUrl = useSelect( ( s ) => s.viewUrl ) || config.viewUrl;
+	const save = saveButtonState( { saving, saveError, dirty }, postStatus );
 	const [ helpOpen, setHelpOpen ] = useState( false );
 	const closeHelp = useCallback( () => setHelpOpen( false ), [] );
 
@@ -111,7 +224,7 @@ export function TopBar( { onSave, onLibrary } ) {
 						aria-expanded={ helpOpen ? 'true' : 'false' }
 						onClick={ () => setHelpOpen( ! helpOpen ) }
 					>
-						?
+						{ uiIcon( 'keyboard' ) }
 					</button>
 					{ helpOpen ? <ShortcutsPopover onClose={ closeHelp } /> : null }
 				</span>
@@ -133,14 +246,16 @@ export function TopBar( { onSave, onLibrary } ) {
 						{ __( 'Unsaved changes', 'wee-builder' ) }
 					</span>
 				) : null }
-				<button
-					type="button"
-					className={ 'wee-save' + ( save.disabled ? '' : ' is-primary' ) + ( saveError ? ' has-error' : '' ) }
-					disabled={ save.disabled }
-					onClick={ onSave }
-				>
-					{ save.label }
-				</button>
+				{ onSearch ? <IconButton icon="search" label={ __( 'Search', 'wee-builder' ) } onClick={ onSearch } /> : null }
+				<SplitSave
+					save={ save }
+					saveError={ saveError }
+					saving={ saving }
+					published={ PUBLISHED_STATUSES.includes( postStatus ) }
+					viewUrl={ viewUrl }
+					onSave={ onSave }
+					onSaveTemplate={ onSaveTemplate }
+				/>
 			</div>
 		</header>
 	);

@@ -22,6 +22,49 @@ import { startPointerDrag, markDragged, wasDragged } from '../dnd/pointerDrag';
 
 const CATEGORY_ORDER = [ 'layout', 'basic', 'media', 'widgets', 'site' ];
 
+// Collapsed group keys, remembered between visits (patch 312).
+// Elements that also appear in the WordPress group, as in Elementor; they keep their own group too. wee-patch-889
+export const ALSO_IN_WORDPRESS = [ 'image', 'text', 'audio', 'gallery', 'video', 'tag-cloud', 'search', 'nav-menu' ];
+
+const COLLAPSE_KEY = 'wee-builder-elements-collapsed';
+
+export function readCollapsed() {
+	try {
+		const list = JSON.parse( window.localStorage.getItem( COLLAPSE_KEY ) || '[]' );
+		return Array.isArray( list ) ? list.filter( ( k ) => typeof k === 'string' ) : [];
+	} catch ( e ) {
+		return [];
+	}
+}
+
+function writeCollapsed( list ) {
+	try {
+		window.localStorage.setItem( COLLAPSE_KEY, JSON.stringify( list ) );
+	} catch ( e ) {
+		// Blocked storage: the groups just reopen next time.
+	}
+}
+
+function SectionHeading( { label, controls, open, locked, onToggle } ) {
+	return (
+		<h2 className="wee-panel__heading">
+			<button
+				type="button"
+				className="wee-elements__toggle"
+				aria-expanded={ open }
+				aria-controls={ controls }
+				disabled={ locked }
+				onClick={ onToggle }
+			>
+				<span>{ label }</span>
+				<svg className="wee-elements__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+					<polyline points="2.5 4.5 6 8 9.5 4.5" />
+				</svg>
+			</button>
+		</h2>
+	);
+}
+
 export function categoryLabel( category ) {
 	const labels = {
 		layout: __( 'Layout', 'wee-builder' ),
@@ -29,6 +72,7 @@ export function categoryLabel( category ) {
 		media: __( 'Media', 'wee-builder' ),
 		site: __( 'Site', 'wee-builder' ),
 		widgets: __( 'Widgets', 'wee-builder' ),
+		wordpress: __( 'WordPress', 'wee-builder' ),
 	};
 	return labels[ category ] || category.charAt( 0 ).toUpperCase() + category.slice( 1 );
 }
@@ -40,7 +84,13 @@ export function groupElements( elements, query ) {
 		.filter( ( e ) => ! q || e.label.toLowerCase().includes( q ) || e.type.includes( q ) )
 		.forEach( ( e ) => {
 			( groups[ e.category ] = groups[ e.category ] || [] ).push( e );
+			if ( e.category !== 'wordpress' && ALSO_IN_WORDPRESS.includes( e.type ) ) {
+				( groups.wordpress = groups.wordpress || [] ).push( e );
+			}
 		} );
+	if ( groups.wordpress ) {
+		groups.wordpress.sort( ( a, b ) => a.label.localeCompare( b.label ) );
+	}
 	const rank = ( c ) => ( CATEGORY_ORDER.includes( c ) ? CATEGORY_ORDER.indexOf( c ) : CATEGORY_ORDER.length );
 	return Object.keys( groups )
 		.sort( ( a, b ) => rank( a ) - rank( b ) || a.localeCompare( b ) )
@@ -67,6 +117,14 @@ function ElementsLibrary() {
 	const selectedId = useSelect( ( s ) => s.selectedId );
 	const insertTarget = useSelect( ( s ) => s.insertTarget );
 	const [ query, setQuery ] = useState( '' );
+	const [ collapsed, setCollapsed ] = useState( readCollapsed );
+	const searching = query.trim() !== '';
+	const isOpen = ( key ) => searching || ! collapsed.includes( key );
+	const toggle = ( key ) => {
+		const next = collapsed.includes( key ) ? collapsed.filter( ( k ) => k !== key ) : [ ...collapsed, key ];
+		setCollapsed( next );
+		writeCollapsed( next );
+	};
 	const presets = config.presets.length ? config.presets : PRESETS;
 
 	const add = ( type ) => {
@@ -116,6 +174,34 @@ function ElementsLibrary() {
 		return element ? element.label : __( 'Page', 'wee-builder' );
 	};
 
+	const tiles = ( group ) => // wee-patch-884
+						group.elements.map( ( el ) => (
+							<button
+								key={ el.type }
+								type="button"
+								className="wee-element-tile"
+								data-type={ el.type }
+								onPointerDown={ ( e ) => dragFrom( e, { types: [ el.type ], isNew: true }, el.label ) }
+								onClick={ ( e ) => ! wasDragged( e.currentTarget ) && add( el.type ) }
+							>
+								{ elementIcon( el.icon ) }
+								<span>{ el.label }</span>
+							</button>
+						) );
+
+	const renderGroup = ( group ) => ( // wee-patch-883
+				<section key={ group.category } className="wee-elements__section">
+					<SectionHeading label={ categoryLabel( group.category ) } controls={ 'wee-elements-sec-' + group.category } open={ isOpen( group.category ) } locked={ searching } onToggle={ () => toggle( group.category ) } />
+					<div className="wee-elements__grid" id={ 'wee-elements-sec-' + group.category } hidden={ ! isOpen( group.category ) }>
+						{ tiles( group ) }
+					</div>
+				</section>
+	);
+
+	const groups = groupElements( config.elements, query );
+	const layoutGroups = groups.filter( ( g ) => g.category === 'layout' );
+	const otherGroups = groups.filter( ( g ) => g.category !== 'layout' );
+
 	return (
 		<div className="wee-elements">
 			{ insertTarget ? (
@@ -128,8 +214,17 @@ function ElementsLibrary() {
 					</button>
 				</div>
 			) : null }
+			<input // wee-patch-887
+				className="wee-input wee-elements__search"
+				type="search"
+				placeholder={ __( 'Search elements', 'wee-builder' ) }
+				aria-label={ __( 'Search elements', 'wee-builder' ) }
+				value={ query }
+				onChange={ ( e ) => setQuery( e.target.value ) }
+			/>
 			<section className="wee-elements__section">
-				<h2 className="wee-panel__heading">{ __( 'Layouts', 'wee-builder' ) }</h2>
+				<SectionHeading label={ __( 'Layout', 'wee-builder' ) } controls="wee-elements-sec-layouts" open={ isOpen( 'layouts' ) } locked={ searching } onToggle={ () => toggle( 'layouts' ) } />
+				<div id="wee-elements-sec-layouts" hidden={ ! isOpen( 'layouts' ) }>
 				<div className="wee-presets">
 					{ presets.map( ( p ) => (
 						<button
@@ -145,35 +240,14 @@ function ElementsLibrary() {
 						</button>
 					) ) }
 				</div>
-			</section>
-			<input
-				className="wee-input wee-elements__search"
-				type="search"
-				placeholder={ __( 'Search elements', 'wee-builder' ) }
-				aria-label={ __( 'Search elements', 'wee-builder' ) }
-				value={ query }
-				onChange={ ( e ) => setQuery( e.target.value ) }
-			/>
-			{ groupElements( config.elements, query ).map( ( group ) => (
-				<section key={ group.category } className="wee-elements__section">
-					<h2 className="wee-panel__heading">{ categoryLabel( group.category ) }</h2>
-					<div className="wee-elements__grid">
-						{ group.elements.map( ( el ) => (
-							<button
-								key={ el.type }
-								type="button"
-								className="wee-element-tile"
-								data-type={ el.type }
-								onPointerDown={ ( e ) => dragFrom( e, { types: [ el.type ], isNew: true }, el.label ) }
-								onClick={ ( e ) => ! wasDragged( e.currentTarget ) && add( el.type ) }
-							>
-								{ elementIcon( el.icon ) }
-								<span>{ el.label }</span>
-							</button>
-						) ) }
+				{ layoutGroups.map( ( group ) => (
+					<div key={ group.category } className="wee-elements__grid">
+						{ tiles( group ) }
 					</div>
-				</section>
-			) ) }
+				) ) }
+				</div>
+			</section>
+			{ otherGroups.map( renderGroup ) }
 		</div>
 	);
 }

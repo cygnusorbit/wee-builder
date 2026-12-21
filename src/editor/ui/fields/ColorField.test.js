@@ -88,3 +88,30 @@ describe( 'colour picker popover', () => {
 		f.unmount();
 	} );
 } );
+
+describe( 'ColorField shows a global colour by its name', () => {
+	const { GlobalStylesProvider } = require( '../../globalStyles/context' );
+	const { ColorField } = require( './ColorField' );
+	const { createElement } = require( '@wordpress/element' );
+	const { renderEditor, key } = require( '../../test-utils/editor-render' );
+	const snapshot = { data: { colors: [ { slug: 'line', name: 'Line', value: '#cccccc' } ], showThemeColors: false } };
+	const store = {
+		getState: () => snapshot,
+		subscribe: () => () => {},
+	};
+
+	it( 'shows the name, keeps the token as value, and Backspace clears it', () => {
+		const onChange = jest.fn();
+		const r = renderEditor(
+			createElement( GlobalStylesProvider, { store, theme: { colors: [] }, canEdit: false, managed: {}, managedLabels: {} },
+				createElement( ColorField, { field: { key: 'c', label: 'Color' }, value: 'var(--wee-color-line)', onChange } ) )
+		);
+		const input = r.container.querySelector( '.wee-color .wee-input' );
+		expect( input.value ).toBe( 'Line' );
+		expect( input.readOnly ).toBe( true );
+		expect( input.title ).toBe( 'var(--wee-color-line)' );
+		key( input, 'keydown', 'Backspace' );
+		expect( onChange ).toHaveBeenCalledWith( '' );
+		r.unmount();
+	} );
+} );

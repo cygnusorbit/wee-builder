@@ -33,6 +33,7 @@ const STATE_CHOICES = [
 	{ key: 'hover', label: __( 'Hover', 'wee-builder' ) },
 	{ key: 'focus', label: __( 'Focus', 'wee-builder' ) },
 	{ key: 'active', label: __( 'Pressed', 'wee-builder' ) },
+	{ key: 'slide', label: __( 'Active slide', 'wee-builder' ) },
 ];
 
 function SectionFields( { section, node, own, state, device, onChange } ) {

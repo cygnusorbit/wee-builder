@@ -244,13 +244,64 @@ final class GlobalStyles {
 	 * Does any colour token have a dark-mode value?
 	 */
 	public static function has_dark(): bool {
-		foreach ( self::get()['colors'] as $item ) {
-			if ( isset( $item['dark'] ) ) {
+		foreach ( self::dark_values() as $value ) {
+			if ( '' !== $value ) {
 				return true;
 			}
 		}
 
 		return false;
+	}
+
+	/**
+	 * Dark-mode values managed elsewhere (the theme Options page), slug => colour.
+	 * An empty string means "no dark value" and wins over a dark value saved with
+	 * the tokens; a slug that is absent keeps the saved one. Filter:
+	 * `wee_builder_managed_dark`. Invalid values are dropped.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function managed_dark(): array {
+		$raw = apply_filters( 'wee_builder_managed_dark', array() );
+		$out = array();
+
+		foreach ( is_array( $raw ) ? $raw : array() as $slug => $value ) {
+			$slug = self::slug( $slug );
+			if ( null === $slug ) {
+				continue;
+			}
+
+			$value        = is_string( $value ) && '' === trim( $value ) ? '' : self::color( $value );
+			$out[ $slug ] = $value ?? '';
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Every dark value in effect, slug => colour: the managed ones, then the ones
+	 * saved with the tokens for the slugs the managed list does not mention.
+	 *
+	 * @param array<string,mixed>|null $data Tokens (default: the saved ones).
+	 * @return array<string,string>
+	 */
+	public static function dark_values( ?array $data = null ): array {
+		$managed = self::managed_dark();
+		$out     = array();
+
+		foreach ( ( $data ?? self::get() )['colors'] as $item ) {
+			if ( isset( $item['dark'] ) && ! isset( $managed[ $item['slug'] ] ) ) {
+				$out[ $item['slug'] ] = (string) $item['dark'];
+			}
+		}
+
+		foreach ( $managed as $slug => $value ) {
+			if ( '' !== $value ) {
+				$out[ $slug ] = $value;
+			}
+		}
+
+		return $out;
 	}
 
 	/**
@@ -504,7 +555,8 @@ final class GlobalStyles {
 
 			$entry = array(
 				'name'   => $name,
-				'weight' => self::font_variant( $item['weight'] ?? null ) ?? '400',
+				// wee-patch-438: a JSON / query-string integer weight (700) counts like '700'.
+				'weight' => self::font_variant( isset( $item['weight'] ) && is_int( $item['weight'] ) ? (string) $item['weight'] : ( $item['weight'] ?? null ) ) ?? '400',
 				'style'  => 'italic' === ( $item['style'] ?? null ) ? 'italic' : 'normal',
 			);
 			$files = 0;
@@ -965,10 +1017,8 @@ final class GlobalStyles {
 		$css .= array() === $decls ? '' : ':root{' . implode( ';', $decls ) . '}';
 		$dark = array();
 
-		foreach ( $data['colors'] as $item ) {
-			if ( isset( $item['dark'] ) ) {
-				$dark[] = '--wee-color-' . $item['slug'] . ':' . $item['dark'];
-			}
+		foreach ( self::dark_values( $data ) as $slug => $value ) {
+			$dark[] = '--wee-color-' . $slug . ':' . $value;
 		}
 
 		if ( array() !== $dark ) {

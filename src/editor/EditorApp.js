@@ -15,6 +15,7 @@ import { startAutosave } from './store/autosave';
 import { createShortcutHandler } from './store/shortcuts';
 import { TopBar } from './ui/TopBar';
 import { Panel } from './ui/Panel';
+import { PanelResizer } from './ui/PanelResizer';
 import { Canvas } from './ui/Canvas';
 import { Navigator } from './ui/Navigator';
 import { ContextMenu } from './ui/ContextMenu';
@@ -30,11 +31,15 @@ import { TemplatesProvider } from './templates/context';
 import { SaveTemplateDialog } from './ui/templates/SaveTemplateDialog';
 import { LibraryModal } from './ui/templates/LibraryModal';
 import { LinkDialog } from './ui/LinkDialog';
+import { QuickFinder } from './ui/QuickFinder';
 
 function Layout( { onSave, onKey, win, clipboard, bridgeRef, lock } ) {
 	const navigatorOpen = useSelect( ( s ) => s.navigatorOpen );
 	const dragging = !! useDragState().drag;
 	const [ menu, setMenu ] = useState( null );
+	// Side panel hidden by the edge tab (patch 311).
+	const [ panelCollapsed, setPanelCollapsed ] = useState( false );
+	const togglePanel = useCallback( () => setPanelCollapsed( ( c ) => ! c ), [] );
 	const closeMenu = useCallback( () => setMenu( null ), [] );
 	// Node id whose container is being saved as a template (P4b).
 	const [ saveFor, setSaveFor ] = useState( null );
@@ -43,6 +48,24 @@ function Layout( { onSave, onKey, win, clipboard, bridgeRef, lock } ) {
 	const [ libraryOpen, setLibraryOpen ] = useState( false );
 	const openLibrary = useCallback( () => setLibraryOpen( true ), [] );
 	const closeLibrary = useCallback( () => setLibraryOpen( false ), [] );
+	// Quick finder (top bar search, Ctrl/Cmd+K) and the whole page as a template.
+	const [ finderOpen, setFinderOpen ] = useState( false );
+	const openFinder = useCallback( () => setFinderOpen( true ), [] );
+	const closeFinder = useCallback( () => setFinderOpen( false ), [] );
+	const [ pageTemplate, setPageTemplate ] = useState( false );
+	const openPageTemplate = useCallback( () => setPageTemplate( true ), [] );
+	const closePageTemplate = useCallback( () => setPageTemplate( false ), [] );
+	useEffect( () => {
+		const w = win || window;
+		const onFinderKey = ( event ) => {
+			if ( ( event.metaKey || event.ctrlKey ) && ! event.altKey && ! event.shiftKey && String( event.key ).toLowerCase() === 'k' ) {
+				event.preventDefault();
+				setFinderOpen( true );
+			}
+		};
+		w.addEventListener( 'keydown', onFinderKey );
+		return () => w.removeEventListener( 'keydown', onFinderKey );
+	}, [ win ] );
 	// Rich text link being edited on the canvas (P5): { id, href, newTab, hasLink }.
 	const [ linkFor, setLinkFor ] = useState( null );
 	const answerLink = useCallback(
@@ -59,14 +82,17 @@ function Layout( { onSave, onKey, win, clipboard, bridgeRef, lock } ) {
 		[ bridgeRef, win ]
 	);
 	return (
-		<div className={ 'wee-editor' + ( navigatorOpen ? ' has-navigator' : '' ) + ( dragging ? ' is-dragging' : '' ) + ( lock && lock.locked ? ' is-locked' : '' ) }>
-			<TopBar onSave={ onSave } onLibrary={ openLibrary } />
+		<div className={ 'wee-editor' + ( navigatorOpen ? ' has-navigator' : '' ) + ( panelCollapsed ? ' is-panel-collapsed' : '' ) + ( dragging ? ' is-dragging' : '' ) + ( lock && lock.locked ? ' is-locked' : '' ) }>
+			<TopBar onSave={ onSave } onLibrary={ openLibrary } onSearch={ openFinder } onSaveTemplate={ openPageTemplate } />
 			<Panel />
+			<PanelResizer collapsed={ panelCollapsed } onToggle={ togglePanel } />
 			<Canvas onCanvasKey={ onKey } onContextMenu={ setMenu } onLinkRequest={ setLinkFor } hostWindow={ win } clipboard={ clipboard } bridgeRef={ bridgeRef } />
 			{ navigatorOpen ? <Navigator onContextMenu={ setMenu } /> : null }
 			<ContextMenu menu={ menu } onClose={ closeMenu } clipboard={ clipboard } onSaveTemplate={ setSaveFor } />
 			{ saveFor ? <SaveTemplateDialog nodeId={ saveFor } onClose={ closeSave } /> : null }
 			{ libraryOpen ? <LibraryModal onClose={ closeLibrary } /> : null }
+			{ finderOpen ? <QuickFinder onClose={ closeFinder } onLibrary={ openLibrary } onSaveTemplate={ openPageTemplate } win={ win } /> : null }
+			{ pageTemplate ? <SaveTemplateDialog page onClose={ closePageTemplate } /> : null }
 			{ linkFor ? <LinkDialog request={ linkFor } onAnswer={ answerLink } /> : null }
 			<LockBanner lock={ lock } />
 			<DragGhost />
@@ -179,7 +205,7 @@ export function App( { store, config, api, win } ) {
 	}, [ store, api, config.postId ] );
 
 	useEffect(
-		() => ( config.postId ? startAutosave( { store, save, status: config.status } ) : undefined ),
+		() => ( config.postId ? startAutosave( { store, save, status: config.status, getStatus: () => store.getState().postStatus || config.status } ) : undefined ),
 		[ store, save, config.postId, config.status ]
 	);
 
@@ -206,7 +232,7 @@ export function App( { store, config, api, win } ) {
 			<GlobalStylesProvider store={ gsStore } theme={ gs.theme } canEdit={ gs.canEdit } managed={ gs.managed } managedLabels={ gs.managedLabels }>
 				<TemplatesProvider store={ templatesStore }>
 					<DragHubContext.Provider value={ hub }>
-						<Layout onSave={ () => save() } onKey={ onKey } win={ host } clipboard={ clipboard } bridgeRef={ bridgeRef } lock={ lock } />
+						<Layout onSave={ ( options ) => save( options ) } onKey={ onKey } win={ host } clipboard={ clipboard } bridgeRef={ bridgeRef } lock={ lock } />
 					</DragHubContext.Provider>
 				</TemplatesProvider>
 			</GlobalStylesProvider>

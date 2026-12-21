@@ -30,12 +30,17 @@ final class Counter extends Element {
 	/**
 	 * Largest number magnitude.
 	 */
-	public const LIMIT = 1000000000;
+	public const LIMIT = 1000000000000;
 
 	/**
 	 * Longest animation (ms).
 	 */
 	public const MAX_DURATION = 20000;
+
+	/**
+	 * Highest live tick rate (numbers added per second).
+	 */
+	public const MAX_RATE = 100000;
 
 	public function type(): string {
 		return 'counter';
@@ -76,6 +81,22 @@ final class Counter extends Element {
 				'default' => 2000,
 			),
 			array(
+				'key'     => 'separator',
+				'label'   => __( 'Thousands separator', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
+			array(
+				'key'     => 'liveRate',
+				'label'   => __( 'Keep counting after the animation', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => self::MAX_RATE,
+				'step'    => 1,
+				'unit'    => '/s',
+				'default' => 0,
+			),
+			array(
 				'key'     => 'prefix',
 				'label'   => __( 'Prefix', 'wee-builder' ),
 				'type'    => 'text',
@@ -103,7 +124,7 @@ final class Counter extends Element {
 	}
 
 	public function style_groups(): array {
-		return array( 'spacing', 'typography', 'color', 'background', 'border', 'align' );
+		return array( 'spacing', 'typography', 'color', 'background', 'border', 'align', 'counter' );
 	}
 
 	public function scripts(): array {
@@ -125,12 +146,14 @@ final class Counter extends Element {
 		$start    = $this->int( $node, 'start', 0, -self::LIMIT, self::LIMIT );
 		$end      = $this->int( $node, 'end', 100, -self::LIMIT, self::LIMIT );
 		$duration = $this->int( $node, 'duration', 2000, 0, self::MAX_DURATION );
+		$rate     = $this->int( $node, 'liveRate', 0, 0, self::MAX_RATE );
+		$sep      = true === $this->content( $node, 'separator' );
 		$prefix   = $this->string( $node, 'prefix' );
 		$suffix   = $this->string( $node, 'suffix' );
 		$title    = $this->string( $node, 'title' );
 
 		$value = ( '' !== $prefix ? '<span class="wee-counter__prefix">' . esc_html( $prefix ) . '</span>' : '' )
-			. '<span class="wee-counter__number" data-wee-counter-start="' . $start . '" data-wee-counter-end="' . $end . '" data-wee-counter-duration="' . $duration . '">' . $end . '</span>'
+			. '<span class="wee-counter__number" data-wee-counter-start="' . $start . '" data-wee-counter-end="' . $end . '" data-wee-counter-duration="' . $duration . '"' . ( $rate > 0 ? ' data-wee-counter-rate="' . $rate . '"' : '' ) . ( $sep ? ' data-wee-counter-sep="1"' : '' ) . '>' . ( $sep ? number_format( $end, 0, '.', ',' ) : $end ) . '</span>'
 			. ( '' !== $suffix ? '<span class="wee-counter__suffix">' . esc_html( $suffix ) . '</span>' : '' );
 
 		$slug = $this->string( $node, 'icon' );

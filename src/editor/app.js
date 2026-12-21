@@ -10,12 +10,14 @@ import { mountEditor } from './mount';
 import { createApi } from './support/api';
 import { safeHref } from './support/safeHref';
 import { ICONS, hasIcon } from './icons/lucide';
+import { initInputMode } from './support/inputMode';
 
 const root = ( window.weeBuilder = window.weeBuilder || {} );
 
 root.support = Object.freeze( { createApi, safeHref, ICONS, hasIcon } );
 
 function boot() {
+	initInputMode();
 	const mountPoint = document.getElementById( 'wee-editor-root' );
 	if ( mountPoint && ! root.editor ) {
 		root.editor = mountEditor( mountPoint );

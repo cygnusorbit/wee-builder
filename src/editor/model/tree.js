@@ -6,7 +6,7 @@
 export const DEVICES = Object.freeze( [ 'desktop', 'tablet', 'mobile' ] );
 
 /** Interaction states stored in node.style next to the devices. */
-export const STATES = Object.freeze( [ 'hover', 'focus', 'active' ] );
+export const STATES = Object.freeze( [ 'hover', 'focus', 'active', 'slide' ] );
 
 export const emptyTree = () => ( { version: 1, root: [] } );
 

@@ -154,6 +154,13 @@ final class NodeFeatures {
 						'max'   => 60,
 						'help'  => __( 'Moves the element slower or faster than the page while it scrolls. Ignored when an entrance animation is set.', 'wee-builder' ),
 					),
+					'scrollSlide'  => array(
+						'label' => __( 'Slide sideways on scroll (-100 to 100)', 'wee-builder' ),
+						'type'  => 'number',
+						'min'   => -100,
+						'max'   => 100,
+						'help'  => __( 'Slides the element to the right while the page scrolls down (a negative number slides it left). The number is how far it travels, as a percent of the screen width, while it crosses the screen. Ignored when an entrance animation is set.', 'wee-builder' ),
+					),
 				),
 			),
 			'shape' => array(
@@ -493,7 +500,7 @@ final class NodeFeatures {
 	 * @param array<string,mixed> $fx Cleaned values.
 	 */
 	private static function has_motion( array $fx ): bool {
-		return ! empty( $fx['animIn'] ) || ! empty( $fx['textReveal'] ) || ! empty( $fx['hoverFx'] ) || ! empty( $fx['parallax'] );
+		return ! empty( $fx['animIn'] ) || ! empty( $fx['textReveal'] ) || ! empty( $fx['hoverFx'] ) || ! empty( $fx['parallax'] ) || ! empty( $fx['scrollSlide'] );
 	}
 
 	/**
@@ -545,6 +552,10 @@ final class NodeFeatures {
 
 		if ( ! empty( $fx['parallax'] ) ) {
 			$attrs .= ' data-wee-parallax="' . (int) $fx['parallax'] . '"';
+		}
+
+		if ( ! empty( $fx['scrollSlide'] ) ) {
+			$attrs .= ' data-wee-slide="' . max( -100, min( 100, (int) $fx['scrollSlide'] ) ) . '"';
 		}
 
 		$tag = $m[0];

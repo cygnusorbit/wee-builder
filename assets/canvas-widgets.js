@@ -139,6 +139,9 @@
 		if ( window.weeNavMenu ) {
 			window.weeNavMenu.init( core.root );
 		}
+		if ( window.weeSiteUi ) {
+			window.weeSiteUi.init( core.root );
+		}
 	}
 
 	core.on( 'beforecontent', remember );

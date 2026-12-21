@@ -15,7 +15,7 @@ import { createIdFactory, ID_PATTERN } from '../support/ids';
 import { buildPreset, randomId } from '../model/layoutPresets';
 import { createBulkReducer, syncSelection } from './bulk';
 import { renameClassInTree, deleteClassInTree } from '../style/classes';
-import { cleanInteractions } from '../model/interactions';
+import { cleanInteractions, cleanFxOff } from '../model/interactions';
 
 /**
  * Dynamic bindings `{ fieldKey: { tag, args } }` (same rules as
@@ -401,6 +401,14 @@ export function createReducer( { elementMap = {}, rng = randomId } = {} ) {
 							delete next.interactions;
 						}
 					}
+					if ( Array.isArray( p.fxOff ) ) {
+						const off = cleanFxOff( p.fxOff );
+						if ( off.length ) {
+							next.fxOff = off;
+						} else {
+							delete next.fxOff;
+						}
+					}
 					if ( isObj( p.fx ) ) {
 						const fx = { ...( isObj( next.fx ) ? next.fx : {} ) };
 						for ( const [ k, v ] of Object.entries( p.fx ) ) {
@@ -450,6 +458,9 @@ export function createReducer( { elementMap = {}, rng = randomId } = {} ) {
 					dirty: false,
 				};
 			}
+
+			case T.SET_POST_STATUS:
+				return { ...state, postStatus: action.status, viewUrl: action.viewUrl || state.viewUrl };
 
 			case T.SET_SAVING:
 				return { ...state, saving: action.saving, saveError: action.saving ? null : action.error };

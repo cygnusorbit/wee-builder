@@ -177,3 +177,43 @@ describe( 'counter script', () => {
 		expect( c.observed ).toHaveLength( 0 );
 	} );
 } );
+
+describe( 'counter script: separator and live rate', () => {
+	const SRC = read( 'counter.js' );
+
+	it( 'formats with commas and keeps ticking at data-wee-counter-rate per second', () => {
+		const doc = document.implementation.createHTMLDocument( 'page' );
+		doc.body.innerHTML =
+			'<span class="wee-counter__number" data-wee-counter-start="35018537135" data-wee-counter-end="35018537135" data-wee-counter-duration="0" data-wee-counter-rate="200" data-wee-counter-sep="1">35,018,537,135</span>';
+		let seen = null;
+		let tick = null;
+		const win = {
+			matchMedia: () => ( { matches: false } ),
+			requestAnimationFrame: () => 0,
+			setInterval: ( fn ) => {
+				tick = fn;
+				return 1;
+			},
+			IntersectionObserver: function ( cb ) {
+				seen = cb;
+				this.observe = () => {};
+				this.unobserve = () => {};
+			},
+		};
+		const now = jest.spyOn( Date, 'now' );
+		now.mockReturnValue( 1000 );
+		// eslint-disable-next-line no-new-func
+		new Function( 'window', 'document', SRC )( win, doc );
+		if ( doc.readyState === 'loading' ) {
+			doc.dispatchEvent( new Event( 'DOMContentLoaded' ) );
+		}
+		const el = doc.querySelector( '.wee-counter__number' );
+		seen( [ { isIntersecting: true, target: el } ] );
+		expect( el.textContent ).toBe( '35,018,537,135' );
+		expect( tick ).not.toBeNull();
+		now.mockReturnValue( 3000 ); // two seconds later: +400
+		tick();
+		expect( el.textContent ).toBe( '35,018,537,535' );
+		now.mockRestore();
+	} );
+} );

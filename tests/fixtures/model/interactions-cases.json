@@ -333,6 +333,62 @@
      ]
     }
    ]
+  },
+  {
+   "name": "switched off",
+   "input": [
+    {
+     "off": true
+    },
+    {
+     "off": false
+    },
+    {
+     "off": "yes"
+    }
+   ],
+   "expected": [
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ],
+     "off": true
+    },
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    },
+    {
+     "trigger": "load",
+     "effect": "fade",
+     "type": "in",
+     "duration": 600,
+     "delay": 0,
+     "easing": "easeIn",
+     "devices": [
+      "desktop",
+      "tablet",
+      "mobile"
+     ]
+    }
+   ]
   }
  ]
 }

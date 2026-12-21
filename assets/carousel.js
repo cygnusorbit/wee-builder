@@ -79,3 +79,57 @@
 		boot();
 	}
 } )( window, document );
+
+/* wee-patch-814: .wee-slider rows (any container whose cards sit side by side). */
+( function ( window, document ) {
+	'use strict';
+	function active( row ) {
+		var kids = row.children, best = null, left = row.getBoundingClientRect().left;
+		for ( var i = 0; i < kids.length; i++ ) {
+			kids[ i ].classList.remove( 'is-slide-active' );
+			if ( null === best && kids[ i ].getBoundingClientRect().left >= left - 8 ) {
+				best = kids[ i ];
+			}
+		}
+		if ( best ) { best.classList.add( 'is-slide-active' ); }
+	}
+	function step( row, dir ) {
+		var k = row.children[ 0 ], gap = parseFloat( window.getComputedStyle( row ).columnGap ) || 0;
+		var max = row.scrollWidth - row.clientWidth - 2, to = row.scrollLeft + dir * ( k.getBoundingClientRect().width + gap );
+		if ( dir > 0 && row.scrollLeft >= max ) { to = 0; } else if ( dir < 0 && row.scrollLeft <= 2 ) { to = max; }
+		row.scrollTo( { left: to, behavior: 'smooth' } );
+	}
+	function init( row ) {
+		if ( row.getAttribute( 'data-wee-slider-ready' ) ) { return; }
+		row.setAttribute( 'data-wee-slider-ready', '1' );
+		row.setAttribute( 'tabindex', '0' );
+		row.setAttribute( 'role', 'region' );
+		row.setAttribute( 'aria-roledescription', 'carousel' );
+		var tick = 0;
+		row.addEventListener( 'scroll', function () { window.cancelAnimationFrame( tick ); tick = window.requestAnimationFrame( function () { active( row ); } ); }, { passive: true } );
+		row.addEventListener( 'keydown', function ( e ) {
+			if ( 'ArrowRight' === e.key || 'ArrowLeft' === e.key ) { e.preventDefault(); step( row, 'ArrowRight' === e.key ? 1 : -1 ); }
+		} );
+		var down = false, x0 = 0, s0 = 0, moved = false;
+		row.addEventListener( 'pointerdown', function ( e ) {
+			if ( 'mouse' !== e.pointerType || 0 !== e.button ) { return; }
+			down = true; moved = false; x0 = e.clientX; s0 = row.scrollLeft;
+		} );
+		window.addEventListener( 'pointermove', function ( e ) {
+			if ( ! down ) { return; }
+			var dx = e.clientX - x0;
+			if ( Math.abs( dx ) > 4 ) { moved = true; row.classList.add( 'is-dragging' ); }
+			row.scrollLeft = s0 - dx;
+		} );
+		window.addEventListener( 'pointerup', function () {
+			if ( ! down ) { return; }
+			down = false; row.classList.remove( 'is-dragging' );
+			if ( moved ) { var k = row.children[ 0 ], w = k.getBoundingClientRect().width + ( parseFloat( window.getComputedStyle( row ).columnGap ) || 0 ); row.scrollTo( { left: Math.round( row.scrollLeft / w ) * w, behavior: 'smooth' } ); }
+		} );
+		row.addEventListener( 'dragstart', function ( e ) { e.preventDefault(); } );
+		active( row );
+		window.addEventListener( 'resize', function () { active( row ); } );
+	}
+	function boot() { var l = document.querySelectorAll( '.wee-slider' ); for ( var i = 0; i < l.length; i++ ) { init( l[ i ] ); } }
+	if ( 'loading' === document.readyState ) { document.addEventListener( 'DOMContentLoaded', boot ); } else { boot(); }
+}( window, document ) );

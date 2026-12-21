@@ -43,6 +43,12 @@ final class Button extends Element {
 				'default' => __( 'Click here', 'wee-builder' ),
 			),
 			array(
+				'key'     => 'icon',
+				'label'   => __( 'Icon', 'wee-builder' ),
+				'type'    => 'icon',
+				'default' => '',
+			),
+			array(
 				'key'     => 'url',
 				'label'   => __( 'Link', 'wee-builder' ),
 				'type'    => 'url',
@@ -94,6 +100,9 @@ final class Button extends Element {
 			$attrs .= ' rel="' . esc_attr( implode( ' ', $rels ) ) . '"';
 		}
 
-		return '<a class="wee-button"' . $attrs . '>' . (string) preg_replace( '#</?a\b[^>]*>#i', '', RichText::kses( $this->string( $node, 'text' ) ) ) . '</a>';
+		$slug = $this->string( $node, 'icon' );
+		$svg  = '' !== $slug && isset( Icon::ICONS[ $slug ] ) ? '<span class="wee-w-icon" aria-hidden="true">' . Icon::svg( $slug ) . '</span>' : '';
+
+		return '<a class="wee-button' . ( '' !== $svg ? ' wee-button--icon' : '' ) . '"' . $attrs . '>' . $svg . (string) preg_replace( '#</?a\b[^>]*>#i', '', RichText::kses( $this->string( $node, 'text' ) ) ) . '</a>';
 	}
 }

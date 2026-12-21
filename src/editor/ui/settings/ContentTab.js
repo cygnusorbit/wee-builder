@@ -6,7 +6,7 @@ import { useDispatch, useConfig } from '../../store/context';
 import { updateContent, updateAdvanced } from '../../store/actions';
 import { Field } from '../fields';
 import { AccordionSection } from '../AccordionSection';
-import { useState } from '@wordpress/element';
+import { useRef, useState } from '@wordpress/element';
 import { LinkRow } from '../fields/LinkRow';
 import { IdRow, AttributesRow, DisplayConditionsRow } from './GeneralExtras';
 import { DynamicBinding, tagsForField, nextDynamic } from './DynamicBinding';
@@ -78,19 +78,22 @@ function FieldItem( { node, element, field } ) {
 	const bindable = tagsForField( dynamicTags, field.type ).length > 0;
 	const binding = bindable && dynamic[ field.key ] ? dynamic[ field.key ] : null;
 	const compact = bindable && COMPACT_DYNAMIC.includes( field.type );
-	const [ showDynamic, setShowDynamic ] = useState( false );
+	const [ pickerOpen, setPickerOpen ] = useState( false );
+	const dynBtn = useRef( null );
 	const bind = ( next ) => dispatch( updateAdvanced( node.id, { dynamic: nextDynamic( dynamic, field.key, next ) } ) );
-	const showBinding = bindable && ( ! compact || showDynamic || !! binding );
+	const showBinding = bindable && ( ! compact || pickerOpen || !! binding );
 	return (
 		<div className={ ( binding ? 'wee-field-bound' : '' ) + ( compact ? ' wee-field-dyn' : '' ) || undefined }>
 			{ compact ? (
 				<button
+					ref={ dynBtn }
 					type="button"
 					className="wee-iconbtn wee-field-dyn__btn"
-					aria-expanded={ showBinding }
+					aria-haspopup="dialog"
+					aria-expanded={ pickerOpen }
 					aria-label={ __( 'Dynamic tags', 'wee-builder' ) }
 					title={ __( 'Dynamic tags', 'wee-builder' ) }
-					onClick={ () => setShowDynamic( ! showBinding ) }
+					onClick={ () => setPickerOpen( ! pickerOpen ) }
 				>
 					{ dynamicIcon }
 				</button>
@@ -100,7 +103,15 @@ function FieldItem( { node, element, field } ) {
 			) : (
 				<Field field={ field } value={ valueOf( node, element, field ) } onChange={ ( v ) => dispatch( updateContent( node.id, { [ field.key ]: v } ) ) } />
 			) }
-			{ showBinding ? <DynamicBinding field={ field } tags={ dynamicTags } binding={ binding } onChange={ bind } /> : null }
+			{ showBinding ? (
+				<DynamicBinding
+					field={ field }
+					tags={ dynamicTags }
+					binding={ binding }
+					onChange={ bind }
+					{ ...( compact ? { open: pickerOpen, onOpenChange: setPickerOpen, anchorRef: dynBtn } : {} ) }
+				/>
+			) : null }
 		</div>
 	);
 }

@@ -34,4 +34,24 @@ class GoogleFontsTest extends WP_UnitTestCase {
 	public function test_typography_set_variables_are_not_font_families(): void {
 		$this->assertSame( '', GoogleFonts::import( ':root{--wee-fontset-heading-size:Roboto}' ) );
 	}
+
+	public function test_families_with_a_width_axis_are_imported_with_it(): void {
+		$css = '.a{font-family:Archivo, sans-serif;font-stretch:125%}.b{font-family:Anybody}';
+
+		$this->assertSame(
+			'@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Anybody:wdth,wght@50..150,100..900&display=swap");',
+			GoogleFonts::import( $css )
+		);
+		$this->assertSame(
+			'@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap");',
+			GoogleFonts::import( '.a{font-family:Archivo}' )
+		);
+	}
+
+	public function test_plus_jakarta_sans_is_imported_with_its_weight_axis(): void {
+		$this->assertSame(
+			'@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap");',
+			GoogleFonts::import( '.a{font-family:"Eudoxus Sans", "Plus Jakarta Sans", sans-serif}' )
+		);
+	}
 }

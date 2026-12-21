@@ -29,3 +29,5 @@ pro/
 # JS sources: the compiled build/ ships instead.
 *.test.js
 /src/editor/
+# Patch backups never ship.
+*.bak

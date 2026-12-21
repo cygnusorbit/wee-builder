@@ -18,10 +18,23 @@ describe( 'Elements panel', () => {
 	it( 'groups elements by category in layout, basic, media order and searches', () => {
 		const r = renderEditor( createElement( Panel ), { tree: sampleTree() } );
 		const headings = Array.from( r.container.querySelectorAll( '.wee-elements__section h2' ) ).map( ( h ) => h.textContent );
-		expect( headings ).toEqual( [ 'Layouts', 'Layout', 'Basic', 'Media' ] );
+		expect( headings ).toEqual( [ 'Layout', 'Basic', 'Media', 'WordPress' ] ); // wee-patch-886 wee-patch-890
 		change( r.container.querySelector( 'input[type="search"]' ), 'ima' );
-		expect( Array.from( r.container.querySelectorAll( '.wee-element-tile' ) ).map( ( b ) => b.dataset.type ) ).toEqual( [ 'image' ] );
+		expect( Array.from( r.container.querySelectorAll( '.wee-element-tile' ) ).map( ( b ) => b.dataset.type ) ).toEqual( [ 'image', 'image' ] ); // Media + WordPress
 		expect( groupElements( [ { type: 'z', label: 'Z', category: 'zeta' }, { type: 'a', label: 'A', category: 'basic' } ], '' ).map( ( g ) => g.category ) ).toEqual( [ 'basic', 'zeta' ] );
+		r.unmount();
+	} );
+
+	it( 'the WordPress group also lists Image and Text and they stay in Media and Basic', () => {
+		const r = renderEditor( createElement( Panel ), { tree: sampleTree() } );
+		const typesIn = ( label ) => {
+			const h = Array.from( r.container.querySelectorAll( '.wee-elements__section h2' ) ).find( ( x ) => x.textContent === label );
+			return Array.from( h.closest( 'section' ).querySelectorAll( '.wee-element-tile' ) ).map( ( b ) => b.dataset.type );
+		};
+		expect( typesIn( 'WordPress' ) ).toEqual( expect.arrayContaining( [ 'image', 'text' ] ) );
+		expect( typesIn( 'Media' ) ).toContain( 'image' );
+		expect( typesIn( 'Basic' ) ).toContain( 'text' );
+		expect( groupElements( [ { type: 'text', label: 'Text', category: 'basic' } ], '' ).map( ( g ) => g.category ) ).toEqual( [ 'basic', 'wordpress' ] );
 		r.unmount();
 	} );
 

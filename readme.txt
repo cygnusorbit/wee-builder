@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,21 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.4 =
+* Version aligned with the rest of the WeellooW family.
+
+= 1.0.3 =
+* Container: Scrolling slider row toggle, with an Active slide style state (Style tab, state menu) for the card in view.
+* Page Options: Avada-style tabs, Add Page entry button and cleaner empty-canvas button.
+* Editor: logo upload and removal fixes.
+
+= 1.0.2 =
+* Icon element: new Style variant (outline, solid, duotone) and a Duotone tint colour.
+* Nav Menu: plain links take their padding from the Nav padding setting.
+* Gallery: own lightbox with title and caption, bulk upload, clear all.
+* Settings panel: first-row spacing and row padding tidied.
+* Release: backup files (.bak) are never packed into a zip.
 
 = 1.0.1 =
 * Builder elements wiring

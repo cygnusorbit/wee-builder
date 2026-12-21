@@ -209,6 +209,20 @@ final class Frontend {
 	/**
 	 * Register (lazily) the frontend stylesheet.
 	 */
+	/**
+	 * Assets for a rail printed outside the document tree (Page settings > Section rail).
+	 *
+	 * @param string[] $handles Script handles.
+	 * @return string Token CSS (empty when already printed).
+	 */
+	public static function boot_assets( array $handles ): string {
+		self::register_style();
+		wp_enqueue_style( self::HANDLE );
+		self::enqueue_scripts( $handles );
+
+		return self::with_fonts( self::tokens_once() );
+	}
+
 	public static function register_style(): void {
 		if ( wp_style_is( self::HANDLE, 'registered' ) ) {
 			return;

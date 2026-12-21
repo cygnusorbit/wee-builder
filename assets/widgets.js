@@ -18,10 +18,11 @@
 
 	function flash( btn ) {
 		var done = btn.getAttribute( 'data-done' ) || 'Copied';
-		var label = btn.getAttribute( 'data-label' ) || btn.textContent;
-		btn.textContent = done;
+		var t = btn.querySelector( '.wee-share__t' ) || btn;
+		var label = btn.getAttribute( 'data-label' ) || t.textContent;
+		t.textContent = done;
 		window.setTimeout( function () {
-			btn.textContent = label;
+			t.textContent = label;
 		}, 1600 );
 	}
 
@@ -138,6 +139,93 @@
 			sw.addEventListener( 'click', function () {
 				set( sw.getAttribute( 'aria-checked' ) !== 'true' );
 			} );
+		}, root );
+	}
+
+	function initPricingTable( root ) {
+		var KEY = 'wee-bill';
+		var all = document.querySelectorAll( '[data-wee-ptable]' );
+
+		function apply( box, period ) {
+			box.setAttribute( 'data-wee-period', period );
+			each( '.wee-ptable__seg', function ( b ) {
+				b.setAttribute( 'aria-pressed', b.getAttribute( 'data-set' ) === period ? 'true' : 'false' );
+			}, box );
+			each( '.wee-ptable__switch', function ( sw ) {
+				sw.setAttribute( 'aria-checked', period === 'yearly' ? 'true' : 'false' );
+			}, box );
+		}
+
+		each( '[data-wee-ptable]', function ( box ) {
+			if ( box.getAttribute( 'data-wee-ready' ) ) {
+				return;
+			}
+			box.setAttribute( 'data-wee-ready', '1' );
+			var remember = box.getAttribute( 'data-remember' ) === '1';
+			var saved = null;
+			try { saved = remember ? window.localStorage.getItem( KEY ) : null; } catch ( e ) {}
+			if ( saved === 'yearly' || saved === 'monthly' ) {
+				apply( box, saved );
+			}
+			function choose( period ) {
+				apply( box, period );
+				if ( ! remember ) { return; }
+				try { window.localStorage.setItem( KEY, period ); } catch ( e ) {}
+				each( '[data-wee-ptable][data-remember="1"]', function ( other ) { apply( other, period ); } );
+			}
+			each( '.wee-ptable__seg', function ( b ) {
+				b.addEventListener( 'click', function () { choose( b.getAttribute( 'data-set' ) ); } );
+			}, box );
+			each( '.wee-ptable__switch', function ( sw ) {
+				sw.addEventListener( 'click', function () { choose( sw.getAttribute( 'aria-checked' ) === 'true' ? 'monthly' : 'yearly' ); } );
+			}, box );
+		}, root );
+		return all;
+	}
+
+	var pillPicks = {};
+
+	/* Content that belongs to a pill carries wee-when-NAME-N; it shows only while every such group is on N. */
+	function applyWhen() {
+		each( '[class*="wee-when-"]', function ( el ) {
+			var m = el.className.match( /wee-when-[A-Za-z0-9_]+-\d+/g ) || [];
+			var on = true;
+			for ( var i = 0; i < m.length; i++ ) {
+				var p = m[ i ].match( /^wee-when-([A-Za-z0-9_]+)-(\d+)$/ );
+				if ( p && pillPicks[ p[ 1 ] ] !== undefined && pillPicks[ p[ 1 ] ] !== parseInt( p[ 2 ], 10 ) ) { on = false; }
+			}
+			el.classList.toggle( 'wee-is-off', ! on );
+		} );
+	}
+
+	function initPillGroups( root ) {
+		each( '.wee-pills', function ( box ) {
+			if ( box.getAttribute( 'data-wee-ready' ) ) {
+				return;
+			}
+			box.setAttribute( 'data-wee-ready', '1' );
+			var items = box.querySelectorAll( '.wee-button' );
+			var gm = ( box.className || '' ).match( /wee-pills--([A-Za-z0-9_]+)/ );
+			var gname = gm ? gm[ 1 ] : '';
+			function pick( on ) {
+				for ( var i = 0; i < items.length; i++ ) {
+					var is = items[ i ] === on;
+					if ( is && gname ) { pillPicks[ gname ] = i; }
+					items[ i ].classList.toggle( 'is-active', is );
+					items[ i ].setAttribute( 'aria-pressed', is ? 'true' : 'false' );
+				}
+				if ( gname ) { applyWhen(); }
+			}
+			for ( var i = 0; i < items.length; i++ ) {
+				( function ( b ) {
+					b.addEventListener( 'click', function ( e ) {
+						var h = b.getAttribute( 'href' );
+						if ( ! h || h === '#' ) { e.preventDefault(); }
+						pick( b );
+					} );
+				}( items[ i ] ) );
+			}
+			if ( items.length ) { pick( items[ 0 ] ); }
 		}, root );
 	}
 
@@ -340,6 +428,8 @@
 		initCopy( root );
 		initCountdown( root );
 		initPricing( root );
+		initPricingTable( root );
+		initPillGroups( root );
 		initBeforeAfter( root );
 		initVideo( root );
 		initAnnounce( root );

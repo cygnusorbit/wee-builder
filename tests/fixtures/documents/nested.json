@@ -94,6 +94,8 @@
 											"type": "heading",
 											"content": {
 												"text": "Nested heading",
+												"highlight": "",
+												"highlightColor": "",
 												"level": "3",
 												"url": "",
 												"target": false

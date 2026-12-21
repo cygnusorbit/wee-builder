@@ -1,16 +1,15 @@
 {
 	"name": "wee-builder",
-	"version": "1.0.1",
+	"version": "1.0.4",
 	"description": "Wee-Builder Core: a free visual page builder for WordPress.",
 	"license": "GPL-2.0-or-later",
 	"private": true,
 	"scripts": {
 		"build": "wp-scripts build",
 		"test:js": "wp-scripts test-unit-js",
-		"env:start": "wp-env start"
+		"env:start": "npm --prefix ../weelloow run env:start"
 	},
 	"devDependencies": {
-		"@wordpress/env": "^10.0.0",
 		"@wordpress/scripts": "^30.0.0"
 	}
 }

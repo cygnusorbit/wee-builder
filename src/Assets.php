@@ -62,10 +62,16 @@ final class Assets {
 	// wee-patch-296
 	public const CAROUSEL = 'wee-builder-carousel';
 
+	// wee-patch-860: opt-in table of contents (class wee-toc).
+	public const TOC = 'wee-builder-toc';
+
 	public const OSM = 'wee-builder-osm';
 
 	// wee-patch-297
 	public const PORTFOLIO = 'wee-builder-portfolio';
+
+	// wee-patch-451: sticky bar, back-to-top, rotating words, newsletter demo, scroll-down arrow.
+	public const SITE_UI = 'wee-builder-site-ui';
 
 	/**
 	 * Handle => file, relative to the plugin root.
@@ -81,8 +87,10 @@ final class Assets {
 		self::MOTION       => 'assets/motion.js',
 		self::INTERACTIONS => 'assets/interactions.js',
 		self::CAROUSEL     => 'assets/carousel.js',
+		self::TOC          => 'assets/toc.js',
 		self::OSM          => 'assets/osm.js',
 		self::PORTFOLIO    => 'assets/portfolio.js',
+		self::SITE_UI      => 'assets/site-ui.js',
 	);
 
 	/**

@@ -159,7 +159,7 @@ describe( 'fields', () => {
 		click( f.q( '[aria-label="Heart"]' ) );
 		expect( f.onChange ).toHaveBeenCalledWith( 'heart' );
 		change( f.q( 'input[type="search"]' ), 'arrow' );
-		expect( f.qa( '[role="option"]' ) ).toHaveLength( 4 );
+		expect( f.qa( '[role="option"]' ) ).toHaveLength( 5 );
 	} );
 
 	it( 'color has a text input and a swatch', () => {

@@ -32,6 +32,18 @@ final class Interactions {
 	public const DEVICES = array( 'desktop', 'tablet', 'mobile' );
 
 	/**
+	 * wee-patch-314: older Motion (fx) kinds that can be switched off, with the fx keys of each.
+	 *
+	 * @var array<string,array<int,string>>
+	 */
+	public const FX_MOTION = array(
+		'animIn'     => array( 'animIn', 'animDelay', 'animDuration', 'animStagger', 'animRepeat' ),
+		'textReveal' => array( 'textReveal' ),
+		'hoverFx'    => array( 'hoverFx' ),
+		'parallax'   => array( 'parallax' ),
+	);
+
+	/**
 	 * Custom effect properties: key => [ min, max ].
 	 *
 	 * @var array<string,array{0:float,1:float}>
@@ -74,6 +86,47 @@ final class Interactions {
 		}
 
 		return $out;
+	}
+
+	/**
+	 * The interactions that play (those not switched off).
+	 *
+	 * @param array<int,array<string,mixed>> $items Sanitized list.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function active( array $items ): array {
+		return array_values( array_filter( $items, static fn ( $item ) => ! is_array( $item ) || true !== ( $item['off'] ?? null ) ) );
+	}
+
+	/**
+	 * Clean `advanced.fxOff`: known kinds, canonical order.
+	 *
+	 * @param mixed $raw Raw list.
+	 * @return array<int,string>
+	 */
+	public static function sanitize_fx_off( mixed $raw ): array {
+		if ( ! is_array( $raw ) ) {
+			return array();
+		}
+
+		return array_values( array_filter( array_keys( self::FX_MOTION ), static fn ( $kind ) => in_array( $kind, $raw, true ) ) );
+	}
+
+	/**
+	 * The fx without the switched-off kinds.
+	 *
+	 * @param array<string,mixed> $fx  Fx values.
+	 * @param array<int,string>   $off Kinds switched off.
+	 * @return array<string,mixed>
+	 */
+	public static function fx_without( array $fx, array $off ): array {
+		foreach ( $off as $kind ) {
+			foreach ( self::FX_MOTION[ $kind ] ?? array() as $key ) {
+				unset( $fx[ $key ] );
+			}
+		}
+
+		return $fx;
 	}
 
 	/**
@@ -133,6 +186,10 @@ final class Interactions {
 			if ( array() !== $custom ) {
 				$out['custom'] = $custom;
 			}
+		}
+
+		if ( true === ( $raw['off'] ?? null ) ) {
+			$out['off'] = true;
 		}
 
 		return $out;

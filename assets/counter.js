@@ -31,6 +31,28 @@
 		return 1 - u * u * u;
 	}
 
+	// 35018537135 -> "35,018,537,135" when data-wee-counter-sep is set.
+	function fmt( el, n ) {
+		var s = String( n );
+		if ( el.getAttribute( 'data-wee-counter-sep' ) ) {
+			s = s.replace( /\B(?=(\d{3})+(?!\d))/g, ',' );
+		}
+		return s;
+	}
+
+	// After the count-up, keep adding data-wee-counter-rate per second.
+	function live( el, from ) {
+		var rate = num( el, 'rate', 0 );
+		var t0;
+		if ( rate <= 0 ) {
+			return;
+		}
+		t0 = Date.now();
+		window.setInterval( function () {
+			el.textContent = fmt( el, from + Math.floor( ( Date.now() - t0 ) * rate / 1000 ) );
+		}, Math.max( 16, Math.min( 250, Math.round( 1000 / rate ) ) ) );
+	}
+
 	function animate( el ) {
 		var start = num( el, 'start', 0 );
 		var end = num( el, 'end', 0 );
@@ -43,7 +65,8 @@
 		el.setAttribute( 'data-wee-counter-done', '1' );
 
 		if ( duration <= 0 || start === end ) {
-			el.textContent = String( end );
+			el.textContent = fmt( el, end );
+			live( el, end );
 			return;
 		}
 
@@ -53,15 +76,16 @@
 				began = now;
 			}
 			t = Math.min( 1, ( now - began ) / duration );
-			el.textContent = String( Math.round( start + ( end - start ) * ease( t ) ) );
+			el.textContent = fmt( el, Math.round( start + ( end - start ) * ease( t ) ) );
 			if ( t < 1 ) {
 				window.requestAnimationFrame( frame );
 			} else {
-				el.textContent = String( end );
+				el.textContent = fmt( el, end );
+				live( el, end );
 			}
 		}
 
-		el.textContent = String( start );
+		el.textContent = fmt( el, start );
 		window.requestAnimationFrame( frame );
 	}
 

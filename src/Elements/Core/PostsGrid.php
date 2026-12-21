@@ -218,6 +218,8 @@ final class PostsGrid extends Element {
 			self::toggle_field( 'showExcerpt', __( 'Show excerpt', 'wee-builder' ), true ),
 			self::toggle_field( 'showDate', __( 'Show date', 'wee-builder' ), true ),
 			self::toggle_field( 'showAuthor', __( 'Show author', 'wee-builder' ), false ),
+			self::toggle_field( 'showAvatar', __( 'Show author avatar', 'wee-builder' ), false ),
+			self::toggle_field( 'related', __( 'Related to the current post', 'wee-builder' ), false ),
 			array(
 				'key'     => 'excerptLength',
 				'label'   => __( 'Excerpt length', 'wee-builder' ),
@@ -234,6 +236,322 @@ final class PostsGrid extends Element {
 				'type'    => 'text',
 				'default' => __( 'Read more', 'wee-builder' ),
 				'help'    => __( 'Leave empty for no link.', 'wee-builder' ),
+			),
+			// wee-patch-876: card look as settings.
+			array(
+				'key'     => 'gridGap',
+				'label'   => __( 'Space between cards', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 120,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'cardBg',
+				'label'   => __( 'Card background', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			array(
+				'key'     => 'cardPadding',
+				'label'   => __( 'Card padding', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 80,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'cardGap',
+				'label'   => __( 'Space inside card', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 60,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'titleSize',
+				'label'   => __( 'Title size', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 80,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'titleWeight',
+				'label'   => __( 'Title weight', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 900,
+				'step'    => 1,
+				'unit'    => '',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'excerptSize',
+				'label'   => __( 'Excerpt size', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 40,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'metaSize',
+				'label'   => __( 'Author line size', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 40,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'textColor',
+				'label'   => __( 'Card text colour', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			// wee-patch-891: card parts as settings.
+			array(
+				'key'     => 'bodyPadding',
+				'label'   => __( 'Text area padding', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 80,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'bodyPaddingTop',
+				'label'   => __( 'Text area top padding (0 = same)', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 80,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'imageRatio',
+				'label'   => __( 'Image ratio', 'wee-builder' ),
+				'type'    => 'select',
+				'options' => array(
+					'' => __( 'Original', 'wee-builder' ),
+					'16_9' => __( '16:9', 'wee-builder' ),
+					'16_10' => __( '16:10', 'wee-builder' ),
+					'3_2' => __( '3:2', 'wee-builder' ),
+					'4_3' => __( '4:3', 'wee-builder' ),
+					'1_1' => __( '1:1', 'wee-builder' ),
+				),
+				'default' => '',
+			),
+			array(
+				'key'     => 'imageBorder',
+				'label'   => __( 'Image border width', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 20,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'imageBorderColor',
+				'label'   => __( 'Image border colour', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			array(
+				'key'     => 'imageShadow',
+				'label'   => __( 'Image shadow offset', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 40,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'imageShadowColor',
+				'label'   => __( 'Image shadow colour', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			array(
+				'key'     => 'titleColor',
+				'label'   => __( 'Title colour', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			array(
+				'key'     => 'titleHoverColor',
+				'label'   => __( 'Title hover colour', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			array(
+				'key'     => 'noUnderline',
+				'label'   => __( 'Remove title underline', 'wee-builder' ),
+				'type'    => 'toggle',
+				'default' => false,
+			),
+			array(
+				'key'     => 'metaColor',
+				'label'   => __( 'Author line colour', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			array(
+				'key'     => 'moreColor',
+				'label'   => __( 'Read more colour', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			array(
+				'key'     => 'moreWeight',
+				'label'   => __( 'Read more weight', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 900,
+				'step'    => 1,
+				'unit'    => '',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'pageColor',
+				'label'   => __( 'Pagination text and border colour', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			array(
+				'key'     => 'pageBg',
+				'label'   => __( 'Pagination background', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			array(
+				'key'     => 'pageBorder',
+				'label'   => __( 'Pagination border width', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 8,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'pageRadius',
+				'label'   => __( 'Pagination corner radius', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 40,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => '',
+			),
+			array(
+				'key'     => 'pageActiveBg',
+				'label'   => __( 'Pagination current background', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			array(
+				'key'     => 'pageActiveColor',
+				'label'   => __( 'Pagination current text colour', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
+			// wee-patch-894: pagination weight and padding.
+			array(
+				'key'     => 'pageWeight',
+				'label'   => __( 'Pagination text weight', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 900,
+				'step'    => 1,
+				'unit'    => '',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'pagePadY',
+				'label'   => __( 'Pagination padding top and bottom', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 40,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'pagePadX',
+				'label'   => __( 'Pagination padding left and right', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 60,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			// wee-patch-892: spacing parts.
+			array(
+				'key'     => 'mediaGap',
+				'label'   => __( 'Image space below', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 80,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => '',
+			),
+			array(
+				'key'     => 'titleGap',
+				'label'   => __( 'Title space below', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 80,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'metaGap',
+				'label'   => __( 'Author line space below', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 80,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'excerptGap',
+				'label'   => __( 'Excerpt space below', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 80,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
+			array(
+				'key'     => 'titleLineHeight',
+				'label'   => __( 'Title line height', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 3,
+				'step'    => 0.05,
+				'unit'    => '',
+				'default' => 0,
 			),
 		);
 	}
@@ -421,6 +739,35 @@ final class PostsGrid extends Element {
 			'update_post_term_cache' => false,
 		);
 		$taxonomy  = $this->string( $node, 'taxonomy' );
+
+		if ( true === $this->content( $node, 'related' ) && is_singular() ) { // wee-patch-868
+			$current_id = (int) get_queried_object_id();
+			$cats       = $current_id > 0 ? wp_get_post_categories( $current_id ) : array();
+
+			if ( $current_id > 0 ) {
+				$args['post__not_in'] = array( $current_id );
+			}
+
+			if ( array() !== $cats && 'post' === $post_type ) { // wee-patch-874
+				$wanted = (int) $args['posts_per_page'];
+				$same   = get_posts(
+					array(
+						'post_type'      => 'post',
+						'post_status'    => 'publish',
+						'category__in'   => array_map( 'intval', $cats ),
+						'post__not_in'   => array( $current_id ),
+						'fields'         => 'ids',
+						'numberposts'    => $wanted,
+						'no_found_rows'  => true,
+					)
+				);
+
+				if ( count( $same ) >= $wanted ) {
+					$args['category__in'] = array_map( 'intval', $cats );
+				}
+			}
+		}
+
 		$terms     = array_values( array_filter( array_map( 'sanitize_title', explode( ',', $this->string( $node, 'terms' ) ) ) ) );
 
 		if ( '' !== $taxonomy && array_key_exists( $taxonomy, self::taxonomy_options() ) && array() !== $terms && is_object_in_taxonomy( $post_type, $taxonomy ) ) {
@@ -447,6 +794,140 @@ final class PostsGrid extends Element {
 		$text = '' !== trim( $post->post_excerpt ) ? $post->post_excerpt : strip_shortcodes( $post->post_content );
 
 		return wp_trim_words( wp_strip_all_tags( $text, true ), $words, '…' );
+	}
+
+	/**
+	 * wee-patch-876: card, grid and title settings as a per-node style block.
+	 */
+	private function card_css( array $node ): string {
+		$id = isset( $node['id'] ) ? (string) preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $node['id'] ) : '';
+
+		if ( '' === $id ) {
+			return '';
+		}
+
+		$num = function ( string $key ) use ( $node ): string {
+			$v = $this->content( $node, $key );
+
+			return is_numeric( $v ) && (float) $v > 0 ? (string) ( 0 + $v ) : '';
+		};
+		// wee-patch-894: a blank means unset; 0 is a real value.
+		$numz = function ( string $key ) use ( $node ): string {
+			$v = $this->content( $node, $key );
+
+			return is_numeric( $v ) && (float) $v >= 0 ? (string) ( 0 + $v ) : '';
+		};
+		$col = function ( string $key ) use ( $node ): string {
+			$v = $this->content( $node, $key );
+			$v = is_string( $v ) ? trim( $v ) : '';
+
+			return 1 === preg_match( '/^(#[0-9a-f]{3,8}|rgba?\([0-9., %]+\)|var\(--[a-z0-9-]+\))$/i', $v ) ? $v : '';
+		};
+		$s   = '.wee-n-' . $id;
+		$css = '';
+		$gg  = $num( 'gridGap' );
+		$css .= '' !== $gg ? $s . '{gap:' . $gg . 'px}' : '';
+		$bg  = $col( 'cardBg' );
+		$pad = $num( 'cardPadding' );
+		$cg  = $num( 'cardGap' );
+		$tc  = $col( 'textColor' );
+
+		if ( '' !== $bg || '' !== $pad || '' !== $cg ) {
+			$css .= $s . ' .wee-posts-grid__item{display:flex;flex-direction:column;'
+				. ( '' !== $bg ? 'background:' . $bg . ';' : '' )
+				. ( '' !== $pad ? 'padding:' . $pad . 'px;' : '' )
+				. ( '' !== $cg ? 'gap:' . $cg . 'px;' : '' ) . '}'
+				. $s . ' .wee-posts-grid__body{display:flex;flex-direction:column;flex:1;' . ( '' !== $cg ? 'gap:' . $cg . 'px;' : '' ) . '}'
+				. $s . ' .wee-posts-grid__meta{margin-top:auto}';
+		}
+
+		$ts = $num( 'titleSize' );
+		$tw = $num( 'titleWeight' );
+
+		if ( '' !== $ts || '' !== $tw ) {
+			$css .= $s . ' .wee-posts-grid__title{margin:0;line-height:1.2;' . ( '' !== $ts ? 'font-size:' . $ts . 'px;' : '' ) . ( '' !== $tw ? 'font-weight:' . $tw . ';' : '' ) . '}';
+		}
+
+		$es  = $num( 'excerptSize' );
+		$css .= '' !== $es ? $s . ' .wee-posts-grid__excerpt{margin:0;font-size:' . $es . 'px}' : '';
+		$ms  = $num( 'metaSize' );
+		$css .= '' !== $ms ? $s . ' .wee-posts-grid__meta{font-size:' . $ms . 'px}' : '';
+
+		if ( '' !== $tc ) {
+			$css .= $s . ' .wee-posts-grid__item,' . $s . ' .wee-posts-grid__title a,' . $s . ' .wee-posts-grid__excerpt,' . $s . ' .wee-posts-grid__meta{color:' . $tc . '}';
+		}
+
+
+		// wee-patch-891: card parts.
+		$bp = $num( 'bodyPadding' );
+		$bt = $num( 'bodyPaddingTop' );
+
+		if ( '' !== $bp || '' !== $bt ) {
+			$p   = '' !== $bp ? $bp : '0';
+			$top = '' !== $bt ? $bt : $p;
+			$css .= $s . ' .wee-posts-grid__body{display:flex;flex-direction:column;flex:1;padding:' . $top . 'px ' . $p . 'px ' . $p . 'px}';
+		}
+
+		$ratios = array(
+			'16_9'  => '16/9',
+			'16_10' => '16/10',
+			'3_2'   => '3/2',
+			'4_3'   => '4/3',
+			'1_1'   => '1/1',
+		);
+		$ir     = $this->content( $node, 'imageRatio' );
+		$ib     = $num( 'imageBorder' );
+		$ibc    = $col( 'imageBorderColor' );
+		$ish    = $num( 'imageShadow' );
+		$ishc   = $col( 'imageShadowColor' );
+		$img    = ( is_string( $ir ) && isset( $ratios[ $ir ] ) ? 'aspect-ratio:' . $ratios[ $ir ] . ';' : '' )
+			. ( '' !== $ib ? 'border:' . $ib . 'px solid ' . ( '' !== $ibc ? $ibc : 'currentColor' ) . ';' : '' )
+			. ( '' !== $ish ? 'box-shadow:' . $ish . 'px ' . $ish . 'px 0 ' . ( '' !== $ishc ? $ishc : 'currentColor' ) . ';' : '' );
+		$css   .= '' !== $img ? $s . ' .wee-posts-grid__img{' . $img . '}' : '';
+
+		$tcol  = $col( 'titleColor' );
+		$thov  = $col( 'titleHoverColor' );
+		$nou   = true === $this->content( $node, 'noUnderline' );
+		$css  .= '' !== $tcol || $nou ? $s . ' .wee-posts-grid__title a{' . ( '' !== $tcol ? 'color:' . $tcol . ';' : '' ) . ( $nou ? 'text-decoration:none;' : '' ) . '}' : '';
+		$css  .= '' !== $thov ? $s . ' .wee-posts-grid__title a:hover{color:' . $thov . '}' : '';
+		$mcol  = $col( 'metaColor' );
+		$css  .= '' !== $mcol ? $s . ' .wee-posts-grid__meta{opacity:1;color:' . $mcol . '}' : '';
+		$mocol = $col( 'moreColor' );
+		$mow   = $num( 'moreWeight' );
+		$css  .= '' !== $mocol || '' !== $mow ? $s . ' .wee-posts-grid__more{' . ( '' !== $mocol ? 'color:' . $mocol . ';' : '' ) . ( '' !== $mow ? 'font-weight:' . $mow . ';' : '' ) . 'text-decoration:none}' : '';
+
+		$pc  = $col( 'pageColor' );
+		$pbg = $col( 'pageBg' );
+		$pb  = $num( 'pageBorder' );
+		$pr  = $numz( 'pageRadius' );
+		$pw  = $num( 'pageWeight' );
+		$py  = $num( 'pagePadY' );
+		$px  = $num( 'pagePadX' );
+		$page = ( '' !== $pc ? 'color:' . $pc . ';' : '' )
+			. ( '' !== $pbg ? 'background:' . $pbg . ';' : '' )
+			. ( '' !== $pb ? 'border:' . $pb . 'px solid ' . ( '' !== $pc ? $pc : 'currentColor' ) . ';' : '' )
+			. ( '' !== $pr ? 'border-radius:' . $pr . 'px;' : '' )
+			. ( '' !== $pw ? 'font-weight:' . $pw . ';' : '' )
+			. ( '' !== $py || '' !== $px ? 'padding:' . ( '' !== $py ? $py : '0' ) . 'px ' . ( '' !== $px ? $px : '0' ) . 'px;' : '' );
+		$css .= '' !== $page ? $s . ' .wee-posts-grid__page{' . $page . '}' : '';
+		$pab  = $col( 'pageActiveBg' );
+		$pac  = $col( 'pageActiveColor' );
+		$cur  = ( '' !== $pab ? 'background:' . $pab . ';border-color:' . $pab . ';' : '' ) . ( '' !== $pac ? 'color:' . $pac . ';' : '' );
+		$css .= '' !== $cur ? $s . ' .wee-posts-grid__page.is-current{opacity:1;' . $cur . '}' : '';
+
+
+		// wee-patch-892: spacing parts.
+		$mg  = $numz( 'mediaGap' );
+		$tg  = $num( 'titleGap' );
+		$mtg = $num( 'metaGap' );
+		$eg  = $num( 'excerptGap' );
+		$tlh = $num( 'titleLineHeight' );
+		$css .= '' !== $mg ? $s . ' .wee-posts-grid__media{margin:0 0 ' . $mg . 'px}' : '';
+		$css .= '' !== $tg || '' !== $tlh ? $s . ' .wee-posts-grid__title{' . ( '' !== $tg ? 'margin:0 0 ' . $tg . 'px;' : '' ) . ( '' !== $tlh ? 'line-height:' . $tlh . ';' : '' ) . '}' : '';
+		$css .= '' !== $mtg ? $s . ' .wee-posts-grid__meta{margin-bottom:' . $mtg . 'px}' : '';
+		$css .= '' !== $eg ? $s . ' .wee-posts-grid__excerpt{margin:0 0 ' . $eg . 'px}' : '';
+
+		return '' !== $css ? '<style>' . $css . '</style>' : '';
 	}
 
 	public function render( array $node, string $children_html ): string {
@@ -506,6 +987,11 @@ final class PostsGrid extends Element {
 
 			$meta = '';
 
+			if ( true === $this->content( $node, 'showAvatar' ) ) { // wee-patch-868
+				$avatar = get_avatar_url( (int) $post->post_author, array( 'size' => 84 ) );
+				$meta  .= is_string( $avatar ) && '' !== $avatar ? '<img class="wee-posts-grid__avatar" src="' . esc_url( $avatar ) . '" width="42" height="42" alt="" loading="lazy">' : '';
+			}
+
 			if ( $show['showDate'] ) {
 				$meta .= '<time class="wee-posts-grid__date" datetime="' . esc_attr( (string) get_the_date( 'c', $post ) ) . '">' . esc_html( (string) get_the_date( '', $post ) ) . '</time>';
 			}
@@ -537,6 +1023,6 @@ final class PostsGrid extends Element {
 
 		$nav = $paginate ? self::pagination( $node, $page, min( self::MAX_PAGES, (int) $query->max_num_pages ) ) : '';
 
-		return '<div class="wee-posts-grid">' . $items . $nav . '</div>';
+		return $this->card_css( $node ) . '<div class="wee-posts-grid">' . $items . $nav . '</div>'; // wee-patch-876
 	}
 }

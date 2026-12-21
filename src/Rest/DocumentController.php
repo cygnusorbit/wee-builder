@@ -146,14 +146,69 @@ final class DocumentController {
 			return $saved;
 		}
 
+		// Optional: Publish / Save Draft from the top bar.
+		$wanted = is_array( $json ) && isset( $json['status'] ) && is_string( $json['status'] ) ? sanitize_key( $json['status'] ) : '';
+
+		if ( '' !== $wanted ) {
+			$changed = self::change_status( $post_id, $wanted );
+
+			if ( $changed instanceof WP_Error ) {
+				return $changed;
+			}
+		}
+
+		$post      = get_post( $post_id );
+		$status    = $post ? (string) $post->post_status : '';
+		$published = in_array( $status, array( 'publish', 'future', 'private' ), true );
+		$view_url  = $post ? ( $published ? get_permalink( $post ) : get_preview_post_link( $post ) ) : '';
+		$view_url  = $post ? apply_filters( 'wee_builder_view_url', $view_url, $post ) : $view_url; // wee-patch-867
+
 		return new WP_REST_Response(
 			array(
 				'tree'        => $saved,
 				'html_length' => strlen( (string) get_post_field( 'post_content', $post_id, 'raw' ) ),
 				'saved'       => true,
+				'status'      => $status,
+				'viewUrl'     => is_string( $view_url ) ? $view_url : '',
 			),
 			200
 		);
+	}
+
+	/**
+	 * Publish the post or turn it back into a draft.
+	 *
+	 * @param int    $post_id Post id.
+	 * @param string $wanted  'publish' or 'draft'; anything else is ignored.
+	 * @return true|WP_Error
+	 */
+	private static function change_status( int $post_id, string $wanted ): bool|WP_Error {
+		if ( ! in_array( $wanted, array( 'publish', 'draft' ), true ) ) {
+			return true;
+		}
+
+		$current = (string) get_post_status( $post_id );
+
+		if ( 'publish' === $wanted ) {
+			if ( in_array( $current, array( 'publish', 'future', 'private' ), true ) ) {
+				return true;
+			}
+			if ( ! current_user_can( 'publish_post', $post_id ) ) {
+				return new WP_Error( 'rest_cannot_publish', __( 'Sorry, you are not allowed to publish this post.', 'wee-builder' ), array( 'status' => rest_authorization_required_code() ) );
+			}
+		} elseif ( 'draft' === $current ) {
+			return true;
+		}
+
+		$result = wp_update_post(
+			array(
+				'ID'          => $post_id,
+				'post_status' => $wanted,
+			),
+			true
+		);
+
+		return $result instanceof WP_Error ? $result : true;
 	}
 
 	/**

@@ -74,6 +74,30 @@ abstract class PanelItems extends Element {
 	 * @param array<string,mixed> $node Node.
 	 * @return array<int,array{title:string,html:string}>
 	 */
+	/**
+	 * Rich text where a double line break becomes a paragraph (patch 800): <p> is not an allowed rich-text tag,
+	 * so authors separate paragraphs with two <br>; the output wraps each part in <p>.
+	 *
+	 * @param string $content Raw item content.
+	 */
+	protected static function paragraphs( string $content ): string {
+		$html = RichText::kses( $content );
+
+		if ( ! preg_match( '#(<br\s*/?>\s*){2,}#i', $html ) ) {
+			return $html;
+		}
+
+		$out = '';
+
+		foreach ( (array) preg_split( '#(?:<br\s*/?>\s*){2,}#i', $html ) as $part ) {
+			if ( '' !== trim( (string) $part ) ) {
+				$out .= '<p>' . trim( (string) $part ) . '</p>';
+			}
+		}
+
+		return $out;
+	}
+
 	protected function items( array $node ): array {
 		$raw = $this->content( $node, 'items' );
 		$out = array();
@@ -92,7 +116,7 @@ abstract class PanelItems extends Element {
 			$out[] = array(
 				'title' => $title,
 				'html'  => isset( $item['content'] ) && is_string( $item['content'] )
-					? RichText::kses( $item['content'] )
+					? self::paragraphs( $item['content'] )
 					: '',
 			);
 		}

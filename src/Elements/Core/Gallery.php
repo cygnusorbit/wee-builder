@@ -38,6 +38,7 @@ final class Gallery extends WidgetBase {
 				'min'         => 0,
 				'max'         => 100,
 				'title_key'   => 'caption',
+				'bulk_image'  => 'image',
 				'item_schema' => array(
 					array(
 						'key'     => 'image',
@@ -110,6 +111,7 @@ final class Gallery extends WidgetBase {
 				'lightboxText',
 				__( 'Lightbox text', 'wee-builder' ),
 				array(
+					'inherit'           => __( 'Use Lightbox options', 'wee-builder' ),
 					'none'              => __( 'None', 'wee-builder' ),
 					'titles'            => __( 'Titles', 'wee-builder' ),
 					'captions'          => __( 'Captions', 'wee-builder' ),
@@ -118,6 +120,53 @@ final class Gallery extends WidgetBase {
 				'none'
 			),
 		);
+	}
+
+	/**
+	 * Patch 831: load the WeellooW lightbox for this page even when Options > Lightbox is off.
+	 * Returns a <style> with the lightbox variables (empty when the global lightbox is on or WeeCore is missing).
+	 */
+	private static function lightbox(): string {
+		static $done = false;
+
+		if ( $done || isset( $_GET['wee-canvas'] ) || ! class_exists( '\\WeeCore\\Options\\Parity\\Lightbox' ) || ! class_exists( '\\WeeCore\\Options\\Store' ) || ! defined( 'WEE_CORE_FILE' ) ) {
+			return '';
+		}
+
+		$done = true;
+		$all  = \WeeCore\Options\Store::values();
+		$v    = isset( $all['lightbox'] ) && is_array( $all['lightbox'] ) ? $all['lightbox'] : array();
+
+		if ( isset( $v['enabled'] ) && '1' === (string) $v['enabled'] ) {
+			return '';
+		}
+
+		$v['enabled']     = '1';
+		$v['post_images'] = '0';
+		$opts             = \WeeCore\Options\Parity\Lightbox::js( $v );
+
+		wp_enqueue_script(
+			'weelloow-lightbox',
+			plugins_url( 'assets/lightbox.js', WEE_CORE_FILE ),
+			array( 'weelloow-frontend' ),
+			WEE_CORE_VERSION . '.' . (int) filemtime( WEE_CORE_PATH . 'assets/lightbox.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+
+		// Print late in the footer: the frontend script assigns window.weelloowOpts wholesale before that. lightbox.js is deferred, so it still sees this.
+		$js = 'window.weelloowOpts=window.weelloowOpts||{};if(!window.weelloowOpts.lightbox||!window.weelloowOpts.lightbox.v3){window.weelloowOpts.lightbox=' . wp_json_encode( $opts ) . ';}';
+		add_action(
+			'wp_footer',
+			static function () use ( $js ): void {
+				echo '<script id="wee-gallery-lightbox-opts">' . $js . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			},
+			99
+		);
+
+		return '<style>' . \WeeCore\Options\Parity\Lightbox::css( $v ) . '</style>';
 	}
 
 	public function render( array $node, string $children_html ): string {
@@ -129,7 +178,7 @@ final class Gallery extends WidgetBase {
 
 		$limit = $this->int( $node, 'limit', -1, -1, 100 );
 		$limit = 0 === $limit ? (int) get_option( 'posts_per_page', 10 ) : $limit;
-		$text  = $this->pick( $node, 'lightboxText', array( 'none', 'titles', 'captions', 'title_and_caption' ) );
+		$text  = $this->pick( $node, 'lightboxText', array( 'inherit', 'none', 'titles', 'captions', 'title_and_caption' ) );
 		$html  = '';
 		$i     = 0;
 
@@ -150,7 +199,7 @@ final class Gallery extends WidgetBase {
 
 			$html .= '<figure class="wee-gallery__item"' . ( $limit > 0 && $i >= $limit ? ' hidden' : '' ) . '>'
 				. '<a class="wee-gallery__link" href="' . $full . '"' . ( '' !== $title ? ' title="' . esc_attr( $title ) . '"' : '' ) . '>'
-				. '<img class="wee-gallery__img" src="' . $src . '" alt="' . esc_attr( '' !== $alt ? $alt : $this->cell( $row, 'title' ) ) . '" loading="lazy" decoding="async"></a>'
+				. '<img class="wee-gallery__img" src="' . $src . '" alt="' . esc_attr( '' !== $alt ? $alt : $this->cell( $row, 'title' ) ) . '" data-title="' . esc_attr( $this->cell( $row, 'title' ) ) . '" data-caption="' . esc_attr( $this->cell( $row, 'caption' ) ) . '" loading="lazy" decoding="async"></a>'
 				. ( '' !== $caption ? '<figcaption class="wee-gallery__caption wee-sr-only">' . esc_html( $caption ) . '</figcaption>' : '' )
 				. '</figure>';
 			++$i;
@@ -160,12 +209,13 @@ final class Gallery extends WidgetBase {
 			return '';
 		}
 
+		$lbx  = self::lightbox();
 		$auto = 'infinite' === $this->string( $node, 'pagination' ) ? ' data-wee-infinite' : '';
 		$more = $limit > 0 && $i > $limit
 			? '<button type="button" class="wee-button wee-gallery__more"' . $auto . ' onclick="var g=this.previousElementSibling,h=g.querySelectorAll(\'.wee-gallery__item[hidden]\');for(var k=0;k<h.length&&k<' . $limit . ';k++){h[k].hidden=false}if(!g.querySelector(\'.wee-gallery__item[hidden]\')){this.remove()}">' . esc_html( $this->string( $node, 'moreText' ) ) . '</button>'
 			: '';
 
-		return '<div class="wee-gallery-wrap"><div class="wee-gallery gallery wee-gallery--' . $this->pick( $node, 'layout', array( 'grid', 'masonry' ) ) . ' wee-gallery--' . $this->pick( $node, 'pictureSize', array( 'auto', 'fixed' ) ) . ' wee-gallery--hover-' . $this->pick( $node, 'hover', array( 'none', 'zoomin', 'zoomout', 'liftup' ) ) . '" style="--wee-gal-cols:' . $this->int( $node, 'columns', 3, 1, 6 ) . ';--wee-gal-gap:' . $this->int( $node, 'spacing', 10, 0, 300 ) . 'px">'
-			. $html . '</div>' . $more . '</div>';
+		return '<div class="wee-gallery-wrap"><div class="wee-gallery gallery wee-gallery--' . $this->pick( $node, 'layout', array( 'grid', 'masonry' ) ) . ' wee-gallery--' . $this->pick( $node, 'pictureSize', array( 'auto', 'fixed' ) ) . ' wee-gallery--hover-' . $this->pick( $node, 'hover', array( 'none', 'zoomin', 'zoomout', 'liftup' ) ) . '" data-lb-text="' . $text . '" style="--wee-gal-cols:' . $this->int( $node, 'columns', 3, 1, 6 ) . ';--wee-gal-gap:' . $this->int( $node, 'spacing', 10, 0, 300 ) . 'px">'
+			. $html . '</div>' . $more . '</div>' . $lbx;
 	}
 }

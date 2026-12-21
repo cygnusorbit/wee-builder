@@ -8,7 +8,7 @@
  */
 import { createElement } from '@wordpress/element';
 
-const frame = ( inner ) =>
+export const frame = ( inner ) =>
 	createElement( 'svg', {
 		xmlns: 'http://www.w3.org/2000/svg',
 		viewBox: '0 0 24 24',
@@ -92,6 +92,22 @@ export const EXTRA_ELEMENT_ICONS = {
 	'post-title': frame( SHAPES.postTitle ),
 	'post-content': frame( SHAPES.postContent ),
 	'post-meta': frame( SHAPES.tag ),
+	'author-box': frame( SHAPES.postTitle ),
+	'post-toc': frame( SHAPES.postContent ),
+	'wp-pages': frame( SHAPES.fileText ), // wee-patch-878
+	'wp-archives': frame( SHAPES.archive ), // wee-patch-878
+	'wp-categories': frame( SHAPES.hash ), // wee-patch-878
+	'wp-recent-posts': frame( SHAPES.postContent ), // wee-patch-878
+	'wp-recent-comments': frame( SHAPES.activity ), // wee-patch-878
+	'wp-calendar': frame( SHAPES.history ), // wee-patch-878
+	'wp-meta': frame( SHAPES.user ), // wee-patch-878
+	'wp-rss': frame( SHAPES.megaphone ), // wee-patch-878
+	'wp-custom-html': frame( SHAPES.postTitle ), // wee-patch-878
+	'wp-sidebar': frame( SHAPES.offCanvas ), // wee-patch-878
+	'wp-block': frame( SHAPES.box ), // wee-patch-878
+	'wp-widget': frame( SHAPES.offCanvas ), // wee-patch-879
+	'post-comments': frame( SHAPES.postContent ),
+	'post-navigation': frame( SHAPES.breadcrumbs ),
 	'archive-title': frame( SHAPES.archive ),
 	breadcrumbs: frame( SHAPES.breadcrumbs ),
 	'loop-grid': frame( SHAPES.grid ),

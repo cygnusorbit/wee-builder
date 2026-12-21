@@ -52,6 +52,9 @@ export const UI_ICONS = {
 	drag: svg( 'drag', p( 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01' ) ),
 	link: svg( 'link', p( 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1' ), p( 'M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1' ) ),
 	exit: svg( 'exit', p( 'M10 4H5v16h5' ), p( 'M14 8l4 4-4 4M18 12H9' ) ),
+	search: svg( 'search', createElement( 'circle', { key: 'c', cx: 11, cy: 11, r: 6.5 } ), p( 'M20 20l-4.2-4.2' ) ),
+	draft: svg( 'draft', p( 'M7 3h7l4 4v14H7z' ), p( 'M14 3v4h4M9.5 12h5M9.5 16h5' ) ),
+	keyboard: svg( 'keyboard', rect( 2.5, 6, 19, 12, 2 ), p( 'M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7 14h10' ) ),
 	up: svg( 'up', p( 'M12 19V5M6 11l6-6 6 6' ) ),
 	down: svg( 'down', p( 'M12 5v14M6 13l6 6 6-6' ) ),
 };

@@ -73,9 +73,89 @@
 		for ( i = 0; i < list.length; i++ ) {
 			bind( list[ i ] );
 		}
+		megaInit( scope );
 	}
 
-	window.weeNavMenu = { init: init, setOpen: setOpen };
+	/* wee-patch-447: mega menu (data-wee-mega). Hover and focus are CSS; JS keeps aria-expanded true, toggles on click, Escape and outside click close. */
+	var megaOutside = false;
+
+	function megaSet( root, open ) {
+		var t = root.querySelector( '.wee-mega__trigger' );
+		root.className = ( ' ' + root.className + ' ' ).replace( ' is-open ', ' ' ).replace( /^\s+|\s+$/g, '' ) + ( open ? ' is-open' : '' );
+		if ( t ) {
+			t.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		}
+	}
+
+	function megaBind( root ) {
+		var t = root.querySelector( '.wee-mega__trigger' );
+		var hover = hasClass( root, 'wee-mega--on-hover' );
+		if ( ! t || root.getAttribute( 'data-wee-mega-ready' ) ) {
+			return;
+		}
+		root.setAttribute( 'data-wee-mega-ready', '1' );
+		t.addEventListener( 'click', function ( event ) {
+			var open = ! hasClass( root, 'is-open' );
+			if ( t.tagName === 'A' && ! open ) {
+				return; // second tap follows the link
+			}
+			if ( t.tagName === 'A' && window.matchMedia && window.matchMedia( '(hover: hover)' ).matches ) {
+				return; // pointer devices follow the link; the panel opens on hover
+			}
+			event.preventDefault();
+			megaSet( root, open );
+		} );
+		if ( hover ) {
+			root.addEventListener( 'mouseenter', function () {
+				t.setAttribute( 'aria-expanded', 'true' );
+			} );
+			root.addEventListener( 'mouseleave', function () {
+				if ( ! hasClass( root, 'is-open' ) ) {
+					t.setAttribute( 'aria-expanded', 'false' );
+				}
+			} );
+			root.addEventListener( 'focusin', function () {
+				t.setAttribute( 'aria-expanded', 'true' );
+			} );
+			root.addEventListener( 'focusout', function ( event ) {
+				if ( ! root.contains( event.relatedTarget ) && ! hasClass( root, 'is-open' ) ) {
+					t.setAttribute( 'aria-expanded', 'false' );
+				}
+			} );
+		}
+		root.addEventListener( 'keydown', function ( event ) {
+			if ( event.key === 'Escape' || event.key === 'Esc' ) {
+				megaSet( root, false );
+				t.focus();
+				root.className += ' is-dismissed';
+			}
+		} );
+		root.addEventListener( 'mouseleave', function () {
+			root.className = ( ' ' + root.className + ' ' ).replace( ' is-dismissed ', ' ' ).replace( /^\s+|\s+$/g, '' );
+		} );
+	}
+
+	function megaInit( scope ) {
+		var list = ( scope || document ).querySelectorAll( '[data-wee-mega]' );
+		var i;
+		if ( ! megaOutside ) {
+			megaOutside = true;
+			document.addEventListener( 'click', function ( event ) {
+				var all = document.querySelectorAll( '[data-wee-mega].is-open' );
+				var j;
+				for ( j = 0; j < all.length; j++ ) {
+					if ( ! all[ j ].contains( event.target ) ) {
+						megaSet( all[ j ], false );
+					}
+				}
+			} );
+		}
+		for ( i = 0; i < list.length; i++ ) {
+			megaBind( list[ i ] );
+		}
+	}
+
+	window.weeNavMenu = { init: init, setOpen: setOpen, megaInit: megaInit };
 
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', function () {

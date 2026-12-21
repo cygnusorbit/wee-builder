@@ -75,8 +75,8 @@ final class Entry {
 	 *
 	 * @param mixed $post Post.
 	 */
-	public static function eligible( mixed $post ): bool {
-		return $post instanceof WP_Post && 'auto-draft' !== $post->post_status && EditAccess::can_edit( $post );
+	public static function eligible( mixed $post, bool $allow_auto = false ): bool {
+		return $post instanceof WP_Post && ( $allow_auto || 'auto-draft' !== $post->post_status ) && EditAccess::can_edit( $post );
 	}
 
 	/**
@@ -161,7 +161,7 @@ final class Entry {
 	 * @param mixed $post Post.
 	 */
 	public static function edit_form_top( mixed $post = null ): void {
-		if ( ! self::on_edit_screen() || ! self::eligible( $post ) ) {
+		if ( ! self::on_edit_screen() || ! self::eligible( $post, true ) ) {
 			return;
 		}
 
@@ -182,7 +182,7 @@ final class Entry {
 
 		$post = get_post();
 
-		if ( ! self::eligible( $post ) || ! function_exists( 'use_block_editor_for_post' ) || ! use_block_editor_for_post( $post ) ) {
+		if ( ! self::eligible( $post, true ) || ! function_exists( 'use_block_editor_for_post' ) || ! use_block_editor_for_post( $post ) ) {
 			return;
 		}
 
@@ -238,7 +238,7 @@ final class Entry {
 	 * Whether this is the post edit screen (post.php, not post-new.php).
 	 */
 	public static function on_edit_screen(): bool {
-		if ( ! is_admin() || 'post.php' !== ( $GLOBALS['pagenow'] ?? '' ) ) {
+		if ( ! is_admin() || ! in_array( $GLOBALS['pagenow'] ?? '', array( 'post.php', 'post-new.php' ), true ) ) {
 			return false;
 		}
 

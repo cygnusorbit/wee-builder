@@ -119,6 +119,9 @@ export function cleanInteraction( raw ) {
 			out.custom = custom;
 		}
 	}
+	if ( r.off === true ) {
+		out.off = true;
+	}
 	return out;
 }
 
@@ -134,6 +137,20 @@ export function cleanInteractions( raw ) {
 }
 
 export const defaultInteraction = () => cleanInteraction( {} );
+
+/** wee-patch-314: older Motion (fx) kinds that can be switched off, with the fx keys of each. */
+export const FX_MOTION = {
+	animIn: [ 'animIn', 'animDelay', 'animDuration', 'animStagger', 'animRepeat' ],
+	textReveal: [ 'textReveal' ],
+	hoverFx: [ 'hoverFx' ],
+	parallax: [ 'parallax' ],
+};
+export const MOTION_FX_KEYS = Object.values( FX_MOTION ).flat();
+
+/** advanced.fxOff: known kinds, canonical order (same as PHP). */
+export function cleanFxOff( raw ) {
+	return Array.isArray( raw ) ? Object.keys( FX_MOTION ).filter( ( k ) => raw.includes( k ) ) : [];
+}
 
 /** Elementor's row label: "On scroll into view: Fade in". */
 export const TRIGGER_LABELS = {

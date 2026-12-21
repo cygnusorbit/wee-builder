@@ -175,6 +175,10 @@ export function elementorSections() {
 					options: labelled( [ [ 'normal', __( 'Normal', 'wee-builder' ) ], [ 'italic', __( 'Italic', 'wee-builder' ) ] ] ),
 					icons: { normal: 'dash', italic: 'italic' },
 				} ),
+				pick( 'typography', 'fontStretch', {
+					more: true,
+					options: labelled( [ [ '', '' ], [ '75%', __( 'Condensed (75%)', 'wee-builder' ) ], [ '87.5%', __( 'Semi condensed (87.5%)', 'wee-builder' ) ], [ '100%', __( 'Normal (100%)', 'wee-builder' ) ], [ '112.5%', __( 'Semi expanded (112.5%)', 'wee-builder' ) ], [ '125%', __( 'Expanded (125%)', 'wee-builder' ) ], [ '150%', __( 'Extra expanded (150%)', 'wee-builder' ) ] ] ),
+				} ),
 				pick( 'textfx', 'webkitTextStroke', { more: true, help: undefined } ),
 			],
 		},
@@ -218,7 +222,23 @@ export function elementorSections() {
 				pick( 'transform', 'transition', { type: 'layers', kind: 'transition', label: __( 'Transitions', 'wee-builder' ), help: undefined } ),
 				pick( 'effects', 'filter', { type: 'layers', kind: 'filter', label: __( 'Filters', 'wee-builder' ), help: undefined } ),
 				pick( 'effects', 'backdropFilter', { type: 'layers', kind: 'filter', label: __( 'Backdrop filters', 'wee-builder' ), help: undefined } ),
+				pick( 'effects', 'weeHover' ),
 			],
+		},
+		{
+			key: 'navmenu',
+			label: __( 'Menu layout', 'wee-builder' ),
+			fields: [ 'weeNavGap', 'weeNavPad', 'weeNavLabelPad', 'weeNavJustify', 'weeNavCaret', 'weeNavCaretGap', 'weeNavHover', 'weeNavSubColor' ].map( ( k ) => pick( 'navmenu', k ) ),
+		},
+		{
+			key: 'icon',
+			label: __( 'Icon', 'wee-builder' ),
+			fields: [ pick( 'icon', 'weeIconTone' ) ],
+		},
+		{
+			key: 'counter',
+			label: __( 'Counter', 'wee-builder' ),
+			fields: [ pick( 'counter', 'weeCounterWeight' ) ],
 		},
 	];
 }

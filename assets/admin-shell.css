@@ -37,8 +37,10 @@
 
 /* avada-mirror v1 */
 .wee-adm-screen{--wee-primary:#198fd9;--wee-primary-d:#1479b8;--wee-line:#dfdfdf}
-.wee-adm-screen #wpcontent{background:#f0f0f0}
+.wee-adm-screen #wpcontent{background:#f0f0f0;display:flow-root}
 .wee-adm-head{max-width:1200px;margin:22px 20px 0;background:#fff;border:0;border-radius:5.6px 5.6px 0 0;box-shadow:0 1px 2px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.1)}
+@media (max-width:782px){.wee-adm-head{margin:12px 20px 0}}
+@media (max-width:600px){.wee-adm-head{margin-top:58px}}
 .wee-adm-head__top{min-height:78.67px;padding:0 22.4px;gap:27px;border-bottom:1px solid #f8f8f8}
 .wee-adm-head__brand{color:#1d2327;font-size:18px}
 .wee-adm-head__ver{background:transparent;color:#555d66;font-size:12.8px;text-transform:uppercase;padding:0}
@@ -67,3 +69,16 @@
 .wee-adm-screen .wrap table.widefat td,.wee-adm-screen .wrap table.widefat th{padding:14px 12px;border-bottom:1px solid var(--wee-line)}
 .wee-adm-screen .wrap table.widefat.striped>tbody>:nth-child(odd){background:#f8f8f8}
 .wee-adm-chip.is-on{background:#e6f4ea;color:#1e6b34}
+
+/* 306 no-click-focus-box */
+body.wee-adm-screen a:focus:not(:focus-visible),body.wee-adm-screen button:focus:not(:focus-visible),body.wee-adm-screen .button:focus:not(:focus-visible),body.wee-adm-screen input[type=button]:focus:not(:focus-visible),body.wee-adm-screen input[type=submit]:focus:not(:focus-visible),body.wee-adm-screen [role=switch]:focus:not(:focus-visible),body.wee-adm-screen [role=tab]:focus:not(:focus-visible),body.wee-adm-screen a:focus:not(:focus-visible) .media-icon img{box-shadow:none;outline:0}
+/* 840 mobile overflow */
+.wee-adm-screen #wpbody-content input[type=file]{max-width:100%;box-sizing:border-box}
+.wee-adm-table td{overflow-wrap:anywhere}
+@media (max-width:782px){.wee-adm-table,.wee-adm-table tbody,.wee-adm-table tr,.wee-adm-table th,.wee-adm-table td{display:block;width:auto;box-sizing:border-box}.wee-adm-table th{padding-bottom:0;border-bottom:0}.wee-adm-table td{padding-top:2px}}
+/* 841 head mobile padding (842: widened to 1100px, where the tabs wrap under the logo) */
+@media (max-width:1100px){.wee-adm-head__top{min-height:0;padding:16px 16px 0;gap:6px 20px}.wee-adm-head__primary ul{gap:6px 22px}.wee-adm-head__primary a{padding:10px 0 8px}.wee-adm-head__secondary{padding:0 16px}.wee-adm-head__secondary ul{gap:4px 20px}.wee-adm-head__secondary a{padding:12px 0}}
+/* 843 desktop tab gap */
+@media (min-width:1101px){.wee-adm-head__top{min-height:0;padding:16px 22.4px 0}.wee-adm-head__primary a{padding:10px 0 8px}.wee-adm-head__secondary a{padding:12px 0}}
+
+.wee-adm-head__logo{display:block;width:auto;height:32px}

@@ -93,6 +93,17 @@ const PROPERTIES = [
 	[ 'perspective', 'perspective' ],
 	[ 'perspectiveOrigin', 'perspective-origin' ],
 	[ 'transition', 'transition' ],
+	[ 'weeHover', '--wee-hover' ],
+	[ 'weeNavGap', '--wee-nav-gap' ],
+	[ 'weeNavCaret', '--wee-nav-caret' ],
+	[ 'weeNavPad', '--wee-nav-pad' ],
+	[ 'weeNavJustify', '--wee-nav-justify' ],
+	[ 'weeNavLabelPad', '--wee-nav-label-pad' ],
+	[ 'weeNavCaretGap', '--wee-nav-caret-gap' ],
+	[ 'weeNavHover', '--wee-nav-hover' ],
+	[ 'weeNavSubColor', '--wee-nav-sub-color' ],
+	[ 'weeCounterWeight', '--wee-counter-weight' ],
+	[ 'weeIconTone', '--wee-icon-tone' ],
 	[ 'cursor', 'cursor' ],
 	[ 'pointerEvents', 'pointer-events' ],
 	[ 'clipPath', 'clip-path' ],
@@ -115,6 +126,7 @@ const PROPERTIES = [
 	[ 'textTransform', 'text-transform' ],
 	[ 'textDecoration', 'text-decoration' ],
 	[ 'fontStyle', 'font-style' ],
+	[ 'fontStretch', 'font-stretch' ],
 	[ 'whiteSpace', 'white-space' ],
 	[ 'textWrap', 'text-wrap' ],
 	[ 'listStyle', 'list-style' ],
@@ -399,6 +411,13 @@ export function compileStyle( selector, weeStyle ) {
 			const stateDecls = declarations( weeStyle[ state ] );
 			if ( stateDecls.length > 0 ) {
 				css += selector + suffix + '{' + stateDecls.join( ';' ) + '}';
+			}
+		}
+		// wee-patch-920: "Active slide" state.
+		if ( hasOwn( weeStyle, 'slide' ) && isPlainObjectLike( weeStyle.slide ) ) {
+			const slideDecls = declarations( weeStyle.slide );
+			if ( slideDecls.length > 0 ) {
+				css += selector + '.is-slide-active,.is-slide-active ' + selector + '{' + slideDecls.join( ';' ) + '}';
 			}
 		}
 		return css;
