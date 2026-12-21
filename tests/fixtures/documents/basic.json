@@ -9,6 +9,7 @@
 				"contentWidth": "boxed",
 				"columnGap": 16,
 				"rowGap": 24,
+				"slider": false,
 				"link": {
 					"url": "",
 					"target": "",
@@ -165,6 +166,7 @@
 								"contentWidth": "full",
 								"columnGap": 0,
 								"rowGap": 0,
+								"slider": false,
 								"link": {
 									"url": "",
 									"target": "",
@@ -262,6 +264,7 @@
 											"type": "icon",
 											"content": {
 												"slug": "star",
+												"variant": "outline",
 												"size": 32,
 												"link": {
 													"url": "",

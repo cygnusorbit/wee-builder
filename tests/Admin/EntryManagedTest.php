@@ -72,12 +72,15 @@ class EntryManagedTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'class="wee-builder-fab"', $html );
 	}
 
-	public function test_never_on_post_new_or_without_rights(): void {
+	public function test_never_on_a_new_page_or_without_rights(): void {
 		$this->enable();
 		add_filter( 'use_block_editor_for_post', '__return_false' );
+		// A new page (patch 915 shows the entry button there) is never managed yet.
 		$GLOBALS['pagenow'] = 'post-new.php';
+		$GLOBALS['post']    = self::factory()->post->create_and_get( array( 'post_type' => 'page', 'post_status' => 'auto-draft' ) );
 		$this->assertSame( '', self::capture( array( Entry::class, 'managed_notice' ) ) );
 		$GLOBALS['pagenow'] = 'post.php';
+		$GLOBALS['post']    = $this->page;
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
 		$this->assertSame( '', self::capture( array( Entry::class, 'managed_notice' ) ) );
 	}

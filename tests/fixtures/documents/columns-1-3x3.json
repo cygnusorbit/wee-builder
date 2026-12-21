@@ -9,6 +9,7 @@
 				"contentWidth": "boxed",
 				"columnGap": 20,
 				"rowGap": 20,
+				"slider": false,
 				"link": {
 					"url": "",
 					"target": "",

@@ -14,6 +14,7 @@
 			"contentWidth": "boxed",
 			"columnGap": 20,
 			"rowGap": 20,
+			"slider": false,
 			"link": {
 				"url": "",
 				"target": "",
@@ -92,6 +93,12 @@
 				"max": 120,
 				"step": 1,
 				"unit": "px"
+			},
+			{
+				"key": "slider",
+				"label": "Scrolling slider row",
+				"type": "toggle",
+				"default": false
 			},
 			{
 				"key": "link",
@@ -1991,7 +1998,43 @@
 			"showAvatar": false,
 			"related": false,
 			"excerptLength": 20,
-			"readMore": "Read more"
+			"readMore": "Read more",
+			"gridGap": 0,
+			"cardBg": "",
+			"cardPadding": 0,
+			"cardGap": 0,
+			"titleSize": 0,
+			"titleWeight": 0,
+			"excerptSize": 0,
+			"metaSize": 0,
+			"textColor": "",
+			"bodyPadding": 0,
+			"bodyPaddingTop": 0,
+			"imageRatio": "",
+			"imageBorder": 0,
+			"imageBorderColor": "",
+			"imageShadow": 0,
+			"imageShadowColor": "",
+			"titleColor": "",
+			"titleHoverColor": "",
+			"noUnderline": false,
+			"metaColor": "",
+			"moreColor": "",
+			"moreWeight": 0,
+			"pageColor": "",
+			"pageBg": "",
+			"pageBorder": 0,
+			"pageRadius": "",
+			"pageActiveBg": "",
+			"pageActiveColor": "",
+			"pageWeight": 0,
+			"pagePadY": 0,
+			"pagePadX": 0,
+			"mediaGap": "",
+			"titleGap": 0,
+			"metaGap": 0,
+			"excerptGap": 0,
+			"titleLineHeight": 0
 		},
 		"schema": [
 			{
@@ -5052,10 +5095,10 @@
 						"value": "bar",
 						"label": "Joined bar"
 					},
-				{
-					"value": "round",
-					"label": "Round icons"
-				}
+					{
+						"value": "round",
+						"label": "Round icons"
+					}
 				]
 			},
 			{
@@ -7016,7 +7059,8 @@
 						"default": ""
 					}
 				],
-				"title_key": "caption"
+				"title_key": "caption",
+				"bulk_image": "image"
 			},
 			{
 				"key": "limit",
@@ -7130,6 +7174,10 @@
 				"type": "select",
 				"default": "none",
 				"options": [
+					{
+						"value": "inherit",
+						"label": "Use Lightbox options"
+					},
 					{
 						"value": "none",
 						"label": "None"

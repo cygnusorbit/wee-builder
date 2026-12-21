@@ -5,6 +5,7 @@
  * @package WeeBuilder
  */
 
+use WeeBuilder\Elements\Registry;
 use WeeBuilder\Render\Renderer;
 
 class PricingListTest extends WP_UnitTestCase {
@@ -139,6 +140,7 @@ class PricingListTest extends WP_UnitTestCase {
 		$html = self::render( array( 'columns' => array( array( 'name' => '<b>x</b>' ) ), 'rows' => array( array( 'kind' => 'row', 'label' => '<i>y</i>', 'values' => 'yes' ) ) ) );
 		$this->assertStringNotContainsString( '<b>x</b>', $html );
 		$this->assertStringNotContainsString( '<i>y</i>', $html );
-		$this->assertStringNotContainsString( 'wee-plist__t', self::render( array( 'columns' => array() ) ) );
+		// The repeater pads to its minimum of one plan, so an empty list through the renderer still shows one; the element itself prints nothing without plans.
+		$this->assertSame( '', Registry::instance()->get( 'pricing-list' )->render( array( 'type' => 'pricing-list', 'content' => array( 'columns' => array() ) ), '' ) );
 	}
 }

@@ -71,7 +71,7 @@ class EntryTest extends WP_UnitTestCase {
 		$this->assertNull( $bar->get_node( Entry::NODE_ID ), 'not on archives' );
 	}
 
-	public function test_classic_edit_screen_button_on_post_php_only(): void {
+	public function test_classic_edit_screen_button_on_post_php_and_post_new_php(): void {
 		set_current_screen( 'page' );
 		$GLOBALS['pagenow'] = 'post.php';
 		$GLOBALS['post']    = $this->page;
@@ -85,11 +85,19 @@ class EntryTest extends WP_UnitTestCase {
 		Entry::admin_bar( $bar );
 		$this->assertNotNull( $bar->get_node( Entry::NODE_ID ), 'admin bar on the edit screen' );
 
+		// Add Page / Add Post (patch 915): the button shows for the auto-draft too.
+		$draft = self::factory()->post->create_and_get( array( 'post_type' => 'page', 'post_status' => 'auto-draft' ) );
 		$GLOBALS['pagenow'] = 'post-new.php';
+		$GLOBALS['post']    = $draft;
+		ob_start();
+		Entry::edit_form_top( $draft );
+		$this->assertStringContainsString( esc_url( EditorPage::url( $draft->ID ) ), ob_get_clean(), 'post-new.php shows the button for the auto-draft' );
+
+		$GLOBALS['pagenow'] = 'index.php';
 		ob_start();
 		Entry::edit_form_top( $this->page );
 		Entry::block_editor_button();
-		$this->assertSame( '', ob_get_clean(), 'post-new.php is never touched' );
+		$this->assertSame( '', ob_get_clean(), 'other admin screens are never touched' );
 	}
 
 	public function test_block_editor_button(): void {

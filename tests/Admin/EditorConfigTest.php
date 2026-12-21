@@ -141,7 +141,7 @@ class EditorConfigTest extends WP_UnitTestCase {
 		foreach ( $elements as $type => $element ) {
 			foreach ( $element['schema'] as $field ) {
 				$this->assertNotSame( 'checkbox', $field['type'], $type );
-				$this->assertEmpty( array_diff( array_keys( $field ), array( 'key', 'label', 'type', 'default', 'options', 'min', 'max', 'step', 'unit', 'help', 'tab', 'item_schema', 'title_key' ) ), $type );
+				$this->assertEmpty( array_diff( array_keys( $field ), array( 'key', 'label', 'type', 'default', 'options', 'min', 'max', 'step', 'unit', 'help', 'tab', 'item_schema', 'title_key', 'bulk_image', 'widget' ) ), $type );
 			}
 		}
 	}
