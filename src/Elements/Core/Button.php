@@ -101,7 +101,7 @@ final class Button extends Element {
 		}
 
 		$slug = $this->string( $node, 'icon' );
-		$svg  = '' !== $slug && isset( Icon::ICONS[ $slug ] ) ? '<span class="wee-w-icon" aria-hidden="true">' . Icon::svg( $slug ) . '</span>' : '';
+		$svg  = '' !== $slug && Icon::has( $slug ) ? '<span class="wee-w-icon" aria-hidden="true">' . Icon::svg( $slug ) . '</span>' : '';
 
 		return '<a class="wee-button' . ( '' !== $svg ? ' wee-button--icon' : '' ) . '"' . $attrs . '>' . $svg . (string) preg_replace( '#</?a\b[^>]*>#i', '', RichText::kses( $this->string( $node, 'text' ) ) ) . '</a>';
 	}

@@ -52,6 +52,7 @@ final class Shell {
 		add_filter( 'wee_builder_admin_shell_active', '__return_true' );
 		add_filter( 'wee_builder_admin_page_url', array( self::class, 'filter_url' ), 10, 2 );
 		add_action( 'admin_menu', array( self::class, 'menu' ), 9 );
+		add_action( 'admin_menu', array( self::class, 'tidy_menu_gap' ), 10000 );
 		add_action( 'admin_init', array( self::class, 'legacy_redirect' ), 1 );
 		add_action( 'in_admin_header', array( self::class, 'header' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
@@ -198,6 +199,55 @@ final class Shell {
 	}
 
 	/**
+	 * `admin_menu` (late): no empty gap under the WeellooW item.
+	 *
+	 * Our item sits at position 3, so WordPress's first divider (position 4)
+	 * would follow it and show as a blank gap. Only a divider that directly
+	 * follows our item is removed; every other divider stays.
+	 */
+	public static function tidy_menu_gap(): void {
+		global $menu;
+
+		if ( ! is_array( $menu ) ) {
+			return;
+		}
+
+		$menu = self::without_gap_after( $menu, self::SLUG ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the admin menu is meant to be filtered here.
+	}
+
+	/**
+	 * The menu without the divider that directly follows the item `$slug`.
+	 *
+	 * @param array<int|string,mixed> $items Admin menu, as in the `$menu` global.
+	 * @param string                  $slug  Menu slug of the item to look after.
+	 * @return array<int|string,mixed>
+	 */
+	public static function without_gap_after( array $items, string $slug ): array {
+		ksort( $items, SORT_NUMERIC );
+
+		$found = false;
+
+		foreach ( $items as $position => $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
+			}
+
+			if ( $found ) {
+				if ( isset( $item[4] ) && false !== strpos( (string) $item[4], 'wp-menu-separator' ) ) {
+					unset( $items[ $position ] );
+				}
+				break;
+			}
+
+			if ( isset( $item[2] ) && $slug === $item[2] ) {
+				$found = true;
+			}
+		}
+
+		return $items;
+	}
+
+	/**
 	 * Old Appearance addresses (themes.php?page=...) forward to the shell.
 	 */
 	public static function legacy_redirect(): void {
@@ -255,7 +305,156 @@ final class Shell {
 	}
 
 	/**
-	 * `in_admin_header`: brand, primary tabs, secondary icon tabs.
+	 * Where each screen sits in the header, like the Avada header: a few top items, dropdowns for
+	 * related screens, and a thin bar of content screens. A screen not listed falls into the entry
+	 * marked `rest` (Maintenance). Filter `wee_builder_admin_menu` changes it.
+	 *
+	 * @return array{top:array<int,array<string,mixed>>,sub:array<int,array<string,mixed>>}
+	 */
+	public static function layout(): array {
+		$layout = array(
+			'top' => array(
+				array(
+					'label' => __( 'Options', 'wee-builder' ),
+					'items' => array(
+						'weelloow-options' => array( __( 'Global Options', 'wee-builder' ), __( 'Edit the global site options & styles.', 'wee-builder' ) ),
+						'weelloow-extras'  => array( '', __( 'Turn theme and builder extras on or off.', 'wee-builder' ) ),
+					),
+				),
+				array( 'items' => array( 'wee-demo-import' => array() ) ),
+				array( 'items' => array( 'wee-studio' => array() ) ),
+				array(
+					'label' => __( 'Maintenance', 'wee-builder' ),
+					'rest'  => true,
+					'items' => array(
+						'wee-setup-wizard'       => array( '', __( 'Set up the theme step by step.', 'wee-builder' ) ),
+						'wee-performance-wizard' => array( '', __( 'Optimize your website performance.', 'wee-builder' ) ),
+						'weelloow-ai'            => array( '', __( 'Connect AI tools through MCP.', 'wee-builder' ) ),
+						'wee-clone-engine'       => array( '', __( 'Capture a site and rebuild it.', 'wee-builder' ) ),
+						'wee-demos'              => array( '', __( 'Choose what each demo includes.', 'wee-builder' ) ),
+						'wee-license'            => array( '', __( 'Activate or check your licence.', 'wee-builder' ) ),
+						'weelloow-status'        => array( '', __( 'View the system status of your install.', 'wee-builder' ) ),
+					),
+				),
+			),
+			'sub' => array(
+				array( 'items' => array( 'wee-theme-builder' => array() ) ),
+				array( 'items' => array( 'wee-off-canvas' => array() ) ),
+				array( 'items' => array( 'wee-icons' => array() ) ),
+				array(
+					'label' => __( 'Forms', 'wee-builder' ),
+					'items' => array(
+						'wee-forms'        => array( __( 'Form Builder', 'wee-builder' ), __( 'Build / Edit your forms.', 'wee-builder' ) ),
+						'wee-form-entries' => array( '', __( 'Manage your form entries.', 'wee-builder' ) ),
+					),
+				),
+				array( 'items' => array( 'wee-sliders' => array() ) ),
+				array( 'items' => array( 'wee-library' => array() ) ),
+			),
+		);
+
+		$filtered = apply_filters( 'wee_builder_admin_menu', $layout );
+
+		return is_array( $filtered ) && isset( $filtered['top'], $filtered['sub'] ) ? $filtered : $layout;
+	}
+
+	/**
+	 * Entries of one bar with the screens that exist and are allowed.
+	 *
+	 * @param array<int,array<string,mixed>>    $entries Layout entries.
+	 * @param array<string,array<string,mixed>> $pages   Screens.
+	 * @param array<string,bool>                $placed  Slugs already placed (updated).
+	 * @return array<int,array<string,mixed>> label, items[slug => label, desc, icon, url], rest.
+	 */
+	private static function resolve( array $entries, array $pages, array &$placed ): array {
+		$out = array();
+
+		foreach ( $entries as $entry ) {
+			$items = array();
+
+			foreach ( (array) ( $entry['items'] ?? array() ) as $slug => $meta ) {
+				$slug = (string) $slug;
+
+				if ( ! isset( $pages[ $slug ] ) || ! current_user_can( (string) $pages[ $slug ]['capability'] ) ) {
+					continue;
+				}
+
+				$placed[ $slug ] = true;
+				$meta            = is_array( $meta ) ? $meta : array();
+				$items[ $slug ]  = array(
+					'label' => isset( $meta[0] ) && '' !== $meta[0] ? (string) $meta[0] : (string) $pages[ $slug ]['menu_title'],
+					'desc'  => isset( $meta[1] ) ? (string) $meta[1] : '',
+					'icon'  => (string) $pages[ $slug ]['icon'],
+					'url'   => admin_url( 'admin.php?page=' . $slug ),
+				);
+			}
+
+			$out[] = array(
+				'label' => isset( $entry['label'] ) ? (string) $entry['label'] : '',
+				'rest'  => ! empty( $entry['rest'] ),
+				'items' => $items,
+			);
+		}
+
+		return $out;
+	}
+
+	/**
+	 * One bar: single screens are links, entries with a label are dropdowns.
+	 *
+	 * @param array<int,array<string,mixed>> $entries Resolved entries.
+	 * @param string                         $current Current slug.
+	 * @param string                         $class_name CSS class.
+	 * @param bool                           $icons   Show icons on the bar items.
+	 */
+	private static function bar( array $entries, string $current, string $class_name, bool $icons ): void {
+		$entries = array_filter( $entries, static fn( array $e ): bool => array() !== $e['items'] );
+
+		if ( ! $entries ) {
+			return;
+		}
+
+		echo '<nav class="' . esc_attr( $class_name ) . '" aria-label="' . esc_attr( 'wee-adm-head__primary' === $class_name ? __( 'Primary', 'wee-builder' ) : __( 'Content', 'wee-builder' ) ) . '"><ul class="wee-adm-menu">';
+
+		foreach ( $entries as $entry ) {
+			$items  = $entry['items'];
+			$first  = reset( $items );
+			$drop   = '' !== $entry['label'] && count( $items ) > 0;
+			$label  = '' !== $entry['label'] ? $entry['label'] : $first['label'];
+			$active = isset( $items[ $current ] );
+
+			echo '<li class="wee-adm-menu__item' . ( $drop ? ' has-sub' : '' ) . ( $active ? ' is-active' : '' ) . '"><a href="' . esc_url( $first['url'] ) . '" class="wee-adm-menu__link' . ( $active ? ' is-active' : '' ) . '"' . ( $active ? ' aria-current="page"' : '' ) . ( $drop ? ' aria-haspopup="true"' : '' ) . '>';
+
+			if ( $icons ) {
+				echo '<span class="dashicons ' . esc_attr( $first['icon'] ) . '" aria-hidden="true"></span>';
+			}
+
+			echo '<span>' . esc_html( $label ) . '</span></a>';
+
+			if ( $drop ) {
+				echo '<ul class="wee-adm-sub">';
+
+				foreach ( $items as $slug => $item ) {
+					echo '<li><a href="' . esc_url( $item['url'] ) . '"' . ( $current === $slug ? ' class="is-active" aria-current="page"' : '' ) . '><span class="dashicons ' . esc_attr( $item['icon'] ) . '" aria-hidden="true"></span><span class="wee-adm-sub__text"><span class="wee-adm-sub__label">' . esc_html( $item['label'] ) . '</span>';
+
+					if ( '' !== $item['desc'] ) {
+						echo '<span class="wee-adm-sub__desc">' . esc_html( $item['desc'] ) . '</span>';
+					}
+
+					echo '</span></a></li>';
+				}
+
+				echo '</ul>';
+			}
+
+			echo '</li>';
+		}
+
+		echo '</ul></nav>';
+	}
+
+	/**
+	 * `in_admin_header`: brand and top items with dropdowns, then the thin bar with version, registration and content screens.
 	 */
 	public static function header(): void {
 		$current = self::current();
@@ -264,8 +463,31 @@ final class Shell {
 			return;
 		}
 
-		$pages = self::pages();
-		$brand = self::brand();
+		$pages  = self::pages();
+		$brand  = self::brand();
+		$layout = self::layout();
+		$placed = array( self::SLUG => true );
+		$top    = self::resolve( $layout['top'], $pages, $placed );
+		$sub    = self::resolve( $layout['sub'], $pages, $placed );
+
+		// Screens nobody placed go into the entry marked `rest`.
+		foreach ( $pages as $slug => $page ) {
+			if ( isset( $placed[ $slug ] ) || ! current_user_can( (string) $page['capability'] ) ) {
+				continue;
+			}
+
+			foreach ( $top as $i => $entry ) {
+				if ( $entry['rest'] ) {
+					$top[ $i ]['items'][ $slug ] = array(
+						'label' => (string) $page['menu_title'],
+						'desc'  => '',
+						'icon'  => (string) $page['icon'],
+						'url'   => admin_url( 'admin.php?page=' . $slug ),
+					);
+					break;
+				}
+			}
+		}
 
 		echo '<div class="wee-adm-head"><div class="wee-adm-head__top">';
 		echo '<a class="wee-adm-head__brand" href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '" aria-label="' . esc_attr( $brand['name'] ) . '">';
@@ -273,61 +495,28 @@ final class Shell {
 		if ( '' !== $brand['logo_url'] ) {
 			echo '<img src="' . esc_url( $brand['logo_url'] ) . '" alt="" width="32" height="32">';
 		} else {
-			echo '<img class="wee-adm-head__logo" src="' . esc_url( plugins_url( 'assets/wee-logo-color.png', WEE_BUILDER_FILE ) ) . '" alt="" width="64" height="32">';
-		}
-
-
-		if ( defined( 'WEE_BUILDER_VERSION' ) ) {
-			echo '<span class="wee-adm-head__ver">' . esc_html( (string) WEE_BUILDER_VERSION ) . '</span>';
+			echo '<img class="wee-adm-head__logo" src="' . esc_url( plugins_url( 'assets/wee-logo-color.png', WEE_BUILDER_FILE ) ) . '" alt="" width="64" height="32" style="height:32px;width:auto">';
 		}
 
 		echo '</a>';
 
-		self::nav( $pages, 'primary', $current, 'wee-adm-head__primary', false );
+		self::bar( $top, $current, 'wee-adm-head__primary', false );
 
-		echo '</div>';
+		echo '</div><div class="wee-adm-head__subbar">';
 
-		self::nav( $pages, 'secondary', $current, 'wee-adm-head__secondary', true );
-
-		echo '</div>';
-	}
-
-	/**
-	 * One tab list.
-	 *
-	 * @param array<string,array<string,mixed>> $pages   Screens.
-	 * @param string                            $group   primary|secondary.
-	 * @param string                            $current Current slug.
-	 * @param string                            $class_name CSS class.
-	 * @param bool                              $icons   Show icons.
-	 */
-	private static function nav( array $pages, string $group, string $current, string $class_name, bool $icons ): void {
-		$items = array_filter(
-			$pages,
-			static function ( array $page ) use ( $group ): bool {
-				return $group === $page['group'] && current_user_can( (string) $page['capability'] );
-			}
-		);
-
-		if ( ! $items ) {
-			return;
+		if ( defined( 'WEE_BUILDER_VERSION' ) ) {
+			echo '<span class="wee-adm-head__ver">V' . esc_html( (string) WEE_BUILDER_VERSION ) . '</span>';
 		}
 
-		echo '<nav class="' . esc_attr( $class_name ) . '" aria-label="' . esc_attr( ucfirst( $group ) ) . '"><ul>';
+		$reg = apply_filters( 'wee_builder_admin_registration', '' );
 
-		foreach ( $items as $page ) {
-			$active = $current === $page['slug'];
-
-			echo '<li><a href="' . esc_url( admin_url( 'admin.php?page=' . $page['slug'] ) ) . '" class="' . ( $active ? 'is-active' : '' ) . '"' . ( $active ? ' aria-current="page"' : '' ) . '>';
-
-			if ( $icons ) {
-				echo '<span class="dashicons ' . esc_attr( (string) $page['icon'] ) . '" aria-hidden="true"></span>';
-			}
-
-			echo '<span>' . esc_html( (string) $page['menu_title'] ) . '</span></a></li>';
+		if ( 'registered' === $reg || 'unregistered' === $reg ) {
+			echo '<span class="wee-adm-head__reg is-' . esc_attr( $reg ) . '">' . esc_html( 'registered' === $reg ? __( 'Registered', 'wee-builder' ) : __( 'Not registered', 'wee-builder' ) ) . '</span>';
 		}
 
-		echo '</ul></nav>';
+		self::bar( $sub, $current, 'wee-adm-head__secondary', true );
+
+		echo '</div></div>';
 	}
 
 	/**

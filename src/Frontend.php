@@ -70,6 +70,9 @@ final class Frontend {
 		if ( false === has_action( 'wp_enqueue_scripts', array( self::class, 'enqueue_for_queried' ) ) ) {
 			add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue_for_queried' ) );
 		}
+		if ( false === has_action( 'wp_print_styles', array( self::class, 'hoist_imports' ) ) ) {
+			add_action( 'wp_print_styles', array( self::class, 'hoist_imports' ), 1 );
+		}
 	}
 
 	/**
@@ -221,6 +224,36 @@ final class Frontend {
 		self::enqueue_scripts( $handles );
 
 		return self::with_fonts( self::tokens_once() );
+	}
+
+	/**
+	 * Moves every Google Fonts `@import` of the inline CSS chunks to the front: browsers ignore an `@import` that follows other rules.
+	 */
+	public static function hoist_imports(): void {
+		$styles = wp_styles();
+		$after  = $styles->get_data( self::HANDLE, 'after' );
+
+		if ( ! is_array( $after ) || count( $after ) < 2 ) {
+			return;
+		}
+
+		$imports = array();
+		$rest    = array();
+
+		foreach ( $after as $chunk ) {
+			$rest[] = is_string( $chunk ) ? (string) preg_replace_callback(
+				'/@import url\("https:\/\/fonts\.googleapis\.com[^"]*"\);/',
+				static function ( array $m ) use ( &$imports ): string {
+					$imports[ $m[0] ] = true;
+					return '';
+				},
+				$chunk
+			) : $chunk;
+		}
+
+		if ( array() !== $imports ) {
+			$styles->add_data( self::HANDLE, 'after', array_merge( array( implode( '', array_keys( $imports ) ) ), $rest ) );
+		}
 	}
 
 	public static function register_style(): void {

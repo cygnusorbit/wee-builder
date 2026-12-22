@@ -165,6 +165,6 @@ abstract class WidgetBase extends Element {
 	}
 
 	protected function icon_svg( string $slug ): string {
-		return '' !== $slug && isset( Icon::ICONS[ $slug ] ) ? '<span class="wee-w-icon" aria-hidden="true">' . Icon::svg( $slug ) . '</span>' : '';
+		return '' !== $slug && Icon::has( $slug ) ? '<span class="wee-w-icon" aria-hidden="true">' . Icon::svg( $slug ) . '</span>' : '';
 	}
 }

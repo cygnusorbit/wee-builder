@@ -161,7 +161,7 @@ final class Sanitizer {
 				return $this->image( $value, $default );
 
 			case 'icon':
-				return is_string( $value ) && isset( Icon::ICONS[ $value ] ) ? $value : $default;
+				return is_string( $value ) && Icon::has( $value ) ? $value : $default;
 
 			case 'color':
 				return $this->color( $value ) ?? $default;

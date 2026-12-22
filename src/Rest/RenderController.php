@@ -97,6 +97,13 @@ final class RenderController {
 			return new WP_Error( 'rest_missing_tree', __( 'The request has no document tree.', 'wee-builder' ), array( 'status' => 400 ) );
 		}
 
+		/**
+		 * Fires before an editor render, with the document being edited (wee-patch-972).
+		 *
+		 * @param int $post_id Document id.
+		 */
+		do_action( 'wee_builder_render_document', (int) $request['post_id'] );
+
 		$out    = ( new Renderer( null, true ) )->render_with_css( $tree );
 		$draft  = is_array( $json ) && isset( $json['global_styles'] ) && is_array( $json['global_styles'] ) ? $json['global_styles'] : null;
 		$tokens = GlobalStyles::css( $draft );

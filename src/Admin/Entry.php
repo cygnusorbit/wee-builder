@@ -93,7 +93,7 @@ final class Entry {
 
 		$link = sprintf(
 			'<a href="%1$s" aria-label="%2$s">%3$s</a>',
-			esc_url( EditorPage::url( $post->ID ) ),
+			esc_url( self::entry_url( $post ) ),
 			/* translators: %s: post title. */
 			esc_attr( sprintf( __( 'Edit &#8220;%s&#8221; with Wee-Builder', 'wee-builder' ), wp_strip_all_tags( get_the_title( $post ) ) ) ),
 			esc_html( self::label() )
@@ -167,7 +167,7 @@ final class Entry {
 
 		printf(
 			'<p class="wee-builder-entry"><a class="button button-primary button-large" href="%1$s">%2$s</a></p>',
-			esc_url( EditorPage::url( $post->ID ) ),
+			esc_url( self::entry_url( $post ) ),
 			esc_html( self::label() )
 		);
 	}
@@ -195,9 +195,19 @@ final class Entry {
 
 		printf(
 			'<style>.wee-builder-fab{position:fixed;z-index:99;bottom:40px;left:50%%;-webkit-transform:translateX(-50%%);transform:translateX(-50%%);display:inline-block;padding:8px 16px;border-radius:999px;background:#1e1e1e;color:#fff;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.wee-builder-fab:hover,.wee-builder-fab:focus{background:#3858e9;color:#fff}.wee-builder-fab:focus{outline:2px solid #3858e9;outline-offset:2px}</style><a class="wee-builder-fab" href="%1$s">%2$s</a>',
-			esc_url( EditorPage::url( $post->ID ) ),
+			esc_url( self::entry_url( $post ) ),
 			esc_html( self::label() )
 		);
+	}
+
+	/**
+	 * Where "Edit with Wee-Builder" goes for a post: its own layout, unless the `wee_builder_entry_url` filter sends it elsewhere
+	 * (Wee-Builder Pro opens the template that shows a post with no layout of its own).
+	 *
+	 * @param mixed $post Post.
+	 */
+	public static function entry_url( mixed $post ): string {
+		return (string) apply_filters( 'wee_builder_entry_url', EditorPage::url( $post->ID ), $post );
 	}
 
 	/**

@@ -160,7 +160,45 @@ final class Icon extends Element {
 	 * elements (icon box, social icons).
 	 */
 	public static function svg( string $slug ): string {
-		return isset( self::ICONS[ $slug ] ) ? self::SVG_OPEN . self::ICONS[ $slug ] . '</svg>' : '';
+		if ( isset( self::ICONS[ $slug ] ) ) {
+			return self::SVG_OPEN . self::ICONS[ $slug ] . '</svg>';
+		}
+
+		$d = self::fa_path( $slug );
+
+		return null === $d ? '' : self::SVG_OPEN . '<path fill="currentColor" stroke="none" d="' . $d . '"/></svg>';
+	}
+
+	/**
+	 * Known slug: the built-in set or a Font Awesome Free icon.
+	 */
+	public static function has( string $slug ): bool {
+		return isset( self::ICONS[ $slug ] ) || null !== self::fa_path( $slug );
+	}
+
+	/**
+	 * Path data of a Font Awesome Free icon (fa-solid-heart), 24 x 24 box; null when unknown.
+	 * Each style file is read once, on first use.
+	 *
+	 * @var array<string,array<string,string>>
+	 */
+	private static array $fa = array();
+
+	private static function fa_path( string $slug ): ?string {
+		if ( 1 !== preg_match( '/^fa-(solid|regular|brands)-([a-z0-9-]+)$/', $slug, $m ) ) {
+			return null;
+		}
+
+		if ( ! isset( self::$fa[ $m[1] ] ) ) {
+			$file = WEE_BUILDER_PATH . 'assets/icons/fontawesome-free-' . $m[1] . '.json';
+			$raw  = is_readable( $file ) ? file_get_contents( $file ) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$json = false === $raw ? null : json_decode( $raw, true );
+			self::$fa[ $m[1] ] = is_array( $json ) ? $json : array();
+		}
+
+		$d = self::$fa[ $m[1] ][ $m[2] ] ?? null;
+
+		return is_string( $d ) && 1 === preg_match( '/^[MmLlHhVvCcSsQqTtAaZz0-9eE\s.\-]+$/', $d ) ? $d : null;
 	}
 
 	/**

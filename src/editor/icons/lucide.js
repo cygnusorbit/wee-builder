@@ -62,7 +62,8 @@ export const ICONS = {
 export function hasIcon( slug ) {
 	return (
 		typeof slug === 'string' &&
-		Object.prototype.hasOwnProperty.call( ICONS, slug )
+		( Object.prototype.hasOwnProperty.call( ICONS, slug ) ||
+			/^fa-(solid|regular|brands)-[a-z0-9-]+$/.test( slug ) )
 	);
 }
 

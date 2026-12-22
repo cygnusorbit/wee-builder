@@ -139,8 +139,8 @@ final class NodeFeatures {
 					'textReveal'   => array(
 						'label'   => __( 'Text reveal', 'wee-builder' ),
 						'type'    => 'select',
-						'options' => array( 'words', 'chars' ),
-						'help'    => __( 'Slides each word or letter up. For headings and text without inner markup.', 'wee-builder' ),
+						'options' => array( 'words', 'chars', 'pull' ),
+						'help'    => __( 'Slides each word or letter up. Pull out: the first letter appears alone, then leads one word out from behind it (wordmarks). For headings and text without inner markup.', 'wee-builder' ),
 					),
 					'hoverFx'      => array(
 						'label'   => __( 'Hover effect', 'wee-builder' ),

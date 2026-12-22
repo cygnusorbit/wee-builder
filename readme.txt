@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,15 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.6 =
+* Editing a page's Single template from the admin bar now previews that page, not the newest blog post.
+* The Edit with Wee-Builder links on the post lists and the edit screen go through the new wee_builder_entry_url filter.
+* New Checklist and Content Boxes elements.
+* Icon element renders Font Awesome Free icons (solid, regular and brands), loaded on demand.
+* Google Font imports from every stylesheet chunk are moved to the top, so fonts load reliably.
+* Admin header matches Avada: four top menus with dropdowns and a thin sub-bar (version, Registered, content screens).
+* Default editor setting and Pull-out reveal.
 
 = 1.0.5 =
 * Internal: automated tests and shared fixtures brought up to date with the scrolling slider row, icon variant, Posts Grid card settings and gallery options. No change for visitors.

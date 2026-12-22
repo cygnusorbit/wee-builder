@@ -104,7 +104,7 @@
 				return;
 			}
 			el.setAttribute( 'data-wee-motion-ready', '1' );
-			if ( el.getAttribute( 'data-wee-reveal' ) && ! reduced ) {
+			if ( el.getAttribute( 'data-wee-reveal' ) && 'pull' !== el.getAttribute( 'data-wee-reveal' ) && ! reduced ) {
 				splitText( el );
 			}
 			prepare( el );
@@ -1203,6 +1203,135 @@
 		}, root );
 	}
 
+	/* --- pull out (patch 971): the first glyph fades in alone, then leads the rest of the word out from behind it --- */
+	function easeOutPow( t, p ) {
+		return 1 - Math.pow( 1 - t, p );
+	}
+
+	function pullSpans( el ) {
+		var hl = el.querySelectorAll( '.wee-rail__hl,.wee-pl' );
+		if ( hl.length ) {
+			return [].slice.call( hl );
+		}
+		if ( el.getAttribute( 'data-wee-split' ) || el.children.length > 0 ) {
+			return [];
+		}
+		var text = el.textContent;
+		if ( ! text || ! text.replace( /\s+/g, '' ) ) {
+			return [];
+		}
+		var html = '';
+		for ( var i = 0; i < text.length; i++ ) {
+			html += '<span class="wee-pl" aria-hidden="true">' + text.charAt( i ).replace( /&/g, '&amp;' ).replace( /</g, '&lt;' ) + '</span>';
+		}
+		el.setAttribute( 'aria-label', text );
+		el.setAttribute( 'data-wee-split', '1' );
+		el.innerHTML = html;
+		return [].slice.call( el.querySelectorAll( '.wee-pl' ) );
+	}
+
+	function runPull( el ) {
+		var spans = pullSpans( el );
+		if ( spans.length < 2 ) {
+			el.setAttribute( 'data-wee-pull', 'done' );
+			return;
+		}
+		var lead = spans[ 0 ];
+		var tail = spans.slice( 1 );
+		var fs = parseFloat( window.getComputedStyle( el ).fontSize ) || 16;
+		var box = el.getBoundingClientRect();
+		var lr = lead.getBoundingClientRect();
+		var first = tail[ 0 ].getBoundingClientRect();
+		var last = tail[ tail.length - 1 ].getBoundingClientRect();
+		var leadDx = box.left + box.width / 2 - ( lr.left + lr.width / 2 );
+		var tailDx = -( last.right - first.left ) - fs * 0.16;
+		var leadRight = lr.right;
+		var rects = tail.map( function ( s ) {
+			var r = s.getBoundingClientRect();
+			return { l: r.left, w: r.width };
+		} );
+		var delay = num( el, 'delay', 0 );
+		var start = null;
+
+		function paint( t ) {
+			var fade = clamp01( t / 270 );
+			var tailP = easeOutPow( clamp01( ( t - 280 ) / 800 ), 2.5 );
+			var leadP = easeIO( clamp01( ( t - 350 ) / 800 ) );
+			var lx = leadDx * ( 1 - leadP );
+			var tx = tailDx * ( 1 - tailP );
+			var edge = leadRight + lx;
+			lead.style.transform = 'translate3d(' + lx.toFixed( 1 ) + 'px,0,0)';
+			lead.style.filter = 'opacity(' + fade.toFixed( 3 ) + ')';
+			for ( var i = 0; i < tail.length; i++ ) {
+				var cut = Math.min( rects[ i ].w + 2, Math.max( 0, edge - ( rects[ i ].l + tx ) ) );
+				tail[ i ].style.transform = 'translate3d(' + tx.toFixed( 1 ) + 'px,0,0)';
+				tail[ i ].style.clipPath = cut > 0 ? 'inset(-1em 0 -1em ' + cut.toFixed( 1 ) + 'px)' : '';
+			}
+		}
+
+		function clean() {
+			spans.forEach( function ( s ) {
+				s.style.transform = '';
+				s.style.filter = '';
+				s.style.clipPath = '';
+			} );
+			el.setAttribute( 'data-wee-pull', 'done' );
+		}
+
+		function step( now ) {
+			if ( start === null ) {
+				start = now;
+			}
+			var t = now - start - delay;
+			if ( t >= 1150 ) {
+				clean();
+				return;
+			}
+			paint( t );
+			window.requestAnimationFrame( step );
+		}
+
+		paint( -1 );
+		el.setAttribute( 'data-wee-pull', 'run' );
+		window.requestAnimationFrame( step );
+	}
+
+	function initPull( root ) {
+		each( '[data-wee-reveal="pull"]', function ( el ) {
+			if ( el.getAttribute( 'data-wee-pull-ready' ) || el.hasAttribute( 'data-wee-id' ) ) {
+				return;
+			}
+			el.setAttribute( 'data-wee-pull-ready', '1' );
+			if ( reduced || ! canObserve ) {
+				el.setAttribute( 'data-wee-pull', 'done' );
+				return;
+			}
+			var io = new window.IntersectionObserver( function ( entries ) {
+				entries.forEach( function ( entry ) {
+					if ( ! entry.isIntersecting ) {
+						return;
+					}
+					io.unobserve( el );
+					var fired = false;
+					var go = function () {
+						if ( ! fired ) {
+							fired = true;
+							runPull( el );
+						}
+					};
+					// Measure only once the web font is in, or the letter widths are wrong.
+					if ( document.fonts && document.fonts.ready ) {
+						document.fonts.ready.then( go );
+						window.setTimeout( go, 1500 );
+					} else {
+						go();
+					}
+				} );
+			}, { threshold: 0 } );
+			io.observe( el );
+		}, root );
+	}
+
 	function init( root ) {
 		initReveal( root );
 		initParallax( root );
@@ -1210,6 +1339,7 @@
 		initProgress( root );
 		initCursor( root );
 		initRail( root );
+		initPull( root );
 		initFloat( root );
 		initDownload( root );
 	}
