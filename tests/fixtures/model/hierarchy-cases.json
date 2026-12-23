@@ -280,6 +280,16 @@
 			"explicitParentOnly": false,
 			"childWrapper": null
 		},
+		"checklist": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
+		"content-boxes": {
+			"allowedChildren": null,
+			"explicitParentOnly": false,
+			"childWrapper": null
+		},
 		"user-login": {
 			"allowedChildren": null,
 			"explicitParentOnly": false,

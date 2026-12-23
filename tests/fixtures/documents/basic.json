@@ -90,7 +90,7 @@
 							"id": "n_00000002",
 							"type": "text",
 							"content": {
-								"html": "Hello <strong>world</strong>, read the <a href=\"https://example.com/docs\">docs</a>.<br />Thanks!",
+								"html": "Hello <strong>world</strong>, read the <a href=\"https://example.com/docs\">docs</a>.<br>Thanks!",
 								"tag": "p",
 								"link": {
 									"url": "",

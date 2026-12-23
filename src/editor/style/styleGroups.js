@@ -34,6 +34,7 @@ export function styleGroups() {
 				{ key: 'textDecoration', label: __( 'Text decoration', 'wee-builder' ), type: 'select', options: opts( [ '', 'none', 'underline', 'line-through', 'overline' ] ) },
 				{ key: 'whiteSpace', label: __( 'White space', 'wee-builder' ), type: 'select', options: opts( [ '', 'normal', 'nowrap', 'pre-wrap' ] ) },
 				{ key: 'textWrap', label: __( 'Text wrap', 'wee-builder' ), type: 'select', options: opts( [ '', 'wrap', 'balance', 'pretty', 'nowrap' ] ) },
+				{ key: 'overflowWrap', label: __( 'Overflow wrap', 'wee-builder' ), type: 'select', options: opts( [ '', 'normal', 'break-word', 'anywhere' ] ) },
 				{ key: 'writingMode', label: __( 'Writing mode', 'wee-builder' ), type: 'select', options: opts( [ '', 'horizontal-tb', 'vertical-rl', 'vertical-lr' ] ) },
 				{ key: 'listStyle', label: __( 'List style', 'wee-builder' ), type: 'text', help: __( 'For example none.', 'wee-builder' ) },
 			],

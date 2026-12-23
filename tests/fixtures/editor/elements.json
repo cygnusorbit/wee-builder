@@ -2963,7 +2963,7 @@
 		"explicitParentOnly": false,
 		"childWrapper": null,
 		"defaults": {
-			"target": "2026-12-22 18:26",
+			"target": "2026-12-30 12:31",
 			"expired": "The offer has ended.",
 			"labels": true,
 			"weeks": false,
@@ -2982,7 +2982,7 @@
 				"key": "target",
 				"label": "End date (YYYY-MM-DD HH:MM, site time)",
 				"type": "text",
-				"default": "2026-12-22 18:26"
+				"default": "2026-12-30 12:31"
 			},
 			{
 				"key": "expired",
@@ -10210,6 +10210,310 @@
 						"key": "text",
 						"label": "Text",
 						"type": "textarea",
+						"default": ""
+					}
+				],
+				"title_key": "title"
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "checklist",
+		"label": "Checklist",
+		"category": "widgets",
+		"icon": "checklist",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"items": [
+				{
+					"icon": "check",
+					"text": "Unlimited projects"
+				},
+				{
+					"icon": "check",
+					"text": "Priority support"
+				},
+				{
+					"icon": "check",
+					"text": "Free updates"
+				}
+			],
+			"circle": true,
+			"iconSize": 16,
+			"dividers": false
+		},
+		"schema": [
+			{
+				"key": "items",
+				"label": "Items",
+				"type": "repeater",
+				"default": [
+					{
+						"icon": "check",
+						"text": "Unlimited projects"
+					},
+					{
+						"icon": "check",
+						"text": "Priority support"
+					},
+					{
+						"icon": "check",
+						"text": "Free updates"
+					}
+				],
+				"min": 1,
+				"max": 30,
+				"item_schema": [
+					{
+						"key": "icon",
+						"label": "Icon",
+						"type": "icon",
+						"default": "check"
+					},
+					{
+						"key": "text",
+						"label": "Text",
+						"type": "text",
+						"default": "List item"
+					}
+				],
+				"title_key": "text"
+			},
+			{
+				"key": "circle",
+				"label": "Icons in a circle",
+				"type": "toggle",
+				"default": true
+			},
+			{
+				"key": "iconSize",
+				"label": "Icon size",
+				"type": "number",
+				"default": 16,
+				"min": 8,
+				"max": 64,
+				"step": 1,
+				"unit": "px"
+			},
+			{
+				"key": "dividers",
+				"label": "Dividers between items",
+				"type": "toggle",
+				"default": false
+			}
+		],
+		"styleGroups": [
+			"spacing",
+			"typography",
+			"color",
+			"background",
+			"border",
+			"align",
+			"size",
+			"position",
+			"transform",
+			"effects",
+			"shadow",
+			"textfx"
+		]
+	},
+	{
+		"type": "content-boxes",
+		"label": "Content Boxes",
+		"category": "widgets",
+		"icon": "content-boxes",
+		"allowedChildren": null,
+		"explicitParentOnly": false,
+		"childWrapper": null,
+		"defaults": {
+			"layout": "icon-on-top",
+			"columns": 3,
+			"circle": false,
+			"iconSize": 32,
+			"boxes": [
+				{
+					"icon": "star",
+					"title": "Fast setup",
+					"text": "Start from a ready template and change what you need.",
+					"link": {
+						"url": "",
+						"target": "",
+						"rel": ""
+					},
+					"linkText": ""
+				},
+				{
+					"icon": "check",
+					"title": "Built to last",
+					"text": "Clean markup that stays quick as the site grows.",
+					"link": {
+						"url": "",
+						"target": "",
+						"rel": ""
+					},
+					"linkText": ""
+				},
+				{
+					"icon": "heart",
+					"title": "Made to customise",
+					"text": "Every part has settings, no code needed.",
+					"link": {
+						"url": "",
+						"target": "",
+						"rel": ""
+					},
+					"linkText": ""
+				}
+			]
+		},
+		"schema": [
+			{
+				"key": "layout",
+				"label": "Layout",
+				"type": "select",
+				"default": "icon-on-top",
+				"options": [
+					{
+						"value": "icon-on-top",
+						"label": "Icon on top"
+					},
+					{
+						"value": "icon-on-side",
+						"label": "Icon on side"
+					},
+					{
+						"value": "icon-with-title",
+						"label": "Icon with title"
+					},
+					{
+						"value": "icon-boxed",
+						"label": "Icon boxed"
+					},
+					{
+						"value": "clean-vertical",
+						"label": "Clean vertical"
+					},
+					{
+						"value": "clean-horizontal",
+						"label": "Clean horizontal"
+					}
+				]
+			},
+			{
+				"key": "columns",
+				"label": "Columns",
+				"type": "number",
+				"default": 3,
+				"min": 1,
+				"max": 6,
+				"step": 1
+			},
+			{
+				"key": "circle",
+				"label": "Icons in a circle",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "iconSize",
+				"label": "Icon size",
+				"type": "number",
+				"default": 32,
+				"min": 12,
+				"max": 96,
+				"step": 1,
+				"unit": "px"
+			},
+			{
+				"key": "boxes",
+				"label": "Boxes",
+				"type": "repeater",
+				"default": [
+					{
+						"icon": "star",
+						"title": "Fast setup",
+						"text": "Start from a ready template and change what you need.",
+						"link": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						},
+						"linkText": ""
+					},
+					{
+						"icon": "check",
+						"title": "Built to last",
+						"text": "Clean markup that stays quick as the site grows.",
+						"link": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						},
+						"linkText": ""
+					},
+					{
+						"icon": "heart",
+						"title": "Made to customise",
+						"text": "Every part has settings, no code needed.",
+						"link": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						},
+						"linkText": ""
+					}
+				],
+				"min": 1,
+				"max": 12,
+				"item_schema": [
+					{
+						"key": "icon",
+						"label": "Icon",
+						"type": "icon",
+						"default": "star"
+					},
+					{
+						"key": "title",
+						"label": "Title",
+						"type": "text",
+						"default": "Box title"
+					},
+					{
+						"key": "text",
+						"label": "Text",
+						"type": "textarea",
+						"default": ""
+					},
+					{
+						"key": "link",
+						"label": "Link",
+						"type": "link",
+						"default": {
+							"url": "",
+							"target": "",
+							"rel": ""
+						}
+					},
+					{
+						"key": "linkText",
+						"label": "Link text",
+						"type": "text",
 						"default": ""
 					}
 				],

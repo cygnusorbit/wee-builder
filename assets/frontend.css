@@ -1574,7 +1574,7 @@ a.wee-column{transition:transform .22s ease,box-shadow .22s ease}
 a.wee-column:hover{transform:translateY(-3px)}
 .wee-nav-menu a:hover,.wee-theme-footer a:hover{color:var(--wee-color-text)}
 /* wee-patch-840 */ .wee-nav-menu .wee-nav-menu__list>li>a:hover,.wee-nav-menu .wee-nav-menu__list>li>a:focus-visible{color:var(--wee-nav-hover,var(--wee-color-text))}
-.wee-nav-menu .sub-menu{color:var(--wee-nav-sub-color,#1e1e1e)}
+.wee-nav-menu .sub-menu{color:var(--wee-nav-sub-color,var(--wee-color-text,#1e1e1e))}
 .wee-nav-menu .sub-menu a:hover,.wee-nav-menu .sub-menu a:focus-visible{color:var(--wee-nav-hover,var(--wee-nav-sub-color,#1e1e1e))}
 .wee-u-tab:not(.wee-u-tab--on):hover{color:var(--wee-color-text)}
 @media (prefers-reduced-motion:reduce){.wee-button,a.wee-column{transition:none}a.wee-column:hover,.wee-button:active{transform:none}}

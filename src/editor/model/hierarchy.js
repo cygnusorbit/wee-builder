@@ -8,7 +8,7 @@
 export const ROOT = 'root';
 export const ANY = '*';
 export const ROOT_TYPES = Object.freeze( [ 'container' ] );
-export const MAX_DEPTH = 12;
+export const MAX_DEPTH = 14;
 export const MAX_NODES = 2000;
 
 const has = ( map, key ) => Object.prototype.hasOwnProperty.call( map, key );

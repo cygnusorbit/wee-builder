@@ -145,7 +145,7 @@ describe( 'reducer: insert', () => {
 		expect( run( loaded(), A.insertPreset( 'nope', 0 ) ) ).toEqual( loaded() );
 	} );
 
-	it( 'enforces the depth limit (12)', () => {
+	it( 'enforces the depth limit (14)', () => {
 		// container > column > container > ... exactly n levels.
 		const chain = ( n ) => {
 			let node = null;
@@ -155,11 +155,11 @@ describe( 'reducer: insert', () => {
 			return node;
 		};
 		const s = loaded();
-		expect( run( s, A.insert( null, 0, chain( 12 ) ) ) ).not.toBe( s );
-		expect( run( s, A.insert( null, 0, chain( 13 ) ) ) ).toBe( s );
-		// Column n_00000c05 is at depth 2: a 10-level chain fits, 11 does not.
-		expect( run( s, A.insert( 'n_00000c05', 0, chain( 10 ) ) ) ).not.toBe( s );
-		expect( run( s, A.insert( 'n_00000c05', 0, chain( 11 ) ) ) ).toBe( s );
+		expect( run( s, A.insert( null, 0, chain( 14 ) ) ) ).not.toBe( s );
+		expect( run( s, A.insert( null, 0, chain( 15 ) ) ) ).toBe( s );
+		// Column n_00000c05 is at depth 2: a 12-level chain fits, 13 does not.
+		expect( run( s, A.insert( 'n_00000c05', 0, chain( 12 ) ) ) ).not.toBe( s );
+		expect( run( s, A.insert( 'n_00000c05', 0, chain( 13 ) ) ) ).toBe( s );
 	} );
 
 	it( 'enforces the node limit (2000)', () => {

@@ -12,7 +12,7 @@ const elementMap = Object.fromEntries(
 
 describe( 'hierarchy', () => {
 	it( 'has the PHP limits', () => {
-		expect( MAX_DEPTH ).toBe( 12 );
+		expect( MAX_DEPTH ).toBe( 14 );
 		expect( MAX_NODES ).toBe( 2000 );
 	} );
 

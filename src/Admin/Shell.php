@@ -39,6 +39,9 @@ final class Shell {
 
 	private static bool $hooked = false;
 
+	/** Menu icon registered for WeellooW (data URI); other WeellooW plugins reuse it. */
+	private static string $icon = ''; // wee-patch-1093
+
 	/**
 	 * Hook into WordPress. Safe to call more than once.
 	 */
@@ -53,6 +56,7 @@ final class Shell {
 		add_filter( 'wee_builder_admin_page_url', array( self::class, 'filter_url' ), 10, 2 );
 		add_action( 'admin_menu', array( self::class, 'menu' ), 9 );
 		add_action( 'admin_menu', array( self::class, 'tidy_menu_gap' ), 10000 );
+		add_action( 'admin_head', array( self::class, 'hide_sidebar_items' ), 9999 ); // wee-patch-1092
 		add_action( 'admin_init', array( self::class, 'legacy_redirect' ), 1 );
 		add_action( 'in_admin_header', array( self::class, 'header' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
@@ -158,6 +162,13 @@ final class Shell {
 	}
 
 	/**
+	 * The WeellooW menu icon (data URI), empty before the menu is built.
+	 */
+	public static function menu_icon(): string {
+		return self::$icon;
+	}
+
+	/**
 	 * `admin_menu`: top-level menu and its sub-menu.
 	 */
 	public static function menu(): void {
@@ -173,6 +184,8 @@ final class Shell {
 
 		$svg  = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -151.46 598.91 598.91"><path fill="#a7aaad" d="M.16,62.58C5.05,3.43,59.99-2.35,107.5.74c32.66,2.12,57.97,27.04,69.31,56.29l-30.43,65.34c-10.44-15.34-17.78-33.39-28.03-48.73-3.36-5.03-5.03-8.29-10.71-11.23-12.96-6.71-45.03-6.51-43.53,14.49,16.8,46.45,34.7,92.93,54.27,138.23,1.86,2.4,4.54,2.76,6.62.52L209.58,35C228.38.95,273.43-10.37,305.88,11.94c25.45,17.49,34.95,57.12,51.35,82.25.63.96-.11,1.78,2.23,1.29,15.21-44.86,47.45-84.82,96.59-93.42,123.31-21.57,165.81,132.67,55.65,175.17-26.8,10.34-55.94,11.1-84.37,9.46l-12.89-24.93,13.01-29.28c22.52-.7,48,2.4,68.42-8.92,31.45-17.44,24.13-61.04-12.27-64.83-54.78-5.7-70.23,64.56-89.79,101.54-.6,1.06-.22,1.92.02,2.97,1.36,5.88,11.24,24.27,14.73,30.23,19.2,32.69,49.28,49.48,87.65,41.07,24.05-5.27,42-21.29,56.48-40.31l46.22,32.32c-35.07,56.35-101.93,83.34-166.1,61.32-29.18-10.02-53.64-30.56-70.85-55.81-11.62,26.01-21.75,50.83-51.44,60.24-62.56,19.82-84.85-44.06-107.23-87.19l-4.5-6.95c-9.08,19.1-16.68,39.24-26.1,58.16-7.86,15.79-15.83,28.83-33.27,35.55-31.33,12.07-57.36-5.39-70.25-33.55C44.69,204.78,27.98,144.2,4.12,90.03c-1.29-5.7-3.49-12.77-3.96-18.47-.21-2.61-.22-6.36,0-8.97ZM264.38,70.79c-5.11.95-9.08,5.12-11.53,9.41-8.21,14.39-13.13,32.69-21.73,47.17l-.23,2.24,46.31,87.39c8.45,10.54,20.82,9.36,27.59-2.22,5.93-10.15,16.14-33.3,20.23-44.57.73-2.01,1.87-3.93,1.35-6.21l-44.31-86.4c-4.61-6.01-10.03-8.23-17.67-6.81Z"/></svg>'; // Wee logo (white original; WordPress recolours menu icons).
 		$icon = 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+
+		self::$icon = $icon; // wee-patch-1093
 
 		add_menu_page(
 			$brand['name'],
@@ -213,6 +226,46 @@ final class Shell {
 		}
 
 		$menu = self::without_gap_after( $menu, self::SLUG ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the admin menu is meant to be filtered here.
+	}
+
+	/**
+	 * `admin_head`: the sidebar lists fewer screens than exist.
+	 *
+	 * The header of every shell screen already links the screens below, so the sidebar keeps the
+	 * main ones. They are taken out of the menu after WordPress has checked access to the page
+	 * (that check runs earlier), so each screen still opens from the header and by address.
+	 * Filter `wee_builder_admin_sidebar_hidden` changes the list.
+	 */
+	public static function hide_sidebar_items(): void {
+		global $submenu;
+
+		if ( ! isset( $submenu[ self::SLUG ] ) || ! is_array( $submenu[ self::SLUG ] ) ) {
+			return;
+		}
+
+		$hidden = apply_filters(
+			'wee_builder_admin_sidebar_hidden',
+			array(
+				'wee-demos',
+				'wee-off-canvas',
+				'wee-clone-engine',
+				'wee-icons',
+				'wee-forms',
+				'wee-form-entries',
+				'wee-sliders',
+				'wee-library',
+				'weelloow-ai',
+				'weelloow-extras',
+				'wee-performance-wizard',
+				'wee-setup-wizard',
+			)
+		);
+
+		foreach ( (array) $submenu[ self::SLUG ] as $position => $item ) {
+			if ( is_array( $item ) && isset( $item[2] ) && in_array( $item[2], (array) $hidden, true ) ) {
+				unset( $submenu[ self::SLUG ][ $position ] ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the admin menu is meant to be filtered here.
+			}
+		}
 	}
 
 	/**

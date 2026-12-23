@@ -129,6 +129,7 @@ const PROPERTIES = [
 	[ 'fontStretch', 'font-stretch' ],
 	[ 'whiteSpace', 'white-space' ],
 	[ 'textWrap', 'text-wrap' ],
+	[ 'overflowWrap', 'overflow-wrap' ],
 	[ 'listStyle', 'list-style' ],
 	[ 'writingMode', 'writing-mode' ],
 	[ 'webkitTextFillColor', '-webkit-text-fill-color' ],

@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,14 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.7 =
+* Test fixture: the hierarchy cases list the Checklist and Content Boxes elements (they take no children).
+* The document tree nests 14 levels (was 12), so a cloned page keeps deeply nested boxes; existing documents are unchanged.
+* Text settings have an Overflow wrap option (normal, break-word, anywhere), so long unbroken lines wrap inside their box.
+* WeellooW shares its menu icon with the Wee Branding menu (`Shell::menu_icon()`).
+* The sidebar under WeellooW lists only the main screens; Demos, Off Canvas, Clone Engine, Icons, Forms, Form Entries, Sliders, Library, AI & MCP, Extras and the two wizards open from the admin header (filter `wee_builder_admin_sidebar_hidden`).
+* Navigation drop-down links take the theme text colour by default (they were a fixed dark grey on a dark panel).
 
 = 1.0.6 =
 * Editing a page's Single template from the admin bar now previews that page, not the newest blog post.

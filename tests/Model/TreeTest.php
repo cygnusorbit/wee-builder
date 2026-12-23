@@ -104,7 +104,7 @@ class TreeTest extends WP_UnitTestCase {
 		);
 
 		$this->assertSame( Tree::MAX_DEPTH, $max );
-		$this->assertSame( 12, Tree::MAX_DEPTH );
+		$this->assertSame( 14, Tree::MAX_DEPTH );
 	}
 
 	public function test_node_count_is_limited(): void {

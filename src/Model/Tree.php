@@ -44,7 +44,7 @@ final class Tree {
 	/**
 	 * Deepest nesting level.
 	 */
-	public const MAX_DEPTH = 12;
+	public const MAX_DEPTH = 14;
 
 	/**
 	 * Most nodes in one document.
