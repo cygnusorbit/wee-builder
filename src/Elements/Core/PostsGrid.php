@@ -657,7 +657,7 @@ final class PostsGrid extends Element {
 		}
 
 		$param = self::page_param( $node );
-		$path  = '/' . ltrim( (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ), '/' );
+		$path  = (string) apply_filters( 'wee_builder_local_url', '/' . ltrim( (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ), '/' ) ); // wee-patch-1185
 		$args  = array();
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public query arguments, copied into links only.

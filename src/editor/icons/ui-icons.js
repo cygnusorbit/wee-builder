@@ -45,6 +45,8 @@ export const UI_ICONS = {
 	plus: svg( 'plus', p( 'M12 5v14M5 12h14' ) ),
 	heart: svg( 'heart', p( 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z' ) ),
 	zoom: svg( 'zoom', createElement( 'circle', { key: 'c', cx: 11, cy: 11, r: 6 } ), p( 'M20 20l-4.2-4.2M11 8.5v5M8.5 11h5' ) ),
+	download: svg( 'download', p( 'M12 4v11M7 11l5 5 5-5M5 20h14' ) ),
+	upload: svg( 'upload', p( 'M12 16V5M7 9l5-5 5 5M5 20h14' ) ),
 	refresh: svg( 'refresh', p( 'M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5' ), p( 'M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5' ) ),
 	save: svg( 'save', p( 'M5 4h11l3 3v13H5z' ), p( 'M8 4v5h7V4M8 20v-6h8v6' ) ),
 	sliders: svg( 'sliders', p( 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h.01' ), createElement( 'circle', { key: 'a', cx: 16, cy: 6, r: 2 } ), createElement( 'circle', { key: 'b', cx: 10, cy: 12, r: 2 } ), createElement( 'circle', { key: 'c', cx: 18, cy: 18, r: 2 } ) ),

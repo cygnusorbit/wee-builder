@@ -29,6 +29,19 @@ class SafeUrlRelativeTest extends WP_UnitTestCase {
 		$this->assertSame( 'http://example.com/x', SafeUrl::esc( 'example.com/x' ) );
 	}
 
+	public function test_site_root_links_pass_through_the_local_url_filter(): void {
+		$to = static fn( string $url ): string => '/demo' . $url;
+
+		add_filter( 'wee_builder_local_url', $to );
+		$this->assertSame( '/demo/contact', SafeUrl::esc( '/contact' ) );
+		$this->assertSame( 'contact', SafeUrl::esc( 'contact' ) );
+		$this->assertSame( '#top', SafeUrl::esc( '#top' ) );
+		$this->assertSame( 'https://example.com/x', SafeUrl::esc( 'https://example.com/x' ) );
+		remove_filter( 'wee_builder_local_url', $to );
+
+		$this->assertSame( '/contact', SafeUrl::esc( '/contact' ) );
+	}
+
 	public function test_dangerous_values_stay_rejected(): void {
 		$this->assertSame( '', SafeUrl::esc( 'javascript:alert(1)' ) );
 		$this->assertSame( '', SafeUrl::esc( '' ) );

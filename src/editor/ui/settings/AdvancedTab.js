@@ -12,6 +12,7 @@ import { AccordionSection } from '../AccordionSection';
 import { InteractionsEditor } from './InteractionsEditor';
 import { defaultInteraction } from '../../model/interactions';
 import { SchemaFields } from './ContentTab';
+import { fxChanged } from '../../model/defaults';
 export { deviceLabel } from './GeneralExtras';
 
 const interactionsIcon = createElement(
@@ -51,7 +52,7 @@ export function AdvancedTab( { node, element } ) {
 	const showHero = ! list.length && ! hasMotion;
 
 	const renderFeature = ( section, open ) => (
-		<AccordionSection key={ section.key } title={ section.label } defaultOpen={ open }>
+		<AccordionSection key={ section.key } title={ section.label } defaultOpen={ open } modified={ fxChanged( node, element, section.fields.map( ( f ) => f.key ) ) }>
 			{ section.fields.map( ( field ) => (
 				<Field
 					key={ field.key }

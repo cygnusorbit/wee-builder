@@ -5,11 +5,12 @@
  * grid of cards (rendered thumbnail; hover shows a preview button and
  * Insert; a heart marks a favourite). Templates is the site's saved
  * templates as rows (title, type, date, Insert, Delete) with search. The
- * header has Sync library and Save (the page as a template), and Close.
+ * header has Sync library, Import (a template file) and Save (the page as a
+ * template), and Close. Each saved template can be exported to a file.
  * Insert closes the library. Favourites are kept in this browser.
  */
 import { __, sprintf } from '@wordpress/i18n';
-import { useEffect, useState } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { useTemplates } from '../../templates/context';
 import { readFavorites, writeFavorites, toggled } from '../../templates/favorites';
 import { Modal, ConfirmDialog } from '../Modal';
@@ -74,6 +75,7 @@ export function LibraryModal( { onClose } ) {
 	const [ preview, setPreview ] = useState( null );
 	const [ saving, setSaving ] = useState( false );
 	const [ favorites, setFavorites ] = useState( () => readFavorites() );
+	const fileInput = useRef( null );
 
 	useEffect( () => {
 		if ( library ) {
@@ -103,6 +105,15 @@ export function LibraryModal( { onClose } ) {
 		setFavoritesOnly( false );
 	};
 
+	const chooseFile = () => fileInput.current && fileInput.current.click();
+	const onFile = ( e ) => {
+		const file = e.target.files && e.target.files[ 0 ];
+		e.target.value = '';
+		if ( file ) {
+			actions.importFile( file, () => changeTab( 'templates' ) );
+		}
+	};
+
 	const bar = preview ? (
 		<div className="wee-lib-bar">
 			<button type="button" className="wee-lib-back" onClick={ () => setPreview( null ) }>
@@ -129,6 +140,10 @@ export function LibraryModal( { onClose } ) {
 				<button type="button" className="wee-lib-icon" aria-label={ __( 'Sync library', 'wee-builder' ) } title={ __( 'Sync library', 'wee-builder' ) } onClick={ () => library.store.load( true ) }>
 					{ uiIcon( 'refresh' ) }
 				</button>
+				<button type="button" className="wee-lib-icon" disabled={ ! ready || actions.busy } aria-label={ __( 'Import template', 'wee-builder' ) } title={ __( 'Import template', 'wee-builder' ) } onClick={ chooseFile }>
+					{ uiIcon( 'upload' ) }
+				</button>
+				<input ref={ fileInput } type="file" accept=".json,application/json" className="wee-lib-file" tabIndex={ -1 } aria-hidden="true" onChange={ onFile } />
 				<button type="button" className="wee-lib-icon" aria-label={ __( 'Save page as template', 'wee-builder' ) } title={ __( 'Save page as template', 'wee-builder' ) } onClick={ () => setSaving( true ) }>
 					{ uiIcon( 'save' ) }
 				</button>
@@ -185,6 +200,9 @@ export function LibraryModal( { onClose } ) {
 												<button type="button" className="wee-lib-insert wee-lib-insert--solid" disabled={ actions.busy } aria-label={ sprintf( /* translators: %s: template name */ __( 'Insert %s', 'wee-builder' ), t.title ) } onClick={ () => insertAndClose( t ) }>
 													{ __( 'Insert', 'wee-builder' ) }
 												</button>
+												<button type="button" className="wee-lib-icon" disabled={ actions.busy } aria-label={ sprintf( /* translators: %s: template name */ __( 'Export %s', 'wee-builder' ), t.title ) } title={ __( 'Export', 'wee-builder' ) } onClick={ () => actions.exportFile( t ) }>
+													{ uiIcon( 'download' ) }
+												</button>
 												{ t.canDelete ? (
 													<button type="button" className="wee-lib-icon" aria-label={ sprintf( /* translators: %s: template name */ __( 'Delete %s', 'wee-builder' ), t.title ) } title={ __( 'Delete', 'wee-builder' ) } onClick={ () => actions.askDelete( t ) }>
 														{ uiIcon( 'trash' ) }
@@ -197,6 +215,9 @@ export function LibraryModal( { onClose } ) {
 									<div className="wee-lib-empty">
 										<h3>{ __( 'Haven’t Saved Templates Yet?', 'wee-builder' ) }</h3>
 										<p>{ __( 'This is where your templates should be. Design it. Save it. Reuse it.', 'wee-builder' ) }</p>
+										<button type="button" className="wee-button" disabled={ actions.busy } onClick={ chooseFile }>
+											{ __( 'Import template', 'wee-builder' ) }
+										</button>
 									</div>
 								)
 							) : null }

@@ -51,6 +51,26 @@ final class GoogleFonts {
 	}
 
 	/**
+	 * wee-patch-1194: font-display for the fonts the builder declares. Default swap; an add-on (Options > Font Face Rendering)
+	 * answers the filter `wee_builder_font_display` with `block` or `swap`.
+	 */
+	public static function display(): string {
+		return 'block' === apply_filters( 'wee_builder_font_display', 'swap' ) ? 'block' : 'swap';
+	}
+
+	/**
+	 * wee-patch-1192: the Standard Fonts stacks (assets/standard-fonts.json, the file the editor's picker imports).
+	 *
+	 * @return string[]
+	 */
+	public static function standard(): array {
+		$file = WEE_BUILDER_PATH . 'assets/standard-fonts.json';
+		$list = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+
+		return array_values( array_filter( is_array( $list ) ? $list : array(), 'is_string' ) );
+	}
+
+	/**
 	 * Google families that ship a width (wdth) axis, with the axis range to
 	 * request, so `font-stretch` has a real width axis to work with (a static
 	 * 400 face ignores it) and every weight is the real face, not a faux bold.
@@ -114,6 +134,6 @@ final class GoogleFonts {
 			$query[] = $family;
 		}
 
-		return '@import url("https://fonts.googleapis.com/css2?' . implode( '&', $query ) . '&display=swap");';
+		return '@import url("https://fonts.googleapis.com/css2?' . implode( '&', $query ) . '&display=' . self::display() . '");';
 	}
 }

@@ -139,7 +139,14 @@ final class SafeUrl {
 			}
 		}
 
-		return esc_url( $clean, self::SCHEMES );
+		$escaped = esc_url( $clean, self::SCHEMES );
+
+		// wee-patch-1185: a site-root link (`/about`, never `//host`) may be moved by an add-on, for example inside a demo.
+		if ( str_starts_with( $escaped, '/' ) && ! str_starts_with( $escaped, '//' ) ) {
+			$escaped = (string) apply_filters( 'wee_builder_local_url', $escaped );
+		}
+
+		return $escaped;
 	}
 
 	/**

@@ -30,6 +30,7 @@ export function Tabs( { label, tabs, active, onChange, idPrefix } ) {
 					onClick={ () => onChange( t.key ) }
 				>
 					{ t.label }
+					{ t.dot ? <span className="wee-tabs__dot" role="img" aria-label={ t.dotLabel || '' } title={ t.dotLabel || '' } /> : null }
 				</button>
 			) ) }
 		</div>

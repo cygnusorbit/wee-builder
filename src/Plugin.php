@@ -70,6 +70,11 @@ final class Plugin {
 			add_action( 'rest_api_init', array( Rest\GlobalStylesController::class, 'register_routes' ) );
 		}
 
+		// Save as default for an element type (wee-patch-1180).
+		if ( false === has_action( 'rest_api_init', array( Rest\ElementDefaultsController::class, 'register_routes' ) ) ) {
+			add_action( 'rest_api_init', array( Rest\ElementDefaultsController::class, 'register_routes' ) );
+		}
+
 		// Improve button (wee-patch-151).
 		if ( false === has_action( 'rest_api_init', array( Rest\AiController::class, 'register_routes' ) ) ) {
 			add_action( 'rest_api_init', array( Rest\AiController::class, 'register_routes' ) );
@@ -87,6 +92,7 @@ final class Plugin {
 		Abilities\ExtrasAbilities::hooks(); // wee-patch-425
 		Abilities\SiteAbilities::hooks(); // wee-patch-435
 		Abilities\EditabilityAbilities::hooks(); // wee-patch-441
+		Abilities\ConvertAbilities::hooks(); // wee-patch-1195
 
 		// P4b: template library (post type + REST).
 		Templates\PostType::hooks();

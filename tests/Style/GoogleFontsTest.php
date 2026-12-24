@@ -16,6 +16,26 @@ class GoogleFontsTest extends WP_UnitTestCase {
 		$this->assertArrayHasKey( 'Open Sans', $names );
 	}
 
+	public function test_font_display_follows_the_filter(): void { // wee-patch-1194
+		$css = '.a{font-family:Open Sans}';
+
+		$this->assertStringContainsString( '&display=swap', GoogleFonts::import( $css ) );
+
+		$block = static fn() => 'block';
+		add_filter( 'wee_builder_font_display', $block );
+		$this->assertStringContainsString( '&display=block', GoogleFonts::import( $css ) );
+		add_filter( 'wee_builder_font_display', static fn() => 'evil;}', 20 );
+		$this->assertSame( 'swap', GoogleFonts::display() );
+		remove_all_filters( 'wee_builder_font_display' );
+	}
+
+	public function test_standard_fonts_list_is_loaded(): void { // wee-patch-1192
+		$list = GoogleFonts::standard();
+
+		$this->assertCount( 20, $list );
+		$this->assertContains( 'Arial, Helvetica, sans-serif', $list );
+	}
+
 	public function test_no_google_family_means_no_import(): void {
 		$this->assertSame( '', GoogleFonts::import( '' ) );
 		$this->assertSame( '', GoogleFonts::import( '.a{font-family:Arial, sans-serif}' ) );

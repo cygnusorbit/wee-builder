@@ -211,6 +211,23 @@ final class EditorConfig {
 			'defaults'           => (object) $element->content_defaults(),
 			'schema'             => $schema,
 			'styleGroups'        => self::style_groups_for( $element ),
+			'savedDefault'       => self::saved_default( $element->type() ), // wee-patch-1180
+		);
+	}
+
+	/**
+	 * The element's saved default (Save as default), or null.
+	 *
+	 * @param string $type Element type.
+	 * @return array<string,mixed>|null
+	 */
+	private static function saved_default( string $type ): ?array {
+		$saved = \WeeBuilder\Rest\ElementDefaultsController::get( $type );
+
+		return null === $saved ? null : array(
+			'content'  => (object) ( is_array( $saved['content'] ?? null ) ? $saved['content'] : array() ),
+			'style'    => (object) ( is_array( $saved['style'] ?? null ) ? $saved['style'] : array() ),
+			'advanced' => (object) ( is_array( $saved['advanced'] ?? null ) ? $saved['advanced'] : array() ),
 		);
 	}
 

@@ -4,8 +4,10 @@
  * and their shared Advanced settings (settings/MultiSettings.js).
  */
 import { __, sprintf } from '@wordpress/i18n';
-import { useSelect, useDispatch, useConfig } from '../store/context';
-import { setSettingsTab } from '../store/actions';
+import { useState } from '@wordpress/element';
+import { useSelect, useDispatch, useConfig, useApi } from '../store/context';
+import { setSettingsTab, toast } from '../store/actions';
+import { tabModified, isModified, snapshotOf } from '../model/defaults';
 import { locate } from '../model/tree';
 import { elementIcon } from '../icons/element-icons';
 import { Tabs } from './Tabs';
@@ -19,7 +21,10 @@ const TAB_COMPONENTS = { content: ContentTab, style: StyleTab, advanced: Advance
 
 export function SettingsPanel() {
 	const config = useConfig();
+	const api = useApi();
 	const dispatch = useDispatch();
+	const [ , setVersion ] = useState( 0 );
+	const [ saving, setSaving ] = useState( false );
 	const tree = useSelect( ( s ) => s.tree );
 	const selectedId = useSelect( ( s ) => s.selectedId );
 	const tab = useSelect( ( s ) => s.settingsTab );
@@ -41,6 +46,24 @@ export function SettingsPanel() {
 		);
 	}
 	const TabComponent = TAB_COMPONENTS[ tab ] || ContentTab;
+	const changedLabel = __( 'Changed from the default', 'wee-builder' );
+	const modified = isModified( node, element );
+	const saveAsDefault = () => {
+		const snapshot = snapshotOf( node, element );
+		setSaving( true );
+		api.saveElementDefault( node.type, snapshot ).then(
+			() => {
+				element.savedDefault = snapshot;
+				setSaving( false );
+				setVersion( ( v ) => v + 1 );
+				dispatch( toast( sprintf( /* translators: %s: element name */ __( 'Saved as the default for new %s elements.', 'wee-builder' ), element.label ), 'success' ) );
+			},
+			( err ) => {
+				setSaving( false );
+				dispatch( toast( ( err && err.message ) || __( 'The default could not be saved.', 'wee-builder' ), 'error' ) );
+			}
+		);
+	};
 	return (
 		<div className="wee-settings">
 			<div className="wee-settings__title">
@@ -53,13 +76,24 @@ export function SettingsPanel() {
 				active={ tab }
 				onChange={ ( key ) => dispatch( setSettingsTab( key ) ) }
 				tabs={ [
-					{ key: 'content', label: __( 'General', 'wee-builder' ) },
-					{ key: 'style', label: __( 'Style', 'wee-builder' ) },
-					{ key: 'advanced', label: __( 'Interactions', 'wee-builder' ) },
+					{ key: 'content', label: __( 'General', 'wee-builder' ), dot: tabModified( node, element, 'content' ), dotLabel: changedLabel },
+					{ key: 'style', label: __( 'Style', 'wee-builder' ), dot: tabModified( node, element, 'style' ), dotLabel: changedLabel },
+					{ key: 'advanced', label: __( 'Interactions', 'wee-builder' ), dot: tabModified( node, element, 'advanced' ), dotLabel: changedLabel },
 				] }
 			/>
 			<div id="wee-settings-panel" role="tabpanel" aria-labelledby={ 'wee-settings-tab-' + tab } className="wee-settings__body">
 				<TabComponent key={ node.id } node={ node } element={ element } />
+			</div>
+			<div className="wee-settings__footer">
+				<button
+					type="button"
+					className="wee-settings__save-default"
+					disabled={ ! modified || saving }
+					title={ sprintf( /* translators: %s: element name */ __( 'Use these settings for every new %s element on this site.', 'wee-builder' ), element.label ) }
+					onClick={ saveAsDefault }
+				>
+					{ __( 'Save as default', 'wee-builder' ) }
+				</button>
 			</div>
 		</div>
 	);

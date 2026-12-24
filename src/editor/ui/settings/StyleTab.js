@@ -15,6 +15,7 @@ import { sectionsFor } from '../../style/elementorSections';
 import { chooseIcon } from '../../icons/choose-icons';
 import { SchemaFields, fieldsForTab } from './ContentTab';
 import { ClassesControl } from './ClassesControl';
+import { styleChanged, styleKeyMatcher } from '../../model/defaults';
 
 export function ValueDot( { set, inherited } ) {
 	if ( ! set && ! inherited ) {
@@ -110,7 +111,7 @@ export function StyleTab( { node, element } ) {
 				<p className="wee-panel__hint">{ __( 'State styles apply on every screen size.', 'wee-builder' ) }</p>
 			) : null }
 			{ sections.map( ( section ) => (
-				<AccordionSection key={ section.key } title={ section.label } defaultOpen={ false } className={ 'wee-section--' + section.key }>
+				<AccordionSection key={ section.key } title={ section.label } defaultOpen={ false } className={ 'wee-section--' + section.key } modified={ styleChanged( node, element, styleKeyMatcher( section.fields.map( ( f ) => f.key ) ) ) }>
 					<SectionFields
 						section={ section }
 						node={ node }

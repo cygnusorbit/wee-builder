@@ -220,12 +220,14 @@ export function cloneWithNewIds( node, newId ) {
  * @return {Object} Node.
  */
 export function makeNode( element, newId ) {
+	const saved = element.savedDefault && typeof element.savedDefault === 'object' ? JSON.parse( JSON.stringify( element.savedDefault ) ) : {}; // wee-patch-1180
+	const plain = ( v ) => ( v && typeof v === 'object' && ! Array.isArray( v ) ? v : {} );
 	const node = {
 		id: newId(),
 		type: element.type,
-		content: JSON.parse( JSON.stringify( element.defaults || {} ) ),
-		style: {},
-		advanced: { hideOn: [], cssId: '', cssClass: '' },
+		content: { ...JSON.parse( JSON.stringify( element.defaults || {} ) ), ...plain( saved.content ) },
+		style: plain( saved.style ),
+		advanced: { hideOn: [], cssId: '', cssClass: '', ...plain( saved.advanced ) },
 	};
 	if ( Array.isArray( element.allowedChildren ) ) {
 		node.children = [];

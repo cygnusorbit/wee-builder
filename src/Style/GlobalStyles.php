@@ -595,7 +595,7 @@ final class GlobalStyles {
 				}
 			}
 
-			$css .= '@font-face{font-family:"' . $font['name'] . '";font-weight:' . $font['weight'] . ';font-style:' . $font['style'] . ';font-display:swap;src:' . implode( ',', $src ) . '}';
+			$css .= '@font-face{font-family:"' . $font['name'] . '";font-weight:' . $font['weight'] . ';font-style:' . $font['style'] . ';font-display:' . GoogleFonts::display() . ';src:' . implode( ',', $src ) . '}';
 		}
 
 		return $css;

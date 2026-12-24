@@ -12,6 +12,7 @@ import { IdRow, AttributesRow, DisplayConditionsRow } from './GeneralExtras';
 import { DynamicBinding, tagsForField, nextDynamic } from './DynamicBinding';
 import { SlideToggle } from '../SlideToggle';
 import { REL_TOKENS } from '../fields/LinkField';
+import { fieldChanged, advancedChanged } from '../../model/defaults';
 
 export function fieldsForTab( element, tab ) {
 	return ( element.schema || [] ).filter( ( f ) => ( f.tab || 'content' ) === tab );
@@ -186,16 +187,18 @@ export function ContentTab( { node, element } ) {
 	const adv = { hideOn: [], cssId: '', cssClass: '', ...node.advanced };
 	const hideOn = Array.isArray( adv.hideOn ) ? adv.hideOn : [];
 	const set = ( patch ) => dispatch( updateAdvanced( node.id, patch ) );
+	const contentModified = contentFields.some( ( f ) => fieldChanged( node, element, f ) );
+	const settingsModified = fields.some( ( f ) => sectionOf( f, element.type ) === 'settings' && fieldChanged( node, element, f ) ) || advancedChanged( node, element, [ 'cssClass', 'hideOn', 'dynamic' ] );
 	return (
 		<div className="wee-general-tab">
 			{ contentFields.length ? (
-				<AccordionSection title={ __( 'Content', 'wee-builder' ) } className="wee-section--content" defaultOpen>
+				<AccordionSection title={ __( 'Content', 'wee-builder' ) } className="wee-section--content" modified={ contentModified } defaultOpen>
 					{ contentFields.map( ( field ) => (
 						<FieldItem key={ field.key } node={ node } element={ element } field={ field } />
 					) ) }
 				</AccordionSection>
 			) : null }
-			<AccordionSection title={ __( 'Settings', 'wee-builder' ) } className="wee-section--settings" defaultOpen>
+			<AccordionSection title={ __( 'Settings', 'wee-builder' ) } className="wee-section--settings" modified={ settingsModified } defaultOpen>
 				{ settingsFields.map( ( field ) => (
 					field.type === 'link' ? (
 						<CompositeLinkItem key={ field.key } node={ node } element={ element } field={ field } />

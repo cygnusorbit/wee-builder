@@ -13,30 +13,10 @@ import { Dropdown } from './Dropdown';
 import { useGlobalStyles } from '../../globalStyles/context';
 import { tokenValue } from '../../globalStyles/model';
 import { googleOptions } from './googleFonts';
+import standardFonts from '../../../../assets/standard-fonts.json';
 
-/** Avada "Standard Fonts" (same order and text as its font picker). */
-export const STANDARD_FONTS = [
-	"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif",
-	"'Iowan Old Style', 'Apple Garamond', Baskerville, 'Times New Roman', 'Droid Serif', Times, 'Source Serif Pro', serif",
-	"Menlo, Consolas, Monaco, 'Liberation Mono', 'Lucida Console', monospace",
-	"Arial, Helvetica, sans-serif",
-	"'Arial Black', Gadget, sans-serif",
-	"'Bookman Old Style', serif",
-	"'Comic Sans MS', cursive",
-	"Courier, monospace",
-	"Garamond, serif",
-	"Georgia, serif",
-	"Impact, Charcoal, sans-serif",
-	"'Lucida Console', Monaco, monospace",
-	"'Lucida Sans Unicode', 'Lucida Grande', sans-serif",
-	"'MS Sans Serif', Geneva, sans-serif",
-	"'MS Serif', 'New York', sans-serif",
-	"'Palatino Linotype', 'Book Antiqua', Palatino, serif",
-	"Tahoma, Geneva, sans-serif",
-	"'Times New Roman', Times, serif",
-	"'Trebuchet MS', Helvetica, sans-serif",
-	"Verdana, Geneva, sans-serif",
-];
+/** Avada "Standard Fonts" (same order and text as its font picker); the list is assets/standard-fonts.json, also read by PHP and by Options. */
+export const STANDARD_FONTS = standardFonts;
 
 /** Stored value of a stack: quotes removed (see Compiler rule 10). */
 export const stackValue = ( stack ) => stack.replace( /['"]/g, '' );

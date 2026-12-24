@@ -5,8 +5,9 @@
  * out of the tab order and hidden from screen readers.
  */
 import { useId, useState } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 
-export function AccordionSection( { title, defaultOpen = false, className = '', children } ) {
+export function AccordionSection( { title, defaultOpen = false, className = '', modified = false, children } ) {
 	const [ open, setOpen ] = useState( !! defaultOpen );
 	const id = useId();
 	return (
@@ -18,7 +19,8 @@ export function AccordionSection( { title, defaultOpen = false, className = '', 
 				aria-controls={ id }
 				onClick={ () => setOpen( ( o ) => ! o ) }
 			>
-				{ title }
+				<span className="wee-section__label">{ title }</span>
+				{ modified ? <span className="wee-section__dot" role="img" aria-label={ __( 'Changed from the default', 'wee-builder' ) } title={ __( 'Changed from the default', 'wee-builder' ) } /> : null }
 			</button>
 			<div className="wee-accordion__panel" id={ id }>
 				<div className="wee-accordion__inner">{ children }</div>

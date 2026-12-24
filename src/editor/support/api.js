@@ -138,6 +138,17 @@ export function createApi( fetcher ) {
 		},
 
 		/**
+		 * Save an element's settings as the default of its type (POST /element-defaults, needs edit_theme_options).
+		 *
+		 * @param {string} type Element type.
+		 * @param {Object} data { content, style, advanced }.
+		 * @return {Promise<{saved: boolean, type: string, data: Object}>} Response.
+		 */
+		saveElementDefault( type, data ) {
+			return call( () => ( { path: '/' + NAMESPACE + '/element-defaults', method: 'POST', data: { type, data } } ) );
+		},
+
+		/**
 		 * Undo the last global styles save (POST /global-styles/revert, P5).
 		 *
 		 * @return {Promise<{data: Object, reverted: boolean, hasPrevious: boolean}>} Response.

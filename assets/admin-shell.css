@@ -107,3 +107,69 @@ body.wee-adm-screen a:focus:not(:focus-visible),body.wee-adm-screen button:focus
 .wee-adm-sub__label{font-size:14.4px;font-weight:600;line-height:1.3}
 .wee-adm-sub__desc{font-size:12.8px;font-weight:400;line-height:1.4;color:#555d66}
 @media (max-width:1100px){.wee-adm-head__top{gap:12px;padding:8px 16px;flex-wrap:wrap}.wee-adm-head__primary .wee-adm-menu{flex-wrap:wrap}.wee-adm-head__primary .wee-adm-menu__link{padding:12px 14px}.wee-adm-head__subbar{flex-wrap:wrap;padding:0 16px}.wee-adm-head__secondary .wee-adm-menu{flex-wrap:wrap}.wee-adm-head__secondary .wee-adm-menu__link{padding:12px 12px}.wee-adm-head .wee-adm-sub{min-width:min(292px,calc(100vw - 56px))}}
+
+/* 1172 avada geometry */
+.wee-adm-screen .wee-adm-head{margin-left:22px;margin-bottom:27.2px}
+.wee-adm-screen .wee-adm-wrap{margin-left:22px}
+.wee-adm-screen:not(.wee-adm-on-weelloow-options) .wee-adm-head,.wee-adm-screen:not(.wee-adm-on-weelloow-options) .wee-adm-wrap{max-width:1100px}
+.wee-adm-screen .wee-adm-head .wee-adm-head__top{box-sizing:border-box;min-height:81.63px}
+.wee-adm-screen .wee-adm-head .wee-adm-head__subbar{min-height:80.63px}
+.wee-adm-screen .wee-adm-head .wee-adm-head__secondary .wee-adm-menu__link{padding-top:30.24px;padding-bottom:30.24px;line-height:20.52px}
+.wee-adm-screen .wee-adm-wrap>.wee-adm-card+.wee-adm-card{margin-top:27.2px}
+@media (max-width:1100px){.wee-adm-screen .wee-adm-head .wee-adm-head__secondary .wee-adm-menu__link{padding-top:12px;padding-bottom:12px}}
+
+/* 1173 system status */
+.wee-adm-screen .wrap.wee-adm-wrap,.wee-adm-screen .wrap.wee-st{margin-left:22px;margin-top:0}
+.wee-st .wee-st-card{box-sizing:border-box;margin:0 0 27.2px;padding:44.8px;background:#fff;border-radius:5.6px;color:#555d66;font-size:16px;line-height:27.2px}
+.wee-st .wee-st-card:last-child{margin-bottom:0}
+.wee-st .wee-st-heading{margin:0 0 14.4px;padding:0;background:none;border-radius:0;color:#32373c;font-size:28.8px;font-weight:600;line-height:37.44px}
+.wee-st .wee-st-card h3{margin:0 0 11.2px;padding:0;color:#32373c;font-size:22.4px;font-weight:600;line-height:29.12px}
+.wee-st .wee-st-intro{margin:0 0 16px;font-size:16px;line-height:27.2px;color:#555d66}
+.wee-st .wee-st-notices{display:flex;align-items:stretch;gap:3px}
+.wee-st .wee-st-notice{display:flex;align-items:center;box-sizing:border-box;padding:22.4px;background:#f8f8f8;border-radius:11.2px}
+.wee-st .wee-st-notice:first-child{flex:1 1 auto;min-width:0;align-items:flex-start}
+.wee-st .wee-st-notice p{margin:0 6.4px;font-size:16px;line-height:27.2px;color:#555d66}
+.wee-st .wee-st-info{flex:none;margin-top:5px;margin-right:7.68px;color:#198fd9}
+.wee-st .wee-st-notice--button{flex:none}
+.wee-adm-screen .wee-st .wee-st-btn.button-primary{box-sizing:border-box;height:41.19px;min-height:41.19px;padding:9.6px 12.8px;border:0;border-radius:5.6px;background:#198fd9;color:#fff;font-size:16px;font-weight:600;line-height:22px}
+.wee-adm-screen .wee-st .wee-st-btn.button-primary:hover{background:#1479b8;color:#fff}
+.wee-st .wee-st-report{margin-top:16px}
+.wee-st .wee-st-report[hidden]{display:none}
+.wee-st .wee-st-report textarea{display:block;box-sizing:border-box;width:100%;height:300px;padding:12.8px;border:1px solid #198fd9;border-radius:4.48px;background:#fff;color:#1e1e1e;font:12.8px monospace}
+.wee-st .wee-st-report p{margin:21px 0 0}
+.wee-adm-screen .wee-st table.widefat{width:100%;margin:0;border:1px solid #dfdfdf;border-radius:5.6px;box-shadow:none;table-layout:auto}
+.wee-adm-screen .wee-st table.widefat td{padding:10.24px;border:0;background:none;color:#50575e;font-size:12.8px;font-weight:400;line-height:19.2px;vertical-align:top}
+.wee-adm-screen .wee-st table.widefat tr:nth-child(even) td{background:#f8f8f8}
+.wee-adm-screen .wee-st table.widefat td:first-child{width:33%}
+.wee-adm-screen .wee-st table.widefat td.help{width:1%;white-space:nowrap}
+.wee-st .help_tip{color:#198fd9;text-decoration:none;font-size:12.8px}
+.wee-st mark{background:none}
+.wee-st mark.yes{color:#65bc7b}
+.wee-st mark.error{color:#dc3232}
+
+/* 1174 avada font */
+.wee-adm-screen .wee-adm-head,.wee-adm-screen .wee-adm-wrap,.wee-adm-screen .wee-adm-head :is(button,input,select,a),.wee-adm-screen .wee-adm-wrap :is(button,input,select,.button){font-family:"Noto Sans",Roboto,"Open Sans",-apple-system,"system-ui","Segoe UI",Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif}
+.wee-adm-screen .wee-st table.widefat td.help{width:12.8px;min-width:12.8px}
+.wee-adm-screen .wee-st table.widefat td.help a.help_tip{display:inline-block;width:12.8px;overflow:visible;white-space:nowrap}
+
+/* 1176 avada header links */
+.wee-adm-screen .wee-adm-head .wee-adm-head__top{gap:54.4px}
+.wee-adm-screen .wee-adm-head .wee-adm-head__primary .wee-adm-menu,.wee-adm-screen .wee-adm-head .wee-adm-head__secondary .wee-adm-menu{margin:0 -22.4px}
+.wee-adm-screen .wee-adm-head .wee-adm-head__primary .wee-adm-menu__item,.wee-adm-screen .wee-adm-head .wee-adm-head__secondary .wee-adm-menu__item{margin:0 22.4px}
+.wee-adm-screen .wee-adm-head .wee-adm-head__primary .wee-adm-menu__link{margin:0 -5.76px;padding:30.24px 0 27.24px;font-size:14.4px;line-height:20.16px}
+.wee-adm-screen .wee-adm-head .wee-adm-head__secondary .wee-adm-menu__link{margin:0 -5.76px;padding-left:0;padding-right:0;gap:0;font-size:14.4px}
+.wee-adm-screen .wee-adm-head .wee-adm-head__secondary .dashicons{width:17.28px;height:17.28px;font-size:17.28px;margin:0 6.912px}
+.wee-adm-screen .wee-adm-head .wee-adm-menu__link>span:last-child{margin:0 5.76px}
+.wee-adm-screen .wee-adm-head .wee-adm-head__ver,.wee-adm-screen .wee-adm-head .wee-adm-head__reg{font-size:12.8px;letter-spacing:0;line-height:17.92px}
+.wee-adm-screen .wee-adm-head .wee-adm-head__reg{margin-right:27.2px}
+
+/* 1177 system status narrow */
+@media (max-width:782px){.wee-st .wee-st-card{padding:22.4px}.wee-st .wee-st-notices{flex-direction:column}.wee-st .wee-st-heading{font-size:22.4px;line-height:29px}.wee-adm-screen .wee-st table.widefat td:first-child{width:40%}}
+
+/* 1178 wrap geometry */
+.wee-adm-screen #wpbody-content .wrap.wee-tpl,.wee-adm-screen #wpbody-content .wrap.wee-studio,.wee-adm-screen #wpbody-content .wrap.wee-tb{box-sizing:border-box;max-width:1100px;margin:0 0 0 22px;padding-top:0}
+.wee-adm-screen #wpbody-content .wrap.wee-tpl>h1:first-child,.wee-adm-screen #wpbody-content .wrap.wee-studio>h1:first-child,.wee-adm-screen #wpbody-content .wrap.wee-tb>h1:first-child{margin-top:0}
+@media (max-width:1100px){.wee-adm-screen #wpbody-content .wrap.wee-tpl,.wee-adm-screen #wpbody-content .wrap.wee-studio,.wee-adm-screen #wpbody-content .wrap.wee-tb{max-width:none;margin-right:20px}}
+
+/* 1178b first card */
+.wee-adm-screen .wrap.wee-tpl>h1.screen-reader-text+*,.wee-adm-screen .wrap.wee-studio>h1.screen-reader-text+*{margin-top:0}

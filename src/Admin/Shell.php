@@ -342,7 +342,9 @@ final class Shell {
 	public static function body_class( $classes ): string {
 		$classes = is_string( $classes ) ? $classes : '';
 
-		return '' !== self::current() ? $classes . ' wee-adm-screen' : $classes;
+		$slug = self::current();
+
+		return '' !== $slug ? $classes . ' wee-adm-screen wee-adm-on-' . $slug : $classes; // 1172: per-screen class.
 	}
 
 	/**
@@ -354,6 +356,7 @@ final class Shell {
 		}
 
 		$version = defined( 'WEE_BUILDER_VERSION' ) ? WEE_BUILDER_VERSION : '1';
+		wp_enqueue_style( 'wee-builder-admin-font', 'https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- 1174: the Avada dashboard font.
 		wp_enqueue_style( 'wee-builder-admin-shell', plugins_url( 'assets/admin-shell.css', WEE_BUILDER_FILE ), array(), $version . '.' . (int) @filemtime( dirname( WEE_BUILDER_FILE ) . '/assets/admin-shell.css' ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 	}
 
@@ -691,45 +694,115 @@ final class Shell {
 	}
 
 	/**
-	 * System status screen.
+	 * System status screen (Avada layout: heading card, version card, environment cards, plugins).
 	 */
-	public static function render_status(): void {
+	public static function render_status(): void { // 1173
 		global $wpdb;
 
-		$theme = wp_get_theme();
-		$rows  = array(
-			__( 'Theme', 'wee-builder' )          => $theme->get( 'Name' ) . ' ' . $theme->get( 'Version' ),
-			__( 'WordPress', 'wee-builder' )      => get_bloginfo( 'version' ),
-			__( 'PHP', 'wee-builder' )            => PHP_VERSION,
-			__( 'Database', 'wee-builder' )       => is_object( $wpdb ) ? (string) $wpdb->db_version() : '',
-			__( 'Memory limit', 'wee-builder' )   => (string) ini_get( 'memory_limit' ),
-			__( 'Max execution', 'wee-builder' )  => (string) ini_get( 'max_execution_time' ) . 's',
-			__( 'Upload limit', 'wee-builder' )   => size_format( wp_max_upload_size() ),
-			__( 'Debug mode', 'wee-builder' )     => ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? __( 'On', 'wee-builder' ) : __( 'Off', 'wee-builder' ),
-			__( 'Permalinks', 'wee-builder' )     => (string) get_option( 'permalink_structure', '' ) !== '' ? (string) get_option( 'permalink_structure' ) : __( 'Plain', 'wee-builder' ),
-			__( 'Site address', 'wee-builder' )   => home_url(),
+		$yes = '<mark class="yes">&#10004;</mark>';
+		$no  = '<mark class="error">&#10005;</mark>';
+		$dash = '&ndash;';
+		$tick = static function ( bool $on ) use ( $yes, $no ) {
+			return array( $on ? $yes : $no, $on ? "\u{2714}" : "\u{2715}" );
+		};
+
+		$theme    = wp_get_theme();
+		$versions = array( __( 'Current Version', 'wee-builder' ) => array( esc_html( (string) $theme->get( 'Version' ) ), (string) $theme->get( 'Version' ) ) );
+		$packages = array(
+			'WEE_CORE_VERSION'          => __( 'Wee Core', 'wee-builder' ),
+			'WEE_BUILDER_VERSION'       => __( 'Wee-Builder Core', 'wee-builder' ),
+			'WEE_BUILDER_PRO_VERSION'   => __( 'Wee-Builder Pro', 'wee-builder' ),
+			'WEE_WHITE_LABEL_VERSION'   => __( 'Wee White Label', 'wee-builder' ),
 		);
 
-		foreach ( self::modules() as $label => $state ) {
-			$rows[ $label ] = $state['text'];
+		foreach ( $packages as $const => $label ) {
+			if ( defined( $const ) ) {
+				$versions[ $label ] = array( esc_html( (string) constant( $const ) ), (string) constant( $const ) );
+			}
 		}
+
+		$memory = (string) ini_get( 'memory_limit' );
+		$wp     = array(
+			__( 'Home URL', 'wee-builder' )         => array( esc_html( home_url() ), home_url() ),
+			__( 'Site URL', 'wee-builder' )         => array( esc_html( site_url() ), site_url() ),
+			__( 'WP Content Path', 'wee-builder' )  => array( esc_html( WP_CONTENT_DIR ), WP_CONTENT_DIR ),
+			__( 'WP Path', 'wee-builder' )          => array( esc_html( ABSPATH ), ABSPATH ),
+			__( 'WP Version', 'wee-builder' )       => array( esc_html( get_bloginfo( 'version' ) ), get_bloginfo( 'version' ) ),
+			__( 'WP Multisite', 'wee-builder' )     => is_multisite() ? $tick( true ) : array( $dash, "\u{2013}" ),
+			__( 'PHP Memory Limit', 'wee-builder' ) => array( esc_html( size_format( wp_convert_hr_to_bytes( $memory ) ) ), (string) size_format( wp_convert_hr_to_bytes( $memory ) ) ),
+			__( 'WP Debug Mode', 'wee-builder' )    => ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? $tick( true ) : array( $dash, "\u{2013}" ),
+			__( 'Language', 'wee-builder' )         => array( esc_html( get_locale() ), get_locale() ),
+		);
+
+		$gd     = function_exists( 'gd_info' ) ? gd_info() : array();
+		$server = array(
+			__( 'Server Info', 'wee-builder' )           => array( esc_html( isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['SERVER_SOFTWARE'] ) ) : '' ), isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( (string) $_SERVER['SERVER_SOFTWARE'] ) ) : '' ),
+			__( 'PHP Version', 'wee-builder' )           => array( esc_html( PHP_VERSION ), PHP_VERSION ),
+			__( 'PHP Post Max Size', 'wee-builder' )     => array( esc_html( size_format( wp_convert_hr_to_bytes( (string) ini_get( 'post_max_size' ) ) ) ), (string) size_format( wp_convert_hr_to_bytes( (string) ini_get( 'post_max_size' ) ) ) ),
+			__( 'PHP Time Limit', 'wee-builder' )        => array( esc_html( (string) ini_get( 'max_execution_time' ) ), (string) ini_get( 'max_execution_time' ) ),
+			__( 'PHP Max Input Vars', 'wee-builder' )    => array( esc_html( (string) ini_get( 'max_input_vars' ) ), (string) ini_get( 'max_input_vars' ) ),
+			__( 'ZipArchive', 'wee-builder' )            => $tick( class_exists( 'ZipArchive' ) ),
+			__( 'cURL', 'wee-builder' )                  => $tick( function_exists( 'curl_init' ) ),
+			__( 'PHP Mail', 'wee-builder' )              => $tick( function_exists( 'mail' ) ),
+			__( 'MySQL Version', 'wee-builder' )         => array( esc_html( is_object( $wpdb ) ? (string) $wpdb->db_version() : '' ), is_object( $wpdb ) ? (string) $wpdb->db_version() : '' ),
+			__( 'Max Upload Size', 'wee-builder' )       => array( esc_html( size_format( wp_max_upload_size() ) ), (string) size_format( wp_max_upload_size() ) ),
+			__( 'DOMDocument', 'wee-builder' )           => $tick( class_exists( 'DOMDocument' ) ),
+			__( 'GD Library', 'wee-builder' )            => array( esc_html( isset( $gd['GD Version'] ) ? (string) $gd['GD Version'] : '' ), isset( $gd['GD Version'] ) ? (string) $gd['GD Version'] : '' ),
+		);
+
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$plugins = array();
+		$active  = (array) get_option( 'active_plugins', array() );
+
+		foreach ( get_plugins() as $file => $data ) {
+			if ( in_array( $file, $active, true ) ) {
+				$author            = (string) wp_strip_all_tags( (string) $data['Author'] );
+				$link              = '' !== (string) $data['AuthorURI'] ? '<a href="' . esc_url( (string) $data['AuthorURI'] ) . '" target="_blank" rel="noopener">' . esc_html( $author ) . '</a>' : esc_html( $author );
+				$plugins[ (string) $data['Name'] ] = array( 'by ' . $link, 'by ' . $author );
+			}
+		}
+
+		$sections = array(
+			sprintf( /* translators: %s: theme name. */ __( '%s Version History', 'wee-builder' ), $theme->get( 'Name' ) ) => $versions,
+			__( 'WordPress Environment', 'wee-builder' ) => $wp,
+			__( 'Server Environment', 'wee-builder' )    => $server,
+			__( 'Active Plugins', 'wee-builder' )        => $plugins,
+		);
 
 		$report = '';
 
-		foreach ( $rows as $label => $value ) {
-			$report .= $label . ': ' . $value . "\n";
+		foreach ( $sections as $title => $rows ) {
+			$report .= "\n### " . $title . " ###\n\n";
+
+			foreach ( $rows as $label => $cell ) {
+				$report .= $label . ': ' . $cell[1] . "\n";
+			}
 		}
 
-		echo '<div class="wrap wee-adm-wrap"><h1 class="screen-reader-text">' . esc_html__( 'System Status', 'wee-builder' ) . '</h1>';
-		echo '<section class="wee-adm-card"><h2>' . esc_html__( 'System Status', 'wee-builder' ) . '</h2><table class="widefat striped wee-adm-table"><tbody>';
+		echo '<div class="wrap wee-adm-wrap wee-st"><h1 class="screen-reader-text">' . esc_html__( 'System Status', 'wee-builder' ) . '</h1>';
+		echo '<section class="wee-adm-card wee-st-card"><h2 class="wee-st-heading">' . esc_html__( 'System Status', 'wee-builder' ) . '</h2>';
+		echo '<p class="wee-st-intro">' . esc_html__( 'On this page you can see your version history and details regarding your site environment.', 'wee-builder' ) . '</p>';
+		echo '<div class="wee-st-notices"><div class="wee-st-notice"><svg class="wee-st-info" width="16.5" height="16.5" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="7.2" y="7" width="1.6" height="5" fill="currentColor"/><circle cx="8" cy="4.8" r="1" fill="currentColor"/></svg><p>' . esc_html__( 'Click the button below to produce a system status report. Add this information to support tickets if you are experiencing technical issues.', 'wee-builder' ) . '</p></div>';
+		echo '<div class="wee-st-notice wee-st-notice--button"><button type="button" class="button button-primary wee-st-btn" id="wee-st-get">' . esc_html__( 'Get System Report', 'wee-builder' ) . '</button></div></div>';
+		echo '<div class="wee-st-report" id="wee-st-report" hidden><textarea readonly rows="12" id="wee-st-text">' . esc_textarea( $report ) . '</textarea><p><button type="button" class="button button-primary wee-st-btn" id="wee-st-copy">' . esc_html__( 'Copy For Support', 'wee-builder' ) . '</button></p></div></section>';
 
-		foreach ( $rows as $label => $value ) {
-			echo '<tr><th scope="row">' . esc_html( (string) $label ) . '</th><td>' . esc_html( (string) $value ) . '</td></tr>';
+		foreach ( $sections as $title => $rows ) {
+			echo '<section class="wee-adm-card wee-st-card"><h3>' . esc_html( (string) $title ) . '</h3><table class="widefat"><tbody>';
+
+			foreach ( $rows as $label => $cell ) {
+				$is_plugin = 'by ' === substr( $cell[1], 0, 3 ) && __( 'Active Plugins', 'wee-builder' ) === $title;
+				$name      = $is_plugin ? esc_html( (string) $label ) : esc_html( (string) $label ) . ':';
+				$help      = $is_plugin || __( 'Active Plugins', 'wee-builder' ) === $title || sprintf( /* translators: %s: theme name. */ __( '%s Version History', 'wee-builder' ), $theme->get( 'Name' ) ) === $title ? '' : '<a href="#" class="help_tip">[?]</a>';
+				echo '<tr><td>' . $name . '</td><td class="help">' . $help . '</td><td>' . $cell[0] . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built.
+			}
+
+			echo '</tbody></table></section>';
 		}
 
-		echo '</tbody></table>';
-		echo '<p><textarea id="wee-adm-report" class="large-text code" rows="8" readonly>' . esc_textarea( $report ) . '</textarea></p>';
-		echo '<p><button type="button" class="button" id="wee-adm-copy">' . esc_html__( 'Copy report', 'wee-builder' ) . '</button></p></section></div>';
-		echo '<script>(function(){var b=document.getElementById("wee-adm-copy"),t=document.getElementById("wee-adm-report");if(!b||!t){return;}b.addEventListener("click",function(){t.focus();t.select();try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value);}else{document.execCommand("copy");}}catch(e){document.execCommand("copy");}});})();</script>';
+		echo '</div>';
+		echo '<script>(function(){var g=document.getElementById("wee-st-get"),c=document.getElementById("wee-st-copy"),r=document.getElementById("wee-st-report"),t=document.getElementById("wee-st-text");if(!g||!c||!r||!t){return;}document.querySelectorAll(".wee-st .help_tip").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();});});g.addEventListener("click",function(){r.hidden=false;t.focus();t.select();});c.addEventListener("click",function(){t.focus();t.select();try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value);}else{document.execCommand("copy");}}catch(e){document.execCommand("copy");}});})();</script>';
 	}
 }

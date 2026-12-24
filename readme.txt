@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,21 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.8 =
+* Library: every saved template has an Export button that downloads it as a JSON file, and Import template (in the Library header) adds such a file as a saved template, with a notice when this site lacks some of its elements (patch 1198).
+* Library: on screens up to 600 px wide the tabs sit on their own row, so the header buttons stay on screen (patch 1199).
+* New ability `wee-builder/convert-avada` (POST, stores nothing): converts Avada (Fusion Builder) page content into a Wee-Builder tree and lists everything that has no counterpart; the image url is read from the element's text, as Avada keeps it, and Content Boxes are converted to the `content-boxes` element with layout, columns, icon size and link text (patches 1195, 1196, 1197).
+* The Google Fonts @import and the custom-font @font-face use font-display from the filter `wee_builder_font_display` (default swap) (patch 1194).
+* The Standard Fonts list of the font pickers is one file, `assets/standard-fonts.json`, read by the editor and by PHP (`GoogleFonts::standard()`); Options uses it too (patch 1192).
+* Links to a page of the site (`/about`) go through the filter `wee_builder_local_url`, and so do the page links of Posts Grid, so an add-on can keep them inside a demo (patch 1185).
+* Settings panel: a Save as default button at the bottom saves the open element's settings as the starting values of every new element of that type (site-wide, needs edit_theme_options), and a small dot marks every section and tab that differs from the saved default (or the built-in default) (patch 1180).
+* Admin shell: Templates, Studio and Theme Builder wraps start at the same x and width as the header (22 px offset, 1100 px max) (patch 1178).
+* System Status and the admin shell: below 782 px the cards use 22.4 px padding, the two notices stack and the heading is 22.4 px (patch 1177).
+* Admin header links, version label and sub-bar icons use the Avada spacing and type sizes (22 px between items, 14.4 px links, 17 px icons).
+* Admin screens use the Avada dashboard font (Noto Sans 400 and 700, loaded from Google Fonts like Avada does).
+* System Status follows the Avada layout: heading card with Get System Report and Copy For Support, version card, WordPress Environment, Server Environment and Active Plugins cards.
+* Admin header and screens are 1100 px wide like the Avada dashboard (Options stays full width); the sub-bar row is 81 px high and cards sit 27 px apart.
 
 = 1.0.7 =
 * Test fixture: the hierarchy cases list the Checklist and Content Boxes elements (they take no children).
