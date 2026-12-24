@@ -88,6 +88,21 @@ final class GoogleFonts {
 	);
 
 	/**
+	 * wee-patch-1201: regular and bold, plus every other weight the CSS sets, as `400;700;900`.
+	 * Google skips a weight that a family does not have.
+	 *
+	 * @param string $css Compiled CSS.
+	 */
+	private static function weights( string $css ): string {
+		preg_match_all( '/(?:font-weight|--wee-[a-z0-9-]*weight)\s*:\s*([1-9]00)\b/i', $css, $found );
+
+		$weights = array_unique( array_merge( array( 400, 700 ), array_map( 'intval', $found[1] ) ) );
+		sort( $weights );
+
+		return implode( ';', $weights );
+	}
+
+	/**
 	 * `@import` for the Google families the CSS uses, or ''.
 	 *
 	 * @param string $css Compiled CSS.
@@ -122,14 +137,13 @@ final class GoogleFonts {
 			return '';
 		}
 
-		$query = array();
+		$query   = array();
+		$weights = self::weights( $css );
 
 		foreach ( array_keys( $used ) as $name ) {
 			$family = 'family=' . str_replace( ' ', '+', (string) $name );
 
-			if ( isset( self::WIDTH_AXES[ $name ] ) ) {
-				$family .= ':' . self::WIDTH_AXES[ $name ];
-			}
+			$family .= ':' . ( self::WIDTH_AXES[ $name ] ?? 'wght@' . $weights );
 
 			$query[] = $family;
 		}

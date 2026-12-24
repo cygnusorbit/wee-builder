@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,11 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.9 =
+* Editor: the section ruler now starts at the top of the canvas, without the empty strip above it.
+* Continuous integration starts its test site again, so the PHPUnit tests run after each push.
+* Google Fonts: pages now load the bold face and the other weights they use. Before, only the regular face was requested for most families, so bold text was drawn from it.
 
 = 1.0.8 =
 * Library: every saved template has an Export button that downloads it as a JSON file, and Import template (in the Library header) adds such a file as a saved template, with a notice when this site lacks some of its elements (patch 1198).

@@ -46,8 +46,15 @@ class GoogleFontsTest extends WP_UnitTestCase {
 		$css = ':root{--wee-font-heading:"Baloo 2", sans-serif}.a{font-family:Open Sans, sans-serif}.b{font-family:Open Sans}';
 
 		$this->assertSame(
-			'@import url("https://fonts.googleapis.com/css2?family=Baloo+2&family=Open+Sans&display=swap");',
+			'@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Open+Sans:wght@400;700&display=swap");',
 			GoogleFonts::import( $css )
+		);
+	}
+
+	public function test_weights_used_in_the_css_are_requested(): void { // wee-patch-1201
+		$this->assertSame(
+			'@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700;900&display=swap");',
+			GoogleFonts::import( '.a{font-family:Open Sans;font-weight:900}.b{font-weight:300}.c{font-weight:700}' )
 		);
 	}
 

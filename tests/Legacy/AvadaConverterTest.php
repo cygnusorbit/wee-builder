@@ -53,7 +53,7 @@ class AvadaConverterTest extends WP_UnitTestCase {
 		$text    = $this->first( $tree, 'text' );
 		$button  = $this->first( $tree, 'button' );
 
-		$this->assertSame( 'Hello & welcome', $heading['content']['text'] );
+		$this->assertSame( 'Hello &amp; welcome', $heading['content']['text'] );
 		$this->assertSame( '1', $heading['content']['level'] );
 		$this->assertSame( '#ffffff', $heading['style']['desktop']['color'] );
 		$this->assertSame( 'center', $heading['style']['mobile']['textAlign'] );

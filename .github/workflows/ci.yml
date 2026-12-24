@@ -28,6 +28,10 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: composer install --no-interaction --prefer-dist
+      # wee-patch-1202: the shared local test site lives in the theme repo, so CI makes its own.
+      - run: npm install --no-save @wordpress/env@^10
+      - run: |
+          echo '{ "core": null, "plugins": [ "." ] }' > .wp-env.json
       - run: npx wp-env start
       - run: composer test
 

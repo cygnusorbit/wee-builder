@@ -1456,6 +1456,8 @@ body.wee-canvas-body .wee-sticky{position:relative;top:auto;transform:none;visib
 body.admin-bar .wee-totop{bottom:24px}
 @media (prefers-reduced-motion:reduce){.wee-totop,.wee-totop--js,.wee-totop--js.is-visible{transition:none;transform:none}}
 body.wee-canvas-body .wee-totop{position:static;opacity:1;visibility:visible;transform:none}
+/* wee-patch-1204: the editor canvas has no site header, so the fixed rail starts at the top. */
+body.wee-canvas-body .wee-rail:not([data-wee-id]){top:0}
 
 /* wee-patch-453: link list */
 .wee-links{display:block}
