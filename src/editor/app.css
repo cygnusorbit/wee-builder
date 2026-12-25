@@ -106,6 +106,56 @@
 	margin-left: 4px;
 }
 
+/* wee-patch-1234: Exit button, full-height start group, phone bar. */
+.wee-topbar__start {
+	align-self: stretch;
+}
+
+.wee-editor .wee-topbar a.wee-exit {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	height: 34px;
+	margin-left: 10px;
+	padding: 0 12px;
+	border: 1px solid var(--wee-ui-border);
+	border-radius: 4px;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wee-editor .wee-topbar a.wee-exit:hover {
+	background: var(--wee-ui-bg);
+}
+
+@media (max-width: 600px) {
+	.wee-editor .wee-topbar__devices,
+	.wee-editor .wee-topbar__title,
+	.wee-editor .wee-topbar__extra,
+	.wee-editor .wee-shortcuts-toggle {
+		display: none;
+	}
+}
+
+/* wee-patch-1233: logo cell, a square as tall as the bar. */
+.wee-topbar__logo {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	align-self: stretch;
+	width: 52px;
+	margin-left: -12px;
+	border-right: 1px solid var(--wee-ui-border);
+}
+
+.wee-topbar__logo img {
+	display: block;
+	width: 36px;
+	height: auto;
+}
+
 .wee-topbar__title {
 	margin: 0 0 0 8px;
 	overflow: hidden;

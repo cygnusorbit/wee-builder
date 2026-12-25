@@ -60,6 +60,7 @@ final class Container extends Element {
 				'options' => array(
 					'boxed' => __( 'Boxed', 'wee-builder' ),
 					'full'  => __( 'Full width', 'wee-builder' ),
+					'bleed' => __( 'Full background, boxed content', 'wee-builder' ), // wee-patch-1259
 				),
 				'default' => 'boxed',
 			),
@@ -128,7 +129,8 @@ final class Container extends Element {
 	public function render( array $node, string $children_html ): string {
 		$tag   = $this->string( $node, 'tag' );
 		$tag   = in_array( $tag, self::TAGS, true ) ? $tag : 'div';
-		$width = 'full' === $this->string( $node, 'contentWidth' ) ? 'full' : 'boxed';
+		$width = $this->string( $node, 'contentWidth' );
+		$width = in_array( $width, array( 'full', 'bleed' ), true ) ? $width : 'boxed';
 		/* wee-patch-149 */
 		$attrs = $this->link_attrs( $this->content( $node, 'link' ) );
 		$tag   = '' !== $attrs ? 'a' : $tag;

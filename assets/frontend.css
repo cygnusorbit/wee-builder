@@ -37,6 +37,12 @@
 	margin-right: auto;
 }
 
+/* Full background, boxed content: the box spans the page, its columns keep the site width. wee-patch-1259 */
+.wee-container--bleed {
+	max-width: none;
+	padding-inline: max(20px, calc((100% - var(--wee-content-width, 1140px)) / 2)); /* wee-patch-1260, wee-patch-1264 */
+}
+
 /* Full: spans the whole parent. */
 .wee-container--full {
 	max-width: none;
@@ -1391,6 +1397,7 @@ html[data-wee-ruler="on"]::-webkit-scrollbar{width:0;height:0;display:none}
 .wee-chip--hl{color:var(--wee-accent,inherit)}
 
 /* a linked column (loop-item card) keeps its colours */
+a.wee-button,a.wee-button:hover,a.wee-button:focus{text-decoration:none} /* wee-patch-1263 */
 a.wee-column,a.wee-column:hover,a.wee-column:focus,a.wee-column:focus-visible,a.wee-column:active,a.wee-column:visited{color:inherit;text-decoration:none}
 a.wee-column *{text-decoration:none}
 /* wee-patch-421: the ruler fades in once its ticks are built (no flash of the static ruler) */
@@ -1932,9 +1939,9 @@ html[data-wee-theme="dark"] .wee-ptable{--wee-pt-ok:#3ddc97;--wee-pt-bad:rgba(25
 .wee-checklist__item{display:flex;align-items:flex-start;gap:.7em}
 .wee-checklist--divided .wee-checklist__item{padding-bottom:.6em;border-bottom:1px solid var(--wee-color-line,rgba(127,127,127,.3))}
 .wee-checklist--divided .wee-checklist__item:last-child{padding-bottom:0;border-bottom:0}
-.wee-checklist__icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:calc(var(--wee-checklist-size,16px) * 1.5);height:calc(var(--wee-checklist-size,16px) * 1.5);color:var(--wee-accent,#2563eb);font-size:var(--wee-checklist-size,16px);line-height:1}
+.wee-checklist__icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:calc(var(--wee-checklist-size,16px) * 1.5);height:calc(var(--wee-checklist-size,16px) * 1.5);color:var(--wee-accent,var(--wee-color-primary,#2563eb));font-size:var(--wee-checklist-size,16px);line-height:1} /* wee-patch-1268 */
 .wee-checklist__icon .wee-w-icon,.wee-checklist__icon svg{width:1em;height:1em}
-.wee-checklist--circle .wee-checklist__icon{border-radius:50%;background:var(--wee-accent,#2563eb);color:var(--wee-color-on-accent,#fff)}
+.wee-checklist--circle .wee-checklist__icon{border-radius:50%;background:var(--wee-accent,var(--wee-color-primary,#2563eb));color:var(--wee-color-on-accent,#fff)} /* wee-patch-1268 */
 .wee-checklist__text{flex:1;min-width:0}
 .wee-content-boxes{display:grid;gap:32px;grid-template-columns:repeat(var(--wee-cb-cols,3),minmax(0,1fr))}
 .wee-content-box{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -1957,3 +1964,13 @@ html[data-wee-theme="dark"] .wee-ptable{--wee-pt-ok:#3ddc97;--wee-pt-bad:rgba(25
 .wee-content-boxes--clean-horizontal .wee-content-box__title{margin:0}
 @media (max-width:900px){.wee-content-boxes{grid-template-columns:repeat(min(var(--wee-cb-cols,3),2),minmax(0,1fr))}}
 @media (max-width:640px){.wee-content-boxes{grid-template-columns:1fr}.wee-content-boxes--clean-horizontal .wee-content-box__body{grid-template-columns:1fr}}
+/* wee-patch-1274 */
+.wee-content-boxes--outline .wee-content-box__icon{width:calc(var(--wee-cb-icon,32px) * 2);height:calc(var(--wee-cb-icon,32px) * 2);border:2px solid var(--wee-accent,#2563eb);border-radius:20px}
+/* wee-patch-1276 */
+@media (min-width:1025px){.wee-nav-menu__list{justify-content:var(--wee-nav-justify,normal)}}
+/* wee-patch-1277 */
+@media (min-width:1025px){nav.wee-nav-menu{display:flex;flex-direction:column;justify-content:center}}
+/* wee-patch-1281 */
+@media (min-width:1025px){.wee-nav-menu--horizontal .sub-menu{text-align:start}}
+.wee-nav-menu.wee-nav-menu--items-underline .wee-nav-menu__list>li:is(.current-menu-item,.current-menu-ancestor,:hover,:focus-within)>a{color:var(--wee-nav-active,inherit)}
+.wee-nav-menu.wee-nav-menu--items-underline .sub-menu>li>a{padding:var(--wee-nav-sub-pad,.4em 0)}

@@ -53,6 +53,12 @@ final class Checklist extends WidgetBase {
 				),
 				'default'     => $default,
 			),
+			array(
+				'key'     => 'iconColor',
+				'label'   => __( 'Icon colour', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
 			$this->f_toggle( 'circle', __( 'Icons in a circle', 'wee-builder' ), true ),
 			$this->f_number( 'iconSize', __( 'Icon size', 'wee-builder' ), 16, 8, 64, 'px' ),
 			$this->f_toggle( 'dividers', __( 'Dividers between items', 'wee-builder' ), false ),
@@ -80,6 +86,9 @@ final class Checklist extends WidgetBase {
 		$size  = $this->int( $node, 'iconSize', 16, 8, 64 );
 		$class = 'wee-checklist' . ( $this->flag( $node, 'circle' ) ? ' wee-checklist--circle' : '' ) . ( $this->flag( $node, 'dividers' ) ? ' wee-checklist--divided' : '' );
 
-		return '<ul class="' . esc_attr( $class ) . '" style="--wee-checklist-size:' . $size . 'px">' . $html . '</ul>';
+		$color = trim( (string) ( $node['content']['iconColor'] ?? '' ) ); // wee-patch-1274.
+		$tint  = 1 === preg_match( '/^(#[0-9a-fA-F]{3,8}|rgba?\([0-9.,\s]+\))$/', $color ) ? ';--wee-accent:' . $color : '';
+
+		return '<ul class="' . esc_attr( $class ) . '" style="' . esc_attr( '--wee-checklist-size:' . $size . 'px' . $tint ) . '">' . $html . '</ul>';
 	}
 }

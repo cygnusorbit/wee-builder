@@ -125,22 +125,49 @@ final class Shell {
 	}
 
 	/**
+	 * First header entry: the "Options" menu with the theme, a plain "Extras" link without it.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function options_entry(): array {
+		if ( ! self::theme_active() ) {
+			return array( 'items' => array( 'weelloow-extras' => array() ) );
+		}
+
+		return array(
+			'label' => __( 'Options', 'wee-builder' ),
+			'items' => array(
+				'weelloow-options' => array( __( 'Global Options', 'wee-builder' ), __( 'Edit the global site options & styles.', 'wee-builder' ) ),
+				'weelloow-extras'  => array( '', __( 'Turn theme and builder extras on or off.', 'wee-builder' ) ),
+			),
+		);
+	}
+
+	/**
+	 * The WeellooW theme (or a child of it) is the active theme.
+	 */
+	public static function theme_active(): bool {
+		return 'weelloow' === get_template();
+	}
+
+	/**
 	 * Name and logo shown in the menu and header. White-label hook.
 	 *
 	 * @return array{name:string,logo_url:string}
 	 */
 	public static function brand(): array {
-		$brand = apply_filters(
+		$default = self::theme_active() ? 'WeellooW' : 'Wee Builder';
+		$brand   = apply_filters(
 			'wee_builder_admin_brand',
 			array(
-				'name'     => 'WeellooW',
+				'name'     => $default,
 				'logo_url' => '',
 			)
 		);
 		$brand = is_array( $brand ) ? $brand : array();
 
 		return array(
-			'name'     => isset( $brand['name'] ) && '' !== trim( (string) $brand['name'] ) ? (string) $brand['name'] : 'WeellooW',
+			'name'     => isset( $brand['name'] ) && '' !== trim( (string) $brand['name'] ) ? (string) $brand['name'] : $default,
 			'logo_url' => isset( $brand['logo_url'] ) ? (string) $brand['logo_url'] : '',
 		);
 	}
@@ -253,6 +280,8 @@ final class Shell {
 				'wee-forms',
 				'wee-form-entries',
 				'wee-sliders',
+				'wee-slides',
+				'wee-slider-export',
 				'wee-library',
 				'weelloow-ai',
 				'weelloow-extras',
@@ -326,7 +355,9 @@ final class Shell {
 	public static function current(): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only.
 		if ( empty( $_GET['page'] ) || ! is_string( $_GET['page'] ) ) {
-			return '';
+			// wee-patch-1235: edit screens that belong to a shell screen.
+			$slug = (string) apply_filters( 'wee_builder_admin_screen', '' );
+			return isset( self::pages()[ $slug ] ) ? $slug : '';
 		}
 
 		$slug = sanitize_key( wp_unslash( $_GET['page'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -370,13 +401,7 @@ final class Shell {
 	public static function layout(): array {
 		$layout = array(
 			'top' => array(
-				array(
-					'label' => __( 'Options', 'wee-builder' ),
-					'items' => array(
-						'weelloow-options' => array( __( 'Global Options', 'wee-builder' ), __( 'Edit the global site options & styles.', 'wee-builder' ) ),
-						'weelloow-extras'  => array( '', __( 'Turn theme and builder extras on or off.', 'wee-builder' ) ),
-					),
-				),
+				self::options_entry(),
 				array( 'items' => array( 'wee-demo-import' => array() ) ),
 				array( 'items' => array( 'wee-studio' => array() ) ),
 				array(
@@ -394,7 +419,13 @@ final class Shell {
 				),
 			),
 			'sub' => array(
-				array( 'items' => array( 'wee-theme-builder' => array() ) ),
+				array( // wee-patch-1214
+					'label' => __( 'Layouts', 'wee-builder' ),
+					'items' => array(
+						'wee-theme-builder'   => array( __( 'Layout Builder', 'wee-builder' ), __( 'Edit your site layouts.', 'wee-builder' ) ),
+						'wee-layout-sections' => array( __( 'Layout Section Builder', 'wee-builder' ), __( 'Edit specific sections of a layout.', 'wee-builder' ) ),
+					),
+				),
 				array( 'items' => array( 'wee-off-canvas' => array() ) ),
 				array( 'items' => array( 'wee-icons' => array() ) ),
 				array(
@@ -404,7 +435,18 @@ final class Shell {
 						'wee-form-entries' => array( '', __( 'Manage your form entries.', 'wee-builder' ) ),
 					),
 				),
-				array( 'items' => array( 'wee-sliders' => array() ) ),
+				array( // wee-patch-1239
+					'label' => __( 'Sliders', 'wee-builder' ),
+					'icon'  => 'dashicons-format-gallery',
+					'items' => array(
+						/* translators: %s: brand name. */
+						'wee-sliders'       => array( __( 'Sliders', 'wee-builder' ), sprintf( __( 'Edit your %s Sliders.', 'wee-builder' ), self::brand()['name'] ), 'dashicons-layout' ),
+						/* translators: %s: brand name. */
+						'wee-slides'        => array( __( 'Slides', 'wee-builder' ), sprintf( __( 'Edit your %s Slides.', 'wee-builder' ), self::brand()['name'] ), 'dashicons-text-page' ),
+						/* translators: %s: brand name. */
+						'wee-slider-export' => array( __( 'Export / Import Sliders', 'wee-builder' ), sprintf( __( 'Export & import your %s sliders.', 'wee-builder' ), self::brand()['name'] ), 'dashicons-migrate' ),
+					),
+				),
 				array( 'items' => array( 'wee-library' => array() ) ),
 			),
 		);
@@ -440,7 +482,7 @@ final class Shell {
 				$items[ $slug ]  = array(
 					'label' => isset( $meta[0] ) && '' !== $meta[0] ? (string) $meta[0] : (string) $pages[ $slug ]['menu_title'],
 					'desc'  => isset( $meta[1] ) ? (string) $meta[1] : '',
-					'icon'  => (string) $pages[ $slug ]['icon'],
+					'icon'  => isset( $meta[2] ) ? (string) $meta[2] : (string) $pages[ $slug ]['icon'],
 					'url'   => admin_url( 'admin.php?page=' . $slug ),
 				);
 			}
@@ -448,6 +490,7 @@ final class Shell {
 			$out[] = array(
 				'label' => isset( $entry['label'] ) ? (string) $entry['label'] : '',
 				'rest'  => ! empty( $entry['rest'] ),
+				'icon'  => isset( $entry['icon'] ) ? (string) $entry['icon'] : '',
 				'items' => $items,
 			);
 		}
@@ -482,7 +525,7 @@ final class Shell {
 			echo '<li class="wee-adm-menu__item' . ( $drop ? ' has-sub' : '' ) . ( $active ? ' is-active' : '' ) . '"><a href="' . esc_url( $first['url'] ) . '" class="wee-adm-menu__link' . ( $active ? ' is-active' : '' ) . '"' . ( $active ? ' aria-current="page"' : '' ) . ( $drop ? ' aria-haspopup="true"' : '' ) . '>';
 
 			if ( $icons ) {
-				echo '<span class="dashicons ' . esc_attr( $first['icon'] ) . '" aria-hidden="true"></span>';
+				echo '<span class="dashicons ' . esc_attr( ! empty( $entry['icon'] ) ? $entry['icon'] : $first['icon'] ) . '" aria-hidden="true"></span>';
 			}
 
 			echo '<span>' . esc_html( $label ) . '</span></a>';
@@ -528,7 +571,7 @@ final class Shell {
 
 		// Screens nobody placed go into the entry marked `rest`.
 		foreach ( $pages as $slug => $page ) {
-			if ( isset( $placed[ $slug ] ) || ! current_user_can( (string) $page['capability'] ) ) {
+			if ( isset( $placed[ $slug ] ) || 'wee-layout-sections' === $slug || ! current_user_can( (string) $page['capability'] ) ) {
 				continue;
 			}
 

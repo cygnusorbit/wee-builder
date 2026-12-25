@@ -48,6 +48,7 @@ final class ConvertAbilities {
 					'images'  => array( 'type' => 'object', 'description' => 'Attachment id => url, for images that are not on this site.', 'additionalProperties' => array( 'type' => 'string' ) ),
 					'globals' => array( 'type' => 'object', 'description' => 'fusion_global id => shortcode content.', 'additionalProperties' => array( 'type' => 'string' ) ),
 					'palette' => $map,
+					'faqs'    => array( 'type' => 'array', 'description' => 'Questions for fusion_faq: {question, answer, category}.', 'items' => array( 'type' => 'object', 'additionalProperties' => array( 'type' => 'string' ) ) ), // wee-patch-1253
 				),
 				'additionalProperties' => false,
 			),
@@ -83,15 +84,16 @@ final class ConvertAbilities {
 			}
 
 			$content = (string) $post->post_content;
+			$title   = (string) $post->post_title; // wee-patch-1282.
 		}
 
 		if ( '' === trim( $content ) ) {
 			return new WP_Error( 'wee_builder_no_content', __( 'Give content or the id of a page that has some.', 'wee-builder' ), array( 'status' => 400 ) );
 		}
 
-		$opts = array();
+		$opts = isset( $title ) ? array( 'title' => $title ) : array();
 
-		foreach ( array( 'images', 'globals', 'palette' ) as $key ) {
+		foreach ( array( 'images', 'globals', 'palette', 'faqs' ) as $key ) {
 			if ( isset( $in[ $key ] ) && is_array( $in[ $key ] ) ) {
 				$opts[ $key ] = $in[ $key ];
 			}

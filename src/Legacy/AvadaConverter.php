@@ -29,7 +29,7 @@ final class AvadaConverter {
 	 *
 	 * @var string[]
 	 */
-	private const STRUCTURAL = array( 'fusion_builder_container', 'fusion_builder_row', 'fusion_builder_row_inner', 'fusion_builder_column', 'fusion_builder_column_inner', 'fusion_checklist', 'fusion_content_boxes' );
+	private const STRUCTURAL = array( 'fusion_builder_container', 'fusion_builder_row', 'fusion_builder_row_inner', 'fusion_builder_column', 'fusion_builder_column_inner', 'fusion_checklist', 'fusion_content_boxes', 'fusion_accordion', 'fusion_pricing_table', 'fusion_pricing_column', 'fusion_images' ); // wee-patch-1253
 
 	/**
 	 * Attribute suffix => device.
@@ -104,7 +104,8 @@ final class AvadaConverter {
 			$root[] = $me->node( 'container', array(), array(), array(), $loose );
 		}
 
-		$tree   = ( new Tree() )->normalize(
+		// Seeded by the source, so two documents never share ids. wee-patch-1257.
+		$tree   = ( new Tree() )->seed( md5( $content ) )->normalize(
 			array(
 				'version' => Tree::VERSION,
 				'root'    => $root,
@@ -264,10 +265,25 @@ final class AvadaConverter {
 	 * @return array<int,array<string,mixed>>
 	 */
 	private function map_list( array $list ): array {
-		$out = array();
+		$out     = array();
+		$toggles = array(); // wee-patch-1253
 
 		foreach ( $list as $n ) {
+			if ( 'fusion_toggle' === $n['t'] ) {
+				$toggles[] = $n;
+				continue;
+			}
+
+			if ( array() !== $toggles ) {
+				$out[]   = $this->accordion( $toggles, array() );
+				$toggles = array();
+			}
+
 			$out = array_merge( $out, $this->map_node( $n ) );
+		}
+
+		if ( array() !== $toggles ) {
+			$out[] = $this->accordion( $toggles, array() );
 		}
 
 		return $out;
@@ -303,6 +319,10 @@ final class AvadaConverter {
 				return array( $this->title( $a, $r ) );
 
 			case 'fusion_text':
+				// wee-patch-1267: the selector shortcode typed into a text block.
+				if ( '[wpml_language_selector_widget]' === trim( wp_strip_all_tags( $r ) ) ) {
+					return array( $this->node( 'language-switcher', array(), array(), array() ) );
+				}
 				return array( $this->text( $a, $r ) );
 
 			case 'fusion_button':
@@ -318,7 +338,44 @@ final class AvadaConverter {
 				return array( $this->checklist( $n ) );
 
 			case 'fusion_content_boxes':
-				return array( $this->content_boxes( $n ) );
+				$notes = $this->footnotes( $n ); // wee-patch-1277.
+				return array() !== $notes ? $notes : array( $this->content_boxes( $n ) );
+
+			case 'fusion_accordion':
+				return array( $this->accordion( $n['k'], $a ) );
+
+			case 'fusion_fontawesome':
+				return array( $this->font_icon( $a ) );
+
+			case 'fusion_pricing_table':
+				return $this->pricing( $n );
+
+			case 'fusion_blog':
+				return array( $this->node( 'posts-grid', array( 'postType' => 'post', 'number' => max( 1, (int) ( $a['number_posts'] ?? 6 ) ), 'columns' => max( 1, (int) ( $a['blog_grid_columns'] ?? 3 ) ) ), array(), $this->advanced( $a ) ) );
+
+			case 'fusion_portfolio':
+				return array( $this->node( 'portfolio', array( 'number' => (int) ( $a['number_posts'] ?? 6 ), 'columns' => max( 1, (int) ( $a['columns'] ?? 0 ) ?: 3 ), 'pagination' => 'none', 'titleDisplay' => 'title' ), array(), $this->advanced( $a ) ) );
+
+			case 'fusion_faq':
+				return $this->faq( $a );
+
+			case 'fusion_search':
+				$found = array();
+				$this->box( $a, 'margin', $found );
+
+				return array( $this->node( 'search', array( 'placeholder' => '' !== trim( $a['placeholder'] ?? '' ) ? $a['placeholder'] : 'Search...' ), $found, $this->advanced( $a ) ) );
+
+			case 'fusion_menu': // wee-patch-1255
+				return array( $this->menu( $a ) );
+
+			case 'fusion_social_links':
+				return $this->social( $a );
+
+			case 'wpml_language_selector_widget':
+				return array( $this->node( 'language-switcher', array(), array(), array() ) );
+
+			case 'fusion_images':
+				return array( $this->images( $n ) );
 
 			case 'fusion_global':
 				return $this->global_element( (int) ( $a['id'] ?? 0 ) );
@@ -362,6 +419,21 @@ final class AvadaConverter {
 			$style['desktop']['backgroundRepeat']   = '' !== trim( $a['background_repeat'] ?? '' ) ? trim( $a['background_repeat'] ) : 'no-repeat';
 		}
 
+		// A gradient section with no picture. wee-patch-1274.
+		$start = trim( $a['gradient_start_color'] ?? '' );
+		$end   = trim( $a['gradient_end_color'] ?? '' );
+		if ( '' === $img && 1 === preg_match( '/^(#[0-9a-fA-F]{3,8}|rgba?\([0-9.,\s]+\))$/', $start ) && 1 === preg_match( '/^(#[0-9a-fA-F]{3,8}|rgba?\([0-9.,\s]+\))$/', $end ) ) {
+			$style['desktop']['backgroundImage'] = 'linear-gradient(180deg, ' . $start . ' ' . (int) ( $a['gradient_start_position'] ?? 0 ) . '%, ' . $end . ' ' . (int) ( $a['gradient_end_position'] ?? 100 ) . '%)';
+		}
+
+		// Avada lays a gradient over the section picture. wee-patch-1260.
+		$from = trim( $a['gradient_start_color'] ?? '' );
+		$to   = trim( $a['gradient_end_color'] ?? '' );
+		$rgb  = '/^(#[0-9a-fA-F]{3,8}|rgba?\([0-9.,\s]+\))$/';
+		if ( '' !== $img && 1 === preg_match( $rgb, $from ) && 1 === preg_match( $rgb, $to ) ) {
+			$style['desktop']['backgroundImage']    = 'linear-gradient(' . $from . ' ' . (int) ( $a['gradient_start_position'] ?? 0 ) . '%, ' . $to . ' ' . (int) ( $a['gradient_end_position'] ?? 100 ) . '%), ' . $style['desktop']['backgroundImage'];
+		}
+
 		if ( 'yes' === ( $a['hundred_percent_height'] ?? '' ) ) {
 			$style['desktop']['minHeight'] = '100vh';
 		}
@@ -374,18 +446,77 @@ final class AvadaConverter {
 			}
 		}
 
+		// Avada still insets the columns when side padding is zero. wee-patch-1267.
+		if ( 'yes' !== ( $a['hundred_percent'] ?? '' ) ) {
+			foreach ( self::DEVICES as $device ) {
+				foreach ( array( 'left', 'right' ) as $side ) {
+					if ( in_array( $style[ $device ]['padding'][ $side ] ?? '', array( '0px', '0%', '0' ), true ) ) {
+						unset( $style[ $device ]['padding'][ $side ] );
+					}
+				}
+			}
+		}
+
 		$tag = trim( $a['container_tag'] ?? '' );
 
-		return $this->node(
+				return $this->node(
 			'container',
 			array(
 				'tag'          => '' !== $tag ? $tag : 'div',
-				'contentWidth' => 'yes' === ( $a['hundred_percent'] ?? '' ) ? 'full' : 'boxed',
+				// Avada paints a section background across the page. wee-patch-1259.
+				'contentWidth' => 'yes' === ( $a['hundred_percent'] ?? '' ) ? 'full' : 'bleed', // wee-patch-1266: side space at every width.
 			),
 			$style,
 			$this->advanced( $a ),
-			$this->map_list( $n['k'] )
+			$this->side_spacing( $this->fill_row( $this->map_list( $n['k'] ), $n['k'] ) )
 		);
+	}
+
+	/**
+	 * Rounding must not leave a full row short: the last column takes the rest. wee-patch-1275.
+	 *
+	 * @param array<int,array<string,mixed>> $nodes Converted columns.
+	 * @param array<int,array<string,mixed>> $kids  Source columns.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function fill_row( array $nodes, array $kids ): array {
+		if ( 1 === count( $kids ) && 'fusion_builder_row' === ( $kids[0]['t'] ?? '' ) ) { // wee-patch-1276.
+			$kids = $kids[0]['k'];
+		}
+		$kids = array_values( array_filter( $kids, static fn( array $k ): bool => 0 === strpos( (string) ( $k['t'] ?? '' ), 'fusion_builder_column' ) ) );
+
+		if ( count( $nodes ) < 2 || count( $nodes ) !== count( $kids ) ) {
+			return $nodes;
+		}
+
+		$source = 0.0;
+		$used   = 0.0;
+		$last   = count( $nodes ) - 1;
+
+		foreach ( $nodes as $i => $node ) {
+			$type = (string) ( $kids[ $i ]['a']['type'] ?? '' );
+			if ( ! is_numeric( $type ) || 'column' !== ( $node['type'] ?? '' ) ) {
+				return $nodes;
+			}
+			$source += (float) $type;
+			if ( $i < $last ) {
+				list( $num, $den ) = array_map( 'intval', explode( '_', $node['content']['width'] ) );
+				$used             += $num / $den;
+			}
+		}
+
+		if ( abs( $source - 100 ) > 1 ) {
+			return $nodes;
+		}
+
+		foreach ( array( '1_2', '1_3', '2_3', '1_4', '3_4', '1_5', '2_5', '3_5', '4_5', '1_6', '5_6' ) as $w ) {
+			list( $num, $den ) = array_map( 'intval', explode( '_', $w ) );
+			if ( abs( $num / $den - ( 1 - $used ) ) < 0.001 ) {
+				$nodes[ $last ]['content']['width'] = $w;
+			}
+		}
+
+		return $nodes;
 	}
 
 	/**
@@ -395,7 +526,24 @@ final class AvadaConverter {
 	private function column( array $n ): array {
 		$a       = $n['a'];
 		$widths  = array( '1_1', '1_2', '1_3', '2_3', '1_4', '3_4', '1_5', '2_5', '3_5', '4_5', '1_6', '5_6' );
-		$pick    = static fn( string $v, string $fallback ): string => in_array( $v, $widths, true ) ? $v : $fallback;
+		// A percentage ("62", "20.00") takes the nearest width. wee-patch-1256.
+		$pick    = static function ( string $v, string $fallback ) use ( $widths ): string {
+			if ( is_numeric( $v ) && (float) $v > 0 ) {
+				$best = '1_1';
+				$diff = 101.0;
+				foreach ( $widths as $w ) {
+					list( $n, $d ) = array_map( 'intval', explode( '_', $w ) );
+					$off           = abs( 100 * $n / $d - (float) $v );
+					if ( $off < $diff ) {
+						$diff = $off;
+						$best = $w;
+					}
+				}
+				return $best;
+			}
+
+			return in_array( $v, $widths, true ) ? $v : $fallback;
+		};
 		$style   = array();
 		$content = array(
 			'width'       => $pick( trim( $a['type'] ?? '' ), '1_1' ),
@@ -441,8 +589,47 @@ final class AvadaConverter {
 			);
 		}
 
-		if ( '' !== trim( $a['spacing_left'] ?? '' ) || '' !== trim( $a['spacing_right'] ?? '' ) ) {
-			$this->gap( 'Column side spacing (Avada gutter percent) not carried over' );
+		// A column drawn as a card keeps its box and its width inside the side spacing. wee-patch-1261.
+		$boxed = '' !== $bg || 'yes' === ( $a['box_shadow'] ?? '' ) || '' !== trim( $a['border_sizes_top'] ?? $a['border_sizes_right'] ?? '' );
+
+		if ( $boxed ) {
+			$this->card( $a, $style );
+		}
+
+		$left  = (float) ( $a['spacing_left'] ?? 0 );
+		$right = (float) ( $a['spacing_right'] ?? 0 );
+
+		if ( $boxed && ( $left > 0 || $right > 0 ) && is_numeric( $a['type'] ?? '' ) ) {
+			$style['desktop']['maxWidth']        = 'calc(' . (float) $a['type'] . '% - ' . ( $left + $right ) . '%)';
+			// Margins, not auto, so the row's own centring still works. wee-patch-1263.
+			foreach ( array( 'desktop' => '', 'tablet' => '_medium', 'mobile' => '_small' ) as $device => $suffix ) {
+				$l = (float) ( $a[ 'spacing_left' . $suffix ] ?? $left );
+				$r = (float) ( $a[ 'spacing_right' . $suffix ] ?? $right );
+
+				$style[ $device ]['margin']['left']  = $l . '%';
+				$style[ $device ]['margin']['right'] = $r . '%';
+				$width = (float) ( $a[ 'type' . $suffix ] ?? ( 'mobile' === $device ? 100 : $a['type'] ) );
+				$width = $width > 0 ? $width : ( 'mobile' === $device ? 100 : (float) $a['type'] );
+				if ( 'desktop' !== $device && ! is_numeric( $a[ 'type' . $suffix ] ?? '' ) && 'mobile' !== $device ) {
+					$width = 50.0;
+				}
+				$style[ $device ]['maxWidth'] = 'calc(' . $width . '% - ' . ( $l + $r ) . '%)';
+			}
+		} elseif ( ( $left > 0 || $right > 0 ) && is_numeric( $a['type'] ?? '' ) ) {
+			$content['_spacing'] = array( $left, $right, (float) $a['type'] );
+		} elseif ( $left > 0 || $right > 0 ) {
+			// A fraction type such as 1_2.
+			$parts = array_map( 'floatval', explode( '_', (string) ( $a['type'] ?? '1_1' ) ) );
+			$content['_spacing'] = array( $left, $right, 100 * $parts[0] / max( 1, $parts[1] ?? 1 ) );
+		}
+
+		// Avada gives a column the site's Column Margins unless it sets its own. wee-patch-1272.
+		$avada = function_exists( 'get_option' ) ? get_option( 'fusion_options' ) : null;
+		foreach ( array( 'top', 'bottom' ) as $side ) {
+			$default = is_array( $avada ) ? (string) ( $avada['col_margin'][ $side ] ?? '' ) : '';
+			if ( '' !== $default && '' === (string) ( $style['desktop']['margin'][ $side ] ?? '' ) ) {
+				$style['desktop']['margin'][ $side ] = $default;
+			}
 		}
 
 		return $this->node( 'column', $content, $style, $this->advanced( $a ), $this->map_list( $n['k'] ) );
@@ -460,6 +647,10 @@ final class AvadaConverter {
 		$this->resp( $a, 'line_height', 'lineHeight', $style );
 		$this->resp( $a, 'letter_spacing', 'letterSpacing', $style );
 		$this->box( $a, 'margin', $style );
+		$avada = function_exists( 'get_option' ) ? get_option( 'fusion_options' ) : null;
+		if ( is_array( $avada ) ) { // Avada's Title Margins. wee-patch-1273.
+			$this->default_margin( $style, (string) ( $avada['title_margin']['top'] ?? '' ), (string) ( $avada['title_margin']['bottom'] ?? '' ) );
+		}
 
 		$c = $this->color( $a['text_color'] ?? '' );
 
@@ -469,6 +660,12 @@ final class AvadaConverter {
 
 		if ( 'text' !== ( $a['title_type'] ?? 'text' ) ) {
 			$this->gap( 'Title effect (' . $a['title_type'] . ') shown as a plain heading' );
+		}
+
+		// Dynamic post title: Avada ignores the stored text. wee-patch-1282.
+		$dynamic = json_decode( (string) base64_decode( (string) ( $a['dynamic_params'] ?? '' ), true ), true );
+		if ( 'post_title' === ( $dynamic['element_content']['data'] ?? '' ) && '' !== (string) ( $this->opts['title'] ?? '' ) ) {
+			$raw = esc_html( (string) $this->opts['title'] );
 		}
 
 		$level = max( 1, min( 6, (int) ( $a['size'] ?? 2 ) ) );
@@ -496,6 +693,7 @@ final class AvadaConverter {
 		$this->resp( $a, 'line_height', 'lineHeight', $style );
 		$this->resp( $a, 'letter_spacing', 'letterSpacing', $style );
 		$this->box( $a, 'margin', $style );
+		$this->default_margin( $style, '0px', '20px' ); // Avada paragraph spacing. wee-patch-1273.
 
 		$c = $this->color( $a['text_color'] ?? '' );
 
@@ -516,6 +714,10 @@ final class AvadaConverter {
 	 */
 	private function button( array $a, string $raw ): array {
 		$style = array();
+		// Avada ignores a button's own colours and border unless its colour is "custom". wee-patch-1258.
+		if ( 'custom' !== ( $a['color'] ?? '' ) ) {
+			unset( $a['button_gradient_top_color'], $a['accent_color'], $a['border_color'], $a['border_top'], $a['border_right'], $a['border_bottom'], $a['border_left'] );
+		}
 		$bgc   = $this->color( $a['button_gradient_top_color'] ?? '' );
 		$fg    = $this->color( $a['accent_color'] ?? '' );
 		$bc    = $this->color( $a['border_color'] ?? '' );
@@ -565,7 +767,21 @@ final class AvadaConverter {
 
 		if ( '' !== trim( $a['icon'] ?? '' ) ) {
 			$content['icon'] = $this->icon( $a['icon'], '' );
-			$this->gap( 'Button icon position and divider not carried over' );
+			if ( 'yes' === ( $a['icon_divider'] ?? '' ) ) {
+				$this->gap( 'Button icon divider not carried over' );
+			}
+		}
+
+		// wee-patch-1262.
+		if ( 'right' === ( $a['icon_position'] ?? '' ) ) {
+			$content['iconPosition'] = 'after';
+		}
+
+		$family = function_exists( 'get_option' ) ? (string) ( ( (array) get_option( 'fusion_options', array() ) )['button_typography']['font-family'] ?? '' ) : ''; // wee-patch-1278.
+		// An element font set to an Avada variable has no meaning here. wee-patch-1283.
+		if ( '' !== $family ) {
+			$style['desktop']['fontFamily'] = $family;
+			$style['desktop']['fontWeight'] = $style['desktop']['fontWeight'] ?? '500';
 		}
 
 		return $this->node( 'button', $content, $style, $this->advanced( $a ) );
@@ -714,6 +930,7 @@ final class AvadaConverter {
 		return $this->node(
 			'checklist',
 			array(
+				'iconColor' => $this->color( $a['circlecolor'] ?? ( $a['iconcolor'] ?? '' ) ),
 				'items' => $items,
 				'icon'  => $default,
 			),
@@ -723,12 +940,48 @@ final class AvadaConverter {
 	}
 
 	/**
+	 * Boxes that only hold styled small print become one Text element each. wee-patch-1277.
+	 *
+	 * @param array<string,mixed> $n Content boxes node.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function footnotes( array $n ): array {
+		$out = array();
+
+		foreach ( $n['k'] as $kid ) {
+			$a   = $kid['a'] ?? array();
+			$raw = (string) ( $kid['r'] ?? '' );
+
+			if ( '' !== trim( ( $a['icon'] ?? '' ) . ( $a['title'] ?? '' ) . ( $a['link'] ?? '' ) . ( $a['image'] ?? '' ) ) ) {
+				return array();
+			}
+			if ( 1 !== preg_match( '~font-size:\s*(\d+px);\s*color:\s*(#[0-9a-fA-F]{3,8});~', $raw, $m ) ) {
+				return array();
+			}
+
+			$out[] = $this->node(
+				'text',
+				array( 'html' => esc_html( self::plain( $raw ) ) ),
+				array(
+					'desktop' => array(
+						'fontSize' => $m[1],
+						'color'    => $m[2],
+					),
+				),
+				$this->advanced( $n['a'] )
+			);
+		}
+
+		return $out;
+	}
+
+	/**
 	 * @param array<string,mixed> $n Content boxes node.
 	 * @return array<string,mixed>
 	 */
 	private function content_boxes( array $n ): array {
 		$a       = $n['a'];
-		$default = $this->icon( $a['icon'] ?? '', 'star' );
+		$default = $this->icon( $a['icon'] ?? '', '' ); // wee-patch-1268: no invented star.
 		$boxes   = array();
 
 		foreach ( $n['k'] as $kid ) {
@@ -763,6 +1016,25 @@ final class AvadaConverter {
 			);
 		}
 
+		// Only text: a Text element, so the boxes' default icon is not added. wee-patch-1269.
+		$extra = array_filter( $boxes, static fn( array $b ): bool => '' !== $b['icon'] || '' !== $b['title'] || '' !== $b['link']['url'] );
+
+		if ( array() === $extra ) {
+			$html = implode( '<br><br>', array_filter( array_map( static fn( array $b ): string => esc_html( $b['text'] ), $boxes ) ) );
+
+			// The source often greys this footnote with an inline style. wee-patch-1274.
+			$look = array();
+			$raw  = implode( '', array_map( static fn( array $kid ): string => (string) ( $kid['r'] ?? '' ), $n['k'] ) );
+			if ( 1 === preg_match( '~font-size:\s*(\d+px);\s*color:\s*(#[0-9a-fA-F]{3,8});~', $raw, $m ) ) {
+				$look['desktop'] = array(
+					'fontSize' => $m[1],
+					'color'    => $m[2],
+				);
+			}
+
+			return $this->node( 'text', array( 'html' => $html ), $look, $this->advanced( $a ) );
+		}
+
 		if ( (int) ( $a['columns'] ?? 1 ) > 1 ) {
 			$this->gap( 'Content boxes in several columns' );
 		}
@@ -779,10 +1051,246 @@ final class AvadaConverter {
 			'columns'  => max( 1, min( 6, (int) ( $a['columns'] ?? 1 ) ) ),
 			'circle'   => in_array( (string) ( $a['icon_circle'] ?? 'yes' ), array( 'yes', 'on', '1', 'true' ), true ) && '' !== trim( (string) ( $a['circlecolor'] ?? '' ) ) && 0 !== strpos( preg_replace( '~\s+~', '', (string) ( $a['circlecolor'] ?? '' ) ), 'rgba(0,0,0,0)' ),
 			'iconSize' => max( 12, min( 96, (int) ( $a['icon_size'] ?? 32 ) ) ),
-			'boxes'    => $boxes,
+			'iconColor' => $this->color( $a['iconcolor'] ?? '' ),
+				'outline'   => (int) ( $a['outercirclebordersize'] ?? 0 ) > 0,
+				'boxes'    => $boxes,
 		);
 
 		return $this->node( 'content-boxes', $content, array(), $this->advanced( $a ) );
+	}
+
+	/**
+	 * Neighbouring toggles become one accordion. wee-patch-1253.
+	 *
+	 * @param array<int,array<string,mixed>> $kids Toggle nodes.
+	 * @param array<string,string>           $a    Accordion attributes.
+	 * @return array<string,mixed>
+	 */
+	private function accordion( array $kids, array $a ): array {
+		$items = array();
+		$open  = 0;
+
+		foreach ( $kids as $kid ) {
+			if ( 'fusion_toggle' !== $kid['t'] ) {
+				continue;
+			}
+
+			$raw = (string) $kid['r'];
+
+			if ( 1 === preg_match( '~\[fusion_~', $raw ) ) {
+				$this->gap( 'Elements nested inside a toggle are kept as text' );
+			}
+
+			$items[] = array(
+				'title'   => self::plain( (string) ( $kid['a']['title'] ?? '' ) ),
+				'content' => $this->inline_paragraphs( $raw ),
+			);
+
+			if ( 0 === $open && 'yes' === ( $kid['a']['open'] ?? '' ) ) {
+				$open = count( $items );
+			}
+		}
+
+		$content = array(
+			'items'      => $items,
+			'singleOpen' => false,
+			'firstOpen'  => false,
+			'openItem'   => $open,
+			'icon'       => 'plus',
+			'variant'    => 'lines', // wee-patch-1286.
+			'titleFont'  => 'heading',
+		);
+		$style   = array();
+
+		$this->box( $a, 'margin', $style );
+
+		return $this->node( 'accordion', $content, $style, $this->advanced( $a ) );
+	}
+
+	/** Accordion rich text has no <p>: paragraphs become a blank line. wee-patch-1253. */
+	private function inline_paragraphs( string $html ): string {
+		$html = $this->rich( $html );
+		$html = preg_replace( '~</p>\s*~i', '<br><br>', $html ) ?? $html;
+		$html = preg_replace( '~<p\b[^>]*>~i', '', $html ) ?? $html;
+
+		return trim( preg_replace( '~(?:<br\s*/?>\s*)+$~i', '', $html ) ?? $html );
+	}
+
+	/**
+	 * @param array<string,string> $a Attributes.
+	 * @return array<string,mixed>
+	 */
+	private function font_icon( array $a ): array {
+		$style = array();
+		$c     = $this->color( $a['iconcolor'] ?? '' );
+
+		if ( '' !== $c ) {
+			$style['desktop']['color'] = $c;
+		}
+
+		$this->resp( $a, 'alignment', 'textAlign', $style );
+		$this->box( $a, 'margin', $style );
+
+		if ( 'yes' === ( $a['spin'] ?? '' ) || 'yes' === ( $a['circle'] ?? '' ) ) {
+			$this->gap( 'Icon spin or circle not carried over' );
+		}
+
+		$content = array(
+			'slug' => $this->icon( $a['icon'] ?? '', 'star' ),
+			'size' => max( 8, min( 512, (int) ( $a['size'] ?? 24 ) ) ),
+		);
+		$link    = trim( $a['link'] ?? '' );
+
+		if ( '' !== $link ) {
+			$content['link'] = array(
+				'url'    => $link,
+				'target' => '_blank' === ( $a['linktarget'] ?? '' ) ? '_blank' : '',
+				'rel'    => '',
+			);
+		}
+
+		return $this->node( 'icon', $content, $style, $this->advanced( $a ) );
+	}
+
+	/**
+	 * @param array<string,mixed> $n Pricing table node.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function pricing( array $n ): array {
+		$plans = array();
+		$extra = array();
+
+		foreach ( $n['k'] as $col ) {
+			if ( 'fusion_pricing_column' !== $col['t'] ) {
+				continue;
+			}
+
+			$plan  = array(
+				'name'          => self::plain( (string) ( $col['a']['title'] ?? '' ) ),
+				'topLabel'      => '',
+				'tagline'       => '',
+				'monthly'       => '',
+				'yearly'        => '',
+				'featured'      => 'yes' === ( $col['a']['standout'] ?? '' ),
+				'featuresLabel' => '',
+				'buttonText'    => '',
+				'buttonIcon'    => '',
+			);
+			$lines = array();
+
+			foreach ( $col['k'] as $kid ) {
+				if ( 'fusion_pricing_price' === $kid['t'] ) {
+					$cur   = (string) ( $kid['a']['currency'] ?? '' );
+					$price = (string) ( $kid['a']['price'] ?? '' );
+
+					$plan['monthly'] = 'right' === ( $kid['a']['currency_position'] ?? '' ) ? $price . $cur : $cur . $price;
+					$plan['perText'] = self::plain( (string) ( $kid['a']['time'] ?? '' ) );
+				} elseif ( 'fusion_pricing_row' === $kid['t'] ) {
+					$lines[] = self::plain( (string) $kid['r'] );
+				} elseif ( 'fusion_pricing_footer' === $kid['t'] ) {
+					$pos = 0;
+					foreach ( $this->parse( (string) $kid['r'], $pos, null ) as $f ) {
+						if ( 'fusion_button' === $f['t'] && '' === $plan['buttonText'] ) {
+							$plan['buttonText'] = self::plain( (string) $f['r'] );
+							$plan['buttonLink'] = array(
+								'url'    => trim( $f['a']['link'] ?? '' ),
+								'target' => '',
+								'rel'    => '',
+							);
+						} else {
+							$extra = array_merge( $extra, $this->map_node( $f ) );
+						}
+					}
+				}
+			}
+
+			$plan['features'] = implode( "\n", $lines );
+			$plans[]          = $plan;
+		}
+
+		if ( array() === $plans ) {
+			return $extra;
+		}
+
+		$table = $this->node(
+			'pricing-table',
+			array(
+				'plans'         => $plans,
+				'showSwitch'    => false,
+				'defaultPeriod' => 'monthly',
+				'currency'      => '',
+				'noteRight'     => '',
+			),
+			array(),
+			$this->advanced( $n['a'] )
+		);
+
+		return array_merge( array( $table ), $extra );
+	}
+
+	/**
+	 * Avada FAQ element: the questions are posts, given in the `faqs` option. wee-patch-1253.
+	 *
+	 * @param array<string,string> $a Attributes.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function faq( array $a ): array {
+		$items = array();
+
+		foreach ( (array) ( $this->opts['faqs'] ?? array() ) as $faq ) {
+			if ( ! is_array( $faq ) ) {
+				continue;
+			}
+
+			$items[] = array(
+				'question' => self::plain( (string) ( $faq['question'] ?? '' ) ),
+				'answer'   => $this->inline_paragraphs( (string) ( $faq['answer'] ?? '' ) ),
+				'category' => (string) ( $faq['category'] ?? '' ),
+			);
+		}
+
+		if ( array() === $items ) {
+			$this->gap( 'FAQ list: no questions given' );
+
+			return array();
+		}
+
+		return array( $this->node( 'faq', array( 'items' => $items, 'filters' => 'no' ), array(), $this->advanced( $a ) ) );
+	}
+
+	/**
+	 * @param array<string,mixed> $n Images node.
+	 * @return array<string,mixed>
+	 */
+	private function images( array $n ): array {
+		$items = array();
+
+		foreach ( $n['k'] as $kid ) {
+			if ( 'fusion_image' !== $kid['t'] ) {
+				continue;
+			}
+
+			$url = trim( $kid['a']['image'] ?? '' );
+			$id  = (int) explode( '|', (string) ( $kid['a']['image_id'] ?? '' ) )[0];
+
+			if ( '' === $url && $id > 0 ) {
+				$url = (string) ( $this->opts['images'][ $id ] ?? '' );
+			}
+
+			if ( '' !== $url ) {
+				$items[] = array(
+					'image'   => array(
+						'id'  => 0,
+						'url' => $url,
+						'alt' => (string) ( $kid['a']['alt'] ?? '' ),
+					),
+					'title'   => '',
+					'caption' => '',
+				);
+			}
+		}
+
+		return $this->node( 'gallery', array( 'items' => $items, 'columns' => max( 1, min( 6, count( $items ) ) ) ), array(), $this->advanced( $n['a'] ) );
 	}
 
 	/**
@@ -822,8 +1330,64 @@ final class AvadaConverter {
 	 * @param array<int,mixed>    $children Children.
 	 * @return array<string,mixed>
 	 */
+	/**
+	 * Avada column spacing is a percent of the row, less half its 4% column gutter on the row edge. wee-patch-1273.
+	 *
+	 * @param array<int,array<string,mixed>> $nodes Columns of one section.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function side_spacing( array $nodes ): array {
+		$used = 0.0;
+		foreach ( $nodes as $i => $node ) {
+			$sp = $node['content']['_spacing'] ?? null;
+			unset( $nodes[ $i ]['content']['_spacing'] );
+			$width = is_array( $sp ) ? $sp[2] : 0.0;
+			$first = $used < 1.0;
+			$used += $width > 0 ? $width : 100.0;
+			$last  = $used > 99.0;
+			if ( $last ) {
+				$used = 0.0;
+			}
+			if ( ! is_array( $sp ) ) {
+				continue;
+			}
+			foreach ( array( 'left' => array( $sp[0], $first ), 'right' => array( $sp[1], $last ) ) as $side => $v ) {
+				if ( '' !== (string) ( $nodes[ $i ]['style']['desktop']['padding'][ $side ] ?? '' ) ) {
+					continue;
+				}
+				$value = $v[1] ? max( 0.0, $v[0] - 2 ) . '%' : 'calc(' . $v[0] . '% - 10px)';
+				$nodes[ $i ]['style']['desktop']['padding'][ $side ] = $value;
+				$nodes[ $i ]['style']['tablet']['padding'][ $side ]  = '0px';
+				$nodes[ $i ]['style']['mobile']['padding'][ $side ]  = '0px';
+			}
+		}
+
+		return $nodes;
+	}
+
+	/**
+	 * @param array<string,mixed> $style Node style.
+	 */
+	private function default_margin( array &$style, string $top, string $bottom ): void {
+		foreach ( array( 'top' => $top, 'bottom' => $bottom ) as $side => $value ) {
+			if ( '' !== $value && '' === (string) ( $style['desktop']['margin'][ $side ] ?? '' ) ) {
+				$style['desktop']['margin'][ $side ] = $value;
+			}
+		}
+	}
+
 	private function node( string $type, array $content, array $style, array $advanced, array $children = array() ): array {
 		$this->count[ $type ] = ( $this->count[ $type ] ?? 0 ) + 1;
+
+		// A flex item only moves with align-self. wee-patch-1283.
+		if ( in_array( $type, array( 'button', 'icon' ), true ) ) {
+			foreach ( $style as $device => $set ) {
+				$to = array( 'center' => 'center', 'right' => 'flex-end', 'left' => 'flex-start' )[ $set['textAlign'] ?? '' ] ?? '';
+				if ( '' !== $to ) {
+					$style[ $device ]['alignSelf'] = $to;
+				}
+			}
+		}
 
 		return array(
 			'type'     => $type,
@@ -836,6 +1400,94 @@ final class AvadaConverter {
 
 	private function gap( string $what ): void {
 		$this->gaps[ $what ] = ( $this->gaps[ $what ] ?? 0 ) + 1;
+	}
+
+	/**
+	 * Avada menu: the WordPress menu of the same slug or name. wee-patch-1255.
+	 *
+	 * @param array<string,string> $a Attributes.
+	 * @return array<string,mixed>
+	 */
+	private function menu( array $a ): array {
+		$want = (string) ( $a['menu'] ?? '' );
+		$term = '' !== $want && function_exists( 'wp_get_nav_menu_object' ) ? wp_get_nav_menu_object( $want ) : false;
+
+		if ( ! $term ) {
+			$this->gap( 'Menu not found on this site: ' . $want );
+		}
+
+		$column  = 'column' === ( $a['direction'] ?? '' );
+		$content = array(
+			'menu'       => $term ? (string) $term->term_id : '',
+			'layout'     => $column ? 'vertical' : 'horizontal',
+			'breakpoint' => $column ? 'none' : 'tablet',
+		);
+
+		$style = array();
+		if ( 'center' === ( $a['justify_content'] ?? '' ) ) {
+			$style['desktop']['textAlign']     = 'center';
+			$style['desktop']['weeNavJustify'] = 'center'; // wee-patch-1275.
+			if ( 'column' !== ( $a['direction'] ?? '' ) ) {
+				$style['desktop']['minHeight'] = '72px'; // Measured Avada menu row. wee-patch-1277.
+			}
+		}
+		$family = trim( $a['fusion_font_family_typography'] ?? '' );
+		if ( '' !== $family ) {
+			$style['desktop']['fontFamily'] = $family;
+		}
+		$active = trim( $a['active_color'] ?? '' );
+		if ( '' !== $active && ! $column ) { // wee-patch-1281.
+			$content['itemStyle']              = 'underline';
+			$style['desktop']['weeNavActive'] = $active;
+			$style['desktop']['weeNavHover']  = $active;
+			$style['desktop']['weeNavSubPad'] = '14px 10px';
+		}
+		if ( 'yes' === ( $a['dropdown_carets'] ?? '' ) ) {
+			$content['carets'] = true;
+		}
+		$size = self::len( $a['font_size'] ?? '' );
+		if ( '' !== $size ) {
+			$style['desktop']['fontSize'] = $size;
+		}
+		if ( '' !== trim( $a['fusion_font_variant_typography'] ?? '' ) ) {
+			$style['desktop']['fontWeight'] = trim( $a['fusion_font_variant_typography'] );
+		}
+		if ( '' !== trim( $a['active_border_bottom'] ?? '' ) && '0px' !== $a['active_border_bottom'] ) {
+			$content['itemStyle'] = 'underline';
+		}
+
+		return $this->node( 'nav-menu', $content, $style, $this->advanced( $a ) );
+	}
+
+	/**
+	 * Avada social links to Social Icons.
+	 *
+	 * @param array<string,string> $a Attributes.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function social( array $a ): array {
+		$keys  = array( 'facebook' => 'facebook', 'twitter' => 'x', 'instagram' => 'instagram', 'linkedin' => 'linkedin', 'youtube' => 'youtube', 'tiktok' => 'tiktok', 'github' => 'github', 'pinterest' => 'pinterest', 'whatsapp' => 'whatsapp', 'telegram' => 'telegram', 'email' => 'email', 'rss' => 'rss' );
+		$items = array();
+
+		foreach ( $keys as $attr => $network ) {
+			$url = trim( (string) ( $a[ $attr ] ?? '' ) );
+			if ( '' === $url ) {
+				continue;
+			}
+			if ( 'email' === $network && false === strpos( $url, ':' ) ) {
+				$url = 'mailto:' . $url;
+			}
+			if ( 'whatsapp' === $network && 0 !== strpos( $url, 'http' ) && '#' !== $url ) {
+				$url = 'https://wa.me/' . preg_replace( '/\D/', '', $url );
+			}
+			$items[] = array( 'network' => $network, 'url' => $url, 'label' => '' );
+		}
+
+		if ( '' !== trim( (string) ( $a['phone'] ?? '' ) ) ) {
+			$this->gap( 'Social links phone icon has no counterpart' );
+		}
+
+		return array() === $items ? array() : array( $this->node( 'social-icons', array( 'items' => $items ), array(), $this->advanced( $a ) ) );
 	}
 
 	/**
@@ -878,6 +1530,40 @@ final class AvadaConverter {
 					$style[ $device ][ $prop ][ $side ] = $v;
 				}
 			}
+		}
+	}
+
+	/**
+	 * Border, corner radius and shadow of a card column. wee-patch-1261.
+	 *
+	 * @param array<string,string> $a     Attributes.
+	 * @param array<string,mixed>  $style Style (by reference).
+	 */
+	private function card( array $a, array &$style ): void {
+		$width = self::len( $a['border_sizes_right'] ?? $a['border_sizes_top'] ?? '' );
+		$color = $this->color( $a['border_color'] ?? '' );
+
+		if ( '' !== $width && '0px' !== $width && '' !== $color ) {
+			$style['desktop']['borderWidth'] = $width;
+			$style['desktop']['borderStyle'] = '' !== ( $a['border_style'] ?? '' ) ? $a['border_style'] : 'solid';
+			$style['desktop']['borderColor'] = $color;
+		}
+
+		$radius = self::len( $a['border_radius_top_left'] ?? '' );
+
+		if ( '' !== $radius ) {
+			$style['desktop']['borderRadius'] = $radius;
+		}
+
+		if ( 'yes' === ( $a['box_shadow'] ?? '' ) ) {
+			$shadow = $this->color( $a['box_shadow_color'] ?? '' );
+			$style['desktop']['boxShadow'] = implode( ' ', array(
+				self::len( $a['box_shadow_horizontal'] ?? '' ) ?: '0px',
+				self::len( $a['box_shadow_vertical'] ?? '' ) ?: '0px',
+				self::len( $a['box_shadow_blur'] ?? '' ) ?: '0px',
+				self::len( $a['box_shadow_spread'] ?? '' ) ?: '0px',
+				'' !== $shadow ? $shadow : 'rgba(0,0,0,0.1)',
+			) );
 		}
 	}
 
@@ -961,6 +1647,20 @@ final class AvadaConverter {
 	private function rich( string $html ): string {
 		$html = trim( $html );
 
-		return 1 === preg_match( '~<(p|div|ul|ol|h[1-6]|table|blockquote)\b~i', $html ) ? $html : trim( wpautop( $html ) );
+		// The Text element is inline only: keep blocks as line breaks. wee-patch-1284.
+		$html = (string) preg_replace_callback(
+			'~\[[a-z][^\]]*\]~i',
+			// Unquoted values: the rich text filter turns quotes into entities. wee-patch-1285.
+			static fn( array $m ): string => (string) preg_replace( '~="([\w-]+)"~', '=$1', str_replace( array( '&quot;', '&#8221;', '&#8220;', '&#8243;', '”', '“', '″' ), '"', $m[0] ) ),
+			$html
+		);
+		$html = wpautop( $html );
+		$html = (string) preg_replace( '~<h[1-6]\b[^>]*>(.*?)</h[1-6]>~is', '<strong>$1</strong><br><br>', $html );
+		$html = (string) preg_replace( '~<li\b[^>]*>~i', '• ', $html );
+		$html = (string) preg_replace( array( '~</li>~i', '~</p>|<hr\b[^>]*>~i' ), array( '<br>', '<br><br>' ), $html );
+		$html = (string) preg_replace( '~</?(p|div|ul|ol|blockquote)\b[^>]*>~i', '', $html );
+		$html = (string) preg_replace( array( '~<br\s*/?>\s*~i', '~(<br>){3,}~' ), array( '<br>', '<br><br>' ), $html );
+
+		return trim( (string) preg_replace( '~^(<br>)+|(<br>)+$~', '', trim( $html ) ) );
 	}
 }

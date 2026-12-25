@@ -116,6 +116,7 @@
 							"content": {
 								"text": "Get started",
 								"icon": "",
+								"iconPosition": "",
 								"url": "https://example.com/start",
 								"target": true,
 								"rel": "nofollow"

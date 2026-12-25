@@ -16,7 +16,15 @@ class TokensPageTest extends WP_UnitTestCase {
 		$this->assertArrayNotHasKey( TokensPage::SLUG, Shell::pages() );
 	}
 
+	public function test_old_address_points_at_the_dashboard_without_the_theme(): void {
+		add_filter( 'template', static fn() => 'other-theme' );
+
+		$this->assertStringNotContainsString( 'weelloow-options', TokensPage::url() );
+		$this->assertStringContainsString( 'page=' . Shell::SLUG, TokensPage::url() );
+	}
+
 	public function test_old_address_points_at_options_colors(): void {
+		add_filter( 'template', static fn() => 'weelloow' );
 		$this->assertStringContainsString( 'page=weelloow-options', TokensPage::url() );
 		$this->assertStringContainsString( 'section=colors', TokensPage::url() );
 	}

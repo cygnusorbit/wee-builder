@@ -102,6 +102,8 @@ const PROPERTIES = [
 	[ 'weeNavCaretGap', '--wee-nav-caret-gap' ],
 	[ 'weeNavHover', '--wee-nav-hover' ],
 	[ 'weeNavSubColor', '--wee-nav-sub-color' ],
+	[ 'weeNavActive', '--wee-nav-active' ],
+	[ 'weeNavSubPad', '--wee-nav-sub-pad' ],
 	[ 'weeCounterWeight', '--wee-counter-weight' ],
 	[ 'weeIconTone', '--wee-icon-tone' ],
 	[ 'cursor', 'cursor' ],

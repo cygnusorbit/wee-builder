@@ -88,6 +88,7 @@ final class EditorConfig {
 			'nonce'        => wp_create_nonce( 'wp_rest' ),
 			'canvasUrl'    => CanvasPage::url( (int) $post->ID ),
 			'exitUrl'      => self::exit_url( $post ),
+			'brand'        => self::brand(), // wee-patch-1233
 			'viewUrl'      => is_string( $view_url ) ? $view_url : '',
 			'breakpoints'  => array(
 				'tablet' => Compiler::BREAKPOINTS['tablet'],
@@ -161,12 +162,37 @@ final class EditorConfig {
 	}
 
 	/**
+	 * Logo shown at the start of the top bar. White label replaces it.
+	 *
+	 * @return array{name:string,logoUrl:string,version:string}
+	 */
+	private static function brand(): array {
+		$brand = Shell::brand();
+		$logo  = '' !== $brand['logo_url'] ? $brand['logo_url'] : plugins_url( 'assets/wee-logo-color.png', WEE_BUILDER_FILE );
+
+		return array(
+			'name'    => $brand['name'],
+			'logoUrl' => esc_url_raw( $logo ),
+			'version' => WEE_BUILDER_VERSION,
+		);
+	}
+
+	/**
 	 * Where "Exit" goes: the post type's list screen.
 	 */
 	public static function exit_url( WP_Post $post ): string {
-		return 'post' === $post->post_type
-			? admin_url( 'edit.php' )
-			: admin_url( 'edit.php?post_type=' . rawurlencode( $post->post_type ) );
+		$type = get_post_type_object( $post->post_type );
+
+		if ( 'post' === $post->post_type ) {
+			$url = admin_url( 'edit.php' );
+		} elseif ( null !== $type && ! $type->show_ui ) {
+			// wee-patch-1232: hidden types have no WordPress list screen.
+			$url = admin_url( 'admin.php?page=' . Shell::SLUG );
+		} else {
+			$url = admin_url( 'edit.php?post_type=' . rawurlencode( $post->post_type ) );
+		}
+
+		return (string) apply_filters( 'wee_builder_exit_url', $url, $post );
 	}
 
 	/**

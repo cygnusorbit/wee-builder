@@ -180,6 +180,8 @@ export function styleGroups() {
 				{ key: 'weeNavCaret', label: __( 'Arrow color', 'wee-builder' ), type: 'color' },
 				{ key: 'weeNavCaretGap', label: __( 'Arrow spacing', 'wee-builder' ), type: 'dimension', min: 0 },
 				{ key: 'weeNavHover', label: __( 'Link hover color', 'wee-builder' ), type: 'color', help: __( 'Colour of a link while the pointer is over it, in the bar and in the drop-down.', 'wee-builder' ) },
+				{ key: 'weeNavActive', label: __( 'Active link color', 'wee-builder' ), type: 'color', help: __( 'Underline menus: colour of the current and hovered link and its line.', 'wee-builder' ) },
+				{ key: 'weeNavSubPad', label: __( 'Drop-down link padding', 'wee-builder' ), type: 'text', help: __( 'Underline menus. For example 14px 10px.', 'wee-builder' ) },
 				{ key: 'weeNavSubColor', label: __( 'Drop-down link color', 'wee-builder' ), type: 'color', help: __( 'Text colour inside the white drop-down panel.', 'wee-builder' ) },
 			],
 		},

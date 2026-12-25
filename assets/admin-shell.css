@@ -167,9 +167,27 @@ body.wee-adm-screen a:focus:not(:focus-visible),body.wee-adm-screen button:focus
 @media (max-width:782px){.wee-st .wee-st-card{padding:22.4px}.wee-st .wee-st-notices{flex-direction:column}.wee-st .wee-st-heading{font-size:22.4px;line-height:29px}.wee-adm-screen .wee-st table.widefat td:first-child{width:40%}}
 
 /* 1178 wrap geometry */
-.wee-adm-screen #wpbody-content .wrap.wee-tpl,.wee-adm-screen #wpbody-content .wrap.wee-studio,.wee-adm-screen #wpbody-content .wrap.wee-tb{box-sizing:border-box;max-width:1100px;margin:0 0 0 22px;padding-top:0}
+.wee-adm-screen #wpbody-content .wrap.wee-tpl,.wee-adm-screen #wpbody-content .wrap.wee-studio,.wee-adm-screen #wpbody-content .wrap.wee-tb{box-sizing:border-box;max-width:1100px;margin:0 20px 0 22px;padding-top:0}
 .wee-adm-screen #wpbody-content .wrap.wee-tpl>h1:first-child,.wee-adm-screen #wpbody-content .wrap.wee-studio>h1:first-child,.wee-adm-screen #wpbody-content .wrap.wee-tb>h1:first-child{margin-top:0}
 @media (max-width:1100px){.wee-adm-screen #wpbody-content .wrap.wee-tpl,.wee-adm-screen #wpbody-content .wrap.wee-studio,.wee-adm-screen #wpbody-content .wrap.wee-tb{max-width:none;margin-right:20px}}
 
 /* 1178b first card */
 .wee-adm-screen .wrap.wee-tpl>h1.screen-reader-text+*,.wee-adm-screen .wrap.wee-studio>h1.screen-reader-text+*{margin-top:0}
+
+/* wee-patch-1215: drop downs as measured on Avada. */
+.wee-adm-head .wee-adm-sub{box-sizing:border-box;width:275px;min-width:0;max-width:calc(100vw - 56px);gap:22.4px;padding:22.4px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.1)}
+.wee-adm-head .wee-adm-sub a{gap:7px;padding:0;color:#555d66}
+.wee-adm-head .wee-adm-sub a:hover,.wee-adm-head .wee-adm-sub a:focus,.wee-adm-head .wee-adm-sub a.is-active{background:transparent;color:#555d66}
+.wee-adm-head .wee-adm-sub a .dashicons{width:17px;height:17px;font-size:17px;margin-top:1px;color:#555d66}
+.wee-adm-head .wee-adm-sub a:hover,.wee-adm-head .wee-adm-sub a:focus,.wee-adm-head .wee-adm-sub a:hover .dashicons,.wee-adm-head .wee-adm-sub a:focus .dashicons{color:var(--wee-primary)}
+.wee-adm-head .wee-adm-sub__text{gap:6px}
+.wee-adm-head .wee-adm-sub__label{line-height:1.4}
+.wee-adm-head .wee-adm-sub__desc{font-size:12.96px;color:inherit}
+@media (min-width:783px){.wee-adm-head .wee-adm-sub__desc{white-space:nowrap}.wee-adm-head .wee-adm-sub{width:max-content;min-width:275px}} /* wee-patch-1216 */
+/* wee-patch-1240: 3px underline, as wide as the item. */
+.wee-adm-head__secondary .wee-adm-menu__item{position:relative}
+.wee-adm-head__secondary .wee-adm-menu__link{position:static}
+.wee-adm-head__secondary .wee-adm-menu__link.is-active::after,.wee-adm-head__secondary .wee-adm-menu__item:hover>.wee-adm-menu__link::after{content:"";position:absolute;left:0;bottom:0;width:100%;border-bottom:3px solid var(--wee-primary)}
+/* wee-patch-1239: as on Avada, the current entry is blue and descriptions stay grey. */
+.wee-adm-head .wee-adm-sub a.is-active,.wee-adm-head .wee-adm-sub a.is-active .dashicons{color:var(--wee-primary)}
+.wee-adm-head .wee-adm-sub a .wee-adm-sub__desc{color:#555d66}

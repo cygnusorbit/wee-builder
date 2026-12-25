@@ -35,7 +35,7 @@ class AvadaConverterTest extends WP_UnitTestCase {
 		$container = $r['tree']['root'][0];
 
 		$this->assertSame( 'container', $container['type'] );
-		$this->assertSame( 'boxed', $container['content']['contentWidth'] );
+		$this->assertSame( 'bleed', $container['content']['contentWidth'] );
 		$this->assertSame( '80px', $container['style']['desktop']['padding']['top'] );
 		$this->assertSame( '24px', $container['style']['mobile']['padding']['top'] );
 		$this->assertSame( '#112233', $container['style']['desktop']['backgroundColor'] );

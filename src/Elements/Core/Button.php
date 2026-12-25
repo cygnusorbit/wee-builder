@@ -49,6 +49,16 @@ final class Button extends Element {
 				'default' => '',
 			),
 			array(
+				'key'     => 'iconPosition', // wee-patch-1261.
+				'label'   => __( 'Icon position', 'wee-builder' ),
+				'type'    => 'select',
+				'options' => array(
+					''      => __( 'Before text', 'wee-builder' ),
+					'after' => __( 'After text', 'wee-builder' ),
+				),
+				'default' => '',
+			),
+			array(
 				'key'     => 'url',
 				'label'   => __( 'Link', 'wee-builder' ),
 				'type'    => 'url',
@@ -103,6 +113,8 @@ final class Button extends Element {
 		$slug = $this->string( $node, 'icon' );
 		$svg  = '' !== $slug && Icon::has( $slug ) ? '<span class="wee-w-icon" aria-hidden="true">' . Icon::svg( $slug ) . '</span>' : '';
 
-		return '<a class="wee-button' . ( '' !== $svg ? ' wee-button--icon' : '' ) . '"' . $attrs . '>' . $svg . (string) preg_replace( '#</?a\b[^>]*>#i', '', RichText::kses( $this->string( $node, 'text' ) ) ) . '</a>';
+		$text = (string) preg_replace( '#</?a\b[^>]*>#i', '', RichText::kses( $this->string( $node, 'text' ) ) );
+
+		return '<a class="wee-button' . ( '' !== $svg ? ' wee-button--icon' : '' ) . '"' . $attrs . '>' . ( 'after' === $this->string( $node, 'iconPosition' ) ? $text . $svg : $svg . $text ) . '</a>';
 	}
 }

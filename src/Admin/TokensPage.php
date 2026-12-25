@@ -39,7 +39,8 @@ final class TokensPage {
 	 * Where the tokens are edited now.
 	 */
 	public static function url( string $notice = '' ): string {
-		$url = admin_url( 'admin.php?page=weelloow-options&section=colors' );
+		// Without the WeellooW theme there is no Options screen: go to the dashboard.
+		$url = admin_url( Shell::theme_active() ? 'admin.php?page=weelloow-options&section=colors' : 'admin.php?page=' . Shell::SLUG );
 
 		return '' === $notice ? $url : add_query_arg( 'wee_notice', $notice, $url );
 	}

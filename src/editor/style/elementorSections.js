@@ -228,7 +228,7 @@ export function elementorSections() {
 		{
 			key: 'navmenu',
 			label: __( 'Menu layout', 'wee-builder' ),
-			fields: [ 'weeNavGap', 'weeNavPad', 'weeNavLabelPad', 'weeNavJustify', 'weeNavCaret', 'weeNavCaretGap', 'weeNavHover', 'weeNavSubColor' ].map( ( k ) => pick( 'navmenu', k ) ),
+			fields: [ 'weeNavGap', 'weeNavPad', 'weeNavLabelPad', 'weeNavJustify', 'weeNavCaret', 'weeNavCaretGap', 'weeNavHover', 'weeNavSubColor', 'weeNavActive', 'weeNavSubPad' ].map( ( k ) => pick( 'navmenu', k ) ),
 		},
 		{
 			key: 'icon',

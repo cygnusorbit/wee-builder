@@ -93,6 +93,7 @@ final class Plugin {
 		Abilities\SiteAbilities::hooks(); // wee-patch-435
 		Abilities\EditabilityAbilities::hooks(); // wee-patch-441
 		Abilities\ConvertAbilities::hooks(); // wee-patch-1195
+		Abilities\MigrateAbilities::hooks(); // wee-patch-1254
 
 		// P4b: template library (post type + REST).
 		Templates\PostType::hooks();

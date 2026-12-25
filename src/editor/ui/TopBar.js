@@ -46,11 +46,11 @@ export function saveButtonState( s, status ) {
 	return { label: __( 'Publish', 'wee-builder' ), disabled: false };
 }
 
-function IconButton( { icon, label, onClick, disabled, pressed } ) {
+function IconButton( { icon, label, onClick, disabled, pressed, className = '' } ) {
 	return (
 		<button
 			type="button"
-			className={ 'wee-icon-button' + ( pressed ? ' is-pressed' : '' ) }
+			className={ 'wee-icon-button' + ( pressed ? ' is-pressed' : '' ) + ( className ? ' ' + className : '' ) }
 			aria-label={ label }
 			title={ label }
 			aria-pressed={ pressed === undefined ? undefined : pressed ? 'true' : 'false' }
@@ -193,9 +193,14 @@ export function TopBar( { onSave, onLibrary, onSearch, onSaveTemplate } ) {
 	return (
 		<header className="wee-topbar">
 			<div className="wee-topbar__start">
+				{ config.brand?.logoUrl ? (
+					<span className="wee-topbar__logo" title={ config.brand.version ? `v${ config.brand.version }` : undefined }>
+						<img src={ config.brand.logoUrl } alt={ config.brand.name } />
+					</span>
+				) : null }
 				{ config.exitUrl ? (
-					<a className="wee-icon-button" href={ config.exitUrl } aria-label={ __( 'Exit editor', 'wee-builder' ) } title={ __( 'Exit editor', 'wee-builder' ) }>
-						{ uiIcon( 'exit' ) }
+					<a className="wee-exit" href={ config.exitUrl } aria-label={ __( 'Exit editor', 'wee-builder' ) } title={ __( 'Exit editor', 'wee-builder' ) }>
+						{ __( 'Exit', 'wee-builder' ) }
 					</a>
 				) : null }
 				<h1 className="wee-topbar__title">{ config.title || __( '(no title)', 'wee-builder' ) }</h1>
@@ -206,7 +211,7 @@ export function TopBar( { onSave, onLibrary, onSearch, onSaveTemplate } ) {
 				) ) }
 			</div>
 			<div className="wee-topbar__end">
-				{ onLibrary && config.templates.canUse ? <IconButton icon="folder" label={ __( 'Library', 'wee-builder' ) } onClick={ onLibrary } /> : null }
+				{ onLibrary && config.templates.canUse ? <IconButton icon="folder" className="wee-topbar__extra" label={ __( 'Library', 'wee-builder' ) } onClick={ onLibrary } /> : null }
 				<IconButton icon="undo" label={ __( 'Undo', 'wee-builder' ) } disabled={ ! undoable } onClick={ () => dispatch( undo() ) } />
 				<IconButton icon="redo" label={ __( 'Redo', 'wee-builder' ) } disabled={ ! redoable } onClick={ () => dispatch( redo() ) } />
 				<IconButton
@@ -246,7 +251,7 @@ export function TopBar( { onSave, onLibrary, onSearch, onSaveTemplate } ) {
 						{ __( 'Unsaved changes', 'wee-builder' ) }
 					</span>
 				) : null }
-				{ onSearch ? <IconButton icon="search" label={ __( 'Search', 'wee-builder' ) } onClick={ onSearch } /> : null }
+				{ onSearch ? <IconButton icon="search" className="wee-topbar__extra" label={ __( 'Search', 'wee-builder' ) } onClick={ onSearch } /> : null }
 				<SplitSave
 					save={ save }
 					saveError={ saveError }

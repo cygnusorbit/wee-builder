@@ -62,7 +62,14 @@ final class ContentBoxes extends WidgetBase {
 				'icon-on-top'
 			),
 			$this->f_number( 'columns', __( 'Columns', 'wee-builder' ), 3, 1, 6 ),
+			array(
+				'key'     => 'iconColor',
+				'label'   => __( 'Icon colour', 'wee-builder' ),
+				'type'    => 'color',
+				'default' => '',
+			),
 			$this->f_toggle( 'circle', __( 'Icons in a circle', 'wee-builder' ), false ),
+			$this->f_toggle( 'outline', __( 'Icons in an outlined box', 'wee-builder' ), false ),
 			$this->f_number( 'iconSize', __( 'Icon size', 'wee-builder' ), 32, 12, 96, 'px' ),
 			array(
 				'key'         => 'boxes',
@@ -132,6 +139,10 @@ final class ContentBoxes extends WidgetBase {
 		$size  = $this->int( $node, 'iconSize', 32, 12, 96 );
 		$class = 'wee-content-boxes wee-content-boxes--' . $layout . ( $this->flag( $node, 'circle' ) ? ' wee-content-boxes--circle' : '' );
 
-		return '<div class="' . esc_attr( $class ) . '" style="--wee-cb-cols:' . $cols . ';--wee-cb-icon:' . $size . 'px">' . $items . '</div>';
+		$class .= $this->flag( $node, 'outline' ) ? ' wee-content-boxes--outline' : ''; // wee-patch-1274.
+		$color  = trim( (string) ( $node['content']['iconColor'] ?? '' ) );
+		$tint   = 1 === preg_match( '/^(#[0-9a-fA-F]{3,8}|rgba?\([0-9.,\s]+\))$/', $color ) ? ';--wee-accent:' . $color : '';
+
+		return '<div class="' . esc_attr( $class ) . '" style="' . esc_attr( '--wee-cb-cols:' . $cols . ';--wee-cb-icon:' . $size . 'px' . $tint ) . '">' . $items . '</div>';
 	}
 }

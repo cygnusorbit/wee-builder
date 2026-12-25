@@ -71,6 +71,10 @@
 					{
 						"value": "full",
 						"label": "Full width"
+					},
+					{
+						"value": "bleed",
+						"label": "Full background, boxed content"
 					}
 				]
 			},
@@ -605,6 +609,7 @@
 		"defaults": {
 			"text": "Click here",
 			"icon": "",
+			"iconPosition": "",
 			"url": "",
 			"target": false,
 			"rel": ""
@@ -621,6 +626,22 @@
 				"label": "Icon",
 				"type": "icon",
 				"default": ""
+			},
+			{
+				"key": "iconPosition",
+				"label": "Icon position",
+				"type": "select",
+				"default": "",
+				"options": [
+					{
+						"value": "",
+						"label": "Before text"
+					},
+					{
+						"value": "after",
+						"label": "After text"
+					}
+				]
 			},
 			{
 				"key": "url",
@@ -10328,6 +10349,7 @@
 					"text": "Free updates"
 				}
 			],
+			"iconColor": "",
 			"circle": true,
 			"iconSize": 16,
 			"dividers": false
@@ -10368,6 +10390,12 @@
 					}
 				],
 				"title_key": "text"
+			},
+			{
+				"key": "iconColor",
+				"label": "Icon colour",
+				"type": "color",
+				"default": ""
 			},
 			{
 				"key": "circle",
@@ -10419,7 +10447,9 @@
 		"defaults": {
 			"layout": "icon-on-top",
 			"columns": 3,
+			"iconColor": "",
 			"circle": false,
+			"outline": false,
 			"iconSize": 32,
 			"boxes": [
 				{
@@ -10500,8 +10530,20 @@
 				"step": 1
 			},
 			{
+				"key": "iconColor",
+				"label": "Icon colour",
+				"type": "color",
+				"default": ""
+			},
+			{
 				"key": "circle",
 				"label": "Icons in a circle",
+				"type": "toggle",
+				"default": false
+			},
+			{
+				"key": "outline",
+				"label": "Icons in an outlined box",
 				"type": "toggle",
 				"default": false
 			},

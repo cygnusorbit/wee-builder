@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,47 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.10 =
+* Avada content boxes holding only text convert to a Text element.
+* Converted Avada columns take the site's own Column Margins setting.
+* Converted Avada sections keep the title, paragraph and column side spacing.
+* Converted Avada buttons keep the button font; footnotes keep their size and colour.
+* Test fixtures cover the new container, button, checklist and content box options.
+* Converted Avada toggles use the plain list style with heading-font titles.
+* Converted Avada text keeps paragraph breaks, and shortcodes in text keep working.
+* Centred Avada buttons and icons are centred, and buttons use the Avada button font.
+* Converted Avada titles that show the page title no longer keep the placeholder text.
+* Menu drop-down text aligns left; underline menus have an active colour and drop-down link padding.
+* Converted Avada rows stay full width; menus keep their font, centring and dropdown arrows.
+* Checklist and Content Boxes take an icon colour; Content Boxes can outline icons. Gradient-only Avada sections and grey footnotes convert.
+* Checklist icons follow the theme primary colour; converted content boxes without an icon no longer get a star.
+* The Avada converter turns a typed WPML selector shortcode into a Language Switcher.
+* Converted Avada sections keep side space on phones and tablets.
+* Fixed: a full-background container could be wider than the screen.
+* The Avada converter carries card column spacing; theme link underlines no longer reach buttons.
+* The Avada converter carries the button icon side.
+* The Avada converter keeps card columns (border, corners, shadow, width); Button has a new Icon position setting.
+* The Avada converter keeps gradient overlays, centred menus and menu underlines; full-background containers keep their columns at site width.
+* Container width has a new choice: full-width background with boxed content.
+* The Avada converter gives default-colour buttons the global button style.
+* Fixed: converted Avada documents shared element ids, so page styles could override header styles.
+* The Avada converter keeps the width of columns set as a percentage.
+* The Avada converter maps menus, social links and the WPML language selector.
+* New abilities convert an Avada page where it is, keeping its address and shortcodes, and undo it.
+* Avada converter also carries over accordions and toggles, icons, pricing tables, blog, portfolio, FAQ, search and image groups (patch 1253).
+* With another theme active the admin menu is named Wee Builder, the header shows Extras in place of the Options menu, and the old Design Tokens address opens the dashboard (patch 1500).
+* Admin header keeps Layouts highlighted on Layout Sections (patch 1209).
+* Exit in the editor no longer opens an error page for content types without a WordPress list (patch 1232).
+* Logo at the top left of the builder, before Exit; white label replaces it (patch 1233).
+* Admin header can stay on edit screens that belong to a WeellooW screen (patch 1235).
+* Sliders in the header opens a dropdown: Sliders, Slides, Export / Import Sliders (patch 1239).
+* Exit is a labelled button; on phones the top bar keeps the logo and hides device preview, title, Library, Search and shortcuts (patch 1234).
+* Layout Sections opens under the Layouts tab (patch 1210).
+* The Layouts tab has a drop down with Layout Builder and Layout Section Builder (patch 1214).
+* Header drop downs match the measured size and colours (patch 1215).
+* Drop down descriptions stay on one line (patch 1216).
+* Admin: Templates, Studio and Theme Builder keep a right margin on wide screens (patch 1207).
 
 = 1.0.9 =
 * Editor: the section ruler now starts at the top of the canvas, without the empty strip above it.
