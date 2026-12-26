@@ -25,6 +25,7 @@ import { sanitizeRichText } from '../support/richtext';
 import { useDragHub, useDragState } from '../dnd/dragHub';
 import { uiIcon } from '../icons/ui-icons';
 import { useGlobalStyles } from '../globalStyles/context';
+import { canvasFonts } from './fields/FontField';
 import { deviceWidth, frameLayout } from '../canvas/frameScale';
 
 /**
@@ -151,6 +152,11 @@ export function Canvas( { onCanvasKey, onContextMenu, onLinkRequest, hostWindow,
 	}, [] ); // eslint-disable-line react-hooks/exhaustive-deps
 
 	gsDraft.current = gs ? gs.state.data : null;
+
+	// wee-patch-1311: the text toolbar offers the same families as the Style tab.
+	useEffect( () => {
+		bridge.current.configure( { fonts: canvasFonts( gs ) } );
+	}, [ gsRevision ] ); // eslint-disable-line react-hooks/exhaustive-deps
 
 	useEffect( () => {
 		if ( config.postId ) {

@@ -50,7 +50,7 @@
 			}
 		} );
 		var ms = parseInt( root.getAttribute( 'data-autoplay' ), 10 );
-		if ( ms > 0 && ! reduced ) {
+		if ( ms > 0 && ! reduced && ! window.weeCanvasCore ) { // wee-patch-1300: no autoplay while editing.
 			var paused = false;
 			var pause = function () { paused = true; };
 			var resume = function () { paused = false; };
@@ -65,6 +65,8 @@
 			}, ms );
 		}
 	}
+
+	window.weeCarousel = { init: boot }; // wee-patch-1300: the editor canvas starts new markup.
 
 	function boot() {
 		var list = document.querySelectorAll( '[data-wee-carousel]' );
@@ -130,6 +132,7 @@
 		active( row );
 		window.addEventListener( 'resize', function () { active( row ); } );
 	}
+	window.weeSlider = { init: boot }; // wee-patch-1300
 	function boot() { var l = document.querySelectorAll( '.wee-slider' ); for ( var i = 0; i < l.length; i++ ) { init( l[ i ] ); } }
 	if ( 'loading' === document.readyState ) { document.addEventListener( 'DOMContentLoaded', boot ); } else { boot(); }
 }( window, document ) );

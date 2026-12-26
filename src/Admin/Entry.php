@@ -165,8 +165,17 @@ final class Entry {
 			return;
 		}
 
+		if ( 'auto-draft' === $post->post_status ) {
+			// wee-patch-1348: grey and without a link until the item has been saved.
+			printf(
+				'<style>.wp-core-ui .wee-builder-entry .button.wee-is-new{border-color:#c3c4c7;background:#c3c4c7;color:#fff;cursor:default}</style><p class="wee-builder-entry"><a class="button button-large wee-is-new" role="link" aria-disabled="true">%s</a></p>',
+				esc_html( self::label() )
+			);
+			return;
+		}
+
 		printf(
-			'<p class="wee-builder-entry"><a class="button button-primary button-large" href="%1$s">%2$s</a></p>',
+			'<style>/* wee-patch-1339 */.wp-core-ui .wee-builder-entry .button.button-primary{border-color:#e66b62;background:#e66b62;color:#fff}.wp-core-ui .wee-builder-entry .button.button-primary:hover,.wp-core-ui .wee-builder-entry .button.button-primary:focus{border-color:#d4574e;background:#d4574e;color:#fff}.wp-core-ui .wee-builder-entry .button.button-primary:focus{box-shadow:0 0 0 1px #fff,0 0 0 3px #d4574e}</style><p class="wee-builder-entry"><a class="button button-primary button-large" href="%1$s">%2$s</a></p>',
 			esc_url( self::entry_url( $post ) ),
 			esc_html( self::label() )
 		);
@@ -193,8 +202,18 @@ final class Entry {
 			);
 		}
 
+		if ( 'auto-draft' === $post->post_status ) {
+			// wee-patch-1348: the block editor saves without reloading, so the button comes on after the first save.
+			printf(
+				'<style>.wee-builder-fab{position:fixed;z-index:99;bottom:40px;left:50%%;-webkit-transform:translateX(-50%%);transform:translateX(-50%%);display:inline-block;padding:8px 16px;border-radius:999px;background:#c3c4c7;color:#fff;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:default}.wee-builder-fab[href]{background:#e66b62;cursor:pointer}.wee-builder-fab[href]:hover,.wee-builder-fab[href]:focus{background:#d4574e;color:#fff}</style><a class="wee-builder-fab" role="link" aria-disabled="true" data-href="%1$s">%2$s</a><script>window.addEventListener("load",function(){var a=document.querySelector(".wee-builder-fab[data-href]"),d=window.wp&&window.wp.data;if(!a||!d){return;}var stop=d.subscribe(function(){var e=d.select("core/editor"),s=e&&e.getCurrentPostAttribute("status");if(s&&"auto-draft"!==s&&!e.isSavingPost()){a.href=a.getAttribute("data-href");a.removeAttribute("aria-disabled");stop();}});});</script>',
+				esc_url( self::entry_url( $post ) ),
+				esc_html( self::label() )
+			);
+			return;
+		}
+
 		printf(
-			'<style>.wee-builder-fab{position:fixed;z-index:99;bottom:40px;left:50%%;-webkit-transform:translateX(-50%%);transform:translateX(-50%%);display:inline-block;padding:8px 16px;border-radius:999px;background:#1e1e1e;color:#fff;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.wee-builder-fab:hover,.wee-builder-fab:focus{background:#3858e9;color:#fff}.wee-builder-fab:focus{outline:2px solid #3858e9;outline-offset:2px}</style><a class="wee-builder-fab" href="%1$s">%2$s</a>',
+			'<style>.wee-builder-fab{position:fixed;z-index:99;bottom:40px;left:50%%;-webkit-transform:translateX(-50%%);transform:translateX(-50%%);display:inline-block;padding:8px 16px;border-radius:999px;background:#e66b62;color:#fff;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}.wee-builder-fab:hover,.wee-builder-fab:focus{background:#d4574e;color:#fff}.wee-builder-fab:focus{outline:2px solid #d4574e;outline-offset:2px}</style><a class="wee-builder-fab" href="%1$s">%2$s</a>',
 			esc_url( self::entry_url( $post ) ),
 			esc_html( self::label() )
 		);

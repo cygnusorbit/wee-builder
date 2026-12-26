@@ -67,11 +67,13 @@ final class CanvasPage {
 	 * Canvas URL for a post (includes the nonce for the current user).
 	 */
 	public static function url( int $post_id ): string {
+		$page = PagePreview::applies( $post_id ) ? PagePreview::args( $post_id ) : array(); // wee-patch-1309.
+
 		return add_query_arg(
 			array(
 				self::QUERY_ARG => $post_id,
 				'_wpnonce'      => wp_create_nonce( self::nonce_action( $post_id ) ),
-			),
+			) + $page,
 			set_url_scheme( home_url( '/' ) )
 		);
 	}
@@ -130,6 +132,12 @@ final class CanvasPage {
 			header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
 		}
 
+		// The post's own page answers, with its content swapped for the canvas root.
+		if ( PagePreview::applies( $post_id ) && get_queried_object_id() === $post_id ) {
+			PagePreview::start( $post_id );
+			return;
+		}
+
 		echo self::document(); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts and core template tags.
 		exit;
 	}
@@ -152,6 +160,7 @@ final class CanvasPage {
 	public const EXTENSIONS = array(
 		'wee-builder-canvas-overlay' => 'assets/canvas-overlay.js',
 		'wee-builder-canvas-inline'  => 'assets/canvas-inline.js',
+		'wee-builder-canvas-fonts'   => 'assets/canvas-fonts.js',
 		'wee-builder-canvas-drag'    => 'assets/canvas-drag.js',
 		'wee-builder-canvas-widgets' => 'assets/canvas-widgets.js',
 	);
@@ -162,7 +171,7 @@ final class CanvasPage {
 	 *
 	 * @var string[]
 	 */
-	public const ELEMENT_SCRIPTS = array( Assets::TABS, Assets::ACCORDION, Assets::NAV_MENU, Assets::INTERACTIONS, Assets::SITE_UI );
+	public const ELEMENT_SCRIPTS = array( Assets::TABS, Assets::ACCORDION, Assets::NAV_MENU, Assets::INTERACTIONS, Assets::SITE_UI, Assets::CAROUSEL, Assets::WIDGETS, Assets::COUNTER, Assets::TOC, Assets::OSM ); // wee-patch-1301 // wee-patch-1300: sliders, pricing toggles.
 
 	/**
 	 * `wp_enqueue_scripts`: the frontend stylesheet, canvas.css and canvas.js.

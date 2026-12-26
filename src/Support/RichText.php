@@ -39,7 +39,70 @@ final class RichText {
 			remove_filter( 'wp_kses_uri_attributes', $keep_href, PHP_INT_MAX );
 		}
 
-		return self::hrefs( $out );
+		return self::hrefs( self::styles( $out ) );
+	}
+
+	/**
+	 * Of a style attribute only a hex text colour (wee-patch-1304) and the text
+	 * toolbar's font settings (wee-patch-1311) stay.
+	 *
+	 * @param string $html HTML from wp_kses().
+	 */
+	private static function styles( string $html ): string {
+		if ( false === stripos( $html, 'style' ) ) {
+			return $html;
+		}
+
+		$tags = new \WP_HTML_Tag_Processor( $html );
+
+		while ( $tags->next_tag() ) {
+			$style = $tags->get_attribute( 'style' );
+
+			if ( null === $style ) {
+				continue;
+			}
+
+			$kept = is_string( $style ) ? self::style( $style ) : '';
+
+			if ( '' !== $kept ) {
+				$tags->set_attribute( 'style', $kept );
+			} else {
+				$tags->remove_attribute( 'style' );
+			}
+		}
+
+		return $tags->get_updated_html();
+	}
+
+	/**
+	 * Allowed values per property (the same list as support/richtext.js).
+	 */
+	private const STYLE_VALUES = array(
+		'color'          => '/^#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})$/i',
+		'font-family'    => '/^(?:var\(--wee-font-[a-z0-9-]+\)|[a-z0-9 ,_-]{1,200})$/i',
+		'font-size'      => '/^(?:\d+|\d*\.\d+)(?:px|em|rem|%)$/i',
+		'font-weight'    => '/^(?:[1-9]00|normal|bold)$/i',
+		'line-height'    => '/^(?:\d+|\d*\.\d+)(?:px|em|rem|%)?$/i',
+		'letter-spacing' => '/^-?(?:\d+|\d*\.\d+)(?:px|em|rem)$/i',
+	);
+
+	/**
+	 * A style attribute reduced to what may stay.
+	 */
+	private static function style( string $style ): string {
+		$kept = array();
+
+		foreach ( explode( ';', $style ) as $declaration ) {
+			$parts = explode( ':', $declaration, 2 );
+			$name  = strtolower( trim( $parts[0] ) );
+			$value = trim( $parts[1] ?? '' );
+
+			if ( isset( self::STYLE_VALUES[ $name ] ) && preg_match( self::STYLE_VALUES[ $name ], $value ) ) {
+				$kept[] = $name . ':' . $value;
+			}
+		}
+
+		return implode( ';', $kept );
 	}
 
 	/**

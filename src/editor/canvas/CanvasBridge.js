@@ -38,6 +38,8 @@ export function createCanvasBridge( { getWindow, hostWindow, onEvent } ) {
 	const pending = {};
 	let destroyed = false;
 
+	const configured = {};
+
 	const api = () => {
 		const w = getWindow();
 		const canvas = w && w.weeCanvas;
@@ -108,7 +110,8 @@ export function createCanvasBridge( { getWindow, hostWindow, onEvent } ) {
 		setContent: ( html, css ) => call( 'setContent', [ String( html ), String( css ) ] ),
 		setSelection: ( id, ids ) => call( 'setSelection', Array.isArray( ids ) && ids.length > 1 ? [ id || null, ids ] : [ id || null ] ),
 		setHover: ( id ) => call( 'setHover', [ id || null ] ),
-		configure: ( options ) => call( 'configure', [ options || {} ] ),
+		// wee-patch-1313: kept calls are replaced by name, so send everything configured so far.
+		configure: ( options ) => call( 'configure', [ Object.assign( configured, options ) ] ),
 		setDropIndicator: ( indicator, allowed ) => call( 'setDropIndicator', [ indicator || null, allowed !== false ] ),
 		setResizePreview: ( preview ) => call( 'setResizePreview', [ preview || null ] ),
 		setDragging: ( on ) => call( 'setDragging', [ !! on ] ),

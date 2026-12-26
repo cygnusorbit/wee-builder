@@ -107,6 +107,11 @@ final class Document {
 			return new WP_Error( 'wee_builder_invalid_post', __( 'Invalid post ID.', 'wee-builder' ), array( 'status' => 404 ) );
 		}
 
+		// Safe Mode leaves other plugins' elements unregistered; saving would delete them.
+		if ( Tools\SafeMode::is_on() && self::has_unregistered( $post_id ) ) {
+			return new WP_Error( 'wee_builder_safe_mode', __( 'Not saved: this page uses elements from a plugin that Safe Mode switched off. Turn Safe Mode off in Tools, then save.', 'wee-builder' ), array( 'status' => 409 ) );
+		}
+
 		$normalized = ( new Tree() )->seed( 'p' . $post_id )->normalize( $tree );
 		$json       = wp_json_encode( $normalized );
 
@@ -151,6 +156,30 @@ final class Document {
 		update_post_meta( $post_id, self::META_ENABLED, '1' );
 
 		return $normalized;
+	}
+
+	/**
+	 * Whether the stored tree holds an element type that is not registered now.
+	 */
+	private static function has_unregistered( int $post_id ): bool {
+		$stored = json_decode( (string) get_post_meta( $post_id, self::META_DATA, true ), true );
+
+		if ( ! is_array( $stored ) ) {
+			return false;
+		}
+
+		$registry = Elements\Registry::instance();
+		$found    = false;
+
+		Tree::walk(
+			$stored,
+			static function ( array $node ) use ( $registry, &$found ): void {
+				$type  = isset( $node['type'] ) && is_string( $node['type'] ) ? $node['type'] : '';
+				$found = $found || ( '' !== $type && ! $registry->has( $type ) );
+			}
+		);
+
+		return $found;
 	}
 
 	/**

@@ -12,7 +12,8 @@
 		"i": [],
 		"s": [],
 		"span": [
-			"class"
+			"class",
+			"style"
 		],
 		"strong": [],
 		"sub": [],
@@ -20,6 +21,21 @@
 		"u": []
 	},
 	"cases": [
+		{
+			"name": "span keeps a hex colour",
+			"input": "<span style=\"color:#ff0000\">a</span>",
+			"expected": "<span style=\"color:#ff0000\">a</span>"
+		},
+		{
+			"name": "span style keeps colour and font settings",
+			"input": "<span style=\"font-size:40px; color: #0a0;\">b</span>",
+			"expected": "<span style=\"font-size:40px;color:#0a0\">b</span>"
+		},
+		{
+			"name": "span background colour is removed",
+			"input": "<span style=\"background-color:#fff\">c</span>",
+			"expected": "<span>c</span>"
+		},
 		{
 			"name": "plain text",
 			"input": "Hello world",

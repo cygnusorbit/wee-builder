@@ -1,0 +1,293 @@
+/* wee-patch-1322: day / dark button and the dark look of the WeellooW admin screens. */
+.wee-adm-head{position:relative}
+.wee-adm-screen .wee-adm-head .wee-adm-head__top{padding-right:72px}
+.wee-adm-theme{position:absolute;top:22px;right:22px;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid #dfdfdf;border-radius:8px;background:transparent;color:#2a3035;cursor:pointer}
+.wee-adm-theme:hover{color:#198fd9;border-color:#198fd9}
+.wee-adm-theme:focus-visible{outline:2px solid #198fd9;outline-offset:2px}
+.wee-adm-theme svg{width:18px;height:18px}
+.wee-adm-theme .wee-adm-theme__sun,body.wee-adm-dark .wee-adm-theme .wee-adm-theme__moon{display:none}
+body.wee-adm-dark .wee-adm-theme .wee-adm-theme__sun{display:block}
+@media (max-width:1100px){.wee-adm-theme{top:12px;right:12px}}
+
+body.wee-adm-screen.wee-adm-dark{color-scheme:dark}
+body.wee-adm-screen.wee-adm-dark #wpwrap,body.wee-adm-screen.wee-adm-dark #wpcontent,body.wee-adm-screen.wee-adm-dark #wpbody-content{background:#15171a;color:#d7dadf}
+body.wee-adm-screen.wee-adm-dark :is(.wee-adm-head,.wee-adm-head__top,.wee-adm-head__subbar,.wee-adm-sub){background:#1f2227;border-color:#33373d}
+body.wee-adm-screen.wee-adm-dark .wee-adm-theme{border-color:#444a52;color:#e6e8eb}
+body.wee-adm-screen.wee-adm-dark .wee-adm-head :is(.wee-adm-menu__link,.wee-adm-sub a,.wee-adm-sub__desc,.dashicons,.wee-adm-head__ver){color:#d7dadf}
+body.wee-adm-screen.wee-adm-dark .wee-adm-head :is(.wee-adm-menu__item:hover>.wee-adm-menu__link,.wee-adm-menu__link.is-active,.wee-adm-menu__link.is-active .dashicons,.wee-adm-sub a.is-active,.wee-adm-sub a:hover){color:#4db2f0}
+body.wee-adm-screen.wee-adm-dark #wpbody-content :is(h1,h2,h3,h4,h5,h6,th,label,legend,strong,b,dt,summary){color:#f0f1f3}
+body.wee-adm-screen.wee-adm-dark #wpbody-content :is(p,li,td,dd,.description,.howto){color:#c3c7cd}
+body.wee-adm-screen.wee-adm-dark #wpbody-content a:not(.button):not(.page-title-action):not([class*="btn"]){color:#4db2f0}
+body.wee-adm-screen.wee-adm-dark #wpbody-content :is(.wee-adm-card,.postbox,.card,.wee-st-card,table.widefat,.wp-list-table,.notice,div.updated,div.error,.stuffbox){background:#1f2227;border-color:#33373d;color:#c3c7cd;box-shadow:none}
+body.wee-adm-screen.wee-adm-dark #wpbody-content :is(.wee-adm-card h2,.wee-st-notice,.postbox-header,table.widefat thead th,table.widefat tfoot th,table.widefat thead td,table.widefat tfoot td){background:#272b31;border-color:#33373d;color:#f0f1f3}
+body.wee-adm-screen.wee-adm-dark #wpbody-content table.widefat :is(tr,td,th){border-color:#33373d}
+body.wee-adm-screen.wee-adm-dark #wpbody-content :is(table.widefat.striped>tbody>:nth-child(odd),table.widefat .alternate,.striped>tbody>:nth-child(odd)){background:#23262b}
+body.wee-adm-screen.wee-adm-dark #wpbody-content table.widefat tbody tr:nth-child(even) td{background:transparent}
+body.wee-adm-screen.wee-adm-dark #wpbody-content .wee-adm-list li{border-color:#33373d}
+body.wee-adm-screen.wee-adm-dark #wpbody-content :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=color]):not([type=range]),select,textarea){background-color:#15171a;border-color:#444a52;color:#e6e8eb}
+body.wee-adm-screen.wee-adm-dark #wpbody-content :is(.button,.page-title-action):not(.button-primary){background:#2a2e35;border-color:#444a52;color:#e6e8eb}
+body.wee-adm-screen.wee-adm-dark #wpbody-content .tablenav-pages .tablenav-pages-navspan{background:#23262b;border-color:#33373d;color:#777f89}
+body.wee-adm-screen.wee-adm-dark #wpbody-content .subsubsub a.current{color:#f0f1f3}
+body.wee-adm-screen.wee-adm-dark #wpfooter,body.wee-adm-screen.wee-adm-dark #wpfooter p{color:#8c939d}
+body.wee-adm-screen.wee-adm-dark #screen-meta,body.wee-adm-screen.wee-adm-dark #screen-meta-links .show-settings{background:#1f2227;border-color:#33373d;color:#c3c7cd}
+
+/* wee-patch-1356: the line under tabs matches the tab borders. */
+body.wee-adm-screen.wee-adm-dark #wpbody-content .nav-tab-wrapper{border-bottom-color:#33373d}
+
+/* wee-patch-1357: table, row, list and disabled button lines are grey too. */
+body.wee-adm-screen.wee-adm-dark #wpbody-content :is(table.widefat,table.widefat th,table.widefat td,ul,.wee-bo-row,.wee-ex-sub,.button.disabled){border-color:#33373d!important}
+
+/* wee-patch-1323: dark surfaces and text for each WeellooW screen. */
+body.wee-adm-screen.wee-adm-dark .wee-sld-box .wee-sld-btn--plain,
+body.wee-adm-screen.wee-adm-dark .wee-sld-intro,
+body.wee-adm-screen.wee-adm-dark .wee-sld-card,
+body.wee-adm-screen.wee-adm-dark .wee-col.wee-sld .tablenav .button,
+body.wee-adm-screen.wee-adm-dark .wee-col.wee-sld .wee-sld-search .button,
+body.wee-adm-screen.wee-adm-dark .wee-col.wee-sld .wee-sld-views .wee-sld-add,
+body.wee-adm-screen.wee-adm-dark .wee-sld-toggle,
+body.wee-adm-screen.wee-adm-dark .wee-sld-copy,
+body.wee-adm-screen.wee-adm-dark .wee-col .wee-oc__table .wee-oc__cond,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-card,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-search,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-box,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-name,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-modal__inner,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-modal__close,
+body.wee-adm-screen.wee-adm-dark .wee-tpl .wee-tpl-bar__btn,
+body.wee-adm-screen.wee-adm-dark .wee-col__box,
+body.wee-adm-screen.wee-adm-dark .wee-col__create select,
+body.wee-adm-screen.wee-adm-dark .wee-col__create .wee-col__name,
+body.wee-adm-screen.wee-adm-dark .wee-ly-card,
+body.wee-adm-screen.wee-adm-dark .wee-ly-box,
+body.wee-adm-screen.wee-adm-dark .wee-ly-slot.is-active,
+body.wee-adm-screen.wee-adm-dark .wee-ly-pick,
+body.wee-adm-screen.wee-adm-dark .wee-ly-confirm,
+body.wee-adm-screen.wee-adm-dark .wee-ly-modal__box,
+body.wee-adm-screen.wee-adm-dark .wee-ly-opt button,
+body.wee-adm-screen.wee-adm-dark .weeo-main,
+body.wee-adm-screen.wee-adm-dark .weeo-bar,
+body.wee-adm-screen.wee-adm-dark .weeo-row__control input[type=text],
+body.wee-adm-screen.wee-adm-dark .weeo-row__control input[type=number],
+body.wee-adm-screen.wee-adm-dark .weeo-row__control input[type=url],
+body.wee-adm-screen.wee-adm-dark .weeo-row__control input[type=email],
+body.wee-adm-screen.wee-adm-dark .weeo-row__control input[type=search],
+body.wee-adm-screen.wee-adm-dark .weeo-row__control select,
+body.wee-adm-screen.wee-adm-dark .weeo-search,
+body.wee-adm-screen.wee-adm-dark .weeo .button,
+body.wee-adm-screen.wee-adm-dark .weeo-pal,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__quick,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__picker,
+body.wee-adm-screen.wee-adm-dark .weeo-fonts__item,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-fonts .button.weeo-fonts__del,
+body.wee-adm-screen.wee-adm-dark .weeo-imgsel label,
+body.wee-adm-screen.wee-adm-dark .weeo-awbc__pop,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__up,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__remove,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__up:hover,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__up:focus,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__remove:hover,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__remove:focus,
+body.wee-adm-screen.wee-adm-dark .weeo-fontpick__list,
+body.wee-adm-screen.wee-adm-dark .weeo-acc__body,
+body.wee-adm-screen.wee-adm-dark .wee-studio__card,
+body.wee-adm-screen.wee-adm-dark .wee-studio__btn,
+body.wee-adm-screen.wee-adm-dark .wee-studio__item,
+body.wee-adm-screen.wee-adm-dark .wee-studio__bar,
+body.wee-adm-screen.wee-adm-dark .wee-studio__empty{background:#1f2227;border-color:#33373d}
+body.wee-adm-screen.wee-adm-dark .wee-adm-chip.is-off,
+body.wee-adm-screen.wee-adm-dark .wee-sld-box,
+body.wee-adm-screen.wee-adm-dark .wee-sld-note,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-note,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-modal__close,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-modal__close:hover,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-modal__close:focus,
+body.wee-adm-screen.wee-adm-dark .wee-col__note,
+body.wee-adm-screen.wee-adm-dark .wee-ly-slots,
+body.wee-adm-screen.wee-adm-dark .wee-ly-slot,
+body.wee-adm-screen.wee-adm-dark .wee-ly-existing,
+body.wee-adm-screen.wee-adm-dark .weeo-layout,
+body.wee-adm-screen.wee-adm-dark .weeo-search,
+body.wee-adm-screen.wee-adm-dark .weeo-panel h2,
+body.wee-adm-screen.wee-adm-dark .weeo .button:hover,
+body.wee-adm-screen.wee-adm-dark .weeo .button:focus-visible,
+body.wee-adm-screen.wee-adm-dark .weeo-group__title,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__pbar,
+body.wee-adm-screen.wee-adm-dark .weeo-multi__chips li,
+body.wee-adm-screen.wee-adm-dark .weeo-fonts__bar,
+body.wee-adm-screen.wee-adm-dark .weeo-info-title,
+body.wee-adm-screen.wee-adm-dark .weeo-row--textarea textarea.code,
+body.wee-adm-screen.wee-adm-dark .weeo-ie textarea[readonly],
+body.wee-adm-screen.wee-adm-dark .weeo-acc__btn,
+body.wee-adm-screen.wee-adm-dark .wee-studio__note,
+body.wee-adm-screen.wee-adm-dark .wee-studio.wrap .wee-studio__side input[type=search]{background:#272b31;border-color:#33373d}
+body.wee-adm-screen.wee-adm-dark .wee-tpl-filter:hover,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-filter:focus-visible,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-cat,
+body.wee-adm-screen.wee-adm-dark .wee-ly-num,
+body.wee-adm-screen.wee-adm-dark .wee-ly-cond .is-include,
+body.wee-adm-screen.wee-adm-dark .weeo-note,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__chip,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__popt:hover,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__popt:focus{background:#1d3143;border-color:#2c5577}
+body.wee-adm-screen.wee-adm-dark .wee-adm-chip.is-on,
+body.wee-adm-screen.wee-adm-dark .wee-col__pill--good{background:#1c3326;border-color:#2e5a40}
+body.wee-adm-screen.wee-adm-dark .wee-ly-cond .is-exclude{background:#3a2124;border-color:#6b333a}
+body.wee-adm-screen.wee-adm-dark .wee-col__pill--warn{background:#3a2f1a;border-color:#6b5526}
+body.wee-adm-screen.wee-adm-dark .wee-adm-chip.is-off,
+body.wee-adm-screen.wee-adm-dark .wee-sld-box h3,
+body.wee-adm-screen.wee-adm-dark .wee-sld-box p,
+body.wee-adm-screen.wee-adm-dark .wee-sld-box .wee-sld-btn--plain,
+body.wee-adm-screen.wee-adm-dark .wee-sld-intro h1,
+body.wee-adm-screen.wee-adm-dark .wee-sld-intro>p,
+body.wee-adm-screen.wee-adm-dark .wee-sld-note p,
+body.wee-adm-screen.wee-adm-dark .wee-sld-card h2,
+body.wee-adm-screen.wee-adm-dark .wee-sld-f>label,
+body.wee-adm-screen.wee-adm-dark .wee-sld-f>p,
+body.wee-adm-screen.wee-adm-dark .wee-sld-pair .dashicons,
+body.wee-adm-screen.wee-adm-dark .wee-col.wee-sld .tablenav .button,
+body.wee-adm-screen.wee-adm-dark .wee-col.wee-sld .wee-sld-search .button,
+body.wee-adm-screen.wee-adm-dark .wee-sld-count,
+body.wee-adm-screen.wee-adm-dark .wee-col.wee-sld .wee-sld-views .wee-sld-add,
+body.wee-adm-screen.wee-adm-dark .wee-sld-toggle,
+body.wee-adm-screen.wee-adm-dark .wee-sld-copy,
+body.wee-adm-screen.wee-adm-dark .wee-oc__count,
+body.wee-adm-screen.wee-adm-dark .wee-col .wee-oc__table .wee-oc__cond,
+body.wee-adm-screen.wee-adm-dark .wee-oc__expand,
+body.wee-adm-screen.wee-adm-dark .wee-tpl,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-intro h2,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-side h2,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-search,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-filter .count,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-name,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-share>h2,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-share h3,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-modal__body h2,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-modal__body h3,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-modal__close,
+body.wee-adm-screen.wee-adm-dark .wee-tpl .wee-tpl-modal__live,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-modal__body .wee-tpl-modal__h,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-col__h,
+body.wee-adm-screen.wee-adm-dark .wee-col__nav a,
+body.wee-adm-screen.wee-adm-dark .wee-col__box h1,
+body.wee-adm-screen.wee-adm-dark .wee-col__intro p,
+body.wee-adm-screen.wee-adm-dark .wee-col__note p,
+body.wee-adm-screen.wee-adm-dark .wee-col__list th,
+body.wee-adm-screen.wee-adm-dark .wee-col__list td,
+body.wee-adm-screen.wee-adm-dark .wee-ly,
+body.wee-adm-screen.wee-adm-dark .wee-ly-build h1,
+body.wee-adm-screen.wee-adm-dark .wee-ly-existing,
+body.wee-adm-screen.wee-adm-dark .wee-ly-modal__tabs button,
+body.wee-adm-screen.wee-adm-dark .wee-ly-own,
+body.wee-adm-screen.wee-adm-dark .wee-lib__views a.current,
+body.wee-adm-screen.wee-adm-dark .wee-lib .wee-oc__table th a .dashicons,
+body.wee-adm-screen.wee-adm-dark .weeo-panel h2,
+body.wee-adm-screen.wee-adm-dark .weeo-row__control input[type=text],
+body.wee-adm-screen.wee-adm-dark .weeo-row__control input[type=number],
+body.wee-adm-screen.wee-adm-dark .weeo-row__control input[type=url],
+body.wee-adm-screen.wee-adm-dark .weeo-row__control input[type=email],
+body.wee-adm-screen.wee-adm-dark .weeo-row__control input[type=search],
+body.wee-adm-screen.wee-adm-dark .weeo-row__control select,
+body.wee-adm-screen.wee-adm-dark .weeo-search,
+body.wee-adm-screen.wee-adm-dark .weeo-row__control textarea,
+body.wee-adm-screen.wee-adm-dark .weeo .button,
+body.wee-adm-screen.wee-adm-dark .weeo .button:hover,
+body.wee-adm-screen.wee-adm-dark .weeo .button:focus-visible,
+body.wee-adm-screen.wee-adm-dark .weeo-group__title,
+body.wee-adm-screen.wee-adm-dark .weeo-range>input[type=number],
+body.wee-adm-screen.wee-adm-dark .weeo-pal__label,
+body.wee-adm-screen.wee-adm-dark .weeo-pal__content .weeo-pal__name,
+body.wee-adm-screen.wee-adm-dark .weeo-pal__content .weeo-pal__code,
+body.wee-adm-screen.wee-adm-dark .weeo-note,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__preview,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__ptitle,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__popt,
+body.wee-adm-screen.wee-adm-dark .weeo-tsets__head,
+body.wee-adm-screen.wee-adm-dark .weeo-multi__chips li,
+body.wee-adm-screen.wee-adm-dark .weeo-fonts__label,
+body.wee-adm-screen.wee-adm-dark .weeo-fonts__file>span,
+body.wee-adm-screen.wee-adm-dark .weeo-radios label,
+body.wee-adm-screen.wee-adm-dark .weeo-info-title,
+body.wee-adm-screen.wee-adm-dark .weeo-space label,
+body.wee-adm-screen.wee-adm-dark .weeo-awbc__pop label,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__up,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__remove,
+body.wee-adm-screen.wee-adm-dark .weeo-fontpick__group,
+body.wee-adm-screen.wee-adm-dark .weeo-fontpick__item,
+body.wee-adm-screen.wee-adm-dark .weeo-acc__btn,
+body.wee-adm-screen.wee-adm-dark .wee-studio__start h2,
+body.wee-adm-screen.wee-adm-dark .wee-studio__start>p,
+body.wee-adm-screen.wee-adm-dark .wee-studio__note p,
+body.wee-adm-screen.wee-adm-dark .wee-studio__btn,
+body.wee-adm-screen.wee-adm-dark .wee-studio__tabs li,
+body.wee-adm-screen.wee-adm-dark .wee-studio.wrap .wee-studio__side input[type=search],
+body.wee-adm-screen.wee-adm-dark .wee-studio__side nav a,
+body.wee-adm-screen.wee-adm-dark .wee-studio__bar,
+body.wee-adm-screen.wee-adm-dark .wee-studio__bar h3,
+body.wee-adm-screen.wee-adm-dark .wee-studio__empty{color:#d7dadf}
+body.wee-adm-screen.wee-adm-dark .wee-sld-note .dashicons,
+body.wee-adm-screen.wee-adm-dark .wee-sld-note a,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-note .dashicons,
+body.wee-adm-screen.wee-adm-dark .wee-tpl a,
+body.wee-adm-screen.wee-adm-dark .wee-tpl a:hover,
+body.wee-adm-screen.wee-adm-dark .wee-tpl a:focus,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-filter,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-cat,
+body.wee-adm-screen.wee-adm-dark .wee-tpl .wee-tpl-modal__live:hover,
+body.wee-adm-screen.wee-adm-dark .wee-tpl .wee-tpl-modal__live:focus,
+body.wee-adm-screen.wee-adm-dark .wee-tpl-req__status.is-active,
+body.wee-adm-screen.wee-adm-dark .wee-tpl .wee-tpl-bar__btn,
+body.wee-adm-screen.wee-adm-dark .wee-col__nav a.is-active,
+body.wee-adm-screen.wee-adm-dark .wee-col__nav a:hover,
+body.wee-adm-screen.wee-adm-dark .wee-col__note .dashicons,
+body.wee-adm-screen.wee-adm-dark .wee-ly-num,
+body.wee-adm-screen.wee-adm-dark .wee-ly-cond .is-include,
+body.wee-adm-screen.wee-adm-dark .wee-ly-modal__tabs button.is-current,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__quick:hover,
+body.wee-adm-screen.wee-adm-dark .weeo-typo--linkable.is-selecting-global .weeo-typo__quick,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__pglobe:hover,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__pglobe.active,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__chip,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__pcog:hover,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__pclose:hover,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__popt:hover,
+body.wee-adm-screen.wee-adm-dark .weeo-typo__popt:focus,
+body.wee-adm-screen.wee-adm-dark .weeo-tsets__head:hover .weeo-tsets__pen,
+body.wee-adm-screen.wee-adm-dark .weeo-tsets__head[aria-expanded=true] .weeo-tsets__pen,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__up:hover,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__up:focus{color:#4db2f0}
+body.wee-adm-screen.wee-adm-dark .wee-adm-chip.is-on,
+body.wee-adm-screen.wee-adm-dark .wee-col__pill--good{color:#6fd08c}
+body.wee-adm-screen.wee-adm-dark .wee-tpl-req__status,
+body.wee-adm-screen.wee-adm-dark .wee-col .row-actions a.submitdelete,
+body.wee-adm-screen.wee-adm-dark .wee-ly-cond .is-exclude,
+body.wee-adm-screen.wee-adm-dark .weeo-palette__list .weeo-pal__actions .weeo-pal__del:hover,
+body.wee-adm-screen.wee-adm-dark .weeo-multi__x:hover,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-fonts .button.weeo-fonts__del,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__remove,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__remove:hover,
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-media .weeo-media__btns .button.weeo-media__remove:focus,
+body.wee-adm-screen.wee-adm-dark .weeo-ie__warn{color:#f08a90}
+body.wee-adm-screen.wee-adm-dark .wee-col__pill--warn{color:#e8b95a}
+body.wee-adm-screen.wee-adm-dark :is(.wee-adm-head__primary,.wee-adm-head__secondary){background:#1f2227;border-color:#33373d}
+body.wee-adm-screen.wee-adm-dark #wpbody-content :is(.nav-tab,.nav-tab-active){background:#1f2227;border-color:#33373d;color:#d7dadf}
+body.wee-adm-screen.wee-adm-dark #wpbody-content .nav-tab-active{background:#15171a;border-bottom-color:#15171a;color:#4db2f0}
+body.wee-adm-screen.wee-adm-dark #wpbody-content .wp-color-result-text{background:#2a2e35;border-color:#444a52;color:#e6e8eb}
+body.wee-adm-screen.wee-adm-dark #wpbody-content :is(h1,h2,h3,h4):is([class],section *,div *){color:#f0f1f3}
+body.wee-adm-screen.wee-adm-dark #wpbody-content :is(.button-link-delete,.submitdelete){color:#f08a90}
+/* wee-patch-1324: the last light spots. */
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-row{border-color:#33373d}
+body.wee-adm-screen.wee-adm-dark .weeo-seg input:not(:checked)+label{background:#2a2e35;color:#d7dadf}
+body.wee-adm-screen.wee-adm-dark .wee-studio .wee-studio__side nav a.is-active{background:#1d3143;color:#4db2f0}
+body.wee-adm-screen.wee-adm-dark #wpbody-content .wee-col a.wee-lib__badge{color:#fff}
+body.wee-adm-screen.wee-adm-dark #wpbody-content .wee-tpl a.wee-tpl-btn--primary{color:#fff}
+body.wee-adm-screen.wee-adm-dark #wpbody-content .wee-bo-row .wee-bo-label{color:#d7dadf}
+/* wee-patch-1325 */
+body.wee-adm-screen.wee-adm-dark .weeo :is(.weeo-main,.weeo-bar){box-shadow:none}
+/* wee-patch-1326: action buttons keep their colour in dark mode. */
+body.wee-adm-screen.wee-adm-dark #wpbody-content .weeo .button.button-primary,body.wee-adm-screen.wee-adm-dark #wpbody-content .weeo .weeo-fonts .button.weeo-fonts__add{background:#198fd9;border-color:#198fd9;color:#fff}
+body.wee-adm-screen.wee-adm-dark #wpbody-content .weeo .button.button-primary:is(:hover,:focus-visible){background:#1a80c0;border-color:#1a80c0;color:#fff}
+body.wee-adm-screen.wee-adm-dark #wpbody-content .weeo .weeo-fonts .button.weeo-fonts__up{background:#46b450;color:#fff}
+body.wee-adm-screen.wee-adm-dark #wpbody-content .weeo .weeo-fonts .button.weeo-fonts__rm{background:#dc3232;color:#fff}
+/* wee-patch-1327 */
+body.wee-adm-screen.wee-adm-dark .wee-ly-slot__icon{border-color:#444a52}
+body.wee-adm-screen.wee-adm-dark .weeo .weeo-nav__item.is-active:after{border-right-color:#1f2227} /* wee-patch-1340: same as .weeo-main */

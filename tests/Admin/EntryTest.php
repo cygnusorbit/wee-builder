@@ -85,13 +85,15 @@ class EntryTest extends WP_UnitTestCase {
 		Entry::admin_bar( $bar );
 		$this->assertNotNull( $bar->get_node( Entry::NODE_ID ), 'admin bar on the edit screen' );
 
-		// Add Page / Add Post (patch 915): the button shows for the auto-draft too.
+		// Add Page / Add Post (patches 915, 1348): the button shows for the auto-draft too, grey and without a link.
 		$draft = self::factory()->post->create_and_get( array( 'post_type' => 'page', 'post_status' => 'auto-draft' ) );
 		$GLOBALS['pagenow'] = 'post-new.php';
 		$GLOBALS['post']    = $draft;
 		ob_start();
 		Entry::edit_form_top( $draft );
-		$this->assertStringContainsString( esc_url( EditorPage::url( $draft->ID ) ), ob_get_clean(), 'post-new.php shows the button for the auto-draft' );
+		$add = ob_get_clean();
+		$this->assertStringContainsString( 'aria-disabled="true"', $add, 'post-new.php shows a disabled button' );
+		$this->assertStringNotContainsString( 'href=', $add, 'no link until the item is saved' );
 
 		$GLOBALS['pagenow'] = 'index.php';
 		ob_start();

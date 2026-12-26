@@ -25,7 +25,7 @@ export const RICHTEXT_TAGS = Object.freeze( {
 	em: [],
 	i: [],
 	s: [],
-	span: [ 'class' ],
+	span: [ 'class', 'style' ],
 	strong: [],
 	sub: [],
 	sup: [],
@@ -44,6 +44,31 @@ function parse( html, doc ) {
 	const inert = doc.implementation.createHTMLDocument( '' );
 	inert.body.innerHTML = html;
 	return inert.body;
+}
+
+// wee-patch-1304: a hex text colour; wee-patch-1311: and the toolbar's font settings. Nothing else.
+const STYLE_VALUES = {
+	color: /^#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})$/i,
+	'font-family': /^(?:var\(--wee-font-[a-z0-9-]+\)|[a-z0-9 ,_-]{1,200})$/i,
+	'font-size': /^(?:\d+|\d*\.\d+)(?:px|em|rem|%)$/i,
+	'font-weight': /^(?:[1-9]00|normal|bold)$/i,
+	'line-height': /^(?:\d+|\d*\.\d+)(?:px|em|rem|%)?$/i,
+	'letter-spacing': /^-?(?:\d+|\d*\.\d+)(?:px|em|rem)$/i,
+};
+
+function spanStyle( style ) {
+	const kept = [];
+	String( style )
+		.split( ';' )
+		.forEach( ( declaration ) => {
+			const at = declaration.indexOf( ':' );
+			const name = declaration.slice( 0, Math.max( 0, at ) ).trim().toLowerCase();
+			const value = declaration.slice( at + 1 ).trim();
+			if ( at > 0 && has( STYLE_VALUES, name ) && STYLE_VALUES[ name ].test( value ) ) {
+				kept.push( name + ':' + value );
+			}
+		} );
+	return kept.join( ';' );
 }
 
 function copyInto( from, to, doc ) {
@@ -71,6 +96,12 @@ function copyInto( from, to, doc ) {
 			let value = node.getAttribute( name );
 			if ( name === 'href' ) {
 				value = richtextHref( value );
+				if ( ! value ) {
+					return;
+				}
+			}
+			if ( name === 'style' ) {
+				value = spanStyle( value );
 				if ( ! value ) {
 					return;
 				}

@@ -13,7 +13,7 @@ const has = ( o, k ) => Object.prototype.hasOwnProperty.call( o, k );
 const clone = ( v ) => ( v === undefined ? undefined : JSON.parse( JSON.stringify( v ) ) );
 
 /** Advanced keys that belong to General / Settings or are per element. */
-const GENERAL_ADVANCED = [ 'cssClass', 'hideOn', 'dynamic' ];
+const GENERAL_ADVANCED = [ 'cssClass', 'hideOn', 'dynamic', 'railShow', 'railLabel' ];
 const IGNORED_ADVANCED = [ 'cssId' ];
 
 function trim( v ) {

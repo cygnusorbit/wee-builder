@@ -88,6 +88,24 @@ export function fontOptions( gs ) {
 		);
 }
 
+/**
+ * The families of the canvas text toolbar (wee-patch-1311), same groups as the
+ * Style tab picker.
+ *
+ * @param {Object|null} gs useGlobalStyles() result.
+ * @return {Object[]} { value, label, group, google }.
+ */
+export function canvasFonts( gs ) {
+	const group = __( 'Typography Sets', 'wee-builder' );
+	const standard = __( 'Standard Fonts', 'wee-builder' );
+	return [
+		...fontOptions( gs ).map( ( o ) => ( { value: o.value, label: o.label, group } ) ),
+		...customFontOptions( gs ),
+		...STANDARD_FONTS.map( ( s ) => ( { value: stackValue( s ), label: s, group: standard } ) ),
+		...googleOptions().map( ( o ) => ( { ...o, google: true } ) ),
+	].filter( ( o ) => /^(?:var\(--wee-font-[a-z0-9-]+\)|[a-z0-9 ,_-]+)$/i.test( o.value ) );
+}
+
 export function FontField( { field, value, onChange, onPatch, own, placeholder, indicator } ) {
 	const id = useId();
 	const gs = useGlobalStyles();

@@ -19,10 +19,23 @@ body.wee-canvas-body {
 	user-select: none;
 	/* Flush with the frame like Elementor; the toolbar renders inside the node. */
 	padding: 0;
-	/* Same page colours as the live page (theme BuilderPages): the global bg and text tokens. */
+}
+
+/* Bare canvas: same page colours as the live page (theme BuilderPages): the global bg and text tokens. */
+body.wee-canvas-body:not(.wee-canvas-page) {
 	background: var(--wee-color-bg, #fff);
 	color: var(--wee-color-text, inherit);
 	font-family: var(--wee-font-body, inherit);
+}
+
+/* Inside the real page the theme styles the rest; nothing there is a link to follow. wee-patch-1309. */
+body.wee-canvas-page #wee-canvas-root {
+	min-height: 200px;
+}
+
+body.wee-canvas-page a,
+body.wee-canvas-page button {
+	cursor: default;
 }
 
 #wee-canvas-root {
@@ -390,3 +403,126 @@ body.wee-canvas-resizing * {
 	background: rgba(255, 255, 255, 0.2);
 	outline: none;
 }
+
+/* wee-patch-1304: font colour button and panel. wee-patch-1306: rounded square swatch. */
+.wee-rtb__swatch {
+	display: inline-block;
+	box-sizing: border-box;
+	width: 14px;
+	height: 14px;
+	border: 1px solid rgba(255, 255, 255, 0.7);
+	border-radius: 3px;
+	vertical-align: middle;
+}
+
+.wee-rtb__color {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+	margin-top: 4px;
+	padding: 4px;
+	border-radius: 4px;
+	background: #1e1e1e;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.wee-rtb__picker {
+	width: 32px;
+	height: 28px;
+	margin: 0 4px 0 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+}
+
+.wee-rtb__hex {
+	width: 80px;
+	height: 28px;
+	margin: 0 2px 0 0;
+	padding: 0 6px;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 3px;
+	background: #fff;
+	color: #1e1e1e;
+	font: inherit;
+	-webkit-user-select: text;
+	-moz-user-select: text;
+	user-select: text;
+}
+
+/* wee-patch-1311: typography panel, white as in Avada Live. */
+.wee-rtb__font {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	box-sizing: border-box;
+	width: 320px;
+	margin-top: 4px;
+	padding: 12px;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+	color: #50575e;
+	text-align: left;
+}
+
+.wee-rtb__row {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+	-webkit-box-pack: justify;
+	-webkit-justify-content: space-between;
+	justify-content: space-between;
+	margin: 8px 0 0;
+}
+
+.wee-rtb__font .wee-rtb__field {
+	box-sizing: border-box;
+	width: 180px;
+	height: 30px;
+	margin: 0;
+	padding: 0 6px;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	background: #fff;
+	color: #1e1e1e;
+	font: inherit;
+	-webkit-user-select: text;
+	-moz-user-select: text;
+	user-select: text;
+}
+
+.wee-rtb__font > .wee-rtb__field {
+	width: 100%;
+}
+
+/* wee-patch-1297: corner handle for Max width. */
+.wee-sizer {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	box-sizing: border-box;
+	/* wee-patch-1372: a triangle pointing into the corner. */
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M13 1V13H1Z' fill='%235b00ee' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+	cursor: nwse-resize;
+	-ms-touch-action: none;
+	touch-action: none;
+}
+
+body.wee-canvas-sizing,
+body.wee-canvas-sizing * {
+	cursor: nwse-resize !important;
+}
+
+/* wee-patch-1367: these ignore the pointer on the live page; in the editor a click must select them. */
+.wee-rail[data-wee-id],.wee-float[data-wee-id],.wee-scroll-progress[data-wee-id]{pointer-events:auto}

@@ -112,7 +112,7 @@ final class ElementDefaultsController {
 			$out[ $part ] = is_array( $plain ) ? $plain : array();
 		}
 
-		unset( $out['advanced']['cssId'] );
+		unset( $out['advanced']['cssId'], $out['advanced']['railShow'], $out['advanced']['railLabel'] );
 
 		return $out;
 	}

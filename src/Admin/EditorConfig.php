@@ -88,7 +88,11 @@ final class EditorConfig {
 			'nonce'        => wp_create_nonce( 'wp_rest' ),
 			'canvasUrl'    => CanvasPage::url( (int) $post->ID ),
 			'exitUrl'      => self::exit_url( $post ),
+			'optionsUrl'   => self::options_url( $post ), // wee-patch-1308
+			'dashboardUrl' => '' === self::options_url( $post ) ? esc_url_raw( admin_url() ) : '', // wee-patch-1345
 			'brand'        => self::brand(), // wee-patch-1233
+			'iconsUrl'     => esc_url_raw( plugins_url( 'assets/icons/', WEE_BUILDER_FILE ) ), // wee-patch-1317
+			'customIcons'  => array_values( (array) apply_filters( 'wee_builder_icon_sets', array() ) ), // wee-patch-1318
 			'viewUrl'      => is_string( $view_url ) ? $view_url : '',
 			'breakpoints'  => array(
 				'tablet' => Compiler::BREAKPOINTS['tablet'],
@@ -178,7 +182,27 @@ final class EditorConfig {
 	}
 
 	/**
-	 * Where "Exit" goes: the post type's list screen.
+	 * wee-patch-1308: the post's Page Options box in WordPress; '' where there is none.
+	 */
+	public static function options_url( WP_Post $post ): string {
+		$type = get_post_type_object( $post->post_type );
+
+		if ( null === $type || ! class_exists( '\\WeeCore\\Options\\PageOptions' ) ) {
+			return '';
+		}
+
+		if ( ! $type->public ) {
+			// wee-patch-1345: a template opened from a page offers that page's options.
+			$from = isset( $_GET['wee_preview'] ) ? get_post( absint( wp_unslash( (string) $_GET['wee_preview'] ) ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only link.
+
+			return $from instanceof WP_Post && (int) $from->ID !== (int) $post->ID && get_post_type_object( $from->post_type )?->public && current_user_can( 'edit_post', $from->ID ) ? self::options_url( $from ) : '';
+		}
+
+		return admin_url( 'post.php?post=' . (int) $post->ID . '&action=edit#weelloow_page_options' );
+	}
+
+	/**
+	 * Where "Exit" goes: the page the editor was opened from, else the post type's list screen.
 	 */
 	public static function exit_url( WP_Post $post ): string {
 		$type = get_post_type_object( $post->post_type );
@@ -192,7 +216,26 @@ final class EditorConfig {
 			$url = admin_url( 'edit.php?post_type=' . rawurlencode( $post->post_type ) );
 		}
 
-		return (string) apply_filters( 'wee_builder_exit_url', $url, $post );
+		$url = (string) apply_filters( 'wee_builder_exit_url', $url, $post );
+
+		// wee-patch-1295: back to where the visitor came from.
+		$from = self::came_from();
+
+		return '' !== $from ? $from : $url;
+	}
+
+	/**
+	 * Same-site referring page, or '' when there is none worth going back to.
+	 */
+	private static function came_from(): string {
+		$from = wp_validate_redirect( (string) wp_get_referer(), '' );
+
+		// The editor itself, the login screen and "add new" (which would create another post) are not places to return to.
+		if ( '' === $from || false !== strpos( $from, 'page=' . EditorPage::SLUG ) || false !== strpos( $from, 'wp-login.php' ) || false !== strpos( $from, 'post-new.php' ) ) {
+			return '';
+		}
+
+		return $from;
 	}
 
 	/**
@@ -220,7 +263,14 @@ final class EditorConfig {
 
 		foreach ( $element->field_schema() as $field ) {
 			if ( is_array( $field ) && isset( $field['key'], $field['type'] ) ) {
-				$schema[] = self::field( $field );
+				$item = self::field( $field );
+
+				// wee-patch-1359: styling goes on the Style tab, not General.
+				if ( ! isset( $item['tab'] ) && ( 'color' === $item['type'] || ( 'section-rail' === $element->type() && in_array( $item['key'], array( 'side', 'width' ), true ) ) ) ) { // wee-patch-1364: looks on Style.
+					$item['tab'] = 'style';
+				}
+
+				$schema[] = $item;
 			}
 		}
 

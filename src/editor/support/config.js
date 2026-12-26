@@ -21,6 +21,8 @@ const DEFAULTS = {
 	nonce: '',
 	canvasUrl: '',
 	exitUrl: '',
+	optionsUrl: '',
+	dashboardUrl: '',
 	brand: { name: '', logoUrl: '', version: '' },
 	viewUrl: '',
 	tier: 'free',
@@ -264,6 +266,10 @@ export function normalizeConfig( raw ) {
 		nonce: str( c.nonce, DEFAULTS.nonce ),
 		canvasUrl: str( c.canvasUrl, DEFAULTS.canvasUrl ),
 		exitUrl: str( c.exitUrl, DEFAULTS.exitUrl ),
+		optionsUrl: str( c.optionsUrl, DEFAULTS.optionsUrl ),
+		dashboardUrl: str( c.dashboardUrl, DEFAULTS.dashboardUrl ),
+		iconsUrl: str( c.iconsUrl, '' ), // wee-patch-1317
+		customIcons: ( Array.isArray( c.customIcons ) ? c.customIcons : [] ).filter( ( s ) => s && Number.isInteger( s.id ) && Array.isArray( s.icons ) && s.icons.length ), // wee-patch-1318
 		brand: {
 			name: str( obj( c.brand )?.name, '' ),
 			logoUrl: str( obj( c.brand )?.logoUrl, '' ),

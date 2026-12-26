@@ -63,7 +63,8 @@ export function hasIcon( slug ) {
 	return (
 		typeof slug === 'string' &&
 		( Object.prototype.hasOwnProperty.call( ICONS, slug ) ||
-			/^fa-(solid|regular|brands)-[a-z0-9-]+$/.test( slug ) )
+			/^fa-(solid|regular|brands)-[a-z0-9-]+$/.test( slug ) ||
+			/^custom-\d+-[a-z0-9_-]+$/.test( slug ) )
 	);
 }
 

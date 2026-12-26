@@ -21,6 +21,7 @@
 
 namespace WeeBuilder\Rest;
 
+use WeeBuilder\Frontend;
 use WeeBuilder\Render\Renderer;
 use WeeBuilder\Style\GlobalStyles;
 use WeeBuilder\Style\GoogleFonts;
@@ -111,9 +112,34 @@ final class RenderController {
 		return new WP_REST_Response(
 			array(
 				'html' => $out['html'],
-				'css'  => GoogleFonts::import( $tokens . $out['css'] ) . $tokens . $out['css'],
+				'css'  => self::queued_styles() . GoogleFonts::import( $tokens . $out['css'] . GoogleFonts::inline( $out['html'] ) ) . $tokens . $out['css'],
 			),
 			200
 		);
+	}
+
+	/**
+	 * `@import` rules for the stylesheets elements queued while rendering
+	 * (wee-patch-1299): a page prints them, the canvas only gets this CSS.
+	 * The builder's own sheet is already loaded in the canvas.
+	 */
+	private static function queued_styles(): string {
+		$styles  = wp_styles();
+		$imports = '';
+
+		foreach ( $styles->queue as $handle ) {
+			$item = $styles->registered[ $handle ] ?? null;
+
+			if ( Frontend::HANDLE === $handle || null === $item || ! is_string( $item->src ) || '' === $item->src ) {
+				continue;
+			}
+
+			$src = preg_match( '#^(https?:)?//#', $item->src ) ? $item->src : site_url( $item->src );
+			$src = $item->ver ? add_query_arg( 'ver', rawurlencode( (string) $item->ver ), $src ) : $src;
+
+			$imports .= '@import url("' . esc_url_raw( $src ) . '");';
+		}
+
+		return $imports;
 	}
 }

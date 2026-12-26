@@ -9,7 +9,7 @@ import path from 'path';
 import { createCanvasBridge } from './CanvasBridge';
 
 const read = ( f ) => fs.readFileSync( path.resolve( __dirname, '../../../assets/' + f ), 'utf8' );
-const FILES = [ 'canvas.js', 'canvas-overlay.js', 'canvas-inline.js', 'canvas-drag.js' ];
+const FILES = [ 'canvas.js', 'canvas-overlay.js', 'canvas-inline.js', 'canvas-fonts.js', 'canvas-drag.js' ];
 const SOURCES = FILES.map( read );
 const ORIGIN = 'http://localhost:8860';
 
@@ -191,7 +191,7 @@ describe( 'canvas extensions (P3)', () => {
 		const p = root.querySelector( 'p' );
 		fire( p, 'dblclick' );
 		const bar = doc.querySelector( '.wee-rtb' );
-		expect( Array.from( bar.querySelectorAll( 'button' ) ).map( ( b ) => b.getAttribute( 'data-command' ) ) ).toEqual( [ 'bold', 'italic', 'underline', 'link', 'clear' ] );
+		expect( Array.from( bar.querySelectorAll( 'button' ) ).map( ( b ) => b.getAttribute( 'data-command' ) ) ).toEqual( [ 'font', 'color', 'bold', 'italic', 'underline', 'link', 'clear' ] );
 		const md = fire( bar.querySelector( '[data-command="bold"]' ), 'mousedown' );
 		expect( md.defaultPrevented ).toBe( true );
 		const before = events.filter( ( e ) => e.type === 'keydown' ).length;
@@ -201,6 +201,76 @@ describe( 'canvas extensions (P3)', () => {
 		keydown( p, { key: 'Enter', ctrlKey: true } );
 		expect( last( events, 'inline' ) ).toMatchObject( { phase: 'commit', id: 'n_00000004', field: 'html', value: 'Hello <b>there</b> x' } );
 		expect( doc.querySelector( '.wee-rtb' ) ).toBeNull();
+	} );
+
+	it( 'typography panel: family, variant and size on the whole text, colour kept', () => {
+		const { doc, frame, bridge, events } = setup();
+		let range = null;
+		frame.getSelection = () => ( { rangeCount: range ? 1 : 0, getRangeAt: () => range, removeAllRanges: () => {}, addRange: ( r ) => ( range = r ) } );
+		frame.getComputedStyle = ( el ) => window.getComputedStyle( el );
+		bridge.configure( { ...CONFIG, sanitize: ( html ) => html, fonts: [ { value: 'Georgia, serif', label: 'Georgia', group: 'Standard Fonts' } ] } );
+		bridge.setContent( HTML, '' );
+		const p = doc.querySelector( '#wee-canvas-root p' );
+		fire( p, 'dblclick' );
+		p.innerHTML = '<span style="color:#ff0000">one</span> two';
+		fire( doc.querySelector( '[data-command="font"]' ), 'mousedown' );
+		const panel = doc.querySelector( '.wee-rtb__font' );
+		const change = ( el, value ) => {
+			el.value = value;
+			el.dispatchEvent( new Event( 'change' ) );
+		};
+		change( panel.querySelector( 'select[aria-label="Family"]' ), 'Georgia, serif' );
+		change( panel.querySelector( 'select[aria-label="Variant"]' ), '700' );
+		change( panel.querySelector( '[data-prop="font-size"]' ), '20' );
+		change( panel.querySelector( '[data-prop="line-height"]' ), '1.4' );
+		change( panel.querySelector( '[data-prop="letter-spacing"]' ), 'wide' ); // Not a length: ignored.
+		const added = 'font-family:Georgia, serif;font-weight:700;font-size:20px;line-height:1.4';
+		expect( p.innerHTML ).toBe( '<span style="color:#ff0000;' + added + '">one</span><span style="' + added + '"> two</span>' );
+		change( panel.querySelector( 'select[aria-label="Variant"]' ), '' );
+		expect( p.innerHTML ).not.toContain( 'font-weight' );
+		// wee-patch-1314: applying a value leaves the focus where it was (not back in the text).
+		const size = panel.querySelector( '[data-prop="font-size"]' );
+		const focused = jest.spyOn( p, 'focus' );
+		change( size, '20' );
+		expect( focused ).not.toHaveBeenCalled();
+		fire( doc.querySelector( '[data-command="font"]' ), 'mousedown' );
+		expect( doc.querySelector( '.wee-rtb__font' ) ).toBeNull();
+		keydown( p, { key: 'Enter', ctrlKey: true } );
+		expect( last( events, 'inline' ).value ).toContain( 'font-size:20px' );
+	} );
+
+	it( 'a later configure keeps what was configured before', () => {
+		const sent = [];
+		const frame = {};
+		const bridge = createCanvasBridge( { getWindow: () => frame, hostWindow: { location: { origin: ORIGIN }, addEventListener: () => {}, removeEventListener: () => {} }, onEvent: () => {} } );
+		bridge.configure( { labels: { heading: 'Heading' } } );
+		frame.weeCanvas = { configure: ( o ) => sent.push( Object.keys( o ).sort() ) };
+		bridge.configure( { fonts: [] } );
+		expect( sent.pop() ).toEqual( [ 'fonts', 'labels' ] );
+	} );
+
+	it( 'colour swatch follows the selected text', () => {
+		const { doc, frame, bridge } = setup();
+		let range = null;
+		frame.getSelection = () => ( { rangeCount: range ? 1 : 0, getRangeAt: () => range, removeAllRanges: () => {}, addRange: () => {} } );
+		frame.getComputedStyle = ( el ) => window.getComputedStyle( el );
+		bridge.configure( CONFIG );
+		bridge.setContent( HTML, '' );
+		const p = doc.querySelector( '#wee-canvas-root p' );
+		fire( p, 'dblclick' );
+		p.innerHTML = '<span style="color:#ff0000">one </span><span style="color:#0000ff">two</span>';
+		const dot = doc.querySelector( '.wee-rtb__swatch' );
+		const select = ( node, from, to ) => {
+			range = doc.createRange();
+			range.setStart( node, from );
+			range.setEnd( p.lastChild.firstChild, to );
+			fire( doc, 'selectionchange' );
+		};
+		select( p.firstChild.firstChild, 0, 1 );
+		expect( dot.style.backgroundColor ).toBe( 'rgb(255, 0, 0)' );
+		// Starting at the very end of the first text means the second one is selected.
+		select( p.firstChild.firstChild, 4, 3 );
+		expect( dot.style.backgroundColor ).toBe( 'rgb(0, 0, 255)' );
 	} );
 
 	it( 'drag handle: threshold, dragstart/dragmove/dragend', () => {

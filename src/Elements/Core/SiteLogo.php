@@ -68,7 +68,10 @@ final class SiteLogo extends Element {
 		$logo_id = (int) get_theme_mod( 'custom_logo' );
 		$inner   = '';
 
-		if ( $logo_id > 0 ) {
+		// wee-patch-1374: a theme's own logo setting comes first.
+		$inner = (string) apply_filters( 'wee_builder_site_logo_img', '', $name );
+
+		if ( '' === $inner && $logo_id > 0 ) {
 			$alt   = trim( (string) get_post_meta( $logo_id, '_wp_attachment_image_alt', true ) );
 			$inner = (string) wp_get_attachment_image(
 				$logo_id,
@@ -87,7 +90,7 @@ final class SiteLogo extends Element {
 		}
 
 		if ( true === $this->content( $node, 'linkHome' ) ) {
-			$inner = '<a class="wee-site-logo__link" href="' . esc_url( home_url( '/' ) ) . '" rel="home">' . $inner . '</a>';
+			$inner = '<a class="wee-site-logo__link" href="' . esc_url( (string) apply_filters( 'wee_builder_site_logo_url', home_url( '/' ) ) ) . '" rel="home">' . $inner . '</a>';
 		}
 
 		return '<div class="wee-site-logo">' . $inner . '</div>';

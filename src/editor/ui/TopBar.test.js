@@ -1,5 +1,5 @@
 import { createElement } from '@wordpress/element';
-import { TopBar, saveButtonState } from './TopBar';
+import { TopBar, SplitExit, saveButtonState } from './TopBar';
 import { updateContent, setSaving } from '../store/actions';
 import { sampleTree } from '../test-utils/editor-config';
 import { renderEditor, click, byLabel, act } from '../test-utils/editor-render';
@@ -16,6 +16,25 @@ describe( 'TopBar', () => {
 		expect( preview.getAttribute( 'target' ) ).toBe( '_blank' );
 		expect( preview.getAttribute( 'rel' ) ).toBe( 'noopener noreferrer' );
 		r.unmount();
+	} );
+
+	it( 'exit menu offers Previous Page and Page Options', () => {
+		const optionsUrl = 'http://localhost/wp-admin/post.php?post=1&action=edit#weelloow_page_options';
+		const r = renderEditor( createElement( SplitExit, { exitUrl: 'http://localhost/back/', optionsUrl } ) );
+		click( byLabel( r.container, 'More exit options' ) );
+		const items = Array.from( r.container.querySelectorAll( '[role="menuitem"]' ) );
+		expect( items.map( ( i ) => [ i.textContent, i.getAttribute( 'href' ) ] ) ).toEqual( [
+			[ 'Previous Page', 'http://localhost/back/' ],
+			[ 'Page Options', optionsUrl ],
+		] );
+		r.unmount();
+		const plain = renderEditor( createElement( SplitExit, { exitUrl: 'http://localhost/back/', optionsUrl: '' } ) );
+		expect( byLabel( plain.container, 'More exit options' ) ).toBeFalsy();
+		plain.unmount();
+		const template = renderEditor( createElement( SplitExit, { exitUrl: 'http://localhost/back/', optionsUrl: '', dashboardUrl: 'http://localhost/wp-admin/' } ) );
+		click( byLabel( template.container, 'More exit options' ) );
+		expect( Array.from( template.container.querySelectorAll( '[role="menuitem"]' ) ).map( ( i ) => i.textContent ) ).toEqual( [ 'Previous Page', 'Dashboard' ] );
+		template.unmount();
 	} );
 
 	it( 'switches devices', () => {

@@ -89,6 +89,8 @@
 		document.head.appendChild( js );
 	}
 
+	window.weeOsm = { init: boot }; // wee-patch-1301
+
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', boot );
 	} else {

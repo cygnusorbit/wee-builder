@@ -766,26 +766,11 @@
 		queue();
 	}
 
-	function initRail( root ) {
-		each( '[data-wee-rail]', function ( rail ) {
-			if ( rail.getAttribute( 'data-wee-ready' ) || rail.hasAttribute( 'data-wee-id' ) ) {
-				return;
-			}
-			rail.setAttribute( 'data-wee-ready', '1' );
-			if ( rail.hasAttribute( 'data-wee-hide-sb' ) ) {
-				document.documentElement.setAttribute( 'data-wee-ruler', 'on' );
-			}
-			/* wee-patch-398: a page-level rail (Page settings > Section rail) gives way to a rail placed as an element */
-			if ( rail.closest( '[data-wee-global-rail]' ) && document.querySelector( '[data-wee-rail]:not([data-wee-ready])' ) === null && document.querySelectorAll( '[data-wee-rail]' ).length > 1 ) {
-				var own = [].slice.call( document.querySelectorAll( '[data-wee-rail]' ) ).some( function ( r ) {
-					return r !== rail && ! r.closest( '[data-wee-global-rail]' );
-				} );
-				if ( own ) {
-					var box = rail.closest( '[data-wee-global-rail]' );
-					box.parentNode.removeChild( box );
-					return;
-				}
-			}
+	/* wee-patch-1364: the rail's lines, the same on the live page and in the builder */
+	function railLines( rail ) {
+			each( '[data-wee-found]', function ( old ) {
+				old.parentNode.removeChild( old );
+			}, rail );
 			if ( rail.hasAttribute( 'data-wee-auto' ) ) {
 				var nav = rail.querySelector( '.wee-rail__nav' );
 				if ( ! nav ) {
@@ -820,11 +805,65 @@
 						a.className = 'wee-rail__link';
 						a.href = '#' + c.el.id;
 						a.setAttribute( 'data-wee-rail-link', '' );
+						a.setAttribute( 'data-wee-found', '' );
 						a.textContent = c.label;
 						nav.appendChild( a );
 					} );
 				}
 			}
+			/* wee-patch-1361: elements marked "Show in section rail" name the rail's lines */
+			var marked = [].slice.call( document.querySelectorAll( '[data-wee-rail-label]' ) ).filter( function ( el ) {
+				return el.getClientRects().length > 0;
+			} );
+			if ( marked.length && ! rail.hasAttribute( 'data-wee-typed' ) ) {
+				var list = rail.querySelector( '.wee-rail__nav' );
+				if ( ! list ) {
+					list = document.createElement( 'nav' );
+					list.className = 'wee-rail__nav';
+					rail.appendChild( list );
+				}
+				list.textContent = '';
+				marked.slice( 0, 12 ).forEach( function ( el, i ) {
+					var head = el.querySelector( 'h1, h2, h3, h4, h5, h6' );
+					var name = el.getAttribute( 'data-wee-rail-label' ) || ( head && head.textContent.trim() ) || el.id || 'Section ' + ( i + 1 );
+					if ( ! el.id ) {
+						el.id = 'wee-sec-' + ( i + 1 );
+					}
+					var link = document.createElement( 'a' );
+					link.className = 'wee-rail__link';
+					link.href = '#' + el.id;
+					link.setAttribute( 'data-wee-rail-link', '' );
+					link.textContent = name.slice( 0, 40 );
+					list.appendChild( link );
+				} );
+			}
+	}
+
+	function editorRails( root ) {
+		each( '[data-wee-rail][data-wee-id]', railLines, root );
+	}
+
+	function initRail( root ) {
+		each( '[data-wee-rail]', function ( rail ) {
+			if ( rail.getAttribute( 'data-wee-ready' ) || rail.hasAttribute( 'data-wee-id' ) ) {
+				return;
+			}
+			rail.setAttribute( 'data-wee-ready', '1' );
+			if ( rail.hasAttribute( 'data-wee-hide-sb' ) ) {
+				document.documentElement.setAttribute( 'data-wee-ruler', 'on' );
+			}
+			/* wee-patch-398: a page-level rail (Page settings > Section rail) gives way to a rail placed as an element */
+			if ( rail.closest( '[data-wee-global-rail]' ) && document.querySelector( '[data-wee-rail]:not([data-wee-ready])' ) === null && document.querySelectorAll( '[data-wee-rail]' ).length > 1 ) {
+				var own = [].slice.call( document.querySelectorAll( '[data-wee-rail]' ) ).some( function ( r ) {
+					return r !== rail && ! r.closest( '[data-wee-global-rail]' );
+				} );
+				if ( own ) {
+					var box = rail.closest( '[data-wee-global-rail]' );
+					box.parentNode.removeChild( box );
+					return;
+				}
+			}
+			railLines( rail );
 			var links = [].slice.call( rail.querySelectorAll( '[data-wee-rail-link]' ) );
 			var thumb = rail.querySelector( '[data-wee-rail-thumb]' );
 			var pct = rail.querySelector( '[data-wee-rail-pct]' );
@@ -1344,7 +1383,7 @@
 		initDownload( root );
 	}
 
-	window.WeeMotion = { init: init };
+	window.WeeMotion = { init: init, rails: editorRails };
 
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', function () {

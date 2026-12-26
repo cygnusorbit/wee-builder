@@ -29,6 +29,27 @@ const conditions = (
 	</svg>
 );
 
+export function RailRow( { show, label, onChange } ) {
+	const id = useId();
+	return (
+		<>
+			<div className="wee-field wee-extra">
+				<SlideToggle label={ __( 'Show in section rail', 'wee-builder' ) } checked={ show } onChange={ ( v ) => onChange( { railShow: v } ) } />
+			</div>
+			{ show ? (
+				<div className="wee-field wee-field--row wee-extra">
+					<label className="wee-field__label" htmlFor={ id }>
+						<span>{ __( 'Rail label', 'wee-builder' ) }</span>
+					</label>
+					<div className="wee-field__control">
+						<input id={ id } className="wee-input" type="text" maxLength={ 40 } placeholder={ __( 'Uses the heading', 'wee-builder' ) } value={ label } onChange={ ( e ) => onChange( { railLabel: e.target.value } ) } />
+					</div>
+				</div>
+			) : null }
+		</>
+	);
+}
+
 export function IdRow( { value, onChange } ) {
 	const id = useId();
 	return (

@@ -257,6 +257,10 @@ final class Renderer {
 				'data-wee-id'   => $node['id'],
 				'data-wee-type' => $node['type'],
 			);
+			// wee-patch-1350: the canvas does not allow typing on a field that dynamic content fills.
+			if ( ! empty( $advanced['dynamic'] ) && is_array( $advanced['dynamic'] ) ) {
+				$data['data-wee-dynamic'] = implode( ' ', array_keys( $advanced['dynamic'] ) );
+			}
 			if ( null !== $element->allowed_children() && empty( $node['children'] ) ) {
 				$classes[] = 'wee-is-empty';
 			}
@@ -274,6 +278,11 @@ final class Renderer {
 		if ( array() !== $interactions ) {
 			$this->scripts[ \WeeBuilder\Assets::INTERACTIONS ] = true;
 			$data['data-wee-ix']                               = (string) wp_json_encode( $interactions );
+		}
+
+		if ( ! empty( $advanced['railShow'] ) ) { // wee-patch-1361.
+			$this->scripts[ \WeeBuilder\Assets::MOTION ] = true;
+			$data['data-wee-rail-label']                  = (string) ( $advanced['railLabel'] ?? '' );
 		}
 
 		return NodeFeatures::inject( $this->augment( $html, $classes, $css_id, $data ), $fx, $layout );

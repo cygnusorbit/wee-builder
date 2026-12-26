@@ -63,11 +63,9 @@ function IconButton( { icon, label, onClick, disabled, pressed, className = '' }
 }
 
 /**
- * The split save button: main action + a chevron menu (Save Draft, Save as
- * Template, View Page). Escape and a click outside close the menu; Up/Down move
- * between the items.
+ * wee-patch-1308: open/close, focus and keys shared by the top bar's split buttons.
  */
-export function SplitSave( { save, saveError, saving, published, viewUrl, onSave, onSaveTemplate } ) {
+function useSplitMenu() {
 	const [ open, setOpen ] = useState( false );
 	const ref = useRef( null );
 
@@ -121,11 +119,69 @@ export function SplitSave( { save, saveError, saving, published, viewUrl, onSave
 		fn();
 	};
 
+	return { open, setOpen, ref, onKeyDown, run };
+}
+
+/**
+ * wee-patch-1308: Exit, with a menu like Save: back to where you came from, or the
+ * page's Page Options in WordPress.
+ */
+export function SplitExit( { exitUrl, optionsUrl, dashboardUrl } ) {
+	const { open, setOpen, ref, onKeyDown } = useSplitMenu();
+	// wee-patch-1345: with no Page Options to offer, the second choice is the dashboard.
+	const other = optionsUrl || dashboardUrl;
+	const exit = (
+		<a className={ 'wee-exit' + ( other ? ' wee-split__main' : '' ) } href={ exitUrl } aria-label={ __( 'Exit editor', 'wee-builder' ) } title={ __( 'Exit editor', 'wee-builder' ) }>
+			{ __( 'Exit', 'wee-builder' ) }
+		</a>
+	);
+
+	if ( ! other ) {
+		return exit;
+	}
+
+	return (
+		<div className="wee-split wee-split--exit" ref={ ref } onKeyDown={ onKeyDown }>
+			{ exit }
+			<button
+				type="button"
+				className="wee-exit wee-split__toggle"
+				aria-label={ __( 'More exit options', 'wee-builder' ) }
+				aria-haspopup="menu"
+				aria-expanded={ open ? 'true' : 'false' }
+				onClick={ () => setOpen( ! open ) }
+			>
+				{ uiIcon( 'chevron' ) }
+			</button>
+			{ open ? (
+				<div className="wee-split__menu" role="menu" aria-label={ __( 'Exit options', 'wee-builder' ) }>
+					<a role="menuitem" className="wee-split__item" href={ exitUrl } onClick={ () => setOpen( false ) }>
+						{ uiIcon( 'exit' ) }
+						<span>{ __( 'Previous Page', 'wee-builder' ) }</span>
+					</a>
+					<a role="menuitem" className="wee-split__item" href={ other } onClick={ () => setOpen( false ) }>
+						{ uiIcon( optionsUrl ? 'sliders' : 'desktop' ) }
+						<span>{ optionsUrl ? __( 'Page Options', 'wee-builder' ) : __( 'Dashboard', 'wee-builder' ) }</span>
+					</a>
+				</div>
+			) : null }
+		</div>
+	);
+}
+
+/**
+ * The split save button: main action + a chevron menu (Save Draft, Save as
+ * Template, View Page). Escape and a click outside close the menu; Up/Down move
+ * between the items.
+ */
+export function SplitSave( { save, saveError, saving, dirty, published, viewUrl, onSave, onSaveTemplate } ) {
+	const { open, setOpen, ref, onKeyDown, run } = useSplitMenu();
+
 	return (
 		<div className="wee-split" ref={ ref } onKeyDown={ onKeyDown }>
 			<button
 				type="button"
-				className={ 'wee-save wee-split__main' + ( save.disabled ? '' : ' is-primary' ) + ( saveError ? ' has-error' : '' ) }
+				className={ 'wee-save wee-split__main' + ( saveError ? ' has-error' : dirty || saving ? ' is-primary is-unsaved' : save.disabled ? ' is-saved' : ' is-primary' ) } // wee-patch-1302, 1303
 				disabled={ save.disabled }
 				onClick={ () => onSave( published || saveError ? undefined : { status: 'publish' } ) }
 			>
@@ -133,7 +189,7 @@ export function SplitSave( { save, saveError, saving, published, viewUrl, onSave
 			</button>
 			<button
 				type="button"
-				className={ 'wee-save wee-split__toggle' + ( save.disabled ? '' : ' is-primary' ) + ( saveError ? ' has-error' : '' ) }
+				className={ 'wee-save wee-split__toggle' + ( saveError ? ' has-error' : dirty || saving ? ' is-primary is-unsaved' : save.disabled ? ' is-saved' : ' is-primary' ) }
 				aria-label={ __( 'More save options', 'wee-builder' ) }
 				aria-haspopup="menu"
 				aria-expanded={ open ? 'true' : 'false' }
@@ -198,11 +254,7 @@ export function TopBar( { onSave, onLibrary, onSearch, onSaveTemplate } ) {
 						<img src={ config.brand.logoUrl } alt={ config.brand.name } />
 					</span>
 				) : null }
-				{ config.exitUrl ? (
-					<a className="wee-exit" href={ config.exitUrl } aria-label={ __( 'Exit editor', 'wee-builder' ) } title={ __( 'Exit editor', 'wee-builder' ) }>
-						{ __( 'Exit', 'wee-builder' ) }
-					</a>
-				) : null }
+				{ config.exitUrl ? <SplitExit exitUrl={ config.exitUrl } optionsUrl={ config.optionsUrl } dashboardUrl={ config.dashboardUrl } /> : null }
 				<h1 className="wee-topbar__title">{ config.title || __( '(no title)', 'wee-builder' ) }</h1>
 			</div>
 			<div className="wee-topbar__devices" role="group" aria-label={ __( 'Device preview', 'wee-builder' ) }>
@@ -256,6 +308,7 @@ export function TopBar( { onSave, onLibrary, onSearch, onSaveTemplate } ) {
 					save={ save }
 					saveError={ saveError }
 					saving={ saving }
+					dirty={ dirty }
 					published={ PUBLISHED_STATUSES.includes( postStatus ) }
 					viewUrl={ viewUrl }
 					onSave={ onSave }

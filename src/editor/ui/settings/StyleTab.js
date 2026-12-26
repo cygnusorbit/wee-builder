@@ -110,6 +110,7 @@ export function StyleTab( { node, element } ) {
 			{ state ? (
 				<p className="wee-panel__hint">{ __( 'State styles apply on every screen size.', 'wee-builder' ) }</p>
 			) : null }
+			{ fieldsForTab( element, 'style' ).length ? <SchemaFields node={ node } element={ element } tab="style" /> : null }
 			{ sections.map( ( section ) => (
 				<AccordionSection key={ section.key } title={ section.label } defaultOpen={ false } className={ 'wee-section--' + section.key } modified={ styleChanged( node, element, styleKeyMatcher( section.fields.map( ( f ) => f.key ) ) ) }>
 					<SectionFields
@@ -122,7 +123,6 @@ export function StyleTab( { node, element } ) {
 					/>
 				</AccordionSection>
 			) ) }
-			{ fieldsForTab( element, 'style' ).length ? <SchemaFields node={ node } element={ element } tab="style" /> : null }
 			{ ! sections.length ? <p className="wee-panel__empty">{ __( 'This element has no style settings.', 'wee-builder' ) }</p> : null }
 		</div>
 	);

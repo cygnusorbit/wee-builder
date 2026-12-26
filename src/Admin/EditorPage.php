@@ -112,6 +112,15 @@ final class EditorPage {
 			exit;
 		}
 
+		// wee-patch-1346: an old link to a layout "previewing" a never-saved item opens the item itself.
+		$new = isset( $_GET['wee_preview'] ) ? get_post( absint( wp_unslash( (string) $_GET['wee_preview'] ) ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only; access is checked below and again on arrival.
+
+		if ( $new instanceof WP_Post && (int) $new->ID !== (int) $post->ID && 'auto-draft' === $new->post_status && current_user_can( 'edit_post', $new->ID ) ) {
+			wp_safe_redirect( self::url( (int) $new->ID ) );
+			exit;
+		}
+
+		$post  = self::keep_new_item( $post ); // wee-patch-1341
 		$ready = self::enqueue( $post );
 
 		if ( $ready instanceof WP_Error ) {
@@ -126,6 +135,30 @@ final class EditorPage {
 
 		echo self::document( $post ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts and core printers.
 		exit;
+	}
+
+	/**
+	 * A never-saved item (auto-draft) cannot be viewed, so opening it in the builder saves it as a draft (wee-patch-1341).
+	 */
+	private static function keep_new_item( WP_Post $post ): WP_Post {
+		if ( 'auto-draft' !== $post->post_status ) {
+			return $post;
+		}
+
+		add_filter( 'wp_insert_post_empty_content', '__return_false' );
+		wp_update_post(
+			array(
+				'ID'          => (int) $post->ID,
+				'post_status' => 'draft',
+				// wee-patch-1342: never empty, or WordPress refuses to trash the untouched draft.
+				'post_title'  => in_array( $post->post_title, array( '', 'AUTO-DRAFT', __( 'Auto Draft' ) ), true ) /* wee-patch-1343 */ ? __( 'Untitled', 'wee-builder' ) : wp_slash( $post->post_title ), // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- Core's placeholder title.
+			)
+		);
+		remove_filter( 'wp_insert_post_empty_content', '__return_false' );
+
+		$saved = get_post( (int) $post->ID );
+
+		return $saved instanceof WP_Post ? $saved : $post;
 	}
 
 	/**
@@ -160,6 +193,8 @@ final class EditorPage {
 			wp_style_add_data( self::HANDLE, 'rtl', 'replace' );
 			wp_enqueue_style( self::HANDLE );
 		}
+
+		do_action( 'wee_builder_editor_assets' ); // wee-patch-1353.
 
 		wp_enqueue_media( array( 'post' => $post->ID ) );
 

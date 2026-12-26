@@ -77,6 +77,8 @@
 		mark();
 	}
 
+	window.weeToc = { init: init }; // wee-patch-1301
+
 	function init() {
 		Array.prototype.forEach.call( document.querySelectorAll( '.wee-toc' ), build );
 	}

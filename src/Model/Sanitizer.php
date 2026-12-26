@@ -55,7 +55,10 @@ final class Sanitizer {
 		'sub'    => array(),
 		'sup'    => array(),
 		'br'     => array(),
-		'span'   => array( 'class' => true ),
+		'span'   => array(
+			'class' => true,
+			'style' => true, // wee-patch-1304: reduced to a hex text colour (Support\RichText).
+		),
 	);
 
 	/**
@@ -399,6 +402,17 @@ final class Sanitizer {
 			'cssId'    => self::css_id( $advanced['cssId'] ?? '' ),
 			'cssClass' => implode( ' ', self::css_classes( $advanced['cssClass'] ?? '' ) ),
 		);
+
+		// wee-patch-1361: the element's own line in the section rail.
+		if ( ! empty( $advanced['railShow'] ) ) {
+			$out['railShow'] = true;
+		}
+
+		$label = is_string( $advanced['railLabel'] ?? null ) ? sanitize_text_field( $advanced['railLabel'] ) : '';
+
+		if ( '' !== $label ) {
+			$out['railLabel'] = mb_substr( $label, 0, 40 );
+		}
 
 		$dynamic = self::dynamic( $advanced['dynamic'] ?? array() );
 

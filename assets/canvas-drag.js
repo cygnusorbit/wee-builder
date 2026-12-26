@@ -276,4 +276,167 @@
 	core.on( 'scroll', placeHandle );
 	core.on( 'dragging', placeHandle );
 	core.on( 'editing', placeHandle );
+
+	/* wee-patch-1297: a corner handle on the selected element sets its Max width. */
+	var size = null;
+	var grip = null;
+	var sizeTip = null;
+
+	function removeGrip() {
+		if ( grip && grip.parentNode ) {
+			grip.parentNode.removeChild( grip );
+		}
+		grip = null;
+	}
+
+	function removeSizeTip() {
+		if ( sizeTip && sizeTip.parentNode ) {
+			sizeTip.parentNode.removeChild( sizeTip );
+		}
+		sizeTip = null;
+	}
+
+	function placeGrip() {
+		var s = core.state;
+		var node = s.selected ? core.find( s.selected ) : null;
+		var type = node ? node.getAttribute( 'data-wee-type' ) : null;
+		var r;
+		if ( s.dragging || s.editing || ! node || type === 'column' ) {
+			removeGrip();
+			return;
+		}
+		if ( ! grip ) {
+			grip = document.createElement( 'div' );
+			grip.className = 'wee-sizer';
+			grip.setAttribute( 'data-wee-ui', '1' );
+			grip.setAttribute( 'title', core.t( 'size', 'Drag to set the max width. Double-click to reset.' ) );
+			overlay().appendChild( grip );
+		}
+		grip.setAttribute( 'data-wee-size', s.selected );
+		r = node.getBoundingClientRect();
+		grip.style.left = r.left + r.width - 14 + sx() + 'px'; // wee-patch-1373: inside the corner.
+		grip.style.top = r.top + r.height - 14 + sy() + 'px';
+	}
+
+	function innerWidth( el ) {
+		var cs = window.getComputedStyle( el );
+		return el.getBoundingClientRect().width - ( parseFloat( cs.paddingLeft ) || 0 ) - ( parseFloat( cs.paddingRight ) || 0 );
+	}
+
+	function startSize( id, event ) {
+		var node = core.find( id );
+		var parent = node && node.parentNode;
+		var r;
+		var p;
+		if ( ! parent || parent.nodeType !== 1 ) {
+			return false;
+		}
+		r = node.getBoundingClientRect();
+		p = parent.getBoundingClientRect();
+		size = {
+			id: id,
+			node: node,
+			x: event.clientX,
+			from: r.width,
+			max: Math.max( 40, innerWidth( parent ) ),
+			// A centred box grows on both sides, so it needs twice the pointer distance to follow it.
+			factor: Math.abs( ( r.left - p.left ) - ( p.right - r.right ) ) < 2 && p.width - r.width > 1 ? 2 : 1,
+			before: node.style.maxWidth,
+			width: null
+		};
+		return true;
+	}
+
+	function moveSize( event ) {
+		var r;
+		var w = Math.round( size.from + ( event.clientX - size.x ) * size.factor );
+		w = Math.max( 40, Math.min( Math.round( size.max ), w ) );
+		size.width = w;
+		size.node.style.maxWidth = w + 'px';
+		if ( ! sizeTip ) {
+			sizeTip = document.createElement( 'div' );
+			sizeTip.className = 'wee-resize-tip';
+			sizeTip.setAttribute( 'data-wee-ui', '1' );
+			overlay().appendChild( sizeTip );
+		}
+		sizeTip.textContent = w + 'px';
+		r = size.node.getBoundingClientRect();
+		sizeTip.style.left = r.left + r.width / 2 + sx() + 'px';
+		sizeTip.style.top = r.top + r.height + 10 + sy() + 'px';
+		placeGrip();
+	}
+
+	function finishSize( cancelled ) {
+		var z = size;
+		if ( ! z ) {
+			return;
+		}
+		size = null;
+		core.removeClass( document.body, 'wee-canvas-sizing' );
+		removeSizeTip();
+		if ( cancelled || z.width === null ) {
+			z.node.style.maxWidth = z.before;
+		} else {
+			core.post( { type: 'resize', phase: 'end', id: z.id, maxWidth: z.width } );
+		}
+		placeGrip();
+	}
+
+	document.addEventListener( 'pointerdown', function ( event ) {
+		var h = closestAttr( event.target, 'data-wee-size' );
+		if ( ! h || ( event.button !== undefined && event.button !== 0 ) ) {
+			return;
+		}
+		event.preventDefault();
+		if ( startSize( h.getAttribute( 'data-wee-size' ), event ) ) {
+			core.addClass( document.body, 'wee-canvas-sizing' );
+			capture( h, event.pointerId );
+		}
+	} );
+	document.addEventListener( 'pointermove', function ( event ) {
+		if ( size && ( size.width !== null || Math.abs( event.clientX - size.x ) >= THRESHOLD ) ) {
+			moveSize( event );
+			event.preventDefault();
+		}
+	} );
+	document.addEventListener( 'pointerup', function () {
+		finishSize( false );
+	} );
+	document.addEventListener( 'pointercancel', function () {
+		finishSize( true );
+	} );
+	document.addEventListener( 'keydown', function ( event ) {
+		if ( size && event.key === 'Escape' ) {
+			event.preventDefault();
+			event.stopPropagation();
+			finishSize( true );
+		}
+	}, true );
+	document.addEventListener( 'dblclick', function ( event ) {
+		var h = closestAttr( event.target, 'data-wee-size' );
+		var node;
+		if ( ! h ) {
+			return;
+		}
+		event.preventDefault();
+		event.stopPropagation();
+		node = core.find( h.getAttribute( 'data-wee-size' ) );
+		if ( node ) {
+			node.style.maxWidth = '';
+		}
+		core.post( { type: 'resize', phase: 'end', id: h.getAttribute( 'data-wee-size' ), maxWidth: null } );
+	}, true );
+
+	core.on( 'content', function () {
+		removeSizeTip();
+		removeGrip();
+		placeGrip();
+	} );
+	core.on( 'selection', placeGrip );
+	core.on( 'scroll', placeGrip );
+	core.on( 'dragging', placeGrip );
+	core.on( 'editing', placeGrip );
+	if ( window.addEventListener ) {
+		window.addEventListener( 'resize', placeGrip );
+	}
 } )( window, document );

@@ -8,7 +8,7 @@ import { Field } from '../fields';
 import { AccordionSection } from '../AccordionSection';
 import { useRef, useState } from '@wordpress/element';
 import { LinkRow } from '../fields/LinkRow';
-import { IdRow, AttributesRow, DisplayConditionsRow } from './GeneralExtras';
+import { IdRow, RailRow, AttributesRow, DisplayConditionsRow } from './GeneralExtras';
 import { DynamicBinding, tagsForField, nextDynamic } from './DynamicBinding';
 import { SlideToggle } from '../SlideToggle';
 import { REL_TOKENS } from '../fields/LinkField';
@@ -36,6 +36,9 @@ export const CONTENT_FIELDS = Object.freeze( {
 export function sectionOf( field, type ) {
 	if ( field.section === 'content' || field.section === 'settings' ) {
 		return field.section;
+	}
+	if ( type === 'section-rail' ) {
+		return 'settings'; // wee-patch-1366
 	}
 	if ( type && ( CONTENT_FIELDS[ type ] || [] ).includes( field.key ) && field.type === 'number' ) {
 		return 'content';
@@ -188,7 +191,7 @@ export function ContentTab( { node, element } ) {
 	const hideOn = Array.isArray( adv.hideOn ) ? adv.hideOn : [];
 	const set = ( patch ) => dispatch( updateAdvanced( node.id, patch ) );
 	const contentModified = contentFields.some( ( f ) => fieldChanged( node, element, f ) );
-	const settingsModified = fields.some( ( f ) => sectionOf( f, element.type ) === 'settings' && fieldChanged( node, element, f ) ) || advancedChanged( node, element, [ 'cssClass', 'hideOn', 'dynamic' ] );
+	const settingsModified = fields.some( ( f ) => sectionOf( f, element.type ) === 'settings' && fieldChanged( node, element, f ) ) || advancedChanged( node, element, [ 'cssClass', 'hideOn', 'dynamic', 'railShow', 'railLabel' ] );
 	return (
 		<div className="wee-general-tab">
 			{ contentFields.length ? (
@@ -208,6 +211,7 @@ export function ContentTab( { node, element } ) {
 				) ) }
 				{ parts ? <LinkItem node={ node } element={ element } parts={ parts } /> : null }
 				<IdRow value={ adv.cssId } onChange={ ( v ) => set( { cssId: v } ) } />
+				<RailRow show={ !! adv.railShow } label={ adv.railLabel || '' } onChange={ set } />
 				<AttributesRow value={ adv.cssClass } onChange={ ( v ) => set( { cssClass: v } ) } />
 				<DisplayConditionsRow hideOn={ hideOn } onChange={ ( v ) => set( { hideOn: v } ) } />
 			</AccordionSection>

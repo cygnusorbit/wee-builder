@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,57 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.11 =
+* The Site Logo element shows the theme's own logo setting when there is one.
+* Editor: the corner resize handle sits inside the selected box.
+* Editor: the corner resize handle is a triangle.
+* Editor: the data icon sits in the corner of its field; Style tab element fields are spaced like the rest of the panel.
+* Editor: the data icon no longer overlaps field labels.
+* Editor: switches stay on the right when their label is long.
+* Editor: text boxes in the element panel open several lines tall.
+* Editor: clicking a Section rail, Floating icons or Scroll progress element selects it.
+* The Section rail element has all the Extras rail settings, including text style; looks are on the Style tab.
+* Every element has Show in section rail and Rail label under General settings.
+* Element colours are on the Style tab instead of General. The Section rail side and width are there too.
+* Section rail: what you set on the element wins over Extras, a typed list wins over marked elements, new rails start empty, and the builder shows the same lines as the page.
+* In dark mode table, row and list lines on WeellooW screens are grey, not white.
+* In dark mode the line under admin tabs is grey like the tabs, not white.
+* Safe Mode does not save a page that uses elements of a switched-off plugin, so they are not deleted.
+* New Tools screen: Clear Files & Data, Safe Mode for the editor, Debug Bar (templates used on a page), Replace URL, and a link to Maintenance Mode.
+* Add-ons can show a card under the dashboard's Hello box.
+* Plugin notices on WeellooW screens show above the boxes, not inside them.
+* A new item opened in the builder is saved as a draft, so View shows that item instead of "page not found".
+* That draft is titled "Untitled", so it can be moved to the Trash.
+* Text that comes from dynamic content (post title, excerpt, date) can no longer be typed over in the builder, where the typing was lost.
+* "Edit with Wee-Builder" is grey and cannot be clicked until a new item has been saved.
+* An old link that opens a layout for a never-saved item now opens the item itself, so View no longer says "page not found".
+* The Exit menu is on every builder screen: templates, headers and footers offer the Page Options of the page you came from, or the dashboard.
+* Dark mode: the arrow on the active Options tab matches the panel behind it.
+* The "Edit with Wee-Builder" button on the edit screen is coral (#e66b62).
+* Space between a notice and the box under it.
+* WeellooW admin screens have a day / dark button at the top right of the header.
+* Dark mode covers the cards, panels, tabs and text of every WeellooW admin screen.
+* Dark mode also covers the Options row lines and switches, the Studio filter list and the setting labels.
+* Dark mode: removed the white line at the top of the Options panel.
+* Dark mode: Save and the other action buttons on Options keep their colour.
+* Dark mode: softer divider lines in the Layout Builder slots.
+* WeellooW admin screens open in dark mode unless you choose day.
+* Dark mode is applied before the page is drawn without adding a global script variable.
+* The "More Icon" dialog has a close button.
+* Icon picker has "More Icon": every Font Awesome Free icon (Solid, Regular, Brands) with search.
+* The text toolbar has Typography: font family, variant, size, line height, letter spacing.
+* The editor shows the whole page (header, featured image, footer) around the content, like the live page.
+* The editor's Exit button has a menu: Previous Page, Page Options.
+* The text toolbar's colour icon is a rounded square that shows the colour of the selected text.
+* Font colour on the editor's mini text toolbar.
+* The save button is orange for unsaved changes, grey when saved and blue otherwise.
+* Counters, tables of contents and maps show in the editor as on the live page.
+* Sliders, carousels and pricing toggles work in the editor as on the live page.
+* The editor shows cards, templates and element styles the same as the live page.
+* Drag the bottom right corner of a selected element to set its Max width; double-click to reset.
+* The editor's Exit button goes back to the page the editor was opened from.
+* Header and footer link colours from global styles no longer override an element's own colour settings.
 
 = 1.0.10 =
 * Avada content boxes holding only text convert to a Text element.

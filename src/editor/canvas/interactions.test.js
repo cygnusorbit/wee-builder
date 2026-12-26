@@ -190,6 +190,14 @@ describe( 'canvas interactions', () => {
 		expect( calls.pop() ).toEqual( [ 'preview', null ] );
 	} );
 
+	it( 'corner resize saves and resets the max width of the element', () => {
+		const { store, x } = setup();
+		x.onEvent( { type: 'resize', phase: 'end', id: 'n_00000c03', maxWidth: 480.4 } );
+		expect( findNode( store.getState().tree, 'n_00000c03' ).style.desktop.maxWidth ).toBe( '480px' );
+		x.onEvent( { type: 'resize', phase: 'end', id: 'n_00000c03', maxWidth: null } );
+		expect( findNode( store.getState().tree, 'n_00000c03' ).style.desktop?.maxWidth ).toBeUndefined();
+	} );
+
 	it( 'editableMap and strings', () => {
 		const { config } = setup();
 		expect( editableMap( config.elements ) ).toEqual( {

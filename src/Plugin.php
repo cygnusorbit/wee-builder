@@ -116,6 +116,7 @@ final class Plugin {
 			Admin\TokensPage::hooks();
 			Admin\AiPage::hooks();
 			Admin\ExtrasPage::hooks(); // wee-patch-417
+			Tools\Tools::hooks(); // wee-patch-1352
 			Extras\Site::hooks();
 			Extras\CounterShortcode::hooks(); // wee-patch-795
 		} catch ( \Throwable $e ) {

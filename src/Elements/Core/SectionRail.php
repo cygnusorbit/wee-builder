@@ -20,6 +20,9 @@ final class SectionRail extends WidgetBase {
 	 */
 	public static bool $rendered = false;
 
+	// wee-patch-1364: the sample list older rails were saved with; it does not count as typed by the user.
+	public const SAMPLE = "Lineup | #lineup\nPrinciples | #principles\nPricing | #pricing\nFAQ | #faq";
+
 	public function type(): string {
 		return 'section-rail';
 	}
@@ -29,22 +32,69 @@ final class SectionRail extends WidgetBase {
 	}
 
 	public function schema(): array {
+		$style = static function ( array $field ): array {
+			$field['tab'] = 'style';
+
+			return $field;
+		};
+		$color = static function ( string $key, string $label ): array {
+			return array( 'key' => $key, 'label' => $label, 'type' => 'color', 'default' => '' );
+		};
+		$fonts = class_exists( '\\WeeBuilder\\Extras\\Settings' ) ? \WeeBuilder\Extras\Settings::fonts() : array( '' => __( 'Default', 'wee-builder' ) );
+
+		// wee-patch-1365: same settings and order as WeellooW > Extras > Section rail.
 		return array(
-			$this->f_area( 'sections', __( 'Sections (one per line: Label | #anchor)', 'wee-builder' ), "Lineup | #lineup\nPrinciples | #principles\nPricing | #pricing\nFAQ | #faq" ),
+			$this->f_toggle( 'showPercent', __( 'Show the percent counter', 'wee-builder' ), true ),
+			$this->f_toggle( 'showTitle', __( 'Show the current section title', 'wee-builder' ), true ),
 			$this->f_toggle( 'auto', __( 'Detect the sections from the page (strips titled "02 / Name")', 'wee-builder' ), false ),
-			$this->f_toggle( 'fly', __( 'Section names fly to the rail (letter by letter) while scrolling', 'wee-builder' ), true ),
-			$this->f_text( 'hero', __( 'Hero wordmark: anchor of the big word on the page (optional, e.g. wordmark)', 'wee-builder' ), '' ),
-			$this->f_select( 'side', __( 'Side', 'wee-builder' ), array( 'right' => __( 'Right', 'wee-builder' ), 'left' => __( 'Left', 'wee-builder' ) ), 'right' ),
-			$this->f_number( 'width', __( 'Rail width', 'wee-builder' ), 60, 40, 120, 'px' ),
-			$this->f_toggle( 'showRuler', __( 'Show ruler', 'wee-builder' ), true ),
-			$this->f_toggle( 'hideScrollbar', __( 'Hide the browser scrollbar (the ruler replaces it)', 'wee-builder' ), true ),
-			$this->f_toggle( 'rulerZoom', __( 'Ruler: page-scale ticks that zoom to a full-page overview on hover (click or drag to scrub)', 'wee-builder' ), true ),
-			$this->f_toggle( 'showPercent', __( 'Show percent counter', 'wee-builder' ), true ),
-			$this->f_toggle( 'showTitle', __( 'Show section title', 'wee-builder' ), true ),
-			array( 'key' => 'lineColor', 'label' => __( 'Ruler line colour', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
-			array( 'key' => 'accentColor', 'label' => __( 'Marker and percent colour', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
-			array( 'key' => 'activeColor', 'label' => __( 'Hover and active name colour', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
+			$this->f_area( 'sections', __( 'Sections (one per line: Label | #anchor). Empty uses the elements marked "Show in section rail".', 'wee-builder' ), '' ),
+			$style( $this->f_number( 'width', __( 'Rail width', 'wee-builder' ), 60, 40, 120, 'px' ) ),
+			$style( $color( 'lineColor', __( 'Ruler line color', 'wee-builder' ) ) ),
+			$style( $color( 'accentColor', __( 'Marker and percent color', 'wee-builder' ) ) ),
+			$style( $color( 'activeColor', __( 'Hover and active name color', 'wee-builder' ) ) ),
+			$style( $this->f_select( 'fontFamily', __( 'Font', 'wee-builder' ), $fonts, '' ) ),
+			$style( $this->f_text( 'fontSize', __( 'Font size (px, empty = global)', 'wee-builder' ), '' ) ),
+			$style( $this->f_select( 'fontWeight', __( 'Font weight', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), '300' => 'Light 300', '400' => 'Regular 400', '500' => 'Medium 500', '600' => 'Semibold 600', '700' => 'Bold 700', '800' => 'Extra bold 800' ), '' ) ),
+			$style( $this->f_text( 'letterSpacing', __( 'Letter spacing (hundredths of an em, empty = global)', 'wee-builder' ), '' ) ),
+			$style( $this->f_select( 'textCase', __( 'Text case', 'wee-builder' ), array( '' => __( 'Default (uppercase)', 'wee-builder' ), 'uppercase' => __( 'Uppercase', 'wee-builder' ), 'none' => __( 'As typed', 'wee-builder' ), 'capitalize' => __( 'Capitalize', 'wee-builder' ) ), '' ) ),
+			$this->f_toggle( 'showRuler', __( 'Show the ruler', 'wee-builder' ), true ),
+			$style( $this->f_select( 'side', __( 'Ruler position', 'wee-builder' ), array( 'right' => __( 'Right side of the screen', 'wee-builder' ), 'left' => __( 'Left side of the screen', 'wee-builder' ) ), 'right' ) ),
+			$this->f_toggle( 'rulerZoom', __( 'Zoom to a full-page overview on hover', 'wee-builder' ), true ),
+			$this->f_toggle( 'hideScrollbar', __( 'Hide the browser scrollbar', 'wee-builder' ), true ),
+			$this->f_toggle( 'fly', __( 'Flying text', 'wee-builder' ), true ),
+			$this->f_toggle( 'heroFlight', __( 'Hero wordmark flight', 'wee-builder' ), true ),
+			$this->f_text( 'hero', __( 'Hero word anchor (the CSS ID of the big word, for example wordmark)', 'wee-builder' ), '' ),
 		);
+	}
+
+	/**
+	 * The element's own text style, as inline CSS declarations ('' = follow Extras and the global fonts).
+	 */
+	private function text_vars( array $node ): string {
+		$out    = '';
+		$font   = $this->string( $node, 'fontFamily' );
+		$size   = trim( $this->string( $node, 'fontSize' ) );
+		$weight = $this->string( $node, 'fontWeight' );
+		$space  = trim( $this->string( $node, 'letterSpacing' ) );
+		$case   = $this->string( $node, 'textCase' );
+
+		if ( 1 === preg_match( '/^[a-z0-9_-]+$/i', $font ) ) {
+			$out .= ';font-family:var(--wee-font-' . $font . ')';
+		}
+		if ( is_numeric( $size ) ) {
+			$out .= ';font-size:' . max( 8, min( 40, (int) $size ) ) . 'px';
+		}
+		if ( in_array( $weight, array( '300', '400', '500', '600', '700', '800' ), true ) ) {
+			$out .= ';font-weight:' . $weight;
+		}
+		if ( is_numeric( $space ) ) {
+			$out .= ';letter-spacing:' . ( max( -5, min( 50, (int) $space ) ) / 100 ) . 'em';
+		}
+		if ( in_array( $case, array( 'uppercase', 'none', 'capitalize' ), true ) ) {
+			$out .= ';text-transform:' . $case;
+		}
+
+		return $out;
 	}
 
 	public function scripts(): array {
@@ -87,6 +137,8 @@ final class SectionRail extends WidgetBase {
 
 	public function render( array $node, string $children_html ): string {
 		self::$rendered = true;
+		$list          = trim( str_replace( "\r", '', $this->string( $node, 'sections' ) ) );
+		$typed         = '' !== $list && self::SAMPLE !== $list; // wee-patch-1364
 		$node          = \WeeBuilder\Extras\Site::override( $node ); // wee-patch-420
 		$side    = $this->pick( $node, 'side', array( 'right', 'left' ) );
 		$width   = $this->int( $node, 'width', 60, 40, 120 );
@@ -100,9 +152,9 @@ final class SectionRail extends WidgetBase {
 		$auto    = $this->flag( $node, 'auto' );
 		$vars    = '--wee-rail-w:' . $width . 'px' . $this->colour_var( $node, 'lineColor', '--wee-rail-line' ) . $this->colour_var( $node, 'accentColor', '--wee-rail-accent' ) . $this->colour_var( $node, 'activeColor', '--wee-rail-active' );
 		$hero    = ltrim( trim( $this->string( $node, 'hero' ) ), '#' );
-		$hero    = 1 === preg_match( '/^[A-Za-z][A-Za-z0-9_\-:.]*$/', $hero ) ? $hero : '';
+		$hero    = $this->flag( $node, 'heroFlight' ) && 1 === preg_match( '/^[A-Za-z][A-Za-z0-9_\-:.]*$/', $hero ) ? $hero : '';
 
-		$html = '<aside class="wee-rail wee-rail--' . $side . ( $zoom ? ' wee-rail--zoom' : '' ) . ( $fly ? ' wee-rail--fly' : '' ) . '" data-wee-rail' . ( $auto ? ' data-wee-auto' : '' ) . ( $fly ? ' data-wee-fly' : '' ) . ( $fly && '' !== $hero ? ' data-wee-hero="' . esc_attr( $hero ) . '"' : '' ) . ( $zoom ? ' data-wee-ruler-zoom' : '' ) . ( $hide_sb ? ' data-wee-hide-sb' : '' ) . ' style="' . esc_attr( $vars ) . '" aria-label="' . esc_attr__( 'Page sections', 'wee-builder' ) . '">';
+		$html = '<aside class="wee-rail wee-rail--' . $side . ( $zoom ? ' wee-rail--zoom' : '' ) . ( $fly ? ' wee-rail--fly' : '' ) . '" data-wee-rail' . ( $typed ? ' data-wee-typed' : '' ) . ( $auto ? ' data-wee-auto' : '' ) . ( $fly ? ' data-wee-fly' : '' ) . ( $fly && '' !== $hero ? ' data-wee-hero="' . esc_attr( $hero ) . '"' : '' ) . ( $zoom ? ' data-wee-ruler-zoom' : '' ) . ( $hide_sb ? ' data-wee-hide-sb' : '' ) . ' style="' . esc_attr( $vars . $this->text_vars( $node ) ) . '" aria-label="' . esc_attr__( 'Page sections', 'wee-builder' ) . '">';
 
 		if ( $ruler ) {
 			$html .= '<div class="wee-rail__ruler" aria-hidden="true"><div class="wee-rail__ticks"></div>';

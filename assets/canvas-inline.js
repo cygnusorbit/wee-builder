@@ -47,7 +47,12 @@
 		var editable = core.config.editable || {};
 		var type = node ? node.getAttribute( 'data-wee-type' ) : '';
 		var cfg = type && Object.prototype.hasOwnProperty.call( editable, type ) ? editable[ type ] : null;
-		return cfg && typeof cfg.field === 'string' ? cfg : null;
+		if ( ! cfg || typeof cfg.field !== 'string' ) {
+			return null;
+		}
+		// wee-patch-1350: what is typed here would be hidden by the dynamic value.
+		var bound = ( node.getAttribute( 'data-wee-dynamic' ) || '' ).split( ' ' );
+		return bound.indexOf( cfg.field ) === -1 ? cfg : null;
 	}
 
 	function exec( command, value ) {
@@ -127,6 +132,257 @@
 		return b;
 	}
 
+	// wee-patch-1304: font colour (button before Bold, as in Avada Live).
+	var panel = null;
+
+	// wee-patch-1311: what a toolbar panel in another file needs (canvas-fonts.js).
+	core.inlineApi = {
+		tools: {},
+		// Runs change( node, range ) on the held selection; the panel stays open.
+		apply: function ( change ) {
+			var held;
+			if ( ! edit || ! panel || ! edit.color ) {
+				return;
+			}
+			held = edit.color.range;
+			if ( ! held || held.collapsed || ! edit.node.contains( held.commonAncestorContainer ) ) {
+				held = document.createRange();
+				held.selectNodeContents( edit.node );
+			}
+			// wee-patch-1314: the focus stays in the panel, for the next field.
+			edit.color.range = change( edit.node, held );
+		},
+		// The canvas was left with a panel open: keep what was set.
+		commit: function () {
+			if ( edit && panel && panel.getAttribute( 'data-tool' ) ) {
+				closeColor( false );
+				finish( 'commit' );
+			}
+		},
+	};
+
+	function openTool( name ) {
+		var sel = window.getSelection ? window.getSelection() : null;
+		var range = sel && sel.rangeCount ? sel.getRangeAt( 0 ).cloneRange() : null;
+		if ( range && ! edit.node.contains( range.commonAncestorContainer ) ) {
+			range = null;
+		}
+		edit.busy = true;
+		edit.color = { range: range };
+		panel = core.inlineApi.tools[ name ]( edit.node, range );
+		panel.setAttribute( 'data-tool', name );
+		// Using the panel takes the focus from the text; editing stays open.
+		panel.addEventListener( 'mousedown', function () {
+			edit.busy = true;
+		} );
+		bar.appendChild( panel );
+	}
+
+	function toHex( value ) {
+		var v = String( value || '' ).replace( /^\s+|\s+$/g, '' );
+		var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec( v );
+		var n;
+		if ( m ) {
+			n = m[ 1 ].toLowerCase();
+			return '#' + ( n.length === 3 ? n.replace( /./g, '$&$&' ) : n );
+		}
+		m = /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/i.exec( v );
+		if ( ! m ) {
+			return '';
+		}
+		return '#' + [ m[ 1 ], m[ 2 ], m[ 3 ] ].map( function ( c ) {
+			return ( '0' + Math.min( 255, parseInt( c, 10 ) ).toString( 16 ) ).slice( -2 );
+		} ).join( '' );
+	}
+
+	function swatch( hex ) {
+		var dot = bar ? bar.querySelector( '.wee-rtb__swatch' ) : null;
+		if ( dot && hex ) {
+			dot.style.backgroundColor = hex;
+		}
+	}
+
+	// wee-patch-1306: the colour of the text at the start of the selection (or at the caret).
+	function colorAt( range ) {
+		var at = edit.node;
+		var walker;
+		var last = false;
+		if ( range && edit.node.contains( range.startContainer ) ) {
+			at = range.startContainer;
+			if ( at.nodeType === 1 && at.childNodes.length ) {
+				last = ! at.childNodes[ range.startOffset ];
+				at = last ? at.lastChild : at.childNodes[ range.startOffset ];
+				while ( at.nodeType === 1 && at.firstChild ) {
+					at = last ? at.lastChild : at.firstChild;
+				}
+			} else if ( at.nodeType === 3 && ! range.collapsed && range.startOffset >= at.nodeValue.length ) {
+				// A selection that starts at the end of one text belongs to the next one.
+				walker = document.createTreeWalker( edit.node, 4 );
+				walker.currentNode = at;
+				at = walker.nextNode() || at;
+			}
+		}
+		at = at.nodeType === 1 ? at : at.parentNode;
+		return toHex( window.getComputedStyle ? window.getComputedStyle( at ).color : '' );
+	}
+
+	function syncSwatch() {
+		var sel = window.getSelection ? window.getSelection() : null;
+		var range = sel && sel.rangeCount ? sel.getRangeAt( 0 ) : null;
+		if ( edit && ! panel && range && edit.node.contains( range.startContainer ) ) {
+			swatch( colorAt( range ) );
+		}
+	}
+
+	document.addEventListener( 'selectionchange', syncSwatch );
+
+	function withoutColor( el ) {
+		return String( el.getAttribute( 'style' ) || '' ).split( ';' ).filter( function ( d ) {
+			return d.replace( /\s/g, '' ) !== '' && ! /^\s*color\s*:/i.test( d );
+		} );
+	}
+
+	// <font color> (execCommand) and rgb() become <span style="color:#rrggbb">, the saved form.
+	function normaliseColors( node ) {
+		var list = node.querySelectorAll( 'font[color]' );
+		var span;
+		var inner;
+		var hex;
+		var i;
+		var j;
+		for ( i = 0; i < list.length; i++ ) {
+			span = document.createElement( 'span' );
+			hex = toHex( list[ i ].getAttribute( 'color' ) );
+			if ( hex ) {
+				span.setAttribute( 'style', 'color:' + hex );
+			}
+			while ( list[ i ].firstChild ) {
+				span.appendChild( list[ i ].firstChild );
+			}
+			list[ i ].parentNode.replaceChild( span, list[ i ] );
+			// The new colour wins over colours set earlier inside it.
+			inner = span.querySelectorAll( 'span[style]' );
+			for ( j = 0; j < inner.length; j++ ) {
+				inner[ j ].setAttribute( 'style', withoutColor( inner[ j ] ).join( ';' ) );
+				if ( ! inner[ j ].getAttribute( 'style' ) ) {
+					inner[ j ].removeAttribute( 'style' );
+				}
+			}
+		}
+		list = node.querySelectorAll( 'span[style]' );
+		for ( i = 0; i < list.length; i++ ) {
+			hex = toHex( list[ i ].style.color );
+			if ( hex ) {
+				// wee-patch-1311: the font settings of the span stay.
+				list[ i ].setAttribute( 'style', withoutColor( list[ i ] ).concat( 'color:' + hex ).join( ';' ) );
+			}
+		}
+	}
+
+	function restoreSelection( range ) {
+		var sel = window.getSelection ? window.getSelection() : null;
+		if ( typeof edit.node.focus === 'function' ) {
+			edit.node.focus();
+		}
+		if ( ! sel ) {
+			return;
+		}
+		// Nothing selected: the whole text takes the colour.
+		if ( ! range || range.collapsed ) {
+			range = document.createRange();
+			range.selectNodeContents( edit.node );
+		}
+		sel.removeAllRanges();
+		sel.addRange( range );
+	}
+
+	function closeColor( back ) {
+		var range;
+		if ( ! panel ) {
+			return;
+		}
+		range = edit && edit.color ? edit.color.range : null;
+		if ( panel.parentNode ) {
+			panel.parentNode.removeChild( panel );
+		}
+		panel = null;
+		if ( edit ) {
+			edit.color = null;
+			edit.busy = false;
+			if ( back && range ) {
+				if ( typeof edit.node.focus === 'function' ) {
+					edit.node.focus();
+				}
+				if ( window.getSelection ) {
+					window.getSelection().removeAllRanges();
+					window.getSelection().addRange( range );
+				}
+			}
+		}
+	}
+
+	function applyColor( value ) {
+		var hex = toHex( value );
+		var range;
+		if ( ! edit || ! panel || ! hex ) {
+			return false;
+		}
+		range = edit.color.range;
+		closeColor( false );
+		restoreSelection( range );
+		exec( 'foreColor', hex );
+		normaliseColors( edit.node );
+		swatch( hex );
+		return true;
+	}
+
+	function colorControl( type, className, label ) {
+		var el = document.createElement( type === 'button' ? 'button' : 'input' );
+		el.setAttribute( 'type', type );
+		el.className = className;
+		el.setAttribute( 'title', label );
+		el.setAttribute( 'aria-label', label );
+		return el;
+	}
+
+	function openColor() {
+		var sel = window.getSelection ? window.getSelection() : null;
+		var range = sel && sel.rangeCount ? sel.getRangeAt( 0 ).cloneRange() : null;
+		var at;
+		var current;
+		var picker;
+		var hex;
+		var apply;
+		if ( range && ! edit.node.contains( range.commonAncestorContainer ) ) {
+			range = null;
+		}
+		current = colorAt( range ) || '#000000';
+		edit.busy = true;
+		edit.color = { range: range };
+		panel = document.createElement( 'div' );
+		panel.className = 'wee-rtb__color';
+		picker = colorControl( 'color', 'wee-rtb__picker', core.t( 'colorPick', 'Pick a colour' ) );
+		picker.value = current;
+		hex = colorControl( 'text', 'wee-rtb__hex', core.t( 'colorHex', 'Colour code' ) );
+		hex.value = current;
+		hex.setAttribute( 'maxlength', '7' );
+		apply = colorControl( 'button', 'wee-rtb__btn', core.t( 'colorApply', 'Apply colour' ) );
+		apply.appendChild( document.createTextNode( '✓' ) );
+		apply.addEventListener( 'click', function () {
+			applyColor( hex.value );
+		} );
+		picker.addEventListener( 'input', function () {
+			hex.value = picker.value;
+		} );
+		picker.addEventListener( 'change', function () {
+			applyColor( picker.value );
+		} );
+		panel.appendChild( picker );
+		panel.appendChild( hex );
+		panel.appendChild( apply );
+		bar.appendChild( panel );
+	}
+
 	function showToolbar( node ) {
 		var r = node.getBoundingClientRect();
 		var sx = window.pageXOffset || document.documentElement.scrollLeft || 0;
@@ -136,6 +392,15 @@
 		bar.setAttribute( 'data-wee-ui', '1' );
 		bar.setAttribute( 'role', 'toolbar' );
 		bar.setAttribute( 'aria-label', core.t( 'textToolbar', 'Text formatting' ) );
+		if ( core.inlineApi.tools.font ) {
+			bar.appendChild( toolButton( 'font', 'A', core.t( 'typography', 'Typography' ), [ 'fontFamily', 'Georgia, serif' ] ) );
+		}
+		var color = toolButton( 'color', '', core.t( 'color', 'Font color' ) );
+		var dot = document.createElement( 'span' );
+		dot.className = 'wee-rtb__swatch';
+		dot.style.backgroundColor = toHex( window.getComputedStyle ? window.getComputedStyle( node ).color : '' ) || '#ffffff';
+		color.appendChild( dot );
+		bar.appendChild( color );
 		bar.appendChild( toolButton( 'bold', 'B', core.t( 'bold', 'Bold' ), [ 'fontWeight', '700' ] ) );
 		bar.appendChild( toolButton( 'italic', 'I', core.t( 'italic', 'Italic' ), [ 'fontStyle', 'italic' ] ) );
 		bar.appendChild( toolButton( 'underline', 'U', core.t( 'underline', 'Underline' ), [ 'textDecoration', 'underline' ] ) );
@@ -151,6 +416,7 @@
 			bar.parentNode.removeChild( bar );
 		}
 		bar = null;
+		panel = null;
 	}
 
 	function finish( phase ) {
@@ -357,6 +623,17 @@
 			if ( ! edit ) {
 				return;
 			}
+			// wee-patch-1304: keys typed in the colour panel.
+			if ( panel && panel.contains( event.target ) ) {
+				if ( event.key === 'Enter' && event.target.className === 'wee-rtb__hex' ) {
+					event.preventDefault();
+					applyColor( event.target.value );
+				} else if ( event.key === 'Escape' ) {
+					event.preventDefault();
+					closeColor( true );
+				}
+				return;
+			}
 			if ( composing || event.isComposing || event.keyCode === 229 ) {
 				return;
 			}
@@ -385,7 +662,7 @@
 			var html;
 			var text;
 			var clean;
-			if ( ! edit ) {
+			if ( ! edit || ( panel && panel.contains( event.target ) ) ) {
 				return;
 			}
 			event.preventDefault();
@@ -421,6 +698,14 @@
 		function ( event ) {
 			var t = event.target;
 			var command;
+			// wee-patch-1304: a press outside closes the colour panel (and ends editing outside the text).
+			if ( edit && panel && bar && ! bar.contains( t ) ) {
+				closeColor( false );
+				if ( ! edit.node.contains( t ) ) {
+					finish( 'commit' );
+				}
+				return;
+			}
 			while ( t && t.nodeType === 1 && ! t.getAttribute( 'data-command' ) ) {
 				t = t.parentNode;
 			}
@@ -429,6 +714,27 @@
 			}
 			event.preventDefault();
 			command = t.getAttribute( 'data-command' );
+			if ( command === 'font' ) {
+				if ( panel && panel.getAttribute( 'data-tool' ) === 'font' ) {
+					closeColor( true );
+				} else {
+					closeColor( true );
+					openTool( 'font' );
+				}
+				return;
+			}
+			if ( command === 'color' ) {
+				if ( panel && ! panel.getAttribute( 'data-tool' ) ) {
+					closeColor( true );
+					return;
+				}
+				closeColor( true );
+				if ( ! edit.busy ) {
+					openColor();
+				}
+				return;
+			}
+			closeColor( true );
 			if ( command === 'link' ) {
 				// The editor's link dialog takes the focus; editing stays open.
 				if ( ! edit.busy ) {
@@ -440,6 +746,7 @@
 			} else {
 				exec( command );
 			}
+			syncSwatch();
 		},
 		true
 	);

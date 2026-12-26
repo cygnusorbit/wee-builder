@@ -59,6 +59,7 @@ final class Shell {
 		add_action( 'admin_head', array( self::class, 'hide_sidebar_items' ), 9999 ); // wee-patch-1092
 		add_action( 'admin_init', array( self::class, 'legacy_redirect' ), 1 );
 		add_action( 'in_admin_header', array( self::class, 'header' ) );
+		add_action( 'all_admin_notices', array( self::class, 'notice_anchor' ), PHP_INT_MAX ); // wee-patch-1335
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		add_filter( 'admin_body_class', array( self::class, 'body_class' ) );
 	}
@@ -389,6 +390,8 @@ final class Shell {
 		$version = defined( 'WEE_BUILDER_VERSION' ) ? WEE_BUILDER_VERSION : '1';
 		wp_enqueue_style( 'wee-builder-admin-font', 'https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- 1174: the Avada dashboard font.
 		wp_enqueue_style( 'wee-builder-admin-shell', plugins_url( 'assets/admin-shell.css', WEE_BUILDER_FILE ), array(), $version . '.' . (int) @filemtime( dirname( WEE_BUILDER_FILE ) . '/assets/admin-shell.css' ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		wp_enqueue_style( 'wee-builder-admin-theme', plugins_url( 'assets/admin-theme.css', WEE_BUILDER_FILE ), array( 'wee-builder-admin-shell' ), $version . '.' . (int) @filemtime( dirname( WEE_BUILDER_FILE ) . '/assets/admin-theme.css' ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors -- wee-patch-1322.
+		wp_enqueue_script( 'wee-builder-admin-theme', plugins_url( 'assets/admin-theme.js', WEE_BUILDER_FILE ), array(), $version . '.' . (int) @filemtime( dirname( WEE_BUILDER_FILE ) . '/assets/admin-theme.js' ), true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 	}
 
 	/**
@@ -414,6 +417,7 @@ final class Shell {
 						'wee-clone-engine'       => array( '', __( 'Capture a site and rebuild it.', 'wee-builder' ) ),
 						'wee-demos'              => array( '', __( 'Choose what each demo includes.', 'wee-builder' ) ),
 						'wee-license'            => array( '', __( 'Activate or check your licence.', 'wee-builder' ) ),
+						'weelloow-tools'         => array( '', __( 'Clear cache, Safe Mode, Debug Bar and Replace URL.', 'wee-builder' ) ),
 						'weelloow-status'        => array( '', __( 'View the system status of your install.', 'wee-builder' ) ),
 					),
 				),
@@ -555,6 +559,13 @@ final class Shell {
 	/**
 	 * `in_admin_header`: brand and top items with dropdowns, then the thin bar with version, registration and content screens.
 	 */
+	public static function notice_anchor(): void { // wee-patch-1335
+		// WordPress moves notices to just after this marker; without it they land inside the first box.
+		if ( '' !== self::current() ) {
+			echo '<hr class="wp-header-end">';
+		}
+	}
+
 	public static function header(): void {
 		$current = self::current();
 
@@ -588,7 +599,14 @@ final class Shell {
 			}
 		}
 
-		echo '<div class="wee-adm-head"><div class="wee-adm-head__top">';
+		// wee-patch-1322: apply the saved dark choice before the screen paints.
+		wp_print_inline_script_tag( '(function(){var t;try{t=localStorage.getItem("weeAdminTheme")}catch(e){}if("light"!==t)document.body.classList.add("wee-adm-dark")})()' );
+
+		echo '<div class="wee-adm-head">';
+		echo '<button type="button" class="wee-adm-theme" data-wee-theme-toggle aria-pressed="false" aria-label="' . esc_attr__( 'Dark mode', 'wee-builder' ) . '" title="' . esc_attr__( 'Day / dark mode', 'wee-builder' ) . '">';
+		echo '<svg class="wee-adm-theme__moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+		echo '<svg class="wee-adm-theme__sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+		echo '</button><div class="wee-adm-head__top">';
 		echo '<a class="wee-adm-head__brand" href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '" aria-label="' . esc_attr( $brand['name'] ) . '">';
 
 		if ( '' !== $brand['logo_url'] ) {
@@ -636,6 +654,8 @@ final class Shell {
 		echo '<p class="wee-adm-actions"><a class="button button-primary" href="' . esc_url( admin_url( 'post-new.php?post_type=page' ) ) . '">' . esc_html__( 'Add a new page', 'wee-builder' ) . '</a> ';
 		echo '<a class="button" href="' . esc_url( admin_url( 'edit.php?post_type=page' ) ) . '">' . esc_html__( 'All pages', 'wee-builder' ) . '</a></p>';
 		echo '</div></div>';
+
+		do_action( 'wee_builder_dashboard_after_hero', $brand ); // wee-patch-1331
 
 		echo '<div class="wee-adm-grid">';
 

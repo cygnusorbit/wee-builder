@@ -142,6 +142,29 @@
 		if ( window.weeSiteUi ) {
 			window.weeSiteUi.init( core.root );
 		}
+		// wee-patch-1300
+		// wee-patch-1301
+		if ( window.weeCounter ) {
+			window.weeCounter.init();
+		}
+		if ( window.weeToc ) {
+			window.weeToc.init();
+		}
+		if ( window.weeOsm ) {
+			window.weeOsm.init();
+		}
+		if ( window.weeCarousel ) {
+			window.weeCarousel.init();
+		}
+		if ( window.weeSlider ) {
+			window.weeSlider.init();
+		}
+		if ( window.WeeMotion && window.WeeMotion.rails ) { // wee-patch-1364
+			window.WeeMotion.rails( core.root );
+		}
+		if ( window.WeeWidgets && window.WeeWidgets.canvas ) {
+			window.WeeWidgets.canvas( core.root );
+		}
 	}
 
 	core.on( 'beforecontent', remember );

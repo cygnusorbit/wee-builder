@@ -435,13 +435,25 @@
 		initAnnounce( root );
 	}
 
-	window.WeeWidgets = { init: init };
+	// wee-patch-1300: the parts that are safe to start again in the editor canvas (no auto
+	// clicking, no dismissed announcement hidden from the person editing it).
+	function initCanvas( root ) {
+		initCountdown( root );
+		initPricing( root );
+		initPricingTable( root );
+		initPillGroups( root );
+		initBeforeAfter( root );
+	}
+
+	window.WeeWidgets = { init: init, canvas: initCanvas };
 
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', function () {
-			init( document );
+			if ( ! window.weeCanvasCore ) {
+				init( document );
+			}
 		} );
-	} else {
+	} else if ( ! window.weeCanvasCore ) {
 		init( document );
 	}
 }( window, document ) );

@@ -112,6 +112,22 @@ final class Site {
 			}
 		}
 
+		// wee-patch-1364: what is set on the element wins; Extras fills the settings left at their default.
+		$element = Registry::instance()->get( 'section-rail' );
+		$own     = isset( $node['content'] ) && is_array( $node['content'] ) ? $node['content'] : array();
+
+		foreach ( $element ? $element->content_defaults() : array() as $key => $default ) {
+			if ( ! array_key_exists( $key, $own ) || $own[ $key ] === $default ) {
+				continue;
+			}
+
+			if ( 'sections' === $key && \WeeBuilder\Elements\Core\SectionRail::SAMPLE === trim( str_replace( "\r", '', (string) $own[ $key ] ) ) ) {
+				continue;
+			}
+
+			unset( $content[ $key ] );
+		}
+
 		$node['content']  = array_merge( isset( $node['content'] ) && is_array( $node['content'] ) ? $node['content'] : array(), $content );
 		$node['_extras'] = true;
 
@@ -130,7 +146,10 @@ final class Site {
 		$s   = Settings::get();
 		$css = GlobalStyles::css() . Settings::text_css( $s );
 
-		if ( ! empty( $s['ruler'] ) && ! empty( $s['hide_scrollbar'] ) && ( self::active( $s ) || self::overrides( $s ) ) ) {
+		// wee-patch-1358, 1364: a rail that keeps the scrollbar keeps it.
+		$own = is_singular() && false !== strpos( (string) get_post_meta( get_queried_object_id(), '_wee_data', true ), '"hideScrollbar":false' );
+
+		if ( ! $own && ! empty( $s['ruler'] ) && ! empty( $s['hide_scrollbar'] ) && ( self::active( $s ) || self::overrides( $s ) ) ) {
 			$css .= 'html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0;display:none}';
 		}
 

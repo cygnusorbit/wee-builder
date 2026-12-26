@@ -103,6 +103,20 @@ final class GoogleFonts {
 	}
 
 	/**
+	 * The font declarations written into the markup (text toolbar spans), so
+	 * that their families are imported too. wee-patch-1311.
+	 */
+	public static function inline( string $html ): string {
+		if ( false === stripos( $html, 'font-family' ) ) {
+			return '';
+		}
+
+		preg_match_all( '/<span\b[^>]*\sstyle="([^"]*font-family[^"]*)"/i', $html, $found );
+
+		return $found[1] ? ';' . implode( ';', $found[1] ) . ';' : '';
+	}
+
+	/**
 	 * `@import` for the Google families the CSS uses, or ''.
 	 *
 	 * @param string $css Compiled CSS.

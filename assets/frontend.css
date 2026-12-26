@@ -1312,9 +1312,9 @@ html{color-scheme:light}html[data-wee-theme="dark"]{color-scheme:dark}
 .wee-u-chip--on{background:var(--wee-color-text,#f2f1ee);color:var(--wee-color-bg,#121316);border-color:transparent}
 
 /* header-footer-links (patch 341) */
-.wee-theme-header a:not(.wee-button),.wee-theme-footer a:not(.wee-button){color:inherit;text-decoration:none;transition:opacity .15s}
-.wee-theme-footer a:not(.wee-button):not(.wee-social-icons__link){color:var(--wee-color-muted)}
-.wee-theme-header a:not(.wee-button):hover,.wee-theme-footer a:not(.wee-button):hover{color:var(--wee-color-text)}
+html :where(.wee-theme-header,.wee-theme-footer) a:where(:not(.wee-button)){color:inherit;text-decoration:none;transition:opacity .15s}
+html body :where(.wee-theme-footer) a:where(:not(.wee-button,.wee-social-icons__link)){color:var(--wee-color-muted)}
+:where(.wee-theme-header,.wee-theme-footer) a:where(:not(.wee-button)):hover{color:var(--wee-color-text)}
 .wee-theme-header a:focus-visible,.wee-theme-footer a:focus-visible{outline:2px solid var(--wee-color-primary);outline-offset:2px}
 
 /* nav chips + icon buttons (patch 343) */
@@ -1581,7 +1581,7 @@ body.wee-canvas-body .wee-rot__word:first-child{opacity:1}
 .wee-button:focus-visible,a.wee-column:focus-visible,.wee-nav-menu a:focus-visible,.wee-theme-footer a:focus-visible,.wee-u-tab:focus-visible{outline:2px solid var(--wee-accent,var(--wee-color-primary,#2d81ff));outline-offset:2px}
 a.wee-column{transition:transform .22s ease,box-shadow .22s ease}
 a.wee-column:hover{transform:translateY(-3px)}
-.wee-nav-menu a:hover,.wee-theme-footer a:hover{color:var(--wee-color-text)}
+:where(.wee-nav-menu,.wee-theme-footer) a:hover{color:var(--wee-color-text)}
 /* wee-patch-840 */ .wee-nav-menu .wee-nav-menu__list>li>a:hover,.wee-nav-menu .wee-nav-menu__list>li>a:focus-visible{color:var(--wee-nav-hover,var(--wee-color-text))}
 .wee-nav-menu .sub-menu{color:var(--wee-nav-sub-color,var(--wee-color-text,#1e1e1e))}
 .wee-nav-menu .sub-menu a:hover,.wee-nav-menu .sub-menu a:focus-visible{color:var(--wee-nav-hover,var(--wee-nav-sub-color,#1e1e1e))}

@@ -110,7 +110,7 @@ final class Frontend {
 		}
 
 		$render = self::rendered( $post_id );
-		$css    = self::with_fonts( self::tokens_once() . $render['css'] );
+		$css    = self::with_fonts( self::tokens_once() . $render['css'], $render['html'] );
 
 		self::register_style();
 		wp_enqueue_style( self::HANDLE );
@@ -161,9 +161,16 @@ final class Frontend {
 	 * @param bool $fresh   Skip the per-request render cache.
 	 */
 	public static function embed( int $post_id, bool $fresh = false ): string {
+		// The editor's page preview: the edited post is the canvas itself. wee-patch-1310.
+		if ( Canvas\PagePreview::is_target( $post_id ) ) {
+			return Canvas\PagePreview::ROOT;
+		}
+
 		if ( ! Document::is_enabled( $post_id ) ) {
 			return '';
 		}
+
+		do_action( 'wee_builder_embedded', $post_id ); // Tools > Debug Bar. wee-patch-1352.
 
 		// $fresh: render again even if this post was rendered earlier in the
 		// request (a loop item is shown once per post, with that post's data).
@@ -178,10 +185,11 @@ final class Frontend {
 		wp_enqueue_style( self::HANDLE );
 		self::enqueue_scripts( $render['scripts'] );
 
-		$css = isset( self::$css_done[ $post_id ] ) ? '' : self::with_fonts( self::tokens_once() . $render['css'] );
+		$css = isset( self::$css_done[ $post_id ] ) ? '' : self::with_fonts( self::tokens_once() . $render['css'], $render['html'] );
 
 		if ( '' !== $css ) {
-			if ( did_action( 'wp_head' ) ) {
+			// wee-patch-1299: a REST render never prints the head, so keep the CSS next to the markup.
+			if ( did_action( 'wp_head' ) || wp_is_serving_rest_request() ) {
 				$style = '<style id="wee-builder-css-' . $post_id . '">' . $css . '</style>';
 			} else {
 				wp_add_inline_style( self::HANDLE, $css );
@@ -274,8 +282,8 @@ final class Frontend {
 	 *
 	 * @param string $css CSS.
 	 */
-	private static function with_fonts( string $css ): string {
-		return GoogleFonts::import( $css ) . $css;
+	private static function with_fonts( string $css, string $html = '' ): string {
+		return GoogleFonts::import( $css . GoogleFonts::inline( $html ) ) . $css; // wee-patch-1311.
 	}
 
 	/**

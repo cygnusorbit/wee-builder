@@ -164,6 +164,10 @@ final class Icon extends Element {
 			return self::SVG_OPEN . self::ICONS[ $slug ] . '</svg>';
 		}
 
+		if ( 0 === strpos( $slug, 'custom-' ) ) {
+			return self::custom_svg( $slug ); // wee-patch-1318.
+		}
+
 		$d = self::fa_path( $slug );
 
 		return null === $d ? '' : self::SVG_OPEN . '<path fill="currentColor" stroke="none" d="' . $d . '"/></svg>';
@@ -173,7 +177,35 @@ final class Icon extends Element {
 	 * Known slug: the built-in set or a Font Awesome Free icon.
 	 */
 	public static function has( string $slug ): bool {
-		return isset( self::ICONS[ $slug ] ) || null !== self::fa_path( $slug );
+		// wee-patch-1318: a custom choice is kept even while its set is unavailable.
+		return isset( self::ICONS[ $slug ] ) || 1 === preg_match( '/^custom-\d+-[a-z0-9_-]+$/', $slug ) || null !== self::fa_path( $slug );
+	}
+
+	/**
+	 * An icon of an uploaded set (custom-<set>-<name>), fitted into the 24 x 24 box; '' when unknown.
+	 */
+	private static function custom_svg( string $slug ): string {
+		if ( 1 !== preg_match( '/^custom-(\d+)-([a-z0-9_-]+)$/', $slug, $m ) ) {
+			return '';
+		}
+
+		$icon = apply_filters( 'wee_builder_custom_icon', null, (int) $m[1], $m[2] );
+
+		if ( ! is_array( $icon ) || empty( $icon['paths'] ) ) {
+			return '';
+		}
+
+		$width = max( 1, (int) ( $icon['width'] ?? 1024 ) );
+		$scale = 24 / max( $width, 1024 );
+		$paths = '';
+
+		foreach ( $icon['paths'] as $path ) {
+			$paths .= '<path d="' . esc_attr( (string) $path ) . '"/>';
+		}
+
+		$move = sprintf( 'translate(%F %F) scale(%F)', ( 24 - $width * $scale ) / 2, ( 24 - 1024 * $scale ) / 2, $scale );
+
+		return self::SVG_OPEN . '<g fill="currentColor" stroke="none" transform="' . $move . '">' . $paths . '</g></svg>';
 	}
 
 	/**

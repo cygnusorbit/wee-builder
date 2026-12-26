@@ -62,7 +62,15 @@ final class PageRail {
 	}
 
 	public static function print_rail(): void {
-		if ( ! is_singular() || '1' !== (string) get_post_meta( get_queried_object_id(), self::META, true ) ) {
+		if ( ! is_singular() ) {
+			return;
+		}
+
+		$id = get_queried_object_id();
+		// wee-patch-1361: an element marked "Show in section rail" brings the rail with it.
+		$marked = ! \WeeBuilder\Elements\Core\SectionRail::$rendered && false !== strpos( (string) get_post_meta( $id, '_wee_data', true ), '"railShow":true' );
+
+		if ( ! $marked && '1' !== (string) get_post_meta( $id, self::META, true ) ) {
 			return;
 		}
 

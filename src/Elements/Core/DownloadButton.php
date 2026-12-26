@@ -59,7 +59,7 @@ final class DownloadButton extends WidgetBase {
 		}
 
 		$slug = $this->string( $node, 'icon' );
-		$svg  = '' !== $slug && isset( Icon::ICONS[ $slug ] ) ? '<span class="wee-w-icon" aria-hidden="true">' . Icon::svg( $slug ) . '</span>' : '';
+		$svg  = '' !== $slug && Icon::has( $slug ) ? '<span class="wee-w-icon" aria-hidden="true">' . Icon::svg( $slug ) . '</span>' : '';
 
 		return '<a class="wee-button wee-dl' . ( '' !== $svg ? ' wee-button--icon' : '' ) . '" data-wee-dl' . ( '' !== $fallback ? ' href="' . $fallback . '"' : '' ) . $attrs . ' data-label="' . esc_attr( '' !== $label ? $label : 'Download for {os}' ) . '">'
 			. $svg . '<span class="wee-dl__t">' . esc_html( mb_substr( $this->string( $node, 'fallbackLabel' ), 0, 60 ) ) . '</span></a>';

@@ -54,6 +54,19 @@
 	var config = { labels: {}, i18n: {}, editable: {} };
 	var core;
 
+	// A page template that prints no post content still gets a canvas. wee-patch-1309.
+	if ( ! root && document.body && ( ' ' + document.body.className + ' ' ).indexOf( ' wee-canvas-page ' ) !== -1 ) {
+		root = document.createElement( 'div' );
+		root.id = 'wee-canvas-root';
+		root.className = 'wee-builder';
+		var foot = document.querySelector( 'footer.wp-block-template-part, footer.site-footer, .wp-site-blocks > footer' );
+		if ( foot && foot.parentNode ) {
+			foot.parentNode.insertBefore( root, foot ); // wee-patch-1310.
+		} else {
+			document.body.appendChild( root );
+		}
+	}
+
 	if ( ! root ) {
 		return;
 	}

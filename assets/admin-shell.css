@@ -191,3 +191,4 @@ body.wee-adm-screen a:focus:not(:focus-visible),body.wee-adm-screen button:focus
 /* wee-patch-1239: as on Avada, the current entry is blue and descriptions stay grey. */
 .wee-adm-head .wee-adm-sub a.is-active,.wee-adm-head .wee-adm-sub a.is-active .dashicons{color:var(--wee-primary)}
 .wee-adm-head .wee-adm-sub a .wee-adm-sub__desc{color:#555d66}
+.wee-adm-screen #wpbody-content>:is(.notice,.updated,.error){box-sizing:border-box;max-width:1100px;margin:20px 20px 20px 22px} /* wee-patch-1335, 1336 */

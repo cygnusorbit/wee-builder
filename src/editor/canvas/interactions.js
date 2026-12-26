@@ -7,7 +7,7 @@
 import { __ } from '@wordpress/i18n';
 import {
 	select, hover, duplicate, duplicateMany, remove, removeMany, insert,
-	setInsertTarget, updateContent, updateContentMany, toast, T,
+	setInsertTarget, updateStyle, updateContent, updateContentMany, toast, T,
 } from '../store/actions';
 import { locate } from '../model/tree';
 import { sameParent, topLevelIds } from '../model/selection';
@@ -219,6 +219,14 @@ export function createCanvasInteractions( { store, config, bridge, getFrameRect,
 
 	const resize = ( data ) => {
 		const s = store.getState();
+		if ( data.maxWidth !== undefined ) {
+			// wee-patch-1297: corner handle. null resets; one undo step per drag.
+			const px = Math.round( Number( data.maxWidth ) );
+			if ( data.phase === 'end' && locate( s.tree, data.id ) && ( data.maxWidth === null || px > 0 ) ) {
+				dispatch( updateStyle( data.id, s.device, { maxWidth: data.maxWidth === null ? null : px + 'px' } ) );
+			}
+			return;
+		}
 		const result = columnResize( s.tree, data.id, s.device, Number( data.deltaFraction ) || 0, locate );
 		if ( data.phase === 'move' ) {
 			resizing = result;
