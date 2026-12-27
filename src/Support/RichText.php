@@ -53,7 +53,8 @@ final class RichText {
 			return $html;
 		}
 
-		$tags = new \WP_HTML_Tag_Processor( $html );
+		$tags    = new \WP_HTML_Tag_Processor( $html );
+		$removed = false;
 
 		while ( $tags->next_tag() ) {
 			$style = $tags->get_attribute( 'style' );
@@ -68,10 +69,22 @@ final class RichText {
 				$tags->set_attribute( 'style', $kept );
 			} else {
 				$tags->remove_attribute( 'style' );
+				$removed = true;
 			}
 		}
 
-		return $tags->get_updated_html();
+		// wee-patch-1430: no space left where a style was taken out.
+		return $removed ? self::tidy( $tags->get_updated_html() ) : $tags->get_updated_html();
+	}
+
+	/**
+	 * Spaces left by a removed attribute: `<a >` -> `<a>`, `<a  x="">` -> `<a x="">`.
+	 * Attribute values never hold a raw `>` after kses (it is `&gt;`).
+	 */
+	private static function tidy( string $html ): string {
+		$html = (string) preg_replace( '/(<[a-z][a-z0-9]*\b[^<>]*?)\s+>/i', '$1>', $html );
+
+		return (string) preg_replace( '/(<[a-z][a-z0-9]*)\s{2,}/i', '$1 ', $html );
 	}
 
 	/**

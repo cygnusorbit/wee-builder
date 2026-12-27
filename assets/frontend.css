@@ -279,6 +279,17 @@
 	height: auto;
 }
 
+/* wee-patch-1411: Site Logo with its own height. */
+.wee-site-logo.wee-site-logo--own img {
+	width: auto;
+	height: var(--wee-logo-h);
+	max-width: 100%;
+}
+
+.wee-site-logo.wee-site-logo--own a { /* wee-patch-1412 */
+	margin: 0;
+}
+
 :where(.wee-site-logo__title) {
 	font-size: 1.5em;
 	font-weight: 700;

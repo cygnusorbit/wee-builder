@@ -61,6 +61,16 @@ final class SiteLogo extends Element {
 				'unit'    => 'px',
 				'default' => 0, // wee-patch-1383.
 			),
+			array(
+				'key'     => 'height', // wee-patch-1411.
+				'label'   => __( 'Logo height in px (0 = theme setting)', 'wee-builder' ),
+				'type'    => 'number',
+				'min'     => 0,
+				'max'     => 400,
+				'step'    => 1,
+				'unit'    => 'px',
+				'default' => 0,
+			),
 		);
 	}
 
@@ -107,11 +117,16 @@ final class SiteLogo extends Element {
 			$inner = '<a class="wee-site-logo__link" href="' . esc_url( (string) apply_filters( 'wee_builder_site_logo_url', home_url( '/' ) ) ) . '" rel="home">' . $inner . '</a>';
 		}
 
-		return '<div class="wee-site-logo">' . $inner . '</div>';
+		// wee-patch-1411: its own height replaces the theme's logo size and logo margin for this element only.
+		$height = $this->content( $node, 'height' );
+		$own_h  = is_numeric( $height ) && $height > 0 && $height <= 400 ? (int) $height : 0;
+		$attrs  = $own_h ? ' class="wee-site-logo wee-site-logo--own" style="--wee-logo-h:' . $own_h . 'px"' : ' class="wee-site-logo"';
+
+		return '<div' . $attrs . '>' . $inner . '</div>';
 	}
 
 	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
 	public function look_fields(): array {
-		return array( 'maxWidth' );
+		return array( 'maxWidth', 'height' );
 	}
 }

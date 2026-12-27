@@ -42,6 +42,6 @@ class CanvasExtensionsTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'assets/tabs.js', $html );
 		$this->assertStringContainsString( 'assets/accordion.js', $html );
 		$this->assertStringContainsString( 'assets/nav-menu.js', $html );
-		$this->assertStringNotContainsString( 'assets/counter.js', $html );
+		$this->assertStringContainsString( 'assets/counter.js', $html ); // wee-patch-1431: loaded since 1301.
 	}
 }

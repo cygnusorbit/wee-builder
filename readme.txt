@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.13
+Stable tag: 1.0.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,12 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.14 =
+* Fixed: cleaning text left an extra space inside a tag.
+* Fixed: a page showing its own excerpt (such as the Post excerpt value) never finished loading.
+* Editor: Page Options on an Off Canvas item opens its settings.
+* Site Logo: new "Logo height" setting, so one header can size its logo on its own.
 
 = 1.0.13 =
 * The site-wide section rail follows the Page Options rail settings of the page being viewed.

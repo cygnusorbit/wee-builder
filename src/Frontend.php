@@ -57,6 +57,13 @@ final class Frontend {
 	private static bool $tokens_done = false;
 
 	/**
+	 * Posts being rendered right now, by id. wee-patch-1424.
+	 *
+	 * @var array<int,bool>
+	 */
+	private static array $rendering = array();
+
+	/**
 	 * Hook into WordPress. Safe to call more than once.
 	 */
 	public static function hooks(): void {
@@ -137,6 +144,12 @@ final class Frontend {
 		$post_id = (int) get_the_ID();
 
 		if ( ! Document::is_enabled( $post_id ) || post_password_required( $post_id ) ) {
+			return $content;
+		}
+
+		// An element asked for this post's excerpt while the post is rendering:
+		// hand back the stored content instead of rendering it again, forever.
+		if ( isset( self::$rendering[ $post_id ] ) ) {
 			return $content;
 		}
 
@@ -326,8 +339,13 @@ final class Frontend {
 	 */
 	private static function rendered( int $post_id ): array {
 		if ( ! isset( self::$cache[ $post_id ] ) ) {
-			$renderer                = new Renderer();
-			$render                  = $renderer->render_with_css( Document::load( $post_id ) );
+			$renderer                    = new Renderer();
+			self::$rendering[ $post_id ] = true;
+			try {
+				$render = $renderer->render_with_css( Document::load( $post_id ) );
+			} finally {
+				unset( self::$rendering[ $post_id ] );
+			}
 			$render['scripts']       = $renderer->scripts();
 			self::$cache[ $post_id ] = $render;
 		}

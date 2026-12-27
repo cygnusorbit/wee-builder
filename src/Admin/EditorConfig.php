@@ -191,6 +191,11 @@ final class EditorConfig {
 			return '';
 		}
 
+		// wee-patch-1422: an Off Canvas item has its own settings box.
+		if ( 'wee_off_canvas' === $post->post_type ) {
+			return admin_url( 'post.php?post=' . (int) $post->ID . '&action=edit#wee-oc-options' );
+		}
+
 		if ( ! $type->public ) {
 			// wee-patch-1345: a template opened from a page offers that page's options.
 			$from = isset( $_GET['wee_preview'] ) ? get_post( absint( wp_unslash( (string) $_GET['wee_preview'] ) ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only link.
