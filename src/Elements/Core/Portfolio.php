@@ -30,11 +30,11 @@ final class Portfolio extends WidgetBase {
 	}
 
 	public function schema(): array {
-		return array(
-			$this->f_text( 'categories', __( 'Categories (slugs, comma separated; empty = all)', 'wee-builder' ), '' ),
-			$this->f_text( 'skills', __( 'Skills (slugs, comma separated; empty = all)', 'wee-builder' ), '' ),
-			$this->f_text( 'tags', __( 'Tags (slugs, comma separated; empty = all)', 'wee-builder' ), '' ),
-			$this->f_number( 'number', __( 'Items per page (-1 = all, 0 = Settings > Reading)', 'wee-builder' ), 10, -1, 50 ),
+		$panel = array(
+			$this->f_text( 'categories', __( 'Categories', 'wee-builder' ), '' ),
+			$this->f_text( 'skills', __( 'Skills', 'wee-builder' ), '' ),
+			$this->f_text( 'tags', __( 'Tags', 'wee-builder' ), '' ),
+			$this->f_number( 'number', __( 'Per page', 'wee-builder' ), 10, -1, 50 ),
 			$this->f_select( 'orderby', __( 'Order by', 'wee-builder' ), array( 'date' => __( 'Date', 'wee-builder' ), 'title' => __( 'Title', 'wee-builder' ), 'menu_order' => __( 'Order', 'wee-builder' ), 'rand' => __( 'Random', 'wee-builder' ) ), 'date' ),
 			$this->f_select( 'order', __( 'Order', 'wee-builder' ), array( 'DESC' => __( 'Descending', 'wee-builder' ), 'ASC' => __( 'Ascending', 'wee-builder' ) ), 'DESC' ),
 			$this->f_number( 'columns', __( 'Columns', 'wee-builder' ), 3, 1, 6 ),
@@ -44,14 +44,64 @@ final class Portfolio extends WidgetBase {
 			$this->f_select( 'content', __( 'Text display', 'wee-builder' ), array( 'full_content' => __( 'Full Content', 'wee-builder' ), 'excerpt' => __( 'Excerpt', 'wee-builder' ), 'no_text' => __( 'No Text', 'wee-builder' ) ), 'excerpt' ),
 			$this->f_number( 'excerptLength', __( 'Excerpt length (words)', 'wee-builder' ), 10, 0, 500 ),
 			$this->f_toggle( 'stripHtml', __( 'Strip HTML from excerpt', 'wee-builder' ), true ),
-			$this->f_select( 'titleDisplay', __( 'Title display', 'wee-builder' ), array( 'all' => __( 'Title and Categories', 'wee-builder' ), 'title' => __( 'Only Title', 'wee-builder' ), 'cats' => __( 'Only Categories', 'wee-builder' ), 'none' => __( 'None', 'wee-builder' ) ), 'all' ),
+			$this->f_select( 'titleDisplay', __( 'Title display', 'wee-builder' ), array( 'all' => __( 'Both', 'wee-builder' ), 'title' => __( 'Title only', 'wee-builder' ), 'cats' => __( 'Categories', 'wee-builder' ), 'none' => __( 'None', 'wee-builder' ) ), 'all' ),
 			$this->f_select( 'align', __( 'Text alignment', 'wee-builder' ), array( 'left' => __( 'Left', 'wee-builder' ), 'center' => __( 'Center', 'wee-builder' ), 'right' => __( 'Right', 'wee-builder' ) ), 'left' ),
-			$this->f_select( 'pagination', __( 'Pagination type', 'wee-builder' ), array( 'pagination' => __( 'Pagination', 'wee-builder' ), 'infinite_scroll' => __( 'Infinite Scroll', 'wee-builder' ), 'load_more_button' => __( 'Load More Button', 'wee-builder' ), 'none' => __( 'None', 'wee-builder' ) ), 'pagination' ),
-			$this->f_select( 'filters', __( 'Filters', 'wee-builder' ), array( 'no' => __( 'No filters', 'wee-builder' ), 'yes' => __( 'Yes (with All)', 'wee-builder' ), 'yes_no_all' => __( 'Yes (without All)', 'wee-builder' ) ), 'no' ),
+			$this->f_select( 'pagination', __( 'Pagination type', 'wee-builder' ), array( 'pagination' => __( 'Pagination', 'wee-builder' ), 'infinite_scroll' => __( 'Infinite Scroll', 'wee-builder' ), 'load_more_button' => __( 'Load more', 'wee-builder' ), 'none' => __( 'None', 'wee-builder' ) ), 'pagination' ),
+			$this->f_select( 'filters', __( 'Filters', 'wee-builder' ), array( 'no' => __( 'No filters', 'wee-builder' ), 'yes' => __( 'With All', 'wee-builder' ), 'yes_no_all' => __( 'Without All', 'wee-builder' ) ), 'no' ),
 			$this->f_select( 'filterBy', __( 'Filter by', 'wee-builder' ), array( 'cat' => __( 'Categories', 'wee-builder' ), 'skill' => __( 'Skills', 'wee-builder' ), 'tag' => __( 'Tags', 'wee-builder' ) ), 'cat' ),
 			$this->f_select( 'layout', __( 'Layout', 'wee-builder' ), array( 'grid' => __( 'Grid', 'wee-builder' ), 'masonry' => __( 'Masonry', 'wee-builder' ), 'carousel' => __( 'Carousel', 'wee-builder' ) ), 'grid' ),
 			$this->f_select( 'hover', __( 'Image hover', 'wee-builder' ), array( 'zoom' => __( 'Zoom', 'wee-builder' ), 'overlay' => __( 'Text overlay', 'wee-builder' ), 'lift' => __( 'Lift', 'wee-builder' ), 'none' => __( 'None', 'wee-builder' ) ), 'zoom' ),
-			$this->f_select( 'card', __( 'Card style', 'wee-builder' ), array( 'default' => __( 'Image + text', 'wee-builder' ), 'app' => __( 'App card (number, initial, chips, link)', 'wee-builder' ) ), 'default' ),
+			$this->f_select( 'card', __( 'Card style', 'wee-builder' ), array( 'default' => __( 'Image + text', 'wee-builder' ), 'app' => __( 'App card', 'wee-builder' ) ), 'default' ),
+		);
+
+		$help = array(
+			'categories' => __( 'Slugs, comma separated. Empty = all.', 'wee-builder' ),
+			'skills' => __( 'Slugs, comma separated. Empty = all.', 'wee-builder' ),
+			'tags' => __( 'Slugs, comma separated. Empty = all.', 'wee-builder' ),
+			'number' => __( '-1 = all, 0 = Settings > Reading.', 'wee-builder' ),
+			'card' => __( 'App card shows a number, initial, chips and a link.', 'wee-builder' ),
+		);
+		foreach ( $panel as $i => $field ) {
+			if ( isset( $help[ $field['key'] ] ) ) {
+				$panel[ $i ]['help'] = $help[ $field['key'] ];
+			}
+		}
+
+		return self::panel_layout( // wee-patch-1447
+			$panel,
+			array(
+				__( 'Layout', 'wee-builder' ) => array(
+					'layout' => array( 2, '' ),
+					'imageSize' => array( 2, __( 'Picture size', 'wee-builder' ) ),
+					'textLayout' => array( 2, '' ),
+					'columns' => array( 2, '' ),
+					'card' => array( 1, '' ),
+					'titleDisplay' => array( 1, '' ),
+				),
+				__( 'Text', 'wee-builder' ) => array(
+					'content' => array( 2, '' ),
+					'excerptLength' => array( 2, __( 'Excerpt words', 'wee-builder' ) ),
+					'stripHtml' => array( 1, __( 'Strip HTML', 'wee-builder' ) ),
+				),
+				__( 'Posts', 'wee-builder' ) => array(
+					'number' => array( 1, __( 'Per page', 'wee-builder' ) ),
+					'pagination' => array( 1, __( 'Pagination', 'wee-builder' ) ),
+					'orderby' => array( 2, '' ),
+					'order' => array( 2, '' ),
+					'categories' => array( 1, __( 'Categories', 'wee-builder' ) ),
+					'skills' => array( 1, __( 'Skills', 'wee-builder' ) ),
+					'tags' => array( 1, __( 'Tags', 'wee-builder' ) ),
+				),
+				__( 'Filters', 'wee-builder' ) => array(
+					'filters' => array( 2, '' ),
+					'filterBy' => array( 2, '' ),
+				),
+				__( 'Design', 'wee-builder' ) => array(
+					'spacing' => array( 2, __( 'Spacing', 'wee-builder' ) ),
+					'align' => array( 2, __( 'Alignment', 'wee-builder' ) ),
+					'hover' => array( 2, '' ),
+				),
+			)
 		);
 	}
 

@@ -154,7 +154,8 @@ final class PostsGrid extends Element {
 	}
 
 	public function schema(): array {
-		return array(
+		return self::panel_layout( // wee-patch-1443
+			array(
 			array(
 				'key'     => 'postType',
 				'label'   => __( 'Post type', 'wee-builder' ),
@@ -287,11 +288,8 @@ final class PostsGrid extends Element {
 			array(
 				'key'     => 'titleWeight',
 				'label'   => __( 'Title weight', 'wee-builder' ),
-				'type'    => 'number',
-				'min'     => 0,
-				'max'     => 900,
-				'step'    => 1,
-				'unit'    => '',
+				'type'    => 'select',
+				'options' => array( '0' => __( 'Default', 'wee-builder' ), '100' => '100', '200' => '200', '300' => '300', '400' => '400', '500' => '500', '600' => '600', '700' => '700', '800' => '800', '900' => '900' ),
 				'default' => 0,
 			),
 			array(
@@ -420,11 +418,8 @@ final class PostsGrid extends Element {
 			array(
 				'key'     => 'moreWeight',
 				'label'   => __( 'Read more weight', 'wee-builder' ),
-				'type'    => 'number',
-				'min'     => 0,
-				'max'     => 900,
-				'step'    => 1,
-				'unit'    => '',
+				'type'    => 'select',
+				'options' => array( '0' => __( 'Default', 'wee-builder' ), '100' => '100', '200' => '200', '300' => '300', '400' => '400', '500' => '500', '600' => '600', '700' => '700', '800' => '800', '900' => '900' ),
 				'default' => 0,
 			),
 			array(
@@ -475,11 +470,8 @@ final class PostsGrid extends Element {
 			array(
 				'key'     => 'pageWeight',
 				'label'   => __( 'Pagination text weight', 'wee-builder' ),
-				'type'    => 'number',
-				'min'     => 0,
-				'max'     => 900,
-				'step'    => 1,
-				'unit'    => '',
+				'type'    => 'select',
+				'options' => array( '0' => __( 'Default', 'wee-builder' ), '100' => '100', '200' => '200', '300' => '300', '400' => '400', '500' => '500', '600' => '600', '700' => '700', '800' => '800', '900' => '900' ),
 				'default' => 0,
 			),
 			array(
@@ -553,6 +545,19 @@ final class PostsGrid extends Element {
 				'unit'    => '',
 				'default' => 0,
 			),
+			),
+			array(
+				__( 'Posts', 'wee-builder' ) => array( 'postType' => array( 2, '' ), 'number' => array( 2, __( 'How many', 'wee-builder' ) ), 'orderby' => array( 2, '' ), 'order' => array( 2, '' ), 'taxonomy' => array( 1, '' ), 'terms' => array( 1, '' ), 'related' => array( 1, '' ) ),
+				__( 'Layout', 'wee-builder' ) => array( 'columns' => array( 3, '' ), 'columnsTablet' => array( 3, __( 'Tablet', 'wee-builder' ) ), 'columnsMobile' => array( 3, __( 'Mobile', 'wee-builder' ) ), 'paginate' => array( 1, __( 'Pagination', 'wee-builder' ) ) ),
+				__( 'Show', 'wee-builder' ) => array( 'showImage' => array( 2, __( 'Image', 'wee-builder' ) ), 'showTitle' => array( 2, __( 'Title', 'wee-builder' ) ), 'showExcerpt' => array( 2, __( 'Excerpt', 'wee-builder' ) ), 'showDate' => array( 2, __( 'Date', 'wee-builder' ) ), 'showAuthor' => array( 2, __( 'Author', 'wee-builder' ) ), 'showAvatar' => array( 2, __( 'Avatar', 'wee-builder' ) ) ),
+				__( 'Text', 'wee-builder' ) => array( 'excerptLength' => array( 1, '' ), 'readMore' => array( 1, '' ) ),
+				__( 'Spacing', 'wee-builder' ) => array( 'gridGap' => array( 2, __( 'Between cards', 'wee-builder' ) ), 'cardPadding' => array( 2, '' ), 'cardGap' => array( 2, __( 'Inside card', 'wee-builder' ) ), 'bodyPadding' => array( 2, __( 'Text padding', 'wee-builder' ) ), 'bodyPaddingTop' => array( 2, __( 'Top (0 = same)', 'wee-builder' ) ), 'mediaGap' => array( 2, __( 'Below image', 'wee-builder' ) ), 'titleGap' => array( 2, __( 'Below title', 'wee-builder' ) ), 'metaGap' => array( 2, __( 'Below author', 'wee-builder' ) ), 'excerptGap' => array( 2, __( 'Below excerpt', 'wee-builder' ) ) ),
+				__( 'Card', 'wee-builder' ) => array( 'cardBg' => array( 1, __( 'Background', 'wee-builder' ) ), 'textColor' => array( 1, __( 'Text', 'wee-builder' ) ) ),
+				__( 'Image', 'wee-builder' ) => array( 'imageRatio' => array( 1, __( 'Ratio', 'wee-builder' ) ), 'imageBorder' => array( 2, __( 'Border', 'wee-builder' ) ), 'imageShadow' => array( 2, __( 'Shadow', 'wee-builder' ) ), 'imageBorderColor' => array( 1, __( 'Border colour', 'wee-builder' ) ), 'imageShadowColor' => array( 1, __( 'Shadow colour', 'wee-builder' ) ) ),
+				__( 'Title', 'wee-builder' ) => array( 'titleSize' => array( 2, __( 'Size', 'wee-builder' ) ), 'titleWeight' => array( 2, __( 'Weight', 'wee-builder' ) ), 'titleLineHeight' => array( 2, __( 'Line height', 'wee-builder' ) ), 'noUnderline' => array( 2, __( 'No underline', 'wee-builder' ) ), 'titleColor' => array( 1, __( 'Colour', 'wee-builder' ) ), 'titleHoverColor' => array( 1, __( 'Hover colour', 'wee-builder' ) ) ),
+				__( 'Meta and read more', 'wee-builder' ) => array( 'excerptSize' => array( 2, __( 'Excerpt size', 'wee-builder' ) ), 'metaSize' => array( 2, __( 'Author size', 'wee-builder' ) ), 'metaColor' => array( 1, __( 'Author colour', 'wee-builder' ) ), 'moreColor' => array( 1, __( 'Read more colour', 'wee-builder' ) ), 'moreWeight' => array( 1, __( 'Read more weight', 'wee-builder' ) ) ),
+				__( 'Pagination', 'wee-builder' ) => array( 'pageBorder' => array( 2, __( 'Border', 'wee-builder' ) ), 'pageRadius' => array( 2, __( 'Radius', 'wee-builder' ) ), 'pagePadY' => array( 2, __( 'Padding Y', 'wee-builder' ) ), 'pagePadX' => array( 2, __( 'Padding X', 'wee-builder' ) ), 'pageWeight' => array( 1, __( 'Weight', 'wee-builder' ) ), 'pageColor' => array( 1, __( 'Text and border', 'wee-builder' ) ), 'pageBg' => array( 1, __( 'Background', 'wee-builder' ) ), 'pageActiveBg' => array( 1, __( 'Current background', 'wee-builder' ) ), 'pageActiveColor' => array( 1, __( 'Current text', 'wee-builder' ) ) ),
+			)
 		);
 	}
 
@@ -1028,6 +1033,6 @@ final class PostsGrid extends Element {
 
 	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
 	public function look_fields(): array {
-		return array( 'gridGap', 'cardGap', 'titleSize', 'titleWeight', 'titleLineHeight', 'excerptSize', 'metaSize', 'moreWeight', 'pageRadius', 'pageWeight', 'mediaGap', 'titleGap', 'metaGap', 'excerptGap' );
+		return array( 'gridGap', 'cardGap', 'titleSize', 'titleWeight', 'titleLineHeight', 'excerptSize', 'metaSize', 'moreWeight', 'pageRadius', 'pageWeight', 'mediaGap', 'titleGap', 'metaGap', 'excerptGap', 'cardPadding', 'bodyPadding', 'bodyPaddingTop', 'imageRatio', 'imageBorder', 'imageShadow', 'noUnderline', 'pageBorder', 'pagePadY', 'pagePadX' );
 	}
 }

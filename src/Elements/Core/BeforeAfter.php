@@ -22,7 +22,53 @@ final class BeforeAfter extends WidgetBase {
 		return __( 'Before / after', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Images', 'wee-builder' ) => array(
+					'before' => array( 1, __( 'Before', 'wee-builder' ) ),
+					'after' => array( 1, __( 'After', 'wee-builder' ) ),
+					'labelBefore' => array( 1, '' ),
+					'labelAfter' => array( 1, '' ),
+				),
+				__( 'Labels', 'wee-builder' ) => array(
+					'labelPlacement' => array( 1, __( 'Placement', 'wee-builder' ) ),
+					'labelHover' => array( 1, __( 'On hover', 'wee-builder' ) ),
+				),
+				__( 'Handle', 'wee-builder' ) => array(
+					'handle' => array( 1, __( 'Design', 'wee-builder' ) ),
+					'orientation' => array( 1, __( 'Direction', 'wee-builder' ) ),
+					'movement' => array( 1, __( 'Movement', 'wee-builder' ) ),
+					'start' => array( 1, '' ),
+				),
+			),
+			array(),
+			array(
+				'labelPlacement' => array(
+					'image-centered' => __( 'Centred', 'wee-builder' ),
+					'image-up-down' => __( 'Top, bottom', 'wee-builder' ),
+					'out-image-up-down' => __( 'Outside', 'wee-builder' ),
+				),
+				'labelHover' => array(
+					'together' => __( 'Show both', 'wee-builder' ),
+					'individual' => __( 'Hovered one', 'wee-builder' ),
+				),
+				'handle' => array(
+					'default' => __( 'Round', 'wee-builder' ),
+					'square' => __( 'Square', 'wee-builder' ),
+					'rectangle' => __( 'Rectangle', 'wee-builder' ),
+				),
+				'orientation' => array(
+					'horizontal' => __( 'Horizontal', 'wee-builder' ),
+					'vertical' => __( 'Vertical', 'wee-builder' ),
+				),
+			),
+		);
+	}
+
+	protected function raw_schema(): array {
 		$empty = array(
 			'id'  => 0,
 			'url' => '',
@@ -133,5 +179,10 @@ final class BeforeAfter extends WidgetBase {
 		return $out && '' !== $l_bef . $l_aft
 			? '<div class="wee-ba-wrap wee-ba-wrap--' . $orient . '">' . $label( 'before', $l_bef ) . $box . $label( 'after', $l_aft ) . '</div>'
 			: $box;
+	}
+
+	/** wee-patch-1464: settings on the Style tab. */
+	public function look_fields(): array {
+		return array( 'labelPlacement', 'labelHover', 'handle', 'orientation', 'movement', 'start' );
 	}
 }

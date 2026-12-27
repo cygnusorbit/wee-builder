@@ -6,6 +6,8 @@ import { useDispatch, useConfig } from '../../store/context';
 import { updateContent, updateAdvanced } from '../../store/actions';
 import { Field } from '../fields';
 import { AccordionSection } from '../AccordionSection';
+import { FieldGroups } from '../fields/FieldGroups';
+export { groupFields } from '../fields/FieldGroups';
 import { useRef, useState } from '@wordpress/element';
 import { LinkRow } from '../fields/LinkRow';
 import { IdRow, RailRow, AttributesRow, DisplayConditionsRow } from './GeneralExtras';
@@ -45,6 +47,9 @@ export function sectionOf( field, type ) {
 	}
 	if ( type === 'section-rail' ) {
 		return 'settings'; // wee-patch-1366
+	}
+	if ( field.group ) {
+		return 'content'; // wee-patch-1435: a group stays whole.
 	}
 	if ( type && ( CONTENT_FIELDS[ type ] || [] ).includes( field.key ) && field.type === 'number' ) {
 		return 'content';
@@ -127,9 +132,13 @@ function FieldItem( { node, element, field } ) {
 }
 
 export function SchemaFields( { node, element, tab, only } ) {
-	return fieldsForTab( element, tab )
-		.filter( ( f ) => ! only || only( f ) )
-		.map( ( field ) => <FieldItem key={ field.key } node={ node } element={ element } field={ field } /> );
+	return (
+		<FieldGroups // wee-patch-1442
+			fields={ fieldsForTab( element, tab ).filter( ( f ) => ! only || only( f ) ) }
+			modified={ ( field ) => fieldChanged( node, element, field ) }
+			render={ ( field ) => <FieldItem key={ field.key } node={ node } element={ element } field={ field } /> }
+		/>
+	);
 }
 
 function LinkItem( { node, element, parts } ) {
@@ -186,6 +195,22 @@ function CompositeLinkItem( { node, element, field } ) {
 	);
 }
 
+function FieldList( { node, element, fields } ) {
+	return (
+		<FieldGroups
+			fields={ fields }
+			modified={ ( field ) => fieldChanged( node, element, field ) }
+			render={ ( field ) => (
+				field.type === 'link' ? (
+					<CompositeLinkItem key={ field.key } node={ node } element={ element } field={ field } />
+				) : (
+					<FieldItem key={ field.key } node={ node } element={ element } field={ field } />
+				)
+			) }
+		/>
+	);
+}
+
 /** One element's General fields, the same ones it shows when selected (wee-patch-1379). */
 export function ElementFields( { node, element } ) {
 	const fields = fieldsForTab( element, 'content' );
@@ -193,13 +218,7 @@ export function ElementFields( { node, element } ) {
 	const consumed = parts ? [ parts.url, parts.newTab, parts.rel ].filter( Boolean ) : [];
 	return (
 		<>
-			{ fields.filter( ( f ) => ! consumed.includes( f ) ).map( ( field ) => (
-				field.type === 'link' ? (
-					<CompositeLinkItem key={ field.key } node={ node } element={ element } field={ field } />
-				) : (
-					<FieldItem key={ field.key } node={ node } element={ element } field={ field } />
-				)
-			) ) }
+			<FieldList node={ node } element={ element } fields={ fields.filter( ( f ) => ! consumed.includes( f ) ) } />
 			{ parts ? <LinkItem node={ node } element={ element } parts={ parts } /> : null }
 		</>
 	);
@@ -222,19 +241,11 @@ export function ContentTab( { node, element } ) {
 			<SectionParts node={ node } />
 			{ contentFields.length ? (
 				<AccordionSection title={ __( 'Content', 'wee-builder' ) } className="wee-section--content" modified={ contentModified } defaultOpen>
-					{ contentFields.map( ( field ) => (
-						<FieldItem key={ field.key } node={ node } element={ element } field={ field } />
-					) ) }
+					<FieldList node={ node } element={ element } fields={ contentFields } />
 				</AccordionSection>
 			) : null }
 			<AccordionSection title={ __( 'Settings', 'wee-builder' ) } className="wee-section--settings" modified={ settingsModified } defaultOpen>
-				{ settingsFields.map( ( field ) => (
-					field.type === 'link' ? (
-						<CompositeLinkItem key={ field.key } node={ node } element={ element } field={ field } />
-					) : (
-						<FieldItem key={ field.key } node={ node } element={ element } field={ field } />
-					)
-				) ) }
+				<FieldList node={ node } element={ element } fields={ settingsFields } />
 				{ parts ? <LinkItem node={ node } element={ element } parts={ parts } /> : null }
 				<IdRow value={ adv.cssId } onChange={ ( v ) => set( { cssId: v } ) } />
 				<RailRow show={ !! adv.railShow } label={ adv.railLabel || '' } onChange={ set } />

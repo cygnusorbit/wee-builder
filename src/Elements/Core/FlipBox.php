@@ -21,7 +21,36 @@ final class FlipBox extends WidgetBase {
 		return __( 'Flip Box', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Front', 'wee-builder' ) => array(
+					'icon' => array( 1, '' ),
+					'frontTitle' => array( 1, __( 'Heading', 'wee-builder' ) ),
+					'frontText' => array( 1, __( 'Text', 'wee-builder' ) ),
+				),
+				__( 'Back', 'wee-builder' ) => array(
+					'backTitle' => array( 1, __( 'Heading', 'wee-builder' ) ),
+					'backText' => array( 1, __( 'Text', 'wee-builder' ) ),
+					'buttonText' => array( 1, '' ),
+					'buttonLink' => array( 1, __( 'Button link', 'wee-builder' ) ),
+				),
+				__( 'Flip', 'wee-builder' ) => array(
+					'direction' => array( 1, __( 'Direction', 'wee-builder' ) ),
+				),
+				__( 'Design', 'wee-builder' ) => array(
+					'effect' => array( 1, __( 'Effect', 'wee-builder' ) ),
+					'minHeight' => array( 1, __( 'Min height', 'wee-builder' ) ),
+				),
+			),
+			array(),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			array(
 				'key'     => 'icon',

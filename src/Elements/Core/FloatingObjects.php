@@ -27,8 +27,8 @@ final class FloatingObjects extends WidgetBase {
 	}
 
 	public function schema(): array {
-		return array(
-			$this->f_number( 'count', __( 'Number of objects', 'wee-builder' ), 18, 4, 60 ),
+		$panel = array(
+			$this->f_number( 'count', __( 'Objects', 'wee-builder' ), 18, 4, 60 ),
 			$this->f_select(
 				'shapes',
 				__( 'Shapes', 'wee-builder' ),
@@ -43,16 +43,56 @@ final class FloatingObjects extends WidgetBase {
 				),
 				'mixed'
 			),
-			$this->f_text( 'colors', __( 'Colours (comma separated hex)', 'wee-builder' ), self::DEFAULT_COLORS ),
-			$this->f_number( 'minSize', __( 'Smallest size', 'wee-builder' ), 24, 8, 200, 'px' ),
-			$this->f_number( 'maxSize', __( 'Largest size', 'wee-builder' ), 64, 8, 300, 'px' ),
+			$this->f_text( 'colors', __( 'Colours', 'wee-builder' ), self::DEFAULT_COLORS ),
+			$this->f_number( 'minSize', __( 'Smallest', 'wee-builder' ), 24, 8, 200, 'px' ),
+			$this->f_number( 'maxSize', __( 'Largest', 'wee-builder' ), 64, 8, 300, 'px' ),
 			$this->f_number( 'speed', __( 'Speed', 'wee-builder' ), 3, 1, 10 ),
-			$this->f_toggle( 'orbit', __( 'Orbit rings (objects ride slow coloured rings)', 'wee-builder' ), false ),
-			$this->f_text( 'orbitColors', __( 'Ring colours (comma separated hex)', 'wee-builder' ), self::DEFAULT_RINGS ),
-			$this->f_toggle( 'repel', __( 'Move away from the pointer', 'wee-builder' ), true ),
-			$this->f_toggle( 'asBackground', __( 'Fill the section behind its content', 'wee-builder' ), false ),
-			$this->f_toggle( 'fullWidth', __( 'Stretch to the full page width (background)', 'wee-builder' ), false ),
-			$this->f_number( 'height', __( 'Height (when not a background)', 'wee-builder' ), 420, 120, 1200, 'px' ),
+			$this->f_toggle( 'orbit', __( 'Orbit rings', 'wee-builder' ), false ),
+			$this->f_text( 'orbitColors', __( 'Ring colours', 'wee-builder' ), self::DEFAULT_RINGS ),
+			$this->f_toggle( 'repel', __( 'Avoid pointer', 'wee-builder' ), true ),
+			$this->f_toggle( 'asBackground', __( 'Section background', 'wee-builder' ), false ),
+			$this->f_toggle( 'fullWidth', __( 'Full page width', 'wee-builder' ), false ),
+			$this->f_number( 'height', __( 'Height', 'wee-builder' ), 420, 120, 1200, 'px' ),
+		);
+
+		$help = array(
+			'colors' => __( 'Hex colours, comma separated.', 'wee-builder' ),
+			'orbit' => __( 'Objects ride slow coloured rings.', 'wee-builder' ),
+			'orbitColors' => __( 'Hex colours, comma separated.', 'wee-builder' ),
+			'asBackground' => __( 'Fills the section behind its content.', 'wee-builder' ),
+			'fullWidth' => __( 'Background only.', 'wee-builder' ),
+			'height' => __( 'Not used as a background.', 'wee-builder' ),
+		);
+		foreach ( $panel as $i => $field ) {
+			if ( isset( $help[ $field['key'] ] ) ) {
+				$panel[ $i ]['help'] = $help[ $field['key'] ];
+			}
+		}
+
+		return self::panel_layout( // wee-patch-1460
+			$panel,
+			array(
+				__( 'Objects', 'wee-builder' ) => array(
+					'count' => array( 2, '' ),
+					'speed' => array( 2, '' ),
+					'shapes' => array( 1, '' ),
+					'colors' => array( 1, '' ),
+				),
+				__( 'Orbit rings', 'wee-builder' ) => array(
+					'orbit' => array( 1, '' ),
+					'orbitColors' => array( 1, '' ),
+				),
+				__( 'Behaviour', 'wee-builder' ) => array(
+					'repel' => array( 1, '' ),
+					'asBackground' => array( 1, '' ),
+				),
+				__( 'Size', 'wee-builder' ) => array(
+					'minSize' => array( 2, '' ),
+					'maxSize' => array( 2, '' ),
+					'height' => array( 1, '' ),
+					'fullWidth' => array( 1, '' ),
+				),
+			)
 		);
 	}
 

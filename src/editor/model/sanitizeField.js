@@ -117,6 +117,9 @@ function optionValues( field ) {
 export function sanitizeField( field, value, fallback = null ) {
 	switch ( field.type ) {
 		case 'text':
+		case 'dimension': // wee-patch-1440
+		case 'sides':
+		case 'font':
 			return typeof value === 'string' ? cleanText( value ) : fallback;
 		case 'textarea':
 			return typeof value === 'string' ? cleanTextarea( value ) : fallback;

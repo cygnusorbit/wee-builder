@@ -169,6 +169,11 @@ final class Sanitizer {
 			case 'color':
 				return $this->color( $value ) ?? $default;
 
+			case 'dimension': // wee-patch-1440: CSS text inside a repeater; the element whitelists it on output.
+			case 'sides':
+			case 'font':
+				return is_string( $value ) ? sanitize_text_field( $this->cap( $value ) ) : $default;
+
 			case 'link':
 				return $this->link( $value, $default );
 

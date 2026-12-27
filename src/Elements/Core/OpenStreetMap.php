@@ -43,7 +43,45 @@ final class OpenStreetMap extends WidgetBase {
 		return __( 'OpenStreetMap', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Location', 'wee-builder' ) => array(
+					'lat' => array( 2, '' ),
+					'lng' => array( 2, '' ),
+					'zoom' => array( 1, '' ),
+					'mapStyle' => array( 1, '' ),
+				),
+				__( 'Marker', 'wee-builder' ) => array(
+					'marker' => array( 1, __( 'Show marker', 'wee-builder' ) ),
+					'popup' => array( 1, __( 'Popup text', 'wee-builder' ) ),
+				),
+				__( 'Behaviour', 'wee-builder' ) => array(
+					'scrollZoom' => array( 1, __( 'Wheel zoom', 'wee-builder' ) ),
+				),
+				__( 'Size', 'wee-builder' ) => array(
+					'height' => array( 1, '' ),
+				),
+			),
+			array(),
+			array(
+				'mapStyle' => array( // wee-patch-1466: names that fit the list.
+					'osm-de' => __( 'OSM German', 'wee-builder' ),
+					'stamen-watercolor' => __( 'Watercolor', 'wee-builder' ),
+					'esri-world' => __( 'Esri Streets', 'wee-builder' ),
+					'mb-streets-v12' => __( 'MB Streets', 'wee-builder' ),
+					'mb-outdoors-v12' => __( 'MB Outdoors', 'wee-builder' ),
+					'mb-light-v11' => __( 'MB Light', 'wee-builder' ),
+					'mb-dark-v11' => __( 'MB Dark', 'wee-builder' ),
+					'mb-satellite-streets-v12' => __( 'MB Satellite', 'wee-builder' ),
+				),
+			),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			$this->f_text( 'lat', __( 'Latitude', 'wee-builder' ), '13.7563' ),
 			$this->f_text( 'lng', __( 'Longitude', 'wee-builder' ), '100.5018' ),

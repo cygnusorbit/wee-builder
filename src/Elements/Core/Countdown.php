@@ -22,7 +22,42 @@ final class Countdown extends WidgetBase {
 		return __( 'Countdown', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Date', 'wee-builder' ) => array(
+					'target' => array( 1, __( 'End date', 'wee-builder' ) ),
+					'timezone' => array( 1, '' ),
+					'expired' => array( 1, __( 'Finished text', 'wee-builder' ) ),
+				),
+				__( 'Units', 'wee-builder' ) => array(
+					'labels' => array( 2, __( 'Labels', 'wee-builder' ) ),
+					'weeks' => array( 2, __( 'Weeks', 'wee-builder' ) ),
+				),
+				__( 'Heading', 'wee-builder' ) => array(
+					'heading' => array( 1, '' ),
+					'subheading' => array( 1, '' ),
+				),
+				__( 'Link', 'wee-builder' ) => array(
+					'linkText' => array( 1, '' ),
+					'link' => array( 1, '' ),
+				),
+			),
+			array(
+				'target' => __( 'YYYY-MM-DD HH:MM, site time.', 'wee-builder' ),
+			),
+			array(
+				'timezone' => array(
+					'site' => __( 'Site', 'wee-builder' ),
+					'user' => __( 'Visitor', 'wee-builder' ),
+				),
+			),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			$this->f_text( 'target', __( 'End date (YYYY-MM-DD HH:MM, site time)', 'wee-builder' ), gmdate( 'Y-m-d H:i', time() + 7 * DAY_IN_SECONDS ) ),
 			$this->f_text( 'expired', __( 'Text when finished', 'wee-builder' ), __( 'The offer has ended.', 'wee-builder' ) ),

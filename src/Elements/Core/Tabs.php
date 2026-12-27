@@ -43,7 +43,44 @@ final class Tabs extends PanelItems {
 		return __( 'Tabs', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Tabs', 'wee-builder' ) => array(
+					'items' => array( 1, '' ),
+				),
+				__( 'Layout', 'wee-builder' ) => array(
+					'orientation' => array( 1, '' ),
+					'autoplay' => array( 1, __( 'Auto rotate', 'wee-builder' ) ),
+					'interval' => array( 1, __( 'Interval', 'wee-builder' ) ),
+				),
+				__( 'Small screens', 'wee-builder' ) => array(
+					'mobileMode' => array( 1, __( 'Show as', 'wee-builder' ) ),
+					'mobileAt' => array( 1, __( 'Width', 'wee-builder' ) ),
+					'sticky' => array( 1, __( 'Sticky tabs', 'wee-builder' ) ),
+				),
+			),
+			array(
+				'sticky' => __( 'Carousel only.', 'wee-builder' ),
+			),
+			array(
+				'mobileMode' => array(
+					'accordion' => __( 'Accordion', 'wee-builder' ),
+					'toggle' => __( 'Toggles', 'wee-builder' ),
+					'carousel' => __( 'Carousel', 'wee-builder' ),
+					'tabs' => __( 'Keep tabs', 'wee-builder' ),
+				),
+				'mobileAt' => array(
+					'medium' => __( 'Up to 1024px', 'wee-builder' ),
+					'small' => __( 'Up to 640px', 'wee-builder' ),
+				),
+			),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			$this->items_field( __( 'Tabs', 'wee-builder' ), __( 'Tab', 'wee-builder' ) ),
 			array(

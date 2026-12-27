@@ -38,7 +38,42 @@ final class NewsletterForm extends WidgetBase {
 		return array( Assets::SITE_UI );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Fields', 'wee-builder' ) => array(
+					'placeholder' => array( 1, '' ),
+					'button' => array( 1, __( 'Button text', 'wee-builder' ) ),
+					'layout' => array( 1, '' ),
+					'note' => array( 1, __( 'Small print', 'wee-builder' ) ),
+				),
+				__( 'Form', 'wee-builder' ) => array(
+					'action' => array( 1, '' ),
+					'method' => array( 1, '' ),
+					'fieldName' => array( 1, __( 'Field name', 'wee-builder' ) ),
+					'hiddenFields' => array( 1, __( 'Hidden fields', 'wee-builder' ) ),
+					'newTab' => array( 1, __( 'New tab', 'wee-builder' ) ),
+				),
+				__( 'After sending', 'wee-builder' ) => array(
+					'success' => array( 1, __( 'Thank you', 'wee-builder' ) ),
+				),
+			),
+			array(
+				'action' => __( 'Empty: demo only.', 'wee-builder' ),
+				'hiddenFields' => __( 'name=value, one per line.', 'wee-builder' ),
+				'note' => __( 'Optional.', 'wee-builder' ),
+			),
+			array(
+				'layout' => array(
+					'inline' => __( 'One row', 'wee-builder' ),
+				),
+			),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			$this->f_text( 'placeholder', __( 'Placeholder', 'wee-builder' ), 'you@example.com' ),
 			$this->f_text( 'button', __( 'Button text', 'wee-builder' ), 'Subscribe' ),

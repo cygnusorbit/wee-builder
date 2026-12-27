@@ -3142,3 +3142,32 @@ html:not([data-wee-input="pointer"]) .wee-editor .wee-panel-resize:focus-visible
 .wee-editor .wee-settings .wee-field-dyn:not(.wee-field-bound):has(>.wee-field>.wee-field__control>.wee-input)>.wee-field>.wee-field__control>.wee-input{padding-right:30px}
 /* wee-patch-1371: element fields on the Style tab line up with the rest of the panel. */
 .wee-editor .wee-settings .wee-style-tab>div:has(>.wee-field,>.wee-field-dyn){display:flex;flex-direction:column;gap:10px;padding:12px 16px}
+
+/* wee-patch-1434: collapsible field groups inside a section */
+.wee-editor .wee-settings .wee-section .wee-section--group{margin:0 -16px;border-bottom:0;border-top:1px solid var(--v4-line)}
+.wee-editor .wee-settings .wee-section .wee-section--group>.wee-accordion__panel>.wee-accordion__inner{padding:0 16px}
+.wee-editor .wee-settings .wee-section .wee-section--group.is-open>.wee-accordion__panel>.wee-accordion__inner{padding:8px 16px 16px}
+
+/* wee-patch-1435: fields two or three to a row */
+.wee-editor .wee-settings .wee-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 8px;align-items:end}
+.wee-editor .wee-settings .wee-grid>*{grid-column:1/-1;min-width:0;margin:0}
+.wee-editor .wee-settings .wee-grid>.wee-span-3{grid-column:span 3}
+.wee-editor .wee-settings .wee-grid>.wee-span-2{grid-column:span 2}
+.wee-editor .wee-settings .wee-grid input,.wee-editor .wee-settings .wee-grid select{min-width:0;max-width:100%}
+.wee-editor .wee-settings .wee-repeater__body .wee-section.wee-section--group{margin:0 -10px}
+.wee-editor .wee-settings .wee-repeater__body>.wee-grid{margin-bottom:8px}
+
+/* wee-patch-1436: stacked label inside a shared row; no gap between groups */
+.wee-editor .wee-settings .wee-grid>.wee-span-2 .wee-field.wee-field--row,.wee-editor .wee-settings .wee-grid>.wee-span-3 .wee-field.wee-field--row{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.wee-editor .wee-settings .wee-grid>[class^="wee-span-"] .wee-field--row>.wee-field__label,.wee-editor .wee-settings .wee-grid>[class^="wee-span-"] .wee-field--row>.wee-field__control{width:100%;min-width:0;max-width:100%}
+.wee-editor .wee-settings .wee-grid>[class^="wee-span-"] .wee-color{width:100%;min-width:0}
+.wee-editor .wee-settings .wee-grid>[class^="wee-span-"] .wee-color input[type="text"]{width:100%;min-width:0;flex:1 1 0}
+.wee-editor .wee-settings .wee-section .wee-section--group+.wee-section--group{margin-top:-16px}
+.wee-editor .wee-settings .wee-repeater__body .wee-section+.wee-section--group{margin-top:0}
+
+/* wee-patch-1437: the side-by-side flex basis must not become a height once stacked */
+.wee-editor .wee-settings .wee-grid>[class^="wee-span-"] .wee-field.wee-field--row>.wee-field__label,.wee-editor .wee-settings .wee-grid>[class^="wee-span-"] .wee-field.wee-field--row>.wee-field__control{flex:0 0 auto;margin:0;padding-top:0;padding-bottom:0}
+
+/* wee-patch-1441: number + unit fits its cell */
+.wee-editor .wee-settings .wee-grid>[class^="wee-span-"] .wee-field .wee-dimension{flex:0 0 auto;width:100%;min-width:0;max-width:100%}
+.wee-editor .wee-settings .wee-grid>[class^="wee-span-"] .wee-dimension>.wee-input{width:0;min-width:0;flex:1 1 0}

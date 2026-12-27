@@ -22,7 +22,36 @@ final class VideoEmbed extends WidgetBase {
 		return __( 'Video', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. wee-patch-1467: help rows full width. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Video', 'wee-builder' ) => array(
+					'url' => array( 1, '' ),
+					'poster' => array( 1, '' ),
+					'ratio' => array( 1, '' ),
+				),
+				__( 'Playback', 'wee-builder' ) => array(
+					'autoplay' => array( 1, __( 'Autoplay', 'wee-builder' ) ),
+					'loop' => array( 1, __( 'Loop', 'wee-builder' ) ),
+					'mute' => array( 2, '' ),
+					'controls' => array( 2, __( 'Controls', 'wee-builder' ) ),
+					'start' => array( 1, __( 'Start (s)', 'wee-builder' ) ),
+					'end' => array( 1, __( 'End (s)', 'wee-builder' ) ),
+				),
+			),
+			array(
+				'url' => __( 'YouTube, Vimeo or .mp4.', 'wee-builder' ),
+				'autoplay' => __( 'File only.', 'wee-builder' ),
+				'loop' => __( 'File only.', 'wee-builder' ),
+				'end' => __( '0: to the end.', 'wee-builder' ),
+			),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			$this->f_text( 'url', __( 'Video URL (YouTube, Vimeo or .mp4)', 'wee-builder' ), '' ),
 			array(

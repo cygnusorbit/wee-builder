@@ -285,4 +285,50 @@ abstract class Element {
 	public function look_fields(): array {
 		return array();
 	}
+
+	/**
+	 * wee-patch-1464: add help lines and shorter choice labels, then order into panel groups.
+	 */
+	protected static function panel_apply( array $fields, array $groups, array $help, array $choices ): array {
+		foreach ( $fields as $i => $field ) {
+			$key = $field['key'];
+			if ( isset( $help[ $key ] ) ) {
+				$fields[ $i ]['help'] = $help[ $key ];
+			}
+			if ( isset( $choices[ $key ], $field['options'] ) ) {
+				$fields[ $i ]['options'] = array_replace( $field['options'], $choices[ $key ] );
+			}
+		}
+
+		return self::panel_layout( $fields, $groups );
+	}
+
+	/**
+	 * wee-patch-1443: order a schema into panel groups. $groups is group title => array( key => array( cols, label or '' ) ).
+	 * Fields not listed keep their place after the grouped ones.
+	 */
+	protected static function panel_layout( array $fields, array $groups ): array {
+		$by  = array_column( $fields, null, 'key' );
+		$out = array();
+
+		foreach ( $groups as $group => $keys ) {
+			foreach ( $keys as $key => $spec ) {
+				if ( ! isset( $by[ $key ] ) ) {
+					continue;
+				}
+				$field          = $by[ $key ];
+				$field['group'] = $group;
+				if ( $spec[0] > 1 ) {
+					$field['cols'] = $spec[0];
+				}
+				if ( '' !== $spec[1] ) {
+					$field['label'] = $spec[1];
+				}
+				$out[] = $field;
+				unset( $by[ $key ] );
+			}
+		}
+
+		return array_merge( $out, array_values( $by ) );
+	}
 }

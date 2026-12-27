@@ -26,7 +26,35 @@ final class Faq extends WidgetBase {
 		return __( 'FAQ', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Questions', 'wee-builder' ) => array(
+					'items' => array( 1, '' ),
+				),
+				__( 'Behaviour', 'wee-builder' ) => array(
+					'filters' => array( 1, '' ),
+					'singleOpen' => array( 1, __( 'One open only', 'wee-builder' ) ),
+					'showImage' => array( 1, __( 'Pictures', 'wee-builder' ) ),
+					'schema' => array( 1, __( 'FAQ schema', 'wee-builder' ) ),
+				),
+			),
+			array(
+				'schema' => __( 'Structured data for search engines.', 'wee-builder' ),
+			),
+			array(
+				'filters' => array(
+					'yes' => __( 'Show', 'wee-builder' ),
+					'yes_without_all' => __( 'No "All"', 'wee-builder' ),
+					'no' => __( 'Hide', 'wee-builder' ),
+				),
+			),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			array(
 				'key'         => 'items',

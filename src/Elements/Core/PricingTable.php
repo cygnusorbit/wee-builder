@@ -30,27 +30,36 @@ final class PricingTable extends WidgetBase {
 	public function schema(): array {
 		$plan = array(
 			$this->f_text( 'name', __( 'Plan name', 'wee-builder' ), __( 'Plan', 'wee-builder' ) ),
-			$this->f_text( 'topLabel', __( 'Top label (e.g. Most popular)', 'wee-builder' ), '' ),
+			$this->f_text( 'topLabel', __( 'Top label', 'wee-builder' ), '' ),
 			$this->f_text( 'tagline', __( 'Tagline', 'wee-builder' ), '' ),
-			$this->f_text( 'monthly', __( 'Price per month (billed monthly)', 'wee-builder' ), '10' ),
-			$this->f_text( 'yearly', __( 'Price per month when billed yearly (empty = same)', 'wee-builder' ), '' ),
-			$this->f_text( 'customPrice', __( 'Custom price text (replaces the numbers, e.g. Custom)', 'wee-builder' ), '' ),
-			$this->f_text( 'customNote', __( 'Note under a custom price', 'wee-builder' ), '' ),
-			array( 'key' => 'accent', 'label' => __( 'Accent colour (button, chip)', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
+			$this->f_text( 'monthly', __( 'Monthly', 'wee-builder' ), '10' ),
+			$this->f_text( 'yearly', __( 'Yearly', 'wee-builder' ), '' ),
+			$this->f_text( 'customPrice', __( 'Custom price', 'wee-builder' ), '' ),
+			$this->f_text( 'customNote', __( 'Custom note', 'wee-builder' ), '' ),
+			array( 'key' => 'accent', 'label' => __( 'Accent', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
 			$this->f_toggle( 'featured', __( 'Highlight this plan', 'wee-builder' ), false ),
 			$this->f_text( 'buttonText', __( 'Button text', 'wee-builder' ), __( 'Get started', 'wee-builder' ) ),
 			array( 'key' => 'buttonLink', 'label' => __( 'Button link', 'wee-builder' ), 'type' => 'link', 'default' => array( 'url' => '', 'target' => '', 'rel' => '' ) ),
 			array( 'key' => 'buttonIcon', 'label' => __( 'Button icon', 'wee-builder' ), 'type' => 'icon', 'default' => '' ),
 			$this->f_text( 'featuresLabel', __( 'Features heading', 'wee-builder' ), __( 'What you get', 'wee-builder' ) ),
-			$this->f_text( 'ribbon', __( 'Ribbon on the card edge (e.g. Most Popular)', 'wee-builder' ), '' ),
-			$this->f_text( 'nameMonthly', __( 'Plan name in the monthly/second period (empty = same name)', 'wee-builder' ), '' ),
-			$this->f_area( 'noteMonthlyText', __( 'Note for the monthly/second period (empty = same note)', 'wee-builder' ), '' ),
-			$this->f_text( 'perText', __( 'Price suffix for this plan (empty = the table setting)', 'wee-builder' ), '' ),
-			$this->f_area( 'noteText', __( 'Note under the price for this plan (replaces the billing line; one line per row)', 'wee-builder' ), '' ),
-			$this->f_area( 'perfectFor', __( 'Footer lines (one paragraph per line, e.g. Perfect for ...)', 'wee-builder' ), '' ),
+			$this->f_text( 'ribbon', __( 'Ribbon', 'wee-builder' ), '' ),
+			$this->f_text( 'nameMonthly', __( 'Plan name (empty = same)', 'wee-builder' ), '' ),
+			$this->f_area( 'noteMonthlyText', __( 'Note (empty = same)', 'wee-builder' ), '' ),
+			$this->f_text( 'perText', __( 'Suffix', 'wee-builder' ), '' ),
+			$this->f_area( 'noteText', __( 'Note under price (one line per row)', 'wee-builder' ), '' ),
+			$this->f_area( 'perfectFor', __( 'Footer lines (one per line)', 'wee-builder' ), '' ),
 			$this->f_text( 'guarantee', __( 'Line under the button (e.g. guarantee)', 'wee-builder' ), '' ),
 			$this->f_area( 'features', __( 'Features (one per line, **bold** allowed)', 'wee-builder' ), "Feature one\nFeature two\nFeature three" ),
 		);
+
+		$plan = self::arrange( $plan, array(
+			array( '', array( 'name' => 2, 'topLabel' => 2, 'tagline' => 1 ) ),
+			array( __( 'Price', 'wee-builder' ), array( 'monthly' => 3, 'yearly' => 3, 'perText' => 3, 'customPrice' => 2, 'customNote' => 2, 'noteText' => 1 ) ),
+			array( __( 'Button', 'wee-builder' ), array( 'buttonText' => 1, 'buttonIcon' => 1, 'buttonLink' => 1, 'guarantee' => 1 ) ),
+			array( __( 'Highlight', 'wee-builder' ), array( 'featured' => 1, 'accent' => 2, 'ribbon' => 2 ) ),
+			array( __( 'Monthly period', 'wee-builder' ), array( 'nameMonthly' => 1, 'noteMonthlyText' => 1 ) ),
+			array( __( 'Features', 'wee-builder' ), array( 'featuresLabel' => 1, 'features' => 1, 'perfectFor' => 1 ) ),
+		) ); // wee-patch-1435
 
 		$plans = array(
 			array( 'name' => 'Basic', 'topLabel' => 'Plan', 'tagline' => 'For getting started', 'monthly' => '10', 'yearly' => '8', 'buttonText' => 'Get Basic', 'buttonIcon' => 'arrow-right', 'featuresLabel' => 'What you get', 'features' => "1,000 credits / month\nEmail support\nYou own it forever" ),
@@ -58,7 +67,7 @@ final class PricingTable extends WidgetBase {
 			array( 'name' => 'Enterprise', 'topLabel' => 'For teams', 'tagline' => 'For studios and power users', 'customPrice' => 'Custom', 'customNote' => 'Bespoke volume & terms', 'buttonText' => 'Contact us', 'buttonIcon' => 'arrow-right', 'featuresLabel' => 'Everything in Pro, plus', 'features' => "Bespoke credit allocation\nSupport SLAs" ),
 		);
 
-		return array(
+		$main = array(
 			array(
 				'key'         => 'plans',
 				'label'       => __( 'Plans', 'wee-builder' ),
@@ -85,28 +94,38 @@ final class PricingTable extends WidgetBase {
 			$this->f_select( 'switchStyle', __( 'Switch style', 'wee-builder' ), array( 'segmented' => __( 'Two buttons', 'wee-builder' ), 'slide' => __( 'Slide switch', 'wee-builder' ) ), 'segmented' ),
 			$this->f_text( 'yearlyLabel', __( 'Yearly label', 'wee-builder' ), __( 'Yearly', 'wee-builder' ) ),
 			$this->f_text( 'monthlyLabel', __( 'Monthly label', 'wee-builder' ), __( 'Monthly', 'wee-builder' ) ),
-			$this->f_text( 'noteYearly', __( 'Note beside the switch (yearly) {percent} = discount', 'wee-builder' ), '{percent}% off · ends soon' ),
-			$this->f_text( 'noteMonthly', __( 'Note beside the switch (monthly)', 'wee-builder' ), 'Switch to yearly · save {percent}%' ),
+			$this->f_text( 'noteYearly', __( 'Note, yearly ({percent} = discount)', 'wee-builder' ), '{percent}% off · ends soon' ),
+			$this->f_text( 'noteMonthly', __( 'Note, monthly', 'wee-builder' ), 'Switch to yearly · save {percent}%' ),
 			$this->f_text( 'noteRight', __( 'Right-hand note', 'wee-builder' ), __( 'Prices in USD', 'wee-builder' ) ),
-			$this->f_text( 'currency', __( 'Currency symbol', 'wee-builder' ), '$' ),
-			$this->f_text( 'perMonth', __( 'Price suffix', 'wee-builder' ), ' /mo' ),
-			$this->f_number( 'billMonths', __( 'Months in one billing period (12 = prices are per month, 1 = prices are the total)', 'wee-builder' ), 12, 1, 12 ),
-			$this->f_text( 'wasLabel', __( 'Text before the struck price (e.g. Regular price)', 'wee-builder' ), '' ),
-			$this->f_toggle( 'showStrike', __( 'Show the monthly price struck through (yearly view)', 'wee-builder' ), true ),
+			$this->f_text( 'currency', __( 'Currency', 'wee-builder' ), '$' ),
+			$this->f_text( 'perMonth', __( 'Suffix', 'wee-builder' ), ' /mo' ),
+			$this->f_number( 'billMonths', __( 'Months billed', 'wee-builder' ), 12, 1, 12 ),
+			$this->f_text( 'wasLabel', __( 'Text before struck price', 'wee-builder' ), '' ),
+			$this->f_toggle( 'showStrike', __( 'Strike the monthly price', 'wee-builder' ), true ),
 			$this->f_toggle( 'showChip', __( 'Show the discount chip', 'wee-builder' ), true ),
-			$this->f_text( 'chipYearly', __( 'Chip text (yearly) {percent}', 'wee-builder' ), '{percent}% off' ),
-			$this->f_text( 'chipMonthly', __( 'Chip text (monthly, empty = none)', 'wee-builder' ), __( 'Monthly', 'wee-builder' ) ),
-			$this->f_text( 'billYearly', __( 'Billing line (yearly) {total}', 'wee-builder' ), '{total} billed yearly' ),
-			$this->f_text( 'saveText', __( 'Saving text (yearly, empty = none) {save}', 'wee-builder' ), 'Save {save}' ),
-			$this->f_text( 'billMonthly', __( 'Billing line (monthly)', 'wee-builder' ), __( 'Billed monthly · no lock-in', 'wee-builder' ) ),
+			$this->f_text( 'chipYearly', __( 'Yearly {percent}', 'wee-builder' ), '{percent}% off' ),
+			$this->f_text( 'chipMonthly', __( 'Monthly', 'wee-builder' ), __( 'Monthly', 'wee-builder' ) ),
+			$this->f_text( 'billYearly', __( 'Yearly {total}', 'wee-builder' ), '{total} billed yearly' ),
+			$this->f_text( 'saveText', __( 'Saving {save}', 'wee-builder' ), 'Save {save}' ),
+			$this->f_text( 'billMonthly', __( 'Monthly', 'wee-builder' ), __( 'Billed monthly · no lock-in', 'wee-builder' ) ),
 			$this->f_toggle( 'showTop', __( 'Show the top label row', 'wee-builder' ), true ),
 			$this->f_toggle( 'showNumbers', __( 'Number the plans (01, 02...)', 'wee-builder' ), true ),
 			$this->f_select( 'columns', __( 'Columns', 'wee-builder' ), array( '0' => __( 'One per plan', 'wee-builder' ), '2' => '2', '3' => '3', '4' => '4' ), '0' ),
 			$this->f_select( 'layout', __( 'Style', 'wee-builder' ), array( 'grid' => __( 'Lattice: joined hairline grid', 'wee-builder' ), 'cards' => __( 'Clean cards', 'wee-builder' ), 'pop' => __( 'Pop: bold borders, hard shadow', 'wee-builder' ), 'bloom' => __( 'Bloom: soft and rounded', 'wee-builder' ), 'minimal' => __( 'Minimal: lines only', 'wee-builder' ) ), 'grid' ),
-			$this->f_number( 'maxWidth', __( 'Maximum width', 'wee-builder' ), 1278, 480, 2000, 'px' ),
+			$this->f_number( 'maxWidth', __( 'Max width', 'wee-builder' ), 1278, 480, 2000, 'px' ),
 			array( 'key' => 'cardBg', 'label' => __( 'Card background', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
 			array( 'key' => 'lineColor', 'label' => __( 'Line colour', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
 		);
+
+		return self::arrange( $main, array(
+			array( '', array( 'plans' => 1 ) ),
+			array( __( 'Switch', 'wee-builder' ), array( 'showSwitch' => 1, 'remember' => 1, 'yearlyLabel' => 2, 'monthlyLabel' => 2, 'defaultPeriod' => 1, 'noteYearly' => 1, 'noteMonthly' => 1, 'noteRight' => 1 ) ),
+			array( __( 'Price', 'wee-builder' ), array( 'currency' => 3, 'perMonth' => 3, 'billMonths' => 3, 'wasLabel' => 1, 'showStrike' => 1 ) ),
+			array( __( 'Discount chip', 'wee-builder' ), array( 'showChip' => 1, 'chipYearly' => 2, 'chipMonthly' => 2 ) ),
+			array( __( 'Billing lines', 'wee-builder' ), array( 'billYearly' => 2, 'saveText' => 2, 'billMonthly' => 1 ) ),
+			array( __( 'Layout', 'wee-builder' ), array( 'layout' => 1, 'columns' => 2, 'maxWidth' => 2, 'showTop' => 1, 'showNumbers' => 1 ) ),
+			array( '', array( 'partStyles' => 1 ) ),
+		) ); // wee-patch-1435
 	}
 
 	private const PARTS = array(
@@ -143,6 +162,32 @@ final class PricingTable extends WidgetBase {
 	);
 
 	/**
+	 * wee-patch-1435: orders the fields by block and marks each with its group and how many share a row.
+	 * Fields no block lists stay at the end, unchanged.
+	 *
+	 * @param array<int,array<string,mixed>>                  $fields Fields.
+	 * @param array<int,array{0:string,1:array<string,int>}> $blocks Group title and key => fields per row.
+	 * @return array<int,array<string,mixed>>
+	 */
+	private static function arrange( array $fields, array $blocks ): array {
+		$by_key = array_column( $fields, null, 'key' );
+		$out    = array();
+
+		foreach ( $blocks as list( $group, $keys ) ) {
+			foreach ( $keys as $key => $cols ) {
+				if ( ! isset( $by_key[ $key ] ) ) {
+					continue;
+				}
+
+				$out[] = $by_key[ $key ] + array_filter( array( 'group' => $group, 'cols' => $cols > 1 ? $cols : 0 ) );
+				unset( $by_key[ $key ] );
+			}
+		}
+
+		return array_merge( $out, array_values( $by_key ) );
+	}
+
+	/**
 	 * Item schema of one part-style row.
 	 *
 	 * @return array<int,array<string,mixed>>
@@ -154,41 +199,51 @@ final class PricingTable extends WidgetBase {
 			$parts[ $k ] = ucfirst( (string) preg_replace( '/([A-Z])/', ' $1', $k ) );
 		}
 
-		return array(
+		$rows = array(
 			$this->f_select( 'part', __( 'Part', 'wee-builder' ), $parts, 'card' ),
 			$this->f_select( 'device', __( 'Applies on', 'wee-builder' ), array( '' => __( 'All screens', 'wee-builder' ), 'tablet' => __( 'Tablet and smaller (up to 1024px)', 'wee-builder' ), 'mobile' => __( 'Mobile (up to 700px)', 'wee-builder' ) ), '' ),
-			array( 'key' => 'color', 'label' => __( 'Text colour', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
+			array( 'key' => 'color', 'label' => __( 'Text', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
 			array( 'key' => 'bg', 'label' => __( 'Background', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
-			$this->f_text( 'font', __( 'Font family', 'wee-builder' ), '' ),
-			$this->f_text( 'size', __( 'Font size (e.g. 54px)', 'wee-builder' ), '' ),
-			$this->f_text( 'weight', __( 'Font weight (e.g. 800)', 'wee-builder' ), '' ),
-			$this->f_text( 'lineHeight', __( 'Line height (e.g. 1.2 or 24px)', 'wee-builder' ), '' ),
-			$this->f_text( 'letterSpacing', __( 'Letter spacing (e.g. 0.05em)', 'wee-builder' ), '' ),
-			$this->f_select( 'transform', __( 'Text case', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'none' => 'Normal', 'uppercase' => 'UPPERCASE', 'capitalize' => 'Capitalize' ), '' ),
-			$this->f_text( 'padding', __( 'Padding (e.g. 20px 32px)', 'wee-builder' ), '' ),
-			$this->f_text( 'margin', __( 'Margin (e.g. 0 0 30px)', 'wee-builder' ), '' ),
-			$this->f_text( 'gap', __( 'Gap between items', 'wee-builder' ), '' ),
-			$this->f_text( 'borderWidth', __( 'Border width (e.g. 4px)', 'wee-builder' ), '' ),
-			array( 'key' => 'borderColor', 'label' => __( 'Border colour', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
-			$this->f_text( 'radius', __( 'Corner radius (e.g. 12px)', 'wee-builder' ), '' ),
+			array( 'key' => 'font', 'label' => __( 'Font family', 'wee-builder' ), 'type' => 'font', 'default' => '' ),
+			array( 'key' => 'size', 'label' => __( 'Size', 'wee-builder' ), 'type' => 'dimension', 'default' => '' ),
+			$this->f_select( 'weight', __( 'Weight', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'normal' => 'Normal', 'bold' => 'Bold', '100' => '100', '200' => '200', '300' => '300', '400' => '400', '500' => '500', '600' => '600', '700' => '700', '800' => '800', '900' => '900' ), '' ), // wee-patch-1440
+			array( 'key' => 'lineHeight', 'label' => __( 'Line height', 'wee-builder' ), 'type' => 'dimension', 'default' => '', 'units' => array( '', 'px', 'em', 'rem' ) ),
+			array( 'key' => 'letterSpacing', 'label' => __( 'Spacing', 'wee-builder' ), 'type' => 'dimension', 'default' => '', 'units' => array( 'px', 'em', 'rem' ) ),
+			$this->f_select( 'transform', __( 'Case', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'none' => 'Normal', 'uppercase' => 'UPPERCASE', 'capitalize' => 'Capitalize' ), '' ),
+			array( 'key' => 'padding', 'label' => __( 'Padding', 'wee-builder' ), 'type' => 'sides', 'default' => '' ),
+			array( 'key' => 'margin', 'label' => __( 'Margin', 'wee-builder' ), 'type' => 'sides', 'default' => '' ),
+			array( 'key' => 'gap', 'label' => __( 'Gap', 'wee-builder' ), 'type' => 'dimension', 'default' => '' ),
+			array( 'key' => 'borderWidth', 'label' => __( 'Border width', 'wee-builder' ), 'type' => 'sides', 'default' => '', 'units' => array( 'px', 'em', 'rem' ) ),
+			array( 'key' => 'borderColor', 'label' => __( 'Border', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
+			array( 'key' => 'radius', 'label' => __( 'Radius', 'wee-builder' ), 'type' => 'sides', 'default' => '', 'corners' => true, 'units' => array( 'px', '%', 'em', 'rem' ) ),
 			$this->f_text( 'shadow', __( 'Shadow (e.g. 6px 6px 0 #000)', 'wee-builder' ), '' ),
-			$this->f_text( 'width', __( 'Width / min width', 'wee-builder' ), '' ),
-			$this->f_select( 'flow', __( 'Stack children', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'column' => __( 'Vertical (lets Order re-sequence them)', 'wee-builder' ), 'row' => __( 'Horizontal', 'wee-builder' ), 'wrap' => __( 'Horizontal, wrapping', 'wee-builder' ), 'rowrev' => __( 'Horizontal, reversed', 'wee-builder' ) ), '' ),
-			$this->f_select( 'align', __( 'Align items (inside a stack)', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'flex-start' => __( 'Start', 'wee-builder' ), 'center' => __( 'Centre', 'wee-builder' ), 'flex-end' => __( 'End', 'wee-builder' ), 'stretch' => __( 'Stretch', 'wee-builder' ) ), '' ),
+			array( 'key' => 'width', 'label' => __( 'Width', 'wee-builder' ), 'type' => 'dimension', 'default' => '' ),
+			$this->f_select( 'flow', __( 'Direction', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'column' => __( 'Vertical (lets Order re-sequence them)', 'wee-builder' ), 'row' => __( 'Horizontal', 'wee-builder' ), 'wrap' => __( 'Horizontal, wrapping', 'wee-builder' ), 'rowrev' => __( 'Horizontal, reversed', 'wee-builder' ) ), '' ),
+			$this->f_select( 'align', __( 'Align', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'flex-start' => __( 'Start', 'wee-builder' ), 'center' => __( 'Centre', 'wee-builder' ), 'flex-end' => __( 'End', 'wee-builder' ), 'stretch' => __( 'Stretch', 'wee-builder' ) ), '' ),
 			$this->f_select( 'display', __( 'Display', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'none' => __( 'Hidden', 'wee-builder' ), 'block' => 'Block', 'inline-block' => 'Inline block', 'flex' => 'Flex' ), '' ),
-			$this->f_select( 'decoration', __( 'Text decoration', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'none' => __( 'None', 'wee-builder' ), 'line-through' => __( 'Strike-through', 'wee-builder' ), 'underline' => __( 'Underline', 'wee-builder' ) ), '' ),
-			$this->f_select( 'justify', __( 'Justify (inside a stack)', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'flex-start' => __( 'Start', 'wee-builder' ), 'center' => __( 'Centre', 'wee-builder' ), 'flex-end' => __( 'End', 'wee-builder' ), 'space-between' => __( 'Space between', 'wee-builder' ) ), '' ),
+			$this->f_select( 'decoration', __( 'Decoration', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'none' => __( 'None', 'wee-builder' ), 'line-through' => __( 'Strike-through', 'wee-builder' ), 'underline' => __( 'Underline', 'wee-builder' ) ), '' ),
+			$this->f_select( 'justify', __( 'Justify', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'flex-start' => __( 'Start', 'wee-builder' ), 'center' => __( 'Centre', 'wee-builder' ), 'flex-end' => __( 'End', 'wee-builder' ), 'space-between' => __( 'Space between', 'wee-builder' ) ), '' ),
 			$this->f_select( 'textAlign', __( 'Text align', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'left' => __( 'Left', 'wee-builder' ), 'center' => __( 'Centre', 'wee-builder' ), 'right' => __( 'Right', 'wee-builder' ) ), '' ),
-			$this->f_select( 'valign', __( 'Vertical align', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'baseline' => __( 'Baseline', 'wee-builder' ), 'top' => __( 'Top', 'wee-builder' ), 'middle' => __( 'Middle', 'wee-builder' ), 'super' => __( 'Superscript', 'wee-builder' ) ), '' ),
-			$this->f_text( 'height', __( 'Height (e.g. auto or 54px)', 'wee-builder' ), '' ),
+			$this->f_select( 'valign', __( 'Vertical', 'wee-builder' ), array( '' => __( 'Default', 'wee-builder' ), 'baseline' => __( 'Baseline', 'wee-builder' ), 'top' => __( 'Top', 'wee-builder' ), 'middle' => __( 'Middle', 'wee-builder' ), 'super' => __( 'Superscript', 'wee-builder' ) ), '' ),
+			array( 'key' => 'height', 'label' => __( 'Height', 'wee-builder' ), 'type' => 'dimension', 'default' => '' ),
 			$this->f_text( 'inset', __( 'Position offsets: top right bottom left (e.g. -34px 0 auto auto)', 'wee-builder' ), '' ),
-			$this->f_text( 'rotate', __( 'Rotate in degrees (e.g. -90)', 'wee-builder' ), '' ),
-			$this->f_text( 'origin', __( 'Rotate origin (e.g. right bottom)', 'wee-builder' ), '' ),
-			$this->f_text( 'grow', __( 'Grow (number, 1 = fill the free space)', 'wee-builder' ), '' ),
-			$this->f_text( 'order', __( 'Order (number, moves the part up or down inside its row)', 'wee-builder' ), '' ),
-			$this->f_text( 'flexBasis', __( 'Flex basis (e.g. 100% puts it on its own line)', 'wee-builder' ), '' ),
-			$this->f_text( 'minHeight', __( 'Minimum height', 'wee-builder' ), '' ),
+			$this->f_text( 'rotate', __( 'Rotate (deg)', 'wee-builder' ), '' ),
+			$this->f_text( 'origin', __( 'Rotate origin', 'wee-builder' ), '' ),
+			$this->f_text( 'grow', __( 'Grow', 'wee-builder' ), '' ),
+			$this->f_text( 'order', __( 'Order', 'wee-builder' ), '' ),
+			array( 'key' => 'flexBasis', 'label' => __( 'Basis', 'wee-builder' ), 'type' => 'dimension', 'default' => '' ),
+			array( 'key' => 'minHeight', 'label' => __( 'Min height', 'wee-builder' ), 'type' => 'dimension', 'default' => '' ),
 		);
+
+		return self::arrange( $rows, array(
+			array( '', array( 'part' => 2, 'device' => 2 ) ),
+			array( __( 'Colours', 'wee-builder' ), array( 'color' => 1, 'bg' => 1, 'borderColor' => 1 ) ),
+			array( __( 'Text', 'wee-builder' ), array( 'font' => 1, 'size' => 2, 'weight' => 2, 'lineHeight' => 2, 'letterSpacing' => 2, 'transform' => 2, 'decoration' => 2, 'textAlign' => 2, 'valign' => 2 ) ),
+			array( __( 'Spacing and size', 'wee-builder' ), array( 'padding' => 1, 'margin' => 1, 'width' => 2, 'height' => 2, 'minHeight' => 2 ) ),
+			array( __( 'Border and shadow', 'wee-builder' ), array( 'borderWidth' => 1, 'radius' => 1, 'shadow' => 1 ) ),
+			array( __( 'Arrange', 'wee-builder' ), array( 'display' => 2, 'flow' => 2, 'align' => 2, 'justify' => 2, 'gap' => 2, 'order' => 2, 'grow' => 2, 'flexBasis' => 2 ) ),
+			array( __( 'Position', 'wee-builder' ), array( 'inset' => 1, 'rotate' => 2, 'origin' => 2 ) ),
+		) ); // wee-patch-1435
 	}
 
 	/**
@@ -216,7 +271,7 @@ final class PricingTable extends WidgetBase {
 			'flexBasis'     => array( 'flex-basis', '/\A(?:' . $len . ')\z/' ),
 			'minHeight'     => array( 'min-height', '/\A(?:' . $len . ')\z/' ),
 			'shadow'        => array( 'box-shadow', '/\A(?:none|[0-9a-zA-Z#(),.\s%-]{1,120})\z/' ),
-			'font'          => array( 'font-family', '/\A[A-Za-z0-9 ,\x27"_-]{1,90}\z/' ),
+			'font'          => array( 'font-family', '/\A(?:var\(--(?:wee-font|wp--preset--font-family)--?[a-z0-9-]{1,60}\)|[A-Za-z0-9 ,\x27"_-]{1,90})\z/' ),
 		);
 
 		foreach ( $rows as $row ) {
@@ -494,7 +549,7 @@ final class PricingTable extends WidgetBase {
 		$pcss  = $prows ? $this->part_css( $prows, '.wee-ptable[data-wee-pts="' . $scope . '"]' ) : '';
 
 		return '<div class="wee-ptable wee-ptable--' . $this->pick( $node, 'layout', array( 'grid', 'cards', 'pop', 'bloom', 'minimal' ) ) . '" data-wee-ptable' . ( '' !== $pcss ? ' data-wee-pts="' . $scope . '"' : '' ) . ' data-wee-period="' . $default . '" data-default="' . $default . '"' . ( $this->flag( $node, 'remember' ) ? ' data-remember="1"' : '' ) . ' style="' . esc_attr( $style ) . '">'
-			. ( '' !== $pcss ? '<style>' . $pcss . '</style>' : '' ) . $bar . '<div class="wee-ptable__grid">' . $cards . '</div></div>';
+			. ( '' !== $pcss ? '<style>' . \WeeBuilder\Style\GoogleFonts::import( $pcss ) . $pcss . '</style>' : '' ) . $bar . '<div class="wee-ptable__grid">' . $cards . '</div></div>';
 	}
 
 	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */

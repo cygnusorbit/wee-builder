@@ -23,7 +23,7 @@ final class ShareButtons extends WidgetBase {
 	}
 
 	public function schema(): array {
-		return array(
+		$panel = array(
 			$this->f_toggle( 'x', __( 'X', 'wee-builder' ), true ),
 			$this->f_toggle( 'facebook', __( 'Facebook', 'wee-builder' ), true ),
 			$this->f_toggle( 'linkedin', __( 'LinkedIn', 'wee-builder' ), true ),
@@ -69,6 +69,43 @@ final class ShareButtons extends WidgetBase {
 				'type'    => 'color',
 				'default' => '',
 			),
+		);
+
+		$help = array(
+			'label' => __( 'Shown with the joined bar and round icons.', 'wee-builder' ),
+		);
+		foreach ( $panel as $i => $field ) {
+			if ( isset( $help[ $field['key'] ] ) ) {
+				$panel[ $i ]['help'] = $help[ $field['key'] ];
+			}
+		}
+
+		return self::panel_layout( // wee-patch-1453
+			$panel,
+			array(
+				__( 'Networks', 'wee-builder' ) => array(
+					'x' => array( 2, '' ),
+					'facebook' => array( 2, '' ),
+					'linkedin' => array( 2, '' ),
+					'reddit' => array( 2, '' ),
+					'bluesky' => array( 2, '' ),
+					'whatsapp' => array( 2, '' ),
+					'pinterest' => array( 2, '' ),
+					'telegram' => array( 2, '' ),
+					'email' => array( 2, '' ),
+					'copy' => array( 2, '' ),
+				),
+				__( 'Layout', 'wee-builder' ) => array(
+					'layout' => array( 1, '' ),
+					'label' => array( 1, __( 'Label', 'wee-builder' ) ),
+				),
+				__( 'Joined bar colours', 'wee-builder' ) => array(
+					'buttonBg' => array( 1, __( 'Button background', 'wee-builder' ) ),
+					'lineColor' => array( 1, __( 'Line', 'wee-builder' ) ),
+					'hoverBg' => array( 1, __( 'Hover background', 'wee-builder' ) ),
+					'hoverColor' => array( 1, __( 'Hover text', 'wee-builder' ) ),
+				),
+			)
 		);
 	}
 

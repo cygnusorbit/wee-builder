@@ -22,7 +22,37 @@ final class PricingPlan extends WidgetBase {
 		return __( 'Pricing plan', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. wee-patch-1467: help rows full width. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Plan', 'wee-builder' ) => array(
+					'name' => array( 1, '' ),
+					'badge' => array( 1, '' ),
+					'featured' => array( 1, __( 'Highlight', 'wee-builder' ) ),
+				),
+				__( 'Price', 'wee-builder' ) => array(
+					'currency' => array( 1, __( 'Currency', 'wee-builder' ) ),
+					'monthly' => array( 1, __( 'Monthly', 'wee-builder' ) ),
+					'yearly' => array( 1, __( 'Yearly', 'wee-builder' ) ),
+				),
+				__( 'Features', 'wee-builder' ) => array(
+					'features' => array( 1, '' ),
+				),
+				__( 'Button', 'wee-builder' ) => array(
+					'buttonText' => array( 1, __( 'Text', 'wee-builder' ) ),
+					'buttonLink' => array( 1, __( 'Link', 'wee-builder' ) ),
+				),
+			),
+			array(
+				'yearly' => __( 'Empty: as monthly.', 'wee-builder' ),
+			),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		$features = array();
 
 		foreach ( array( '1 site', 'Email support', 'Updates for 1 year' ) as $text ) {

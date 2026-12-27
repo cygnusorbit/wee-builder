@@ -47,7 +47,7 @@ final class ContentBoxes extends WidgetBase {
 			);
 		}
 
-		return array(
+		$panel = array(
 			$this->f_select(
 				'layout',
 				__( 'Layout', 'wee-builder' ),
@@ -56,8 +56,8 @@ final class ContentBoxes extends WidgetBase {
 					'icon-on-side'     => __( 'Icon on side', 'wee-builder' ),
 					'icon-with-title'  => __( 'Icon with title', 'wee-builder' ),
 					'icon-boxed'       => __( 'Icon boxed', 'wee-builder' ),
-					'clean-vertical'   => __( 'Clean vertical', 'wee-builder' ),
-					'clean-horizontal' => __( 'Clean horizontal', 'wee-builder' ),
+					'clean-vertical'   => __( 'Clean on top', 'wee-builder' ),
+					'clean-horizontal' => __( 'Clean on side', 'wee-builder' ),
 				),
 				'icon-on-top'
 			),
@@ -68,8 +68,8 @@ final class ContentBoxes extends WidgetBase {
 				'type'    => 'color',
 				'default' => '',
 			),
-			$this->f_toggle( 'circle', __( 'Icons in a circle', 'wee-builder' ), false ),
-			$this->f_toggle( 'outline', __( 'Icons in an outlined box', 'wee-builder' ), false ),
+			$this->f_toggle( 'circle', __( 'Circle', 'wee-builder' ), false ),
+			$this->f_toggle( 'outline', __( 'Outlined box', 'wee-builder' ), false ),
 			$this->f_number( 'iconSize', __( 'Icon size', 'wee-builder' ), 32, 12, 96, 'px' ),
 			array(
 				'key'         => 'boxes',
@@ -101,6 +101,25 @@ final class ContentBoxes extends WidgetBase {
 				),
 				'default'     => $default,
 			),
+		);
+
+		return self::panel_layout( // wee-patch-1459
+			$panel,
+			array(
+				__( 'Boxes', 'wee-builder' ) => array(
+					'boxes' => array( 1, '' ),
+				),
+				__( 'Layout', 'wee-builder' ) => array(
+					'layout' => array( 1, '' ),
+					'columns' => array( 1, '' ),
+				),
+				__( 'Icon', 'wee-builder' ) => array(
+					'iconColor' => array( 1, '' ),
+					'iconSize' => array( 1, '' ),
+					'circle' => array( 1, '' ),
+					'outline' => array( 1, '' ),
+				),
+			)
 		);
 	}
 
@@ -148,6 +167,6 @@ final class ContentBoxes extends WidgetBase {
 
 	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
 	public function look_fields(): array {
-		return array( 'iconSize' );
+		return array( 'iconColor', 'iconSize', 'circle', 'outline' );
 	}
 }

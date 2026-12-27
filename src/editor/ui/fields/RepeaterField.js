@@ -13,6 +13,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { useState, useId } from '@wordpress/element';
 import { itemSchema, repeaterLimits, defaultItem, sanitizeRepeater } from '../../model/sanitizeField';
 import { uiIcon } from '../../icons/ui-icons';
+import { FieldGroups } from './FieldGroups'; // wee-patch-1435
 import { mediaLibrary } from './ImageField';
 
 /**
@@ -108,14 +109,18 @@ function Item( { field, item, index, count, limits, open, onToggle, onChange, on
 			</div>
 			{ open ? (
 				<div id={ bodyId } className="wee-repeater__body">
-					{ itemSchema( field ).map( ( sub ) => (
-						<FieldComponent
-							key={ sub.key }
-							field={ sub }
-							value={ Object.prototype.hasOwnProperty.call( item, sub.key ) ? item[ sub.key ] : sub.default }
-							onChange={ ( v ) => onChange( { ...item, [ sub.key ]: v } ) }
-						/>
-					) ) }
+					<FieldGroups
+						fields={ itemSchema( field ) }
+						modified={ ( sub ) => Object.prototype.hasOwnProperty.call( item, sub.key ) && JSON.stringify( item[ sub.key ] ) !== JSON.stringify( sub.default ) }
+						render={ ( sub ) => (
+							<FieldComponent
+								key={ sub.key }
+								field={ sub }
+								value={ Object.prototype.hasOwnProperty.call( item, sub.key ) ? item[ sub.key ] : sub.default }
+								onChange={ ( v ) => onChange( { ...item, [ sub.key ]: v } ) }
+							/>
+						) }
+					/>
 				</div>
 			) : null }
 		</li>

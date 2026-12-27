@@ -30,7 +30,7 @@ final class Gallery extends WidgetBase {
 	}
 
 	public function schema(): array {
-		return array(
+		$panel = array(
 			array(
 				'key'         => 'items',
 				'label'       => __( 'Pictures', 'wee-builder' ),
@@ -52,12 +52,14 @@ final class Gallery extends WidgetBase {
 					),
 					array(
 						'key'     => 'title',
+						'cols'    => 2,
 						'label'   => __( 'Title', 'wee-builder' ),
 						'type'    => 'text',
 						'default' => '',
 					),
 					array(
 						'key'     => 'caption',
+						'cols'    => 2,
 						'label'   => __( 'Caption', 'wee-builder' ),
 						'type'    => 'text',
 						'default' => '',
@@ -65,14 +67,14 @@ final class Gallery extends WidgetBase {
 				),
 				'default'     => array(),
 			),
-			$this->f_number( 'limit', __( 'Number of items (-1 = all)', 'wee-builder' ), -1, -1, 100 ),
-			$this->f_text( 'moreText', __( 'Load More button text', 'wee-builder' ), __( 'Load More', 'wee-builder' ) ),
+			$this->f_number( 'limit', __( 'Number of items', 'wee-builder' ), -1, -1, 100 ),
+			$this->f_text( 'moreText', __( 'Button text', 'wee-builder' ), __( 'Load More', 'wee-builder' ) ),
 			$this->f_select(
 				'pagination',
 				__( 'Pagination type', 'wee-builder' ),
 				array(
-					'button'   => __( 'Load More Button', 'wee-builder' ),
-					'infinite' => __( 'Infinite Scrolling', 'wee-builder' ),
+					'button'   => __( 'Button', 'wee-builder' ),
+					'infinite' => __( 'Infinite', 'wee-builder' ),
 				),
 				'button'
 			),
@@ -111,14 +113,44 @@ final class Gallery extends WidgetBase {
 				'lightboxText',
 				__( 'Lightbox text', 'wee-builder' ),
 				array(
-					'inherit'           => __( 'Use Lightbox options', 'wee-builder' ),
+					'inherit'           => __( 'Site default', 'wee-builder' ),
 					'none'              => __( 'None', 'wee-builder' ),
 					'titles'            => __( 'Titles', 'wee-builder' ),
 					'captions'          => __( 'Captions', 'wee-builder' ),
-					'title_and_caption' => __( 'Titles & Captions', 'wee-builder' ),
+					'title_and_caption' => __( 'Both', 'wee-builder' ),
 				),
 				'none'
 			),
+		);
+
+		foreach ( $panel as $i => $field ) {
+			if ( 'limit' === $field['key'] ) {
+				$panel[ $i ]['help'] = __( '-1 shows all.', 'wee-builder' );
+			}
+		}
+
+		return self::panel_layout( // wee-patch-1458
+			$panel,
+			array(
+				__( 'Pictures', 'wee-builder' ) => array(
+					'items' => array( 1, '' ),
+				),
+				__( 'Paging', 'wee-builder' ) => array(
+					'limit' => array( 1, '' ),
+					'pagination' => array( 1, '' ),
+					'moreText' => array( 1, '' ),
+				),
+				__( 'Layout', 'wee-builder' ) => array(
+					'layout' => array( 1, '' ),
+					'pictureSize' => array( 1, '' ),
+					'lightboxText' => array( 1, '' ),
+				),
+				__( 'Design', 'wee-builder' ) => array(
+					'columns' => array( 1, '' ),
+					'spacing' => array( 1, '' ),
+					'hover' => array( 1, '' ),
+				),
+			)
 		);
 	}
 
@@ -221,6 +253,6 @@ final class Gallery extends WidgetBase {
 
 	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
 	public function look_fields(): array {
-		return array( 'spacing', 'hover' );
+		return array( 'columns', 'spacing', 'hover' );
 	}
 }

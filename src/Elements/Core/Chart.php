@@ -24,7 +24,33 @@ final class Chart extends WidgetBase {
 		return __( 'Chart', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Chart', 'wee-builder' ) => array(
+					'chartType' => array( 1, __( 'Type', 'wee-builder' ) ),
+					'title' => array( 1, '' ),
+					'labels' => array( 1, __( 'Labels', 'wee-builder' ) ),
+					'datasets' => array( 1, '' ),
+				),
+				__( 'Legend', 'wee-builder' ) => array(
+					'legend' => array( 1, __( 'Position', 'wee-builder' ) ),
+					'tooltips' => array( 1, __( 'Tooltips', 'wee-builder' ) ),
+				),
+				__( 'Size', 'wee-builder' ) => array(
+					'height' => array( 1, '' ),
+				),
+			),
+			array(
+				'labels' => __( 'Comma separated.', 'wee-builder' ),
+			),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			$this->f_select(
 				'chartType',

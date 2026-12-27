@@ -45,7 +45,7 @@ final class EditorConfig {
 	/**
 	 * Schema keys passed to the editor.
 	 */
-	private const FIELD_KEYS = array( 'key', 'label', 'type', 'default', 'options', 'min', 'max', 'step', 'unit', 'help', 'tab', 'item_schema', 'title_key', 'bulk_image', 'widget' ); // wee-patch-880
+	private const FIELD_KEYS = array( 'key', 'label', 'type', 'default', 'options', 'min', 'max', 'step', 'unit', 'help', 'tab', 'item_schema', 'title_key', 'bulk_image', 'widget', 'group', 'cols', 'units', 'corners' ); // wee-patch-880, 1434, 1435, 1440
 
 	/**
 	 * Canvas device frames (desktop is fluid with a minimum width).

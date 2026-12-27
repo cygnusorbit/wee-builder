@@ -49,21 +49,21 @@ final class PricingList extends WidgetBase {
 
 	public function schema(): array {
 		$column = array(
-			$this->f_text( 'name', __( 'Plan name', 'wee-builder' ), __( 'Plan', 'wee-builder' ) ),
-			$this->f_text( 'wasPrice', __( 'Old price (struck through)', 'wee-builder' ), '' ),
-			$this->f_text( 'subtitle', __( 'Line under the name (e.g. the price)', 'wee-builder' ), '' ),
-			$this->f_text( 'buttonText', __( 'Button text (empty = no button)', 'wee-builder' ), '' ),
+			$this->f_text( 'name', __( 'Plan name', 'wee-builder' ), __( 'Plan', 'wee-builder' ) ) + array( 'cols' => 2 ),
+			$this->f_text( 'wasPrice', __( 'Old price', 'wee-builder' ), '' ) + array( 'cols' => 2 ),
+			$this->f_text( 'subtitle', __( 'Line under name', 'wee-builder' ), '' ) + array( 'help' => __( 'For example the price.', 'wee-builder' ) ),
+			$this->f_text( 'buttonText', __( 'Button text', 'wee-builder' ), '' ) + array( 'help' => __( 'Leave empty for no button.', 'wee-builder' ) ),
 			array( 'key' => 'buttonLink', 'label' => __( 'Button link', 'wee-builder' ), 'type' => 'link', 'default' => array( 'url' => '', 'target' => '', 'rel' => '' ) ),
-			$this->f_select( 'buttonStyle', __( 'Button style', 'wee-builder' ), array( 'filled' => __( 'Filled', 'wee-builder' ), 'outline' => __( 'Outline', 'wee-builder' ) ), 'filled' ),
-			$this->f_toggle( 'highlight', __( 'Highlight this column', 'wee-builder' ), false ),
+			$this->f_select( 'buttonStyle', __( 'Button style', 'wee-builder' ), array( 'filled' => __( 'Filled', 'wee-builder' ), 'outline' => __( 'Outline', 'wee-builder' ) ), 'filled' ) + array( 'cols' => 2 ),
+			$this->f_toggle( 'highlight', __( 'Highlight', 'wee-builder' ), false ) + array( 'cols' => 2 ),
 		);
 
 		$row = array(
 			$this->f_select( 'kind', __( 'Row type', 'wee-builder' ), array( 'row' => __( 'Feature row', 'wee-builder' ), 'group' => __( 'Group heading', 'wee-builder' ) ), 'row' ),
-			$this->f_text( 'label', __( 'Feature or group name', 'wee-builder' ), '' ),
-			$this->f_text( 'note', __( 'Small note under the name', 'wee-builder' ), '' ),
+			$this->f_text( 'label', __( 'Name', 'wee-builder' ), '' ),
+			$this->f_text( 'note', __( 'Note under name', 'wee-builder' ), '' ),
 			array( 'key' => 'link', 'label' => __( 'Link on the name', 'wee-builder' ), 'type' => 'link', 'default' => array( 'url' => '', 'target' => '', 'rel' => '' ) ),
-			$this->f_text( 'values', __( 'Values, one per plan, split by | (yes, no, dash, inf, yes: text, or any text)', 'wee-builder' ), 'yes | yes | yes' ),
+			$this->f_text( 'values', __( 'Values', 'wee-builder' ), 'yes | yes | yes' ) + array( 'help' => __( 'One per plan, split by | : yes, no, dash, inf, yes: text, or any text.', 'wee-builder' ) ),
 		);
 
 		$columns = array(
@@ -85,7 +85,7 @@ final class PricingList extends WidgetBase {
 			array( 'kind' => 'row', 'label' => 'Full conversion tracking', 'values' => 'no | yes | yes' ),
 		);
 
-		return array(
+		$panel = array(
 			$this->f_text( 'title', __( 'Title (empty = none)', 'wee-builder' ), __( 'Complete Feature Comparison', 'wee-builder' ) ),
 			$this->f_select( 'titleTag', __( 'Title tag', 'wee-builder' ), array( 'h2' => 'h2', 'h3' => 'h3', 'h4' => 'h4', 'p' => 'p' ), 'h2' ),
 			$this->f_text( 'featureLabel', __( 'First column heading', 'wee-builder' ), __( 'Feature', 'wee-builder' ) ),
@@ -111,11 +111,11 @@ final class PricingList extends WidgetBase {
 				'item_schema' => $row,
 				'default'     => $rows,
 			),
-			$this->f_select( 'iconStyle', __( 'Yes / no marks', 'wee-builder' ), array( 'emoji' => __( 'Emoji (green box, red cross)', 'wee-builder' ), 'mark' => __( 'Drawn tick and cross (colours below)', 'wee-builder' ), 'circle' => __( 'Round badge with tick (colours below)', 'wee-builder' ) ), 'emoji' ),
+			$this->f_select( 'iconStyle', __( 'Yes / no marks', 'wee-builder' ), array( 'emoji' => __( 'Emoji', 'wee-builder' ), 'mark' => __( 'Tick and cross', 'wee-builder' ), 'circle' => __( 'Round badge', 'wee-builder' ) ), 'emoji' ),
 			$this->f_text( 'yesLabel', __( 'Spoken label for yes', 'wee-builder' ), __( 'Included', 'wee-builder' ) ),
 			$this->f_text( 'noLabel', __( 'Spoken label for no', 'wee-builder' ), __( 'Not included', 'wee-builder' ) ),
 			$this->f_select( 'cellAlign', __( 'Value alignment', 'wee-builder' ), array( 'center' => __( 'Centre', 'wee-builder' ), 'left' => __( 'Left', 'wee-builder' ) ), 'center' ),
-			$this->f_select( 'groupLayout', __( 'Group headings', 'wee-builder' ), array( 'cells' => __( 'Name in the first cell', 'wee-builder' ), 'bar' => __( 'Full-width bar', 'wee-builder' ) ), 'cells' ),
+			$this->f_select( 'groupLayout', __( 'Group headings', 'wee-builder' ), array( 'cells' => __( 'First cell', 'wee-builder' ), 'bar' => __( 'Full bar', 'wee-builder' ) ), 'cells' ),
 			$this->f_toggle( 'boldLabels', __( 'Bold feature names', 'wee-builder' ), false ),
 			$this->f_toggle( 'grid', __( 'Lines around every cell', 'wee-builder' ), true ),
 			$this->f_toggle( 'striped', __( 'Striped rows', 'wee-builder' ), false ),
@@ -144,6 +144,82 @@ final class PricingList extends WidgetBase {
 			array( 'key' => 'buttonBorder', 'label' => __( 'Button border colour', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
 			array( 'key' => 'outlineBg', 'label' => __( 'Outline button background', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
 			array( 'key' => 'outlineColor', 'label' => __( 'Outline button text', 'wee-builder' ), 'type' => 'color', 'default' => '' ),
+		);
+
+		$help = array(
+			'title' => __( 'Leave empty to hide the title.', 'wee-builder' ),
+			'ctaLabel' => __( 'Leave empty for none.', 'wee-builder' ),
+		);
+		foreach ( $panel as $i => $field ) {
+			if ( isset( $help[ $field['key'] ] ) ) {
+				$panel[ $i ]['help'] = $help[ $field['key'] ];
+			}
+		}
+
+		return self::panel_layout( // wee-patch-1445
+			$panel,
+			array(
+				__( 'Table', 'wee-builder' ) => array(
+					'title' => array( 1, __( 'Title', 'wee-builder' ) ),
+					'titleTag' => array( 2, '' ),
+					'featureLabel' => array( 2, __( 'First column', 'wee-builder' ) ),
+					'ctaLabel' => array( 1, __( 'Text before buttons', 'wee-builder' ) ),
+				),
+				__( 'Plans and rows', 'wee-builder' ) => array(
+					'columns' => array( 1, __( 'Plans', 'wee-builder' ) ),
+					'rows' => array( 1, '' ),
+				),
+				__( 'Behaviour', 'wee-builder' ) => array(
+					'yesLabel' => array( 2, __( 'Spoken: yes', 'wee-builder' ) ),
+					'noLabel' => array( 2, __( 'Spoken: no', 'wee-builder' ) ),
+					'stickyFirst' => array( 1, __( 'Keep feature column in view', 'wee-builder' ) ),
+				),
+				__( 'Design', 'wee-builder' ) => array(
+					'featureStyle' => array( 1, __( 'First heading style', 'wee-builder' ) ),
+					'iconStyle' => array( 1, '' ),
+					'cellAlign' => array( 2, __( 'Alignment', 'wee-builder' ) ),
+					'minWidth' => array( 2, __( 'Min width', 'wee-builder' ) ),
+					'groupLayout' => array( 1, '' ),
+					'boldLabels' => array( 1, '' ),
+				),
+				__( 'Lines and corners', 'wee-builder' ) => array(
+					'grid' => array( 2, __( 'Cell lines', 'wee-builder' ) ),
+					'striped' => array( 2, '' ),
+					'lineWidth' => array( 2, '' ),
+					'headLine' => array( 2, __( 'Heading line', 'wee-builder' ) ),
+					'radius' => array( 2, __( 'Corners', 'wee-builder' ) ),
+					'lineColor' => array( 1, '' ),
+					'frameColor' => array( 1, __( 'Frame colour', 'wee-builder' ) ),
+				),
+				__( 'Heading row', 'wee-builder' ) => array(
+					'headBg' => array( 1, __( 'Background', 'wee-builder' ) ),
+					'headColor' => array( 1, __( 'Text', 'wee-builder' ) ),
+				),
+				__( 'Rows', 'wee-builder' ) => array(
+					'tableBg' => array( 1, __( 'Table background', 'wee-builder' ) ),
+					'rowBg' => array( 1, '' ),
+					'stripeBg' => array( 1, __( 'Striped row', 'wee-builder' ) ),
+					'highlightBg' => array( 1, __( 'Highlighted column', 'wee-builder' ) ),
+					'stickerBg' => array( 1, '' ),
+				),
+				__( 'Group headings', 'wee-builder' ) => array(
+					'groupBg' => array( 1, __( 'Background', 'wee-builder' ) ),
+					'groupColor' => array( 1, __( 'Text', 'wee-builder' ) ),
+				),
+				__( 'Yes / no colours', 'wee-builder' ) => array(
+					'yesColor' => array( 1, __( 'Tick', 'wee-builder' ) ),
+					'noColor' => array( 1, __( 'Cross', 'wee-builder' ) ),
+				),
+				__( 'Buttons', 'wee-builder' ) => array(
+					'buttonRadius' => array( 2, __( 'Corners', 'wee-builder' ) ),
+					'buttonBorderWidth' => array( 2, __( 'Border', 'wee-builder' ) ),
+					'buttonBg' => array( 1, __( 'Filled background', 'wee-builder' ) ),
+					'buttonColor' => array( 1, __( 'Filled text', 'wee-builder' ) ),
+					'buttonBorder' => array( 1, __( 'Border colour', 'wee-builder' ) ),
+					'outlineBg' => array( 1, __( 'Outline background', 'wee-builder' ) ),
+					'outlineColor' => array( 1, __( 'Outline text', 'wee-builder' ) ),
+				),
+			)
 		);
 	}
 
@@ -314,6 +390,6 @@ final class PricingList extends WidgetBase {
 
 	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
 	public function look_fields(): array {
-		return array( 'featureStyle', 'iconStyle', 'cellAlign', 'minWidth', 'lineWidth', 'radius', 'buttonBorderWidth' );
+		return array( 'featureStyle', 'iconStyle', 'cellAlign', 'minWidth', 'lineWidth', 'radius', 'buttonBorderWidth', 'groupLayout', 'boldLabels', 'grid', 'striped', 'headLine', 'buttonRadius' );
 	}
 }

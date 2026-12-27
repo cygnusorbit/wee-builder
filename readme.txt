@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.14
+Stable tag: 1.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,14 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.15 =
+* Editor: the settings of many elements are arranged in groups that open and close, two to a row where they fit, with shorter labels and short help lines: Pricing table, Section rail, Posts Grid, Pricing List, Portfolio, Share buttons, Gallery, Content Boxes, Floating objects, Accordion, Counter, Social Icons, Tabs, Countdown, Pricing plan, Before / after, Video, Person, FAQ, Flip Box, Carousel, Chart, User Login, OpenStreetMap, Language Switcher and Newsletter Form.
+* Editor: more look settings are on the Style tab, such as the handle and labels of Before / after and the icon settings of Content Boxes.
+* Editor: long list choices have shorter names so they are not cut off.
+* Editor: Pricing table Part styles use the builder's own font picker, weight list, number and unit boxes and four-side boxes.
+* Editor: Section rail uses the builder's font picker and unit boxes; values saved before still work.
+* Accordion: "Title font" is the builder's font picker, so any font can be chosen.
 
 = 1.0.14 =
 * Fixed: cleaning text left an extra space inside a tag.

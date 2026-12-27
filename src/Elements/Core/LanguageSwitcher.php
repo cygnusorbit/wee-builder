@@ -36,7 +36,41 @@ final class LanguageSwitcher extends WidgetBase {
 		return array( Assets::NAV_MENU );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Languages', 'wee-builder' ) => array(
+					'items' => array( 1, '' ),
+					'current' => array( 1, __( 'Current code', 'wee-builder' ) ),
+				),
+				__( 'Trigger', 'wee-builder' ) => array(
+					'show' => array( 1, __( 'Shows', 'wee-builder' ) ),
+					'globe' => array( 2, __( 'Globe', 'wee-builder' ) ),
+					'caret' => array( 2, __( 'Arrow', 'wee-builder' ) ),
+				),
+				__( 'List', 'wee-builder' ) => array(
+					'panelAlign' => array( 1, __( 'List align', 'wee-builder' ) ),
+				),
+			),
+			array(
+				'current' => __( 'Empty: site language.', 'wee-builder' ),
+			),
+			array(
+				'show' => array(
+					'name' => __( 'Name', 'wee-builder' ),
+					'code' => __( 'Code (EN)', 'wee-builder' ),
+				),
+				'panelAlign' => array(
+					'left' => __( 'Left edge', 'wee-builder' ),
+					'right' => __( 'Right edge', 'wee-builder' ),
+				),
+			),
+		);
+	}
+
+	protected function raw_schema(): array {
 		$link = static function ( string $url ): array {
 			return array(
 				'url'    => $url,

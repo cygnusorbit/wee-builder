@@ -21,7 +21,38 @@ final class UserLogin extends WidgetBase {
 		return __( 'User Login', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Form', 'wee-builder' ) => array(
+					'form' => array( 1, '' ),
+					'heading' => array( 1, '' ),
+					'redirect' => array( 1, __( 'Redirect to', 'wee-builder' ) ),
+					'links' => array( 1, __( 'Account links', 'wee-builder' ) ),
+				),
+				__( 'Layout', 'wee-builder' ) => array(
+					'align' => array( 1, '' ),
+					'layout' => array( 1, __( 'Fields', 'wee-builder' ) ),
+					'showLabels' => array( 2, __( 'Labels', 'wee-builder' ) ),
+					'showPlaceholders' => array( 2, __( 'Placeholder', 'wee-builder' ) ),
+					'showRemember' => array( 1, __( 'Remember me', 'wee-builder' ) ),
+				),
+			),
+			array(
+				'redirect' => __( 'Address after login.', 'wee-builder' ),
+				'links' => __( 'Register and lost password.', 'wee-builder' ),
+			),
+			array(
+				'align' => array(
+					'textflow' => __( 'Text flow', 'wee-builder' ),
+				),
+			),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			$this->f_select(
 				'form',

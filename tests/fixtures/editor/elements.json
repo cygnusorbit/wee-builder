@@ -1169,21 +1169,25 @@
 		"schema": [
 			{
 				"key": "start",
-				"label": "Start number",
+				"label": "Start",
 				"type": "number",
 				"default": 0,
 				"min": -1000000000000,
 				"max": 1000000000000,
-				"step": 1
+				"step": 1,
+				"group": "Number",
+				"cols": 2
 			},
 			{
 				"key": "end",
-				"label": "End number",
+				"label": "End",
 				"type": "number",
 				"default": 100,
 				"min": -1000000000000,
 				"max": 1000000000000,
-				"step": 1
+				"step": 1,
+				"group": "Number",
+				"cols": 2
 			},
 			{
 				"key": "duration",
@@ -1193,47 +1197,57 @@
 				"min": 0,
 				"max": 20000,
 				"step": 1,
-				"unit": "ms"
-			},
-			{
-				"key": "separator",
-				"label": "Thousands separator",
-				"type": "toggle",
-				"default": false
+				"unit": "ms",
+				"group": "Number"
 			},
 			{
 				"key": "liveRate",
-				"label": "Keep counting after the animation",
+				"label": "Live rate",
 				"type": "number",
 				"default": 0,
 				"min": 0,
 				"max": 100000,
 				"step": 1,
-				"unit": "/s"
+				"unit": "/s",
+				"group": "Number",
+				"help": "Keeps counting after the animation."
+			},
+			{
+				"key": "separator",
+				"label": "Thousands separator",
+				"type": "toggle",
+				"default": false,
+				"group": "Number"
 			},
 			{
 				"key": "prefix",
 				"label": "Prefix",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Text",
+				"cols": 2
 			},
 			{
 				"key": "suffix",
 				"label": "Suffix",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Text",
+				"cols": 2
 			},
 			{
 				"key": "title",
 				"label": "Title",
 				"type": "text",
-				"default": "Happy clients"
+				"default": "Happy clients",
+				"group": "Text"
 			},
 			{
 				"key": "icon",
 				"label": "Icon",
 				"type": "icon",
-				"default": ""
+				"default": "",
+				"group": "Text"
 			}
 		],
 		"styleGroups": [
@@ -1378,31 +1392,15 @@
 						"default": ""
 					}
 				],
-				"title_key": "network"
-			},
-			{
-				"key": "size",
-				"label": "Icon size",
-				"type": "number",
-				"default": 24,
-				"min": 12,
-				"max": 96,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "fill",
-				"label": "Links fill the box (centred, whole area clickable)",
-				"type": "toggle",
-				"default": false,
-				"tab": "style"
+				"title_key": "network",
+				"group": "Profiles"
 			},
 			{
 				"key": "newTab",
-				"label": "Open links in a new tab",
+				"label": "New tab",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Links"
 			},
 			{
 				"key": "tooltip",
@@ -1430,7 +1428,29 @@
 						"value": "left",
 						"label": "Left"
 					}
-				]
+				],
+				"group": "Links"
+			},
+			{
+				"key": "size",
+				"label": "Icon size",
+				"type": "number",
+				"default": 24,
+				"min": 12,
+				"max": 96,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Icon"
+			},
+			{
+				"key": "fill",
+				"label": "Fill the box",
+				"type": "toggle",
+				"default": false,
+				"tab": "style",
+				"group": "Icon",
+				"help": "Centred; the whole box is clickable."
 			}
 		],
 		"styleGroups": [
@@ -1649,7 +1669,8 @@
 						"default": ""
 					}
 				],
-				"title_key": "title"
+				"title_key": "title",
+				"group": "Tabs"
 			},
 			{
 				"key": "orientation",
@@ -1665,69 +1686,76 @@
 						"value": "vertical",
 						"label": "Vertical"
 					}
-				]
+				],
+				"group": "Layout"
 			},
 			{
 				"key": "autoplay",
-				"label": "Auto rotate tabs",
+				"label": "Auto rotate",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Layout"
 			},
 			{
 				"key": "interval",
-				"label": "Rotation interval",
+				"label": "Interval",
 				"type": "number",
 				"default": 5000,
 				"min": 1000,
 				"max": 20000,
 				"step": 500,
-				"unit": "ms"
+				"unit": "ms",
+				"group": "Layout"
 			},
 			{
 				"key": "mobileMode",
-				"label": "On small screens",
+				"label": "Show as",
 				"type": "select",
 				"default": "accordion",
 				"options": [
 					{
 						"value": "accordion",
-						"label": "Accordion (one open)"
+						"label": "Accordion"
 					},
 					{
 						"value": "toggle",
-						"label": "Toggles (several open)"
+						"label": "Toggles"
 					},
 					{
 						"value": "carousel",
-						"label": "Carousel (swipe the tabs)"
+						"label": "Carousel"
 					},
 					{
 						"value": "tabs",
-						"label": "Keep the tabs"
+						"label": "Keep tabs"
 					}
-				]
+				],
+				"group": "Small screens"
 			},
 			{
 				"key": "mobileAt",
-				"label": "Small screens are",
+				"label": "Width",
 				"type": "select",
 				"default": "medium",
 				"options": [
 					{
 						"value": "medium",
-						"label": "1024px wide and less"
+						"label": "Up to 1024px"
 					},
 					{
 						"value": "small",
-						"label": "640px wide and less"
+						"label": "Up to 640px"
 					}
-				]
+				],
+				"group": "Small screens"
 			},
 			{
 				"key": "sticky",
-				"label": "Sticky tabs (carousel)",
+				"label": "Sticky tabs",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Small screens",
+				"help": "Carousel only."
 			}
 		],
 		"styleGroups": [
@@ -1772,7 +1800,7 @@
 			"firstOpen": true,
 			"icon": "chevron",
 			"variant": "lines",
-			"titleFont": "inherit",
+			"titleFont": "",
 			"openItem": 0,
 			"rotate": true,
 			"faq": false
@@ -1812,19 +1840,67 @@
 						"default": ""
 					}
 				],
-				"title_key": "title"
+				"title_key": "title",
+				"group": "Items"
 			},
 			{
 				"key": "singleOpen",
-				"label": "Only one open at a time",
+				"label": "One open at a time",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Behaviour"
 			},
 			{
 				"key": "firstOpen",
-				"label": "Open the first item",
+				"label": "Open first item",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Behaviour"
+			},
+			{
+				"key": "openItem",
+				"label": "Open item no.",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 50,
+				"step": 1,
+				"group": "Behaviour",
+				"help": "0 follows Open first item."
+			},
+			{
+				"key": "faq",
+				"label": "FAQ schema",
+				"type": "toggle",
+				"default": false,
+				"group": "Behaviour",
+				"help": "Adds FAQ data for search engines."
+			},
+			{
+				"key": "variant",
+				"label": "Style",
+				"type": "select",
+				"default": "lines",
+				"options": [
+					{
+						"value": "lines",
+						"label": "Lines"
+					},
+					{
+						"value": "boxed",
+						"label": "Boxed"
+					}
+				],
+				"tab": "style",
+				"group": "Design"
+			},
+			{
+				"key": "titleFont",
+				"label": "Title font",
+				"type": "font",
+				"default": "",
+				"tab": "style",
+				"group": "Design"
 			},
 			{
 				"key": "icon",
@@ -1844,62 +1920,17 @@
 						"value": "none",
 						"label": "None"
 					}
-				]
-			},
-			{
-				"key": "variant",
-				"label": "Style",
-				"type": "select",
-				"default": "lines",
-				"options": [
-					{
-						"value": "lines",
-						"label": "Lines"
-					},
-					{
-						"value": "boxed",
-						"label": "Boxed"
-					}
 				],
+				"group": "Icon",
 				"tab": "style"
-			},
-			{
-				"key": "titleFont",
-				"label": "Title font",
-				"type": "select",
-				"default": "inherit",
-				"options": [
-					{
-						"value": "inherit",
-						"label": "Same as text"
-					},
-					{
-						"value": "heading",
-						"label": "Heading font"
-					}
-				],
-				"tab": "style"
-			},
-			{
-				"key": "openItem",
-				"label": "Open item number (0 = use the first-open setting)",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 50,
-				"step": 1
 			},
 			{
 				"key": "rotate",
-				"label": "Rotate the icon when open",
+				"label": "Rotate when open",
 				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "faq",
-				"label": "Add FAQ schema (search engines)",
-				"type": "toggle",
-				"default": false
+				"default": true,
+				"group": "Icon",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -2128,76 +2159,20 @@
 						"value": "page",
 						"label": "Pages"
 					}
-				]
+				],
+				"group": "Posts",
+				"cols": 2
 			},
 			{
 				"key": "number",
-				"label": "Number of posts",
+				"label": "How many",
 				"type": "number",
 				"default": 6,
 				"min": 1,
 				"max": 24,
-				"step": 1
-			},
-			{
-				"key": "paginate",
-				"label": "Show pagination",
-				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "columns",
-				"label": "Columns",
-				"type": "number",
-				"default": 3,
-				"min": 1,
-				"max": 6,
-				"step": 1
-			},
-			{
-				"key": "columnsTablet",
-				"label": "Columns on tablet",
-				"type": "number",
-				"default": 2,
-				"min": 1,
-				"max": 6,
-				"step": 1
-			},
-			{
-				"key": "columnsMobile",
-				"label": "Columns on mobile",
-				"type": "number",
-				"default": 1,
-				"min": 1,
-				"max": 6,
-				"step": 1
-			},
-			{
-				"key": "taxonomy",
-				"label": "Filter by taxonomy",
-				"type": "select",
-				"default": "",
-				"options": [
-					{
-						"value": "",
-						"label": "None"
-					},
-					{
-						"value": "category",
-						"label": "Categories"
-					},
-					{
-						"value": "post_tag",
-						"label": "Tags"
-					}
-				]
-			},
-			{
-				"key": "terms",
-				"label": "Term slugs",
-				"type": "text",
-				"default": "",
-				"help": "Comma separated, e.g. news, events. Empty: all terms."
+				"step": 1,
+				"group": "Posts",
+				"cols": 2
 			},
 			{
 				"key": "orderby",
@@ -2229,7 +2204,9 @@
 						"value": "rand",
 						"label": "Random"
 					}
-				]
+				],
+				"group": "Posts",
+				"cols": 2
 			},
 			{
 				"key": "order",
@@ -2245,49 +2222,133 @@
 						"value": "asc",
 						"label": "Ascending"
 					}
-				]
+				],
+				"group": "Posts",
+				"cols": 2
 			},
 			{
-				"key": "showImage",
-				"label": "Show featured image",
-				"type": "toggle",
-				"default": true
+				"key": "taxonomy",
+				"label": "Filter by taxonomy",
+				"type": "select",
+				"default": "",
+				"options": [
+					{
+						"value": "",
+						"label": "None"
+					},
+					{
+						"value": "category",
+						"label": "Categories"
+					},
+					{
+						"value": "post_tag",
+						"label": "Tags"
+					}
+				],
+				"group": "Posts"
 			},
 			{
-				"key": "showTitle",
-				"label": "Show title",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "showExcerpt",
-				"label": "Show excerpt",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "showDate",
-				"label": "Show date",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "showAuthor",
-				"label": "Show author",
-				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "showAvatar",
-				"label": "Show author avatar",
-				"type": "toggle",
-				"default": false
+				"key": "terms",
+				"label": "Term slugs",
+				"type": "text",
+				"default": "",
+				"help": "Comma separated, e.g. news, events. Empty: all terms.",
+				"group": "Posts"
 			},
 			{
 				"key": "related",
 				"label": "Related to the current post",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Posts"
+			},
+			{
+				"key": "columns",
+				"label": "Columns",
+				"type": "number",
+				"default": 3,
+				"min": 1,
+				"max": 6,
+				"step": 1,
+				"group": "Layout",
+				"cols": 3
+			},
+			{
+				"key": "columnsTablet",
+				"label": "Tablet",
+				"type": "number",
+				"default": 2,
+				"min": 1,
+				"max": 6,
+				"step": 1,
+				"group": "Layout",
+				"cols": 3
+			},
+			{
+				"key": "columnsMobile",
+				"label": "Mobile",
+				"type": "number",
+				"default": 1,
+				"min": 1,
+				"max": 6,
+				"step": 1,
+				"group": "Layout",
+				"cols": 3
+			},
+			{
+				"key": "paginate",
+				"label": "Pagination",
+				"type": "toggle",
+				"default": false,
+				"group": "Layout"
+			},
+			{
+				"key": "showImage",
+				"label": "Image",
+				"type": "toggle",
+				"default": true,
+				"group": "Show",
+				"cols": 2
+			},
+			{
+				"key": "showTitle",
+				"label": "Title",
+				"type": "toggle",
+				"default": true,
+				"group": "Show",
+				"cols": 2
+			},
+			{
+				"key": "showExcerpt",
+				"label": "Excerpt",
+				"type": "toggle",
+				"default": true,
+				"group": "Show",
+				"cols": 2
+			},
+			{
+				"key": "showDate",
+				"label": "Date",
+				"type": "toggle",
+				"default": true,
+				"group": "Show",
+				"cols": 2
+			},
+			{
+				"key": "showAuthor",
+				"label": "Author",
+				"type": "toggle",
+				"default": false,
+				"group": "Show",
+				"cols": 2
+			},
+			{
+				"key": "showAvatar",
+				"label": "Avatar",
+				"type": "toggle",
+				"default": false,
+				"group": "Show",
+				"cols": 2
 			},
 			{
 				"key": "excerptLength",
@@ -2297,32 +2358,29 @@
 				"min": 5,
 				"max": 100,
 				"step": 1,
-				"unit": "words"
+				"unit": "words",
+				"group": "Text"
 			},
 			{
 				"key": "readMore",
 				"label": "Read more text",
 				"type": "text",
 				"default": "Read more",
-				"help": "Leave empty for no link."
+				"help": "Leave empty for no link.",
+				"group": "Text"
 			},
 			{
 				"key": "gridGap",
-				"label": "Space between cards",
+				"label": "Between cards",
 				"type": "number",
 				"default": 0,
 				"min": 0,
 				"max": 120,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "cardBg",
-				"label": "Card background",
-				"type": "color",
-				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Spacing",
+				"cols": 2
 			},
 			{
 				"key": "cardPadding",
@@ -2332,93 +2390,121 @@
 				"min": 0,
 				"max": 80,
 				"step": 1,
-				"unit": "px"
+				"unit": "px",
+				"group": "Spacing",
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "cardGap",
-				"label": "Space inside card",
+				"label": "Inside card",
 				"type": "number",
 				"default": 0,
 				"min": 0,
 				"max": 60,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "titleSize",
-				"label": "Title size",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 80,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "titleWeight",
-				"label": "Title weight",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 900,
-				"step": 1,
-				"unit": "",
-				"tab": "style"
-			},
-			{
-				"key": "excerptSize",
-				"label": "Excerpt size",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 40,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "metaSize",
-				"label": "Author line size",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 40,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "textColor",
-				"label": "Card text colour",
-				"type": "color",
-				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Spacing",
+				"cols": 2
 			},
 			{
 				"key": "bodyPadding",
-				"label": "Text area padding",
+				"label": "Text padding",
 				"type": "number",
 				"default": 0,
 				"min": 0,
 				"max": 80,
 				"step": 1,
-				"unit": "px"
+				"unit": "px",
+				"group": "Spacing",
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "bodyPaddingTop",
-				"label": "Text area top padding (0 = same)",
+				"label": "Top (0 = same)",
 				"type": "number",
 				"default": 0,
 				"min": 0,
 				"max": 80,
 				"step": 1,
-				"unit": "px"
+				"unit": "px",
+				"group": "Spacing",
+				"cols": 2,
+				"tab": "style"
+			},
+			{
+				"key": "mediaGap",
+				"label": "Below image",
+				"type": "number",
+				"default": "",
+				"min": 0,
+				"max": 80,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Spacing",
+				"cols": 2
+			},
+			{
+				"key": "titleGap",
+				"label": "Below title",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 80,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Spacing",
+				"cols": 2
+			},
+			{
+				"key": "metaGap",
+				"label": "Below author",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 80,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Spacing",
+				"cols": 2
+			},
+			{
+				"key": "excerptGap",
+				"label": "Below excerpt",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 80,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Spacing",
+				"cols": 2
+			},
+			{
+				"key": "cardBg",
+				"label": "Background",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Card"
+			},
+			{
+				"key": "textColor",
+				"label": "Text",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Card"
 			},
 			{
 				"key": "imageRatio",
-				"label": "Image ratio",
+				"label": "Ratio",
 				"type": "select",
 				"default": "",
 				"options": [
@@ -2446,221 +2532,379 @@
 						"value": "1_1",
 						"label": "1:1"
 					}
-				]
+				],
+				"group": "Image",
+				"tab": "style"
 			},
 			{
 				"key": "imageBorder",
-				"label": "Image border width",
+				"label": "Border",
 				"type": "number",
 				"default": 0,
 				"min": 0,
 				"max": 20,
 				"step": 1,
-				"unit": "px"
-			},
-			{
-				"key": "imageBorderColor",
-				"label": "Image border colour",
-				"type": "color",
-				"default": "",
+				"unit": "px",
+				"group": "Image",
+				"cols": 2,
 				"tab": "style"
 			},
 			{
 				"key": "imageShadow",
-				"label": "Image shadow offset",
+				"label": "Shadow",
 				"type": "number",
 				"default": 0,
 				"min": 0,
 				"max": 40,
 				"step": 1,
-				"unit": "px"
+				"unit": "px",
+				"group": "Image",
+				"cols": 2,
+				"tab": "style"
+			},
+			{
+				"key": "imageBorderColor",
+				"label": "Border colour",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Image"
 			},
 			{
 				"key": "imageShadowColor",
-				"label": "Image shadow colour",
+				"label": "Shadow colour",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Image"
 			},
 			{
-				"key": "titleColor",
-				"label": "Title colour",
-				"type": "color",
-				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "titleHoverColor",
-				"label": "Title hover colour",
-				"type": "color",
-				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "noUnderline",
-				"label": "Remove title underline",
-				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "metaColor",
-				"label": "Author line colour",
-				"type": "color",
-				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "moreColor",
-				"label": "Read more colour",
-				"type": "color",
-				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "moreWeight",
-				"label": "Read more weight",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 900,
-				"step": 1,
-				"unit": "",
-				"tab": "style"
-			},
-			{
-				"key": "pageColor",
-				"label": "Pagination text and border colour",
-				"type": "color",
-				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "pageBg",
-				"label": "Pagination background",
-				"type": "color",
-				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "pageBorder",
-				"label": "Pagination border width",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 8,
-				"step": 1,
-				"unit": "px"
-			},
-			{
-				"key": "pageRadius",
-				"label": "Pagination corner radius",
-				"type": "number",
-				"default": "",
-				"min": 0,
-				"max": 40,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "pageActiveBg",
-				"label": "Pagination current background",
-				"type": "color",
-				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "pageActiveColor",
-				"label": "Pagination current text colour",
-				"type": "color",
-				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "pageWeight",
-				"label": "Pagination text weight",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 900,
-				"step": 1,
-				"unit": "",
-				"tab": "style"
-			},
-			{
-				"key": "pagePadY",
-				"label": "Pagination padding top and bottom",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 40,
-				"step": 1,
-				"unit": "px"
-			},
-			{
-				"key": "pagePadX",
-				"label": "Pagination padding left and right",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 60,
-				"step": 1,
-				"unit": "px"
-			},
-			{
-				"key": "mediaGap",
-				"label": "Image space below",
-				"type": "number",
-				"default": "",
-				"min": 0,
-				"max": 80,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "titleGap",
-				"label": "Title space below",
+				"key": "titleSize",
+				"label": "Size",
 				"type": "number",
 				"default": 0,
 				"min": 0,
 				"max": 80,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
+				"tab": "style",
+				"group": "Title",
+				"cols": 2
 			},
 			{
-				"key": "metaGap",
-				"label": "Author line space below",
-				"type": "number",
+				"key": "titleWeight",
+				"label": "Weight",
+				"type": "select",
 				"default": 0,
-				"min": 0,
-				"max": 80,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "excerptGap",
-				"label": "Excerpt space below",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 80,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
+				"tab": "style",
+				"group": "Title",
+				"cols": 2,
+				"options": [
+					{
+						"value": "0",
+						"label": "Default"
+					},
+					{
+						"value": "100",
+						"label": "100"
+					},
+					{
+						"value": "200",
+						"label": "200"
+					},
+					{
+						"value": "300",
+						"label": "300"
+					},
+					{
+						"value": "400",
+						"label": "400"
+					},
+					{
+						"value": "500",
+						"label": "500"
+					},
+					{
+						"value": "600",
+						"label": "600"
+					},
+					{
+						"value": "700",
+						"label": "700"
+					},
+					{
+						"value": "800",
+						"label": "800"
+					},
+					{
+						"value": "900",
+						"label": "900"
+					}
+				]
 			},
 			{
 				"key": "titleLineHeight",
-				"label": "Title line height",
+				"label": "Line height",
 				"type": "number",
 				"default": 0,
 				"min": 0,
 				"max": 3,
 				"step": 0.05,
 				"unit": "",
+				"tab": "style",
+				"group": "Title",
+				"cols": 2
+			},
+			{
+				"key": "noUnderline",
+				"label": "No underline",
+				"type": "toggle",
+				"default": false,
+				"group": "Title",
+				"cols": 2,
 				"tab": "style"
+			},
+			{
+				"key": "titleColor",
+				"label": "Colour",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Title"
+			},
+			{
+				"key": "titleHoverColor",
+				"label": "Hover colour",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Title"
+			},
+			{
+				"key": "excerptSize",
+				"label": "Excerpt size",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 40,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Meta and read more",
+				"cols": 2
+			},
+			{
+				"key": "metaSize",
+				"label": "Author size",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 40,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Meta and read more",
+				"cols": 2
+			},
+			{
+				"key": "metaColor",
+				"label": "Author colour",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Meta and read more"
+			},
+			{
+				"key": "moreColor",
+				"label": "Read more colour",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Meta and read more"
+			},
+			{
+				"key": "moreWeight",
+				"label": "Read more weight",
+				"type": "select",
+				"default": 0,
+				"tab": "style",
+				"group": "Meta and read more",
+				"options": [
+					{
+						"value": "0",
+						"label": "Default"
+					},
+					{
+						"value": "100",
+						"label": "100"
+					},
+					{
+						"value": "200",
+						"label": "200"
+					},
+					{
+						"value": "300",
+						"label": "300"
+					},
+					{
+						"value": "400",
+						"label": "400"
+					},
+					{
+						"value": "500",
+						"label": "500"
+					},
+					{
+						"value": "600",
+						"label": "600"
+					},
+					{
+						"value": "700",
+						"label": "700"
+					},
+					{
+						"value": "800",
+						"label": "800"
+					},
+					{
+						"value": "900",
+						"label": "900"
+					}
+				]
+			},
+			{
+				"key": "pageBorder",
+				"label": "Border",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 8,
+				"step": 1,
+				"unit": "px",
+				"group": "Pagination",
+				"cols": 2,
+				"tab": "style"
+			},
+			{
+				"key": "pageRadius",
+				"label": "Radius",
+				"type": "number",
+				"default": "",
+				"min": 0,
+				"max": 40,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Pagination",
+				"cols": 2
+			},
+			{
+				"key": "pagePadY",
+				"label": "Padding Y",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 40,
+				"step": 1,
+				"unit": "px",
+				"group": "Pagination",
+				"cols": 2,
+				"tab": "style"
+			},
+			{
+				"key": "pagePadX",
+				"label": "Padding X",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 60,
+				"step": 1,
+				"unit": "px",
+				"group": "Pagination",
+				"cols": 2,
+				"tab": "style"
+			},
+			{
+				"key": "pageWeight",
+				"label": "Weight",
+				"type": "select",
+				"default": 0,
+				"tab": "style",
+				"group": "Pagination",
+				"options": [
+					{
+						"value": "0",
+						"label": "Default"
+					},
+					{
+						"value": "100",
+						"label": "100"
+					},
+					{
+						"value": "200",
+						"label": "200"
+					},
+					{
+						"value": "300",
+						"label": "300"
+					},
+					{
+						"value": "400",
+						"label": "400"
+					},
+					{
+						"value": "500",
+						"label": "500"
+					},
+					{
+						"value": "600",
+						"label": "600"
+					},
+					{
+						"value": "700",
+						"label": "700"
+					},
+					{
+						"value": "800",
+						"label": "800"
+					},
+					{
+						"value": "900",
+						"label": "900"
+					}
+				]
+			},
+			{
+				"key": "pageColor",
+				"label": "Text and border",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Pagination"
+			},
+			{
+				"key": "pageBg",
+				"label": "Background",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Pagination"
+			},
+			{
+				"key": "pageActiveBg",
+				"label": "Current background",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Pagination"
+			},
+			{
+				"key": "pageActiveColor",
+				"label": "Current text",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Pagination"
 			}
 		],
 		"styleGroups": [
@@ -3089,55 +3333,11 @@
 		"schema": [
 			{
 				"key": "target",
-				"label": "End date (YYYY-MM-DD HH:MM, site time)",
+				"label": "End date",
 				"type": "text",
-				"default": "2027-01-03 13:28"
-			},
-			{
-				"key": "expired",
-				"label": "Text when finished",
-				"type": "text",
-				"default": "The offer has ended."
-			},
-			{
-				"key": "labels",
-				"label": "Show the unit labels",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "weeks",
-				"label": "Show weeks",
-				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "heading",
-				"label": "Heading",
-				"type": "text",
-				"default": ""
-			},
-			{
-				"key": "subheading",
-				"label": "Subheading",
-				"type": "text",
-				"default": ""
-			},
-			{
-				"key": "linkText",
-				"label": "Link text",
-				"type": "text",
-				"default": ""
-			},
-			{
-				"key": "link",
-				"label": "Link",
-				"type": "link",
-				"default": {
-					"url": "",
-					"target": "",
-					"rel": ""
-				}
+				"default": "2027-01-03 13:28",
+				"group": "Date",
+				"help": "YYYY-MM-DD HH:MM, site time."
 			},
 			{
 				"key": "timezone",
@@ -3147,13 +3347,69 @@
 				"options": [
 					{
 						"value": "site",
-						"label": "Site time zone"
+						"label": "Site"
 					},
 					{
 						"value": "user",
-						"label": "Visitor time zone"
+						"label": "Visitor"
 					}
-				]
+				],
+				"group": "Date"
+			},
+			{
+				"key": "expired",
+				"label": "Finished text",
+				"type": "text",
+				"default": "The offer has ended.",
+				"group": "Date"
+			},
+			{
+				"key": "labels",
+				"label": "Labels",
+				"type": "toggle",
+				"default": true,
+				"group": "Units",
+				"cols": 2
+			},
+			{
+				"key": "weeks",
+				"label": "Weeks",
+				"type": "toggle",
+				"default": false,
+				"group": "Units",
+				"cols": 2
+			},
+			{
+				"key": "heading",
+				"label": "Heading",
+				"type": "text",
+				"default": "",
+				"group": "Heading"
+			},
+			{
+				"key": "subheading",
+				"label": "Subheading",
+				"type": "text",
+				"default": "",
+				"group": "Heading"
+			},
+			{
+				"key": "linkText",
+				"label": "Link text",
+				"type": "text",
+				"default": "",
+				"group": "Link"
+			},
+			{
+				"key": "link",
+				"label": "Link",
+				"type": "link",
+				"default": {
+					"url": "",
+					"target": "",
+					"rel": ""
+				},
+				"group": "Link"
 			}
 		],
 		"styleGroups": [
@@ -3284,37 +3540,44 @@
 				"key": "name",
 				"label": "Plan name",
 				"type": "text",
-				"default": "Starter"
-			},
-			{
-				"key": "currency",
-				"label": "Currency symbol",
-				"type": "text",
-				"default": "$"
-			},
-			{
-				"key": "monthly",
-				"label": "Price per month",
-				"type": "text",
-				"default": "19"
-			},
-			{
-				"key": "yearly",
-				"label": "Price per year (empty = same as monthly)",
-				"type": "text",
-				"default": "190"
+				"default": "Starter",
+				"group": "Plan"
 			},
 			{
 				"key": "badge",
 				"label": "Badge",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Plan"
 			},
 			{
 				"key": "featured",
-				"label": "Highlight this plan",
+				"label": "Highlight",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Plan"
+			},
+			{
+				"key": "currency",
+				"label": "Currency",
+				"type": "text",
+				"default": "$",
+				"group": "Price"
+			},
+			{
+				"key": "monthly",
+				"label": "Monthly",
+				"type": "text",
+				"default": "19",
+				"group": "Price"
+			},
+			{
+				"key": "yearly",
+				"label": "Yearly",
+				"type": "text",
+				"default": "190",
+				"group": "Price",
+				"help": "Empty: as monthly."
 			},
 			{
 				"key": "features",
@@ -3341,23 +3604,26 @@
 						"default": "Feature"
 					}
 				],
-				"title_key": "text"
+				"title_key": "text",
+				"group": "Features"
 			},
 			{
 				"key": "buttonText",
-				"label": "Button text",
+				"label": "Text",
 				"type": "text",
-				"default": "Get started"
+				"default": "Get started",
+				"group": "Button"
 			},
 			{
 				"key": "buttonLink",
-				"label": "Button link",
+				"label": "Link",
 				"type": "link",
 				"default": {
 					"url": "",
 					"target": "",
 					"rel": ""
-				}
+				},
+				"group": "Button"
 			}
 		],
 		"styleGroups": [
@@ -3545,13 +3811,15 @@
 						"key": "name",
 						"label": "Plan name",
 						"type": "text",
-						"default": "Plan"
+						"default": "Plan",
+						"cols": 2
 					},
 					{
 						"key": "topLabel",
-						"label": "Top label (e.g. Most popular)",
+						"label": "Top label",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"cols": 2
 					},
 					{
 						"key": "tagline",
@@ -3561,45 +3829,64 @@
 					},
 					{
 						"key": "monthly",
-						"label": "Price per month (billed monthly)",
+						"label": "Monthly",
 						"type": "text",
-						"default": "10"
+						"default": "10",
+						"group": "Price",
+						"cols": 3
 					},
 					{
 						"key": "yearly",
-						"label": "Price per month when billed yearly (empty = same)",
+						"label": "Yearly",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"group": "Price",
+						"cols": 3
+					},
+					{
+						"key": "perText",
+						"label": "Suffix",
+						"type": "text",
+						"default": "",
+						"group": "Price",
+						"cols": 3
 					},
 					{
 						"key": "customPrice",
-						"label": "Custom price text (replaces the numbers, e.g. Custom)",
+						"label": "Custom price",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"group": "Price",
+						"cols": 2
 					},
 					{
 						"key": "customNote",
-						"label": "Note under a custom price",
+						"label": "Custom note",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"group": "Price",
+						"cols": 2
 					},
 					{
-						"key": "accent",
-						"label": "Accent colour (button, chip)",
-						"type": "color",
-						"default": ""
-					},
-					{
-						"key": "featured",
-						"label": "Highlight this plan",
-						"type": "toggle",
-						"default": false
+						"key": "noteText",
+						"label": "Note under price (one line per row)",
+						"type": "textarea",
+						"default": "",
+						"group": "Price"
 					},
 					{
 						"key": "buttonText",
 						"label": "Button text",
 						"type": "text",
-						"default": "Get started"
+						"default": "Get started",
+						"group": "Button"
+					},
+					{
+						"key": "buttonIcon",
+						"label": "Button icon",
+						"type": "icon",
+						"default": "",
+						"group": "Button"
 					},
 					{
 						"key": "buttonLink",
@@ -3609,70 +3896,312 @@
 							"url": "",
 							"target": "",
 							"rel": ""
-						}
-					},
-					{
-						"key": "buttonIcon",
-						"label": "Button icon",
-						"type": "icon",
-						"default": ""
-					},
-					{
-						"key": "featuresLabel",
-						"label": "Features heading",
-						"type": "text",
-						"default": "What you get"
-					},
-					{
-						"key": "ribbon",
-						"label": "Ribbon on the card edge (e.g. Most Popular)",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "nameMonthly",
-						"label": "Plan name in the monthly/second period (empty = same name)",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "noteMonthlyText",
-						"label": "Note for the monthly/second period (empty = same note)",
-						"type": "textarea",
-						"default": ""
-					},
-					{
-						"key": "perText",
-						"label": "Price suffix for this plan (empty = the table setting)",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "noteText",
-						"label": "Note under the price for this plan (replaces the billing line; one line per row)",
-						"type": "textarea",
-						"default": ""
-					},
-					{
-						"key": "perfectFor",
-						"label": "Footer lines (one paragraph per line, e.g. Perfect for ...)",
-						"type": "textarea",
-						"default": ""
+						},
+						"group": "Button"
 					},
 					{
 						"key": "guarantee",
 						"label": "Line under the button (e.g. guarantee)",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"group": "Button"
+					},
+					{
+						"key": "featured",
+						"label": "Highlight this plan",
+						"type": "toggle",
+						"default": false,
+						"group": "Highlight"
+					},
+					{
+						"key": "accent",
+						"label": "Accent",
+						"type": "color",
+						"default": "",
+						"group": "Highlight",
+						"cols": 2
+					},
+					{
+						"key": "ribbon",
+						"label": "Ribbon",
+						"type": "text",
+						"default": "",
+						"group": "Highlight",
+						"cols": 2
+					},
+					{
+						"key": "nameMonthly",
+						"label": "Plan name (empty = same)",
+						"type": "text",
+						"default": "",
+						"group": "Monthly period"
+					},
+					{
+						"key": "noteMonthlyText",
+						"label": "Note (empty = same)",
+						"type": "textarea",
+						"default": "",
+						"group": "Monthly period"
+					},
+					{
+						"key": "featuresLabel",
+						"label": "Features heading",
+						"type": "text",
+						"default": "What you get",
+						"group": "Features"
 					},
 					{
 						"key": "features",
 						"label": "Features (one per line, **bold** allowed)",
 						"type": "textarea",
-						"default": "Feature one\nFeature two\nFeature three"
+						"default": "Feature one\nFeature two\nFeature three",
+						"group": "Features"
+					},
+					{
+						"key": "perfectFor",
+						"label": "Footer lines (one per line)",
+						"type": "textarea",
+						"default": "",
+						"group": "Features"
 					}
 				],
 				"title_key": "name"
+			},
+			{
+				"key": "showSwitch",
+				"label": "Show the Yearly / Monthly switch",
+				"type": "toggle",
+				"default": true,
+				"group": "Switch"
+			},
+			{
+				"key": "remember",
+				"label": "Remember the visitor's choice",
+				"type": "toggle",
+				"default": true,
+				"group": "Switch"
+			},
+			{
+				"key": "yearlyLabel",
+				"label": "Yearly label",
+				"type": "text",
+				"default": "Yearly",
+				"group": "Switch",
+				"cols": 2
+			},
+			{
+				"key": "monthlyLabel",
+				"label": "Monthly label",
+				"type": "text",
+				"default": "Monthly",
+				"group": "Switch",
+				"cols": 2
+			},
+			{
+				"key": "defaultPeriod",
+				"label": "Default period",
+				"type": "select",
+				"default": "yearly",
+				"options": [
+					{
+						"value": "yearly",
+						"label": "Yearly"
+					},
+					{
+						"value": "monthly",
+						"label": "Monthly"
+					}
+				],
+				"group": "Switch"
+			},
+			{
+				"key": "noteYearly",
+				"label": "Note, yearly ({percent} = discount)",
+				"type": "text",
+				"default": "{percent}% off · ends soon",
+				"group": "Switch"
+			},
+			{
+				"key": "noteMonthly",
+				"label": "Note, monthly",
+				"type": "text",
+				"default": "Switch to yearly · save {percent}%",
+				"group": "Switch"
+			},
+			{
+				"key": "noteRight",
+				"label": "Right-hand note",
+				"type": "text",
+				"default": "Prices in USD",
+				"group": "Switch"
+			},
+			{
+				"key": "currency",
+				"label": "Currency",
+				"type": "text",
+				"default": "$",
+				"group": "Price",
+				"cols": 3
+			},
+			{
+				"key": "perMonth",
+				"label": "Suffix",
+				"type": "text",
+				"default": " /mo",
+				"group": "Price",
+				"cols": 3
+			},
+			{
+				"key": "billMonths",
+				"label": "Months billed",
+				"type": "number",
+				"default": 12,
+				"min": 1,
+				"max": 12,
+				"step": 1,
+				"group": "Price",
+				"cols": 3
+			},
+			{
+				"key": "wasLabel",
+				"label": "Text before struck price",
+				"type": "text",
+				"default": "",
+				"group": "Price"
+			},
+			{
+				"key": "showStrike",
+				"label": "Strike the monthly price",
+				"type": "toggle",
+				"default": true,
+				"group": "Price"
+			},
+			{
+				"key": "showChip",
+				"label": "Show the discount chip",
+				"type": "toggle",
+				"default": true,
+				"group": "Discount chip"
+			},
+			{
+				"key": "chipYearly",
+				"label": "Yearly {percent}",
+				"type": "text",
+				"default": "{percent}% off",
+				"group": "Discount chip",
+				"cols": 2
+			},
+			{
+				"key": "chipMonthly",
+				"label": "Monthly",
+				"type": "text",
+				"default": "Monthly",
+				"group": "Discount chip",
+				"cols": 2
+			},
+			{
+				"key": "billYearly",
+				"label": "Yearly {total}",
+				"type": "text",
+				"default": "{total} billed yearly",
+				"group": "Billing lines",
+				"cols": 2
+			},
+			{
+				"key": "saveText",
+				"label": "Saving {save}",
+				"type": "text",
+				"default": "Save {save}",
+				"group": "Billing lines",
+				"cols": 2
+			},
+			{
+				"key": "billMonthly",
+				"label": "Monthly",
+				"type": "text",
+				"default": "Billed monthly · no lock-in",
+				"group": "Billing lines"
+			},
+			{
+				"key": "layout",
+				"label": "Style",
+				"type": "select",
+				"default": "grid",
+				"options": [
+					{
+						"value": "grid",
+						"label": "Lattice: joined hairline grid"
+					},
+					{
+						"value": "cards",
+						"label": "Clean cards"
+					},
+					{
+						"value": "pop",
+						"label": "Pop: bold borders, hard shadow"
+					},
+					{
+						"value": "bloom",
+						"label": "Bloom: soft and rounded"
+					},
+					{
+						"value": "minimal",
+						"label": "Minimal: lines only"
+					}
+				],
+				"group": "Layout"
+			},
+			{
+				"key": "columns",
+				"label": "Columns",
+				"type": "select",
+				"default": "0",
+				"options": [
+					{
+						"value": "0",
+						"label": "One per plan"
+					},
+					{
+						"value": "2",
+						"label": "2"
+					},
+					{
+						"value": "3",
+						"label": "3"
+					},
+					{
+						"value": "4",
+						"label": "4"
+					}
+				],
+				"group": "Layout",
+				"cols": 2
+			},
+			{
+				"key": "maxWidth",
+				"label": "Max width",
+				"type": "number",
+				"default": 1278,
+				"min": 480,
+				"max": 2000,
+				"step": 1,
+				"unit": "px",
+				"group": "Layout",
+				"cols": 2
+			},
+			{
+				"key": "showTop",
+				"label": "Show the top label row",
+				"type": "toggle",
+				"default": true,
+				"group": "Layout"
+			},
+			{
+				"key": "showNumbers",
+				"label": "Number the plans (01, 02...)",
+				"type": "toggle",
+				"default": true,
+				"group": "Layout"
 			},
 			{
 				"key": "partStyles",
@@ -3808,7 +4337,8 @@
 								"value": "note",
 								"label": "Note"
 							}
-						]
+						],
+						"cols": 2
 					},
 					{
 						"key": "device",
@@ -3828,53 +4358,133 @@
 								"value": "mobile",
 								"label": "Mobile (up to 700px)"
 							}
-						]
+						],
+						"cols": 2
 					},
 					{
 						"key": "color",
-						"label": "Text colour",
+						"label": "Text",
 						"type": "color",
-						"default": ""
+						"default": "",
+						"group": "Colours"
 					},
 					{
 						"key": "bg",
 						"label": "Background",
 						"type": "color",
-						"default": ""
+						"default": "",
+						"group": "Colours"
+					},
+					{
+						"key": "borderColor",
+						"label": "Border",
+						"type": "color",
+						"default": "",
+						"group": "Colours"
 					},
 					{
 						"key": "font",
 						"label": "Font family",
-						"type": "text",
-						"default": ""
+						"type": "font",
+						"default": "",
+						"group": "Text"
 					},
 					{
 						"key": "size",
-						"label": "Font size (e.g. 54px)",
-						"type": "text",
-						"default": ""
+						"label": "Size",
+						"type": "dimension",
+						"default": "",
+						"group": "Text",
+						"cols": 2
 					},
 					{
 						"key": "weight",
-						"label": "Font weight (e.g. 800)",
-						"type": "text",
-						"default": ""
+						"label": "Weight",
+						"type": "select",
+						"default": "",
+						"group": "Text",
+						"cols": 2,
+						"options": [
+							{
+								"value": "",
+								"label": "Default"
+							},
+							{
+								"value": "normal",
+								"label": "Normal"
+							},
+							{
+								"value": "bold",
+								"label": "Bold"
+							},
+							{
+								"value": "100",
+								"label": "100"
+							},
+							{
+								"value": "200",
+								"label": "200"
+							},
+							{
+								"value": "300",
+								"label": "300"
+							},
+							{
+								"value": "400",
+								"label": "400"
+							},
+							{
+								"value": "500",
+								"label": "500"
+							},
+							{
+								"value": "600",
+								"label": "600"
+							},
+							{
+								"value": "700",
+								"label": "700"
+							},
+							{
+								"value": "800",
+								"label": "800"
+							},
+							{
+								"value": "900",
+								"label": "900"
+							}
+						]
 					},
 					{
 						"key": "lineHeight",
-						"label": "Line height (e.g. 1.2 or 24px)",
-						"type": "text",
-						"default": ""
+						"label": "Line height",
+						"type": "dimension",
+						"default": "",
+						"group": "Text",
+						"cols": 2,
+						"units": [
+							"",
+							"px",
+							"em",
+							"rem"
+						]
 					},
 					{
 						"key": "letterSpacing",
-						"label": "Letter spacing (e.g. 0.05em)",
-						"type": "text",
-						"default": ""
+						"label": "Spacing",
+						"type": "dimension",
+						"default": "",
+						"group": "Text",
+						"cols": 2,
+						"units": [
+							"px",
+							"em",
+							"rem"
+						]
 					},
 					{
 						"key": "transform",
-						"label": "Text case",
+						"label": "Case",
 						"type": "select",
 						"default": "",
 						"options": [
@@ -3894,59 +4504,13 @@
 								"value": "capitalize",
 								"label": "Capitalize"
 							}
-						]
+						],
+						"group": "Text",
+						"cols": 2
 					},
 					{
-						"key": "padding",
-						"label": "Padding (e.g. 20px 32px)",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "margin",
-						"label": "Margin (e.g. 0 0 30px)",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "gap",
-						"label": "Gap between items",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "borderWidth",
-						"label": "Border width (e.g. 4px)",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "borderColor",
-						"label": "Border colour",
-						"type": "color",
-						"default": ""
-					},
-					{
-						"key": "radius",
-						"label": "Corner radius (e.g. 12px)",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "shadow",
-						"label": "Shadow (e.g. 6px 6px 0 #000)",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "width",
-						"label": "Width / min width",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "flow",
-						"label": "Stack children",
+						"key": "decoration",
+						"label": "Decoration",
 						"type": "select",
 						"default": "",
 						"options": [
@@ -3955,26 +4519,24 @@
 								"label": "Default"
 							},
 							{
-								"value": "column",
-								"label": "Vertical (lets Order re-sequence them)"
+								"value": "none",
+								"label": "None"
 							},
 							{
-								"value": "row",
-								"label": "Horizontal"
+								"value": "line-through",
+								"label": "Strike-through"
 							},
 							{
-								"value": "wrap",
-								"label": "Horizontal, wrapping"
-							},
-							{
-								"value": "rowrev",
-								"label": "Horizontal, reversed"
+								"value": "underline",
+								"label": "Underline"
 							}
-						]
+						],
+						"group": "Text",
+						"cols": 2
 					},
 					{
-						"key": "align",
-						"label": "Align items (inside a stack)",
+						"key": "textAlign",
+						"label": "Text align",
 						"type": "select",
 						"default": "",
 						"options": [
@@ -3983,22 +4545,121 @@
 								"label": "Default"
 							},
 							{
-								"value": "flex-start",
-								"label": "Start"
+								"value": "left",
+								"label": "Left"
 							},
 							{
 								"value": "center",
 								"label": "Centre"
 							},
 							{
-								"value": "flex-end",
-								"label": "End"
+								"value": "right",
+								"label": "Right"
+							}
+						],
+						"group": "Text",
+						"cols": 2
+					},
+					{
+						"key": "valign",
+						"label": "Vertical",
+						"type": "select",
+						"default": "",
+						"options": [
+							{
+								"value": "",
+								"label": "Default"
 							},
 							{
-								"value": "stretch",
-								"label": "Stretch"
+								"value": "baseline",
+								"label": "Baseline"
+							},
+							{
+								"value": "top",
+								"label": "Top"
+							},
+							{
+								"value": "middle",
+								"label": "Middle"
+							},
+							{
+								"value": "super",
+								"label": "Superscript"
 							}
+						],
+						"group": "Text",
+						"cols": 2
+					},
+					{
+						"key": "padding",
+						"label": "Padding",
+						"type": "sides",
+						"default": "",
+						"group": "Spacing and size"
+					},
+					{
+						"key": "margin",
+						"label": "Margin",
+						"type": "sides",
+						"default": "",
+						"group": "Spacing and size"
+					},
+					{
+						"key": "width",
+						"label": "Width",
+						"type": "dimension",
+						"default": "",
+						"group": "Spacing and size",
+						"cols": 2
+					},
+					{
+						"key": "height",
+						"label": "Height",
+						"type": "dimension",
+						"default": "",
+						"group": "Spacing and size",
+						"cols": 2
+					},
+					{
+						"key": "minHeight",
+						"label": "Min height",
+						"type": "dimension",
+						"default": "",
+						"group": "Spacing and size",
+						"cols": 2
+					},
+					{
+						"key": "borderWidth",
+						"label": "Border width",
+						"type": "sides",
+						"default": "",
+						"group": "Border and shadow",
+						"units": [
+							"px",
+							"em",
+							"rem"
 						]
+					},
+					{
+						"key": "radius",
+						"label": "Radius",
+						"type": "sides",
+						"default": "",
+						"group": "Border and shadow",
+						"corners": true,
+						"units": [
+							"px",
+							"%",
+							"em",
+							"rem"
+						]
+					},
+					{
+						"key": "shadow",
+						"label": "Shadow (e.g. 6px 6px 0 #000)",
+						"type": "text",
+						"default": "",
+						"group": "Border and shadow"
 					},
 					{
 						"key": "display",
@@ -4026,11 +4687,13 @@
 								"value": "flex",
 								"label": "Flex"
 							}
-						]
+						],
+						"group": "Arrange",
+						"cols": 2
 					},
 					{
-						"key": "decoration",
-						"label": "Text decoration",
+						"key": "flow",
+						"label": "Direction",
 						"type": "select",
 						"default": "",
 						"options": [
@@ -4039,22 +4702,58 @@
 								"label": "Default"
 							},
 							{
-								"value": "none",
-								"label": "None"
+								"value": "column",
+								"label": "Vertical (lets Order re-sequence them)"
 							},
 							{
-								"value": "line-through",
-								"label": "Strike-through"
+								"value": "row",
+								"label": "Horizontal"
 							},
 							{
-								"value": "underline",
-								"label": "Underline"
+								"value": "wrap",
+								"label": "Horizontal, wrapping"
+							},
+							{
+								"value": "rowrev",
+								"label": "Horizontal, reversed"
 							}
-						]
+						],
+						"group": "Arrange",
+						"cols": 2
+					},
+					{
+						"key": "align",
+						"label": "Align",
+						"type": "select",
+						"default": "",
+						"options": [
+							{
+								"value": "",
+								"label": "Default"
+							},
+							{
+								"value": "flex-start",
+								"label": "Start"
+							},
+							{
+								"value": "center",
+								"label": "Centre"
+							},
+							{
+								"value": "flex-end",
+								"label": "End"
+							},
+							{
+								"value": "stretch",
+								"label": "Stretch"
+							}
+						],
+						"group": "Arrange",
+						"cols": 2
 					},
 					{
 						"key": "justify",
-						"label": "Justify (inside a stack)",
+						"label": "Justify",
 						"type": "select",
 						"default": "",
 						"options": [
@@ -4078,138 +4777,67 @@
 								"value": "space-between",
 								"label": "Space between"
 							}
-						]
+						],
+						"group": "Arrange",
+						"cols": 2
 					},
 					{
-						"key": "textAlign",
-						"label": "Text align",
-						"type": "select",
+						"key": "gap",
+						"label": "Gap",
+						"type": "dimension",
 						"default": "",
-						"options": [
-							{
-								"value": "",
-								"label": "Default"
-							},
-							{
-								"value": "left",
-								"label": "Left"
-							},
-							{
-								"value": "center",
-								"label": "Centre"
-							},
-							{
-								"value": "right",
-								"label": "Right"
-							}
-						]
+						"group": "Arrange",
+						"cols": 2
 					},
 					{
-						"key": "valign",
-						"label": "Vertical align",
-						"type": "select",
-						"default": "",
-						"options": [
-							{
-								"value": "",
-								"label": "Default"
-							},
-							{
-								"value": "baseline",
-								"label": "Baseline"
-							},
-							{
-								"value": "top",
-								"label": "Top"
-							},
-							{
-								"value": "middle",
-								"label": "Middle"
-							},
-							{
-								"value": "super",
-								"label": "Superscript"
-							}
-						]
-					},
-					{
-						"key": "height",
-						"label": "Height (e.g. auto or 54px)",
+						"key": "order",
+						"label": "Order",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"group": "Arrange",
+						"cols": 2
+					},
+					{
+						"key": "grow",
+						"label": "Grow",
+						"type": "text",
+						"default": "",
+						"group": "Arrange",
+						"cols": 2
+					},
+					{
+						"key": "flexBasis",
+						"label": "Basis",
+						"type": "dimension",
+						"default": "",
+						"group": "Arrange",
+						"cols": 2
 					},
 					{
 						"key": "inset",
 						"label": "Position offsets: top right bottom left (e.g. -34px 0 auto auto)",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"group": "Position"
 					},
 					{
 						"key": "rotate",
-						"label": "Rotate in degrees (e.g. -90)",
+						"label": "Rotate (deg)",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"group": "Position",
+						"cols": 2
 					},
 					{
 						"key": "origin",
-						"label": "Rotate origin (e.g. right bottom)",
+						"label": "Rotate origin",
 						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "grow",
-						"label": "Grow (number, 1 = fill the free space)",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "order",
-						"label": "Order (number, moves the part up or down inside its row)",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "flexBasis",
-						"label": "Flex basis (e.g. 100% puts it on its own line)",
-						"type": "text",
-						"default": ""
-					},
-					{
-						"key": "minHeight",
-						"label": "Minimum height",
-						"type": "text",
-						"default": ""
+						"default": "",
+						"group": "Position",
+						"cols": 2
 					}
 				],
 				"title_key": "part"
-			},
-			{
-				"key": "showSwitch",
-				"label": "Show the Yearly / Monthly switch",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "defaultPeriod",
-				"label": "Default period",
-				"type": "select",
-				"default": "yearly",
-				"options": [
-					{
-						"value": "yearly",
-						"label": "Yearly"
-					},
-					{
-						"value": "monthly",
-						"label": "Monthly"
-					}
-				]
-			},
-			{
-				"key": "remember",
-				"label": "Remember the visitor's choice",
-				"type": "toggle",
-				"default": true
 			},
 			{
 				"key": "switchStyle",
@@ -4227,179 +4855,6 @@
 					}
 				],
 				"tab": "style"
-			},
-			{
-				"key": "yearlyLabel",
-				"label": "Yearly label",
-				"type": "text",
-				"default": "Yearly"
-			},
-			{
-				"key": "monthlyLabel",
-				"label": "Monthly label",
-				"type": "text",
-				"default": "Monthly"
-			},
-			{
-				"key": "noteYearly",
-				"label": "Note beside the switch (yearly) {percent} = discount",
-				"type": "text",
-				"default": "{percent}% off · ends soon"
-			},
-			{
-				"key": "noteMonthly",
-				"label": "Note beside the switch (monthly)",
-				"type": "text",
-				"default": "Switch to yearly · save {percent}%"
-			},
-			{
-				"key": "noteRight",
-				"label": "Right-hand note",
-				"type": "text",
-				"default": "Prices in USD"
-			},
-			{
-				"key": "currency",
-				"label": "Currency symbol",
-				"type": "text",
-				"default": "$"
-			},
-			{
-				"key": "perMonth",
-				"label": "Price suffix",
-				"type": "text",
-				"default": " /mo"
-			},
-			{
-				"key": "billMonths",
-				"label": "Months in one billing period (12 = prices are per month, 1 = prices are the total)",
-				"type": "number",
-				"default": 12,
-				"min": 1,
-				"max": 12,
-				"step": 1
-			},
-			{
-				"key": "wasLabel",
-				"label": "Text before the struck price (e.g. Regular price)",
-				"type": "text",
-				"default": ""
-			},
-			{
-				"key": "showStrike",
-				"label": "Show the monthly price struck through (yearly view)",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "showChip",
-				"label": "Show the discount chip",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "chipYearly",
-				"label": "Chip text (yearly) {percent}",
-				"type": "text",
-				"default": "{percent}% off"
-			},
-			{
-				"key": "chipMonthly",
-				"label": "Chip text (monthly, empty = none)",
-				"type": "text",
-				"default": "Monthly"
-			},
-			{
-				"key": "billYearly",
-				"label": "Billing line (yearly) {total}",
-				"type": "text",
-				"default": "{total} billed yearly"
-			},
-			{
-				"key": "saveText",
-				"label": "Saving text (yearly, empty = none) {save}",
-				"type": "text",
-				"default": "Save {save}"
-			},
-			{
-				"key": "billMonthly",
-				"label": "Billing line (monthly)",
-				"type": "text",
-				"default": "Billed monthly · no lock-in"
-			},
-			{
-				"key": "showTop",
-				"label": "Show the top label row",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "showNumbers",
-				"label": "Number the plans (01, 02...)",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "columns",
-				"label": "Columns",
-				"type": "select",
-				"default": "0",
-				"options": [
-					{
-						"value": "0",
-						"label": "One per plan"
-					},
-					{
-						"value": "2",
-						"label": "2"
-					},
-					{
-						"value": "3",
-						"label": "3"
-					},
-					{
-						"value": "4",
-						"label": "4"
-					}
-				]
-			},
-			{
-				"key": "layout",
-				"label": "Style",
-				"type": "select",
-				"default": "grid",
-				"options": [
-					{
-						"value": "grid",
-						"label": "Lattice: joined hairline grid"
-					},
-					{
-						"value": "cards",
-						"label": "Clean cards"
-					},
-					{
-						"value": "pop",
-						"label": "Pop: bold borders, hard shadow"
-					},
-					{
-						"value": "bloom",
-						"label": "Bloom: soft and rounded"
-					},
-					{
-						"value": "minimal",
-						"label": "Minimal: lines only"
-					}
-				]
-			},
-			{
-				"key": "maxWidth",
-				"label": "Maximum width",
-				"type": "number",
-				"default": 1278,
-				"min": 480,
-				"max": 2000,
-				"step": 1,
-				"unit": "px"
 			},
 			{
 				"key": "cardBg",
@@ -4549,9 +5004,11 @@
 		"schema": [
 			{
 				"key": "title",
-				"label": "Title (empty = none)",
+				"label": "Title",
 				"type": "text",
-				"default": "Complete Feature Comparison"
+				"default": "Complete Feature Comparison",
+				"help": "Leave empty to hide the title.",
+				"group": "Table"
 			},
 			{
 				"key": "titleTag",
@@ -4575,40 +5032,29 @@
 						"value": "p",
 						"label": "p"
 					}
-				]
+				],
+				"group": "Table",
+				"cols": 2
 			},
 			{
 				"key": "featureLabel",
-				"label": "First column heading",
+				"label": "First column",
 				"type": "text",
-				"default": "Feature"
-			},
-			{
-				"key": "featureStyle",
-				"label": "First column heading style",
-				"type": "select",
-				"default": "plain",
-				"options": [
-					{
-						"value": "plain",
-						"label": "Plain text"
-					},
-					{
-						"value": "sticker",
-						"label": "Tilted sticker"
-					}
-				],
-				"tab": "style"
+				"default": "Feature",
+				"group": "Table",
+				"cols": 2
 			},
 			{
 				"key": "ctaLabel",
-				"label": "Text before the buttons row (empty = none)",
+				"label": "Text before buttons",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"help": "Leave empty for none.",
+				"group": "Table"
 			},
 			{
 				"key": "columns",
-				"label": "Plans (columns)",
+				"label": "Plans",
 				"type": "repeater",
 				"default": [
 					{
@@ -4631,25 +5077,29 @@
 						"key": "name",
 						"label": "Plan name",
 						"type": "text",
-						"default": "Plan"
+						"default": "Plan",
+						"cols": 2
 					},
 					{
 						"key": "wasPrice",
-						"label": "Old price (struck through)",
+						"label": "Old price",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"cols": 2
 					},
 					{
 						"key": "subtitle",
-						"label": "Line under the name (e.g. the price)",
+						"label": "Line under name",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"help": "For example the price."
 					},
 					{
 						"key": "buttonText",
-						"label": "Button text (empty = no button)",
+						"label": "Button text",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"help": "Leave empty for no button."
 					},
 					{
 						"key": "buttonLink",
@@ -4675,16 +5125,19 @@
 								"value": "outline",
 								"label": "Outline"
 							}
-						]
+						],
+						"cols": 2
 					},
 					{
 						"key": "highlight",
-						"label": "Highlight this column",
+						"label": "Highlight",
 						"type": "toggle",
-						"default": false
+						"default": false,
+						"cols": 2
 					}
 				],
-				"title_key": "name"
+				"title_key": "name",
+				"group": "Plans and rows"
 			},
 			{
 				"key": "rows",
@@ -4763,13 +5216,13 @@
 					},
 					{
 						"key": "label",
-						"label": "Feature or group name",
+						"label": "Name",
 						"type": "text",
 						"default": ""
 					},
 					{
 						"key": "note",
-						"label": "Small note under the name",
+						"label": "Note under name",
 						"type": "text",
 						"default": ""
 					},
@@ -4785,12 +5238,55 @@
 					},
 					{
 						"key": "values",
-						"label": "Values, one per plan, split by | (yes, no, dash, inf, yes: text, or any text)",
+						"label": "Values",
 						"type": "text",
-						"default": "yes | yes | yes"
+						"default": "yes | yes | yes",
+						"help": "One per plan, split by | : yes, no, dash, inf, yes: text, or any text."
 					}
 				],
-				"title_key": "label"
+				"title_key": "label",
+				"group": "Plans and rows"
+			},
+			{
+				"key": "yesLabel",
+				"label": "Spoken: yes",
+				"type": "text",
+				"default": "Included",
+				"group": "Behaviour",
+				"cols": 2
+			},
+			{
+				"key": "noLabel",
+				"label": "Spoken: no",
+				"type": "text",
+				"default": "Not included",
+				"group": "Behaviour",
+				"cols": 2
+			},
+			{
+				"key": "stickyFirst",
+				"label": "Keep feature column in view",
+				"type": "toggle",
+				"default": true,
+				"group": "Behaviour"
+			},
+			{
+				"key": "featureStyle",
+				"label": "First heading style",
+				"type": "select",
+				"default": "plain",
+				"options": [
+					{
+						"value": "plain",
+						"label": "Plain text"
+					},
+					{
+						"value": "sticker",
+						"label": "Tilted sticker"
+					}
+				],
+				"tab": "style",
+				"group": "Design"
 			},
 			{
 				"key": "iconStyle",
@@ -4800,34 +5296,23 @@
 				"options": [
 					{
 						"value": "emoji",
-						"label": "Emoji (green box, red cross)"
+						"label": "Emoji"
 					},
 					{
 						"value": "mark",
-						"label": "Drawn tick and cross (colours below)"
+						"label": "Tick and cross"
 					},
 					{
 						"value": "circle",
-						"label": "Round badge with tick (colours below)"
+						"label": "Round badge"
 					}
 				],
-				"tab": "style"
-			},
-			{
-				"key": "yesLabel",
-				"label": "Spoken label for yes",
-				"type": "text",
-				"default": "Included"
-			},
-			{
-				"key": "noLabel",
-				"label": "Spoken label for no",
-				"type": "text",
-				"default": "Not included"
+				"tab": "style",
+				"group": "Design"
 			},
 			{
 				"key": "cellAlign",
-				"label": "Value alignment",
+				"label": "Alignment",
 				"type": "select",
 				"default": "center",
 				"options": [
@@ -4840,7 +5325,22 @@
 						"label": "Left"
 					}
 				],
-				"tab": "style"
+				"tab": "style",
+				"group": "Design",
+				"cols": 2
+			},
+			{
+				"key": "minWidth",
+				"label": "Min width",
+				"type": "number",
+				"default": 560,
+				"min": 280,
+				"max": 1400,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Design",
+				"cols": 2
 			},
 			{
 				"key": "groupLayout",
@@ -4850,47 +5350,40 @@
 				"options": [
 					{
 						"value": "cells",
-						"label": "Name in the first cell"
+						"label": "First cell"
 					},
 					{
 						"value": "bar",
-						"label": "Full-width bar"
+						"label": "Full bar"
 					}
-				]
+				],
+				"group": "Design",
+				"tab": "style"
 			},
 			{
 				"key": "boldLabels",
 				"label": "Bold feature names",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Design",
+				"tab": "style"
 			},
 			{
 				"key": "grid",
-				"label": "Lines around every cell",
+				"label": "Cell lines",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Lines and corners",
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "striped",
 				"label": "Striped rows",
 				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "stickyFirst",
-				"label": "Keep the feature column in view when scrolling sideways",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "minWidth",
-				"label": "Smallest table width before it scrolls sideways",
-				"type": "number",
-				"default": 560,
-				"min": 280,
-				"max": 1400,
-				"step": 1,
-				"unit": "px",
+				"default": false,
+				"group": "Lines and corners",
+				"cols": 2,
 				"tab": "style"
 			},
 			{
@@ -4902,175 +5395,205 @@
 				"max": 8,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
+				"tab": "style",
+				"group": "Lines and corners",
+				"cols": 2
 			},
 			{
 				"key": "headLine",
-				"label": "Line under the heading row",
+				"label": "Heading line",
 				"type": "number",
 				"default": 3,
 				"min": 0,
 				"max": 10,
 				"step": 1,
-				"unit": "px"
+				"unit": "px",
+				"group": "Lines and corners",
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "radius",
-				"label": "Corner radius",
+				"label": "Corners",
 				"type": "number",
 				"default": 6,
 				"min": 0,
 				"max": 40,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "buttonRadius",
-				"label": "Button corner radius",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 40,
-				"step": 1,
-				"unit": "px"
-			},
-			{
-				"key": "buttonBorderWidth",
-				"label": "Button border width",
-				"type": "number",
-				"default": 2,
-				"min": 0,
-				"max": 8,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "headBg",
-				"label": "Heading row background",
-				"type": "color",
-				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "headColor",
-				"label": "Heading row text",
-				"type": "color",
-				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Lines and corners",
+				"cols": 2
 			},
 			{
 				"key": "lineColor",
 				"label": "Line colour",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Lines and corners"
 			},
 			{
 				"key": "frameColor",
-				"label": "Outer frame colour",
+				"label": "Frame colour",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Lines and corners"
+			},
+			{
+				"key": "headBg",
+				"label": "Background",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Heading row"
+			},
+			{
+				"key": "headColor",
+				"label": "Text",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Heading row"
 			},
 			{
 				"key": "tableBg",
 				"label": "Table background",
 				"type": "color",
 				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "groupBg",
-				"label": "Group heading background",
-				"type": "color",
-				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "groupColor",
-				"label": "Group heading text",
-				"type": "color",
-				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Rows"
 			},
 			{
 				"key": "rowBg",
 				"label": "Row background",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Rows"
 			},
 			{
 				"key": "stripeBg",
-				"label": "Striped row background",
+				"label": "Striped row",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Rows"
 			},
 			{
 				"key": "highlightBg",
-				"label": "Highlighted column background",
+				"label": "Highlighted column",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Rows"
 			},
 			{
 				"key": "stickerBg",
 				"label": "Sticker background",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Rows"
+			},
+			{
+				"key": "groupBg",
+				"label": "Background",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Group headings"
+			},
+			{
+				"key": "groupColor",
+				"label": "Text",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Group headings"
 			},
 			{
 				"key": "yesColor",
-				"label": "Tick colour (drawn marks)",
+				"label": "Tick",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Yes / no colours"
 			},
 			{
 				"key": "noColor",
-				"label": "Cross colour (drawn marks)",
+				"label": "Cross",
 				"type": "color",
 				"default": "",
+				"tab": "style",
+				"group": "Yes / no colours"
+			},
+			{
+				"key": "buttonRadius",
+				"label": "Corners",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 40,
+				"step": 1,
+				"unit": "px",
+				"group": "Buttons",
+				"cols": 2,
 				"tab": "style"
+			},
+			{
+				"key": "buttonBorderWidth",
+				"label": "Border",
+				"type": "number",
+				"default": 2,
+				"min": 0,
+				"max": 8,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Buttons",
+				"cols": 2
 			},
 			{
 				"key": "buttonBg",
-				"label": "Filled button background",
+				"label": "Filled background",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Buttons"
 			},
 			{
 				"key": "buttonColor",
-				"label": "Filled button text",
+				"label": "Filled text",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Buttons"
 			},
 			{
 				"key": "buttonBorder",
-				"label": "Button border colour",
+				"label": "Border colour",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Buttons"
 			},
 			{
 				"key": "outlineBg",
-				"label": "Outline button background",
+				"label": "Outline background",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Buttons"
 			},
 			{
 				"key": "outlineColor",
-				"label": "Outline button text",
+				"label": "Outline text",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Buttons"
 			}
 		],
 		"styleGroups": [
@@ -5169,61 +5692,81 @@
 				"key": "x",
 				"label": "X",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Networks",
+				"cols": 2
 			},
 			{
 				"key": "facebook",
 				"label": "Facebook",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Networks",
+				"cols": 2
 			},
 			{
 				"key": "linkedin",
 				"label": "LinkedIn",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Networks",
+				"cols": 2
 			},
 			{
 				"key": "reddit",
 				"label": "Reddit",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Networks",
+				"cols": 2
 			},
 			{
 				"key": "bluesky",
 				"label": "Bluesky",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Networks",
+				"cols": 2
 			},
 			{
 				"key": "whatsapp",
 				"label": "WhatsApp",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Networks",
+				"cols": 2
 			},
 			{
 				"key": "pinterest",
 				"label": "Pinterest",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Networks",
+				"cols": 2
 			},
 			{
 				"key": "telegram",
 				"label": "Telegram",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Networks",
+				"cols": 2
 			},
 			{
 				"key": "email",
 				"label": "Email",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Networks",
+				"cols": 2
 			},
 			{
 				"key": "copy",
 				"label": "Copy link",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Networks",
+				"cols": 2
 			},
 			{
 				"key": "layout",
@@ -5243,41 +5786,48 @@
 						"value": "round",
 						"label": "Round icons"
 					}
-				]
+				],
+				"group": "Layout"
 			},
 			{
 				"key": "label",
-				"label": "Bar label (joined bar)",
+				"label": "Label",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Layout",
+				"help": "Shown with the joined bar and round icons."
 			},
 			{
 				"key": "buttonBg",
-				"label": "Button background (joined bar)",
+				"label": "Button background",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Joined bar colours"
 			},
 			{
 				"key": "lineColor",
-				"label": "Line colour (joined bar)",
+				"label": "Line",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Joined bar colours"
 			},
 			{
 				"key": "hoverBg",
-				"label": "Hover background (joined bar)",
+				"label": "Hover background",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Joined bar colours"
 			},
 			{
 				"key": "hoverColor",
-				"label": "Hover text colour (joined bar)",
+				"label": "Hover text",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Joined bar colours"
 			}
 		],
 		"styleGroups": [
@@ -5501,69 +6051,65 @@
 		"schema": [
 			{
 				"key": "before",
-				"label": "Before image",
+				"label": "Before",
 				"type": "image",
 				"default": {
 					"id": 0,
 					"url": "",
 					"alt": ""
-				}
+				},
+				"group": "Images"
 			},
 			{
 				"key": "after",
-				"label": "After image",
+				"label": "After",
 				"type": "image",
 				"default": {
 					"id": 0,
 					"url": "",
 					"alt": ""
-				}
-			},
-			{
-				"key": "start",
-				"label": "Start position",
-				"type": "number",
-				"default": 50,
-				"min": 0,
-				"max": 100,
-				"step": 1,
-				"unit": "%"
+				},
+				"group": "Images"
 			},
 			{
 				"key": "labelBefore",
 				"label": "Before label",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Images"
 			},
 			{
 				"key": "labelAfter",
 				"label": "After label",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Images"
 			},
 			{
 				"key": "labelPlacement",
-				"label": "Label placement",
+				"label": "Placement",
 				"type": "select",
 				"default": "image-centered",
 				"options": [
 					{
 						"value": "image-centered",
-						"label": "Image Centered"
+						"label": "Centred"
 					},
 					{
 						"value": "image-up-down",
-						"label": "Image Up & Down"
+						"label": "Top, bottom"
 					},
 					{
 						"value": "out-image-up-down",
-						"label": "Outside Image Up & Down"
+						"label": "Outside"
 					}
-				]
+				],
+				"group": "Labels",
+				"tab": "style"
 			},
 			{
 				"key": "labelHover",
-				"label": "Labels on hover",
+				"label": "On hover",
 				"type": "select",
 				"default": "together",
 				"options": [
@@ -5573,27 +6119,29 @@
 					},
 					{
 						"value": "individual",
-						"label": "Show the one under the pointer"
+						"label": "Hovered one"
 					}
-				]
+				],
+				"group": "Labels",
+				"tab": "style"
 			},
 			{
 				"key": "handle",
-				"label": "Handle design",
+				"label": "Design",
 				"type": "select",
 				"default": "default",
 				"options": [
 					{
 						"value": "default",
-						"label": "Circle With Arrows"
+						"label": "Round"
 					},
 					{
 						"value": "square",
-						"label": "Square With Arrows"
+						"label": "Square"
 					},
 					{
 						"value": "rectangle",
-						"label": "Rectangle With Arrows"
+						"label": "Rectangle"
 					},
 					{
 						"value": "arrows",
@@ -5607,27 +6155,31 @@
 						"value": "circle",
 						"label": "Single Circle"
 					}
-				]
+				],
+				"group": "Handle",
+				"tab": "style"
 			},
 			{
 				"key": "orientation",
-				"label": "Handle orientation",
+				"label": "Direction",
 				"type": "select",
 				"default": "horizontal",
 				"options": [
 					{
 						"value": "horizontal",
-						"label": "Horizontal (drag left and right)"
+						"label": "Horizontal"
 					},
 					{
 						"value": "vertical",
-						"label": "Vertical (drag up and down)"
+						"label": "Vertical"
 					}
-				]
+				],
+				"group": "Handle",
+				"tab": "style"
 			},
 			{
 				"key": "movement",
-				"label": "Handle movement",
+				"label": "Movement",
 				"type": "select",
 				"default": "drag_click",
 				"options": [
@@ -5643,7 +6195,21 @@
 						"value": "hover",
 						"label": "Hover"
 					}
-				]
+				],
+				"group": "Handle",
+				"tab": "style"
+			},
+			{
+				"key": "start",
+				"label": "Start position",
+				"type": "number",
+				"default": 50,
+				"min": 0,
+				"max": 100,
+				"step": 1,
+				"unit": "%",
+				"group": "Handle",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -5690,7 +6256,9 @@
 				"key": "url",
 				"label": "Video URL (YouTube, Vimeo or .mp4)",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Video",
+				"help": "YouTube, Vimeo or .mp4."
 			},
 			{
 				"key": "poster",
@@ -5700,7 +6268,8 @@
 					"id": 0,
 					"url": "",
 					"alt": ""
-				}
+				},
+				"group": "Video"
 			},
 			{
 				"key": "ratio",
@@ -5724,51 +6293,63 @@
 						"value": "9-16",
 						"label": "9:16"
 					}
-				]
-			},
-			{
-				"key": "loop",
-				"label": "Loop (file only)",
-				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "start",
-				"label": "Start time (seconds)",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 86400,
-				"step": 1,
-				"unit": "s"
-			},
-			{
-				"key": "end",
-				"label": "End time (seconds, 0 = end)",
-				"type": "number",
-				"default": 0,
-				"min": 0,
-				"max": 86400,
-				"step": 1,
-				"unit": "s"
+				],
+				"group": "Video"
 			},
 			{
 				"key": "autoplay",
-				"label": "Autoplay (file only, muted)",
+				"label": "Autoplay",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Playback",
+				"help": "File only."
+			},
+			{
+				"key": "loop",
+				"label": "Loop",
+				"type": "toggle",
+				"default": false,
+				"group": "Playback",
+				"help": "File only."
 			},
 			{
 				"key": "mute",
 				"label": "Mute",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Playback",
+				"cols": 2
 			},
 			{
 				"key": "controls",
-				"label": "Show player controls",
+				"label": "Controls",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Playback",
+				"cols": 2
+			},
+			{
+				"key": "start",
+				"label": "Start (s)",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 86400,
+				"step": 1,
+				"unit": "s",
+				"group": "Playback"
+			},
+			{
+				"key": "end",
+				"label": "End (s)",
+				"type": "number",
+				"default": 0,
+				"min": 0,
+				"max": 86400,
+				"step": 1,
+				"unit": "s",
+				"group": "Playback",
+				"help": "0: to the end."
 			}
 		],
 		"styleGroups": [
@@ -6341,25 +6922,29 @@
 					"id": 0,
 					"url": "",
 					"alt": ""
-				}
+				},
+				"group": "Person"
 			},
 			{
 				"key": "name",
 				"label": "Name",
 				"type": "text",
-				"default": "Jane Doe"
+				"default": "Jane Doe",
+				"group": "Person"
 			},
 			{
 				"key": "title",
 				"label": "Title",
 				"type": "text",
-				"default": "Founder"
+				"default": "Founder",
+				"group": "Person"
 			},
 			{
 				"key": "text",
 				"label": "Text",
 				"type": "richtext",
-				"default": ""
+				"default": "",
+				"group": "Person"
 			},
 			{
 				"key": "items",
@@ -6438,17 +7023,36 @@
 						"default": ""
 					}
 				],
-				"title_key": "network"
+				"title_key": "network",
+				"group": "Social links"
 			},
 			{
 				"key": "newTab",
-				"label": "Open social links in a new tab",
+				"label": "New tab",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Social links"
+			},
+			{
+				"key": "iconPosition",
+				"label": "Position",
+				"type": "select",
+				"default": "top",
+				"options": [
+					{
+						"value": "top",
+						"label": "Top"
+					},
+					{
+						"value": "bottom",
+						"label": "Bottom"
+					}
+				],
+				"group": "Social links"
 			},
 			{
 				"key": "align",
-				"label": "Content alignment",
+				"label": "Alignment",
 				"type": "select",
 				"default": "left",
 				"options": [
@@ -6465,23 +7069,8 @@
 						"label": "Right"
 					}
 				],
-				"tab": "style"
-			},
-			{
-				"key": "iconPosition",
-				"label": "Social icon position",
-				"type": "select",
-				"default": "top",
-				"options": [
-					{
-						"value": "top",
-						"label": "Top"
-					},
-					{
-						"value": "bottom",
-						"label": "Bottom"
-					}
-				]
+				"tab": "style",
+				"group": "Layout"
 			}
 		],
 		"styleGroups": [
@@ -6987,7 +7576,8 @@
 						}
 					}
 				],
-				"title_key": "question"
+				"title_key": "question",
+				"group": "Questions"
 			},
 			{
 				"key": "filters",
@@ -7001,31 +7591,36 @@
 					},
 					{
 						"value": "yes_without_all",
-						"label": "Show without \"All\""
+						"label": "No \"All\""
 					},
 					{
 						"value": "no",
 						"label": "Hide"
 					}
-				]
+				],
+				"group": "Behaviour"
 			},
 			{
 				"key": "singleOpen",
-				"label": "Only one open at a time",
+				"label": "One open only",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Behaviour"
 			},
 			{
 				"key": "showImage",
-				"label": "Show pictures",
+				"label": "Pictures",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Behaviour"
 			},
 			{
 				"key": "schema",
-				"label": "Add FAQ structured data (search engines)",
+				"label": "FAQ schema",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Behaviour",
+				"help": "Structured data for search engines."
 			}
 		],
 		"styleGroups": [
@@ -7073,51 +7668,58 @@
 				"key": "icon",
 				"label": "Front icon",
 				"type": "icon",
-				"default": "star"
+				"default": "star",
+				"group": "Front"
 			},
 			{
 				"key": "frontTitle",
-				"label": "Front heading",
+				"label": "Heading",
 				"type": "text",
-				"default": "Front side"
+				"default": "Front side",
+				"group": "Front"
 			},
 			{
 				"key": "frontText",
-				"label": "Front text",
+				"label": "Text",
 				"type": "textarea",
-				"default": "Hover to see the back."
+				"default": "Hover to see the back.",
+				"group": "Front"
 			},
 			{
 				"key": "backTitle",
-				"label": "Back heading",
+				"label": "Heading",
 				"type": "text",
-				"default": "Back side"
+				"default": "Back side",
+				"group": "Back"
 			},
 			{
 				"key": "backText",
-				"label": "Back text",
+				"label": "Text",
 				"type": "textarea",
-				"default": "More details go here."
+				"default": "More details go here.",
+				"group": "Back"
 			},
 			{
 				"key": "buttonText",
 				"label": "Back button text",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Back"
 			},
 			{
 				"key": "buttonLink",
-				"label": "Back button link",
+				"label": "Button link",
 				"type": "link",
 				"default": {
 					"url": "",
 					"target": "",
 					"rel": ""
-				}
+				},
+				"group": "Back"
 			},
 			{
 				"key": "direction",
-				"label": "Flip direction",
+				"label": "Direction",
 				"type": "select",
 				"default": "right",
 				"options": [
@@ -7137,11 +7739,12 @@
 						"value": "down",
 						"label": "Flip Down"
 					}
-				]
+				],
+				"group": "Flip"
 			},
 			{
 				"key": "effect",
-				"label": "Flip effect",
+				"label": "Effect",
 				"type": "select",
 				"default": "classic",
 				"options": [
@@ -7154,18 +7757,20 @@
 						"label": "3d"
 					}
 				],
-				"tab": "style"
+				"tab": "style",
+				"group": "Design"
 			},
 			{
 				"key": "minHeight",
-				"label": "Minimum height",
+				"label": "Min height",
 				"type": "number",
 				"default": 260,
 				"min": 80,
 				"max": 1000,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
+				"tab": "style",
+				"group": "Design"
 			}
 		],
 		"styleGroups": [
@@ -7227,32 +7832,31 @@
 						"key": "title",
 						"label": "Title",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"cols": 2
 					},
 					{
 						"key": "caption",
 						"label": "Caption",
 						"type": "text",
-						"default": ""
+						"default": "",
+						"cols": 2
 					}
 				],
 				"title_key": "caption",
-				"bulk_image": "image"
+				"bulk_image": "image",
+				"group": "Pictures"
 			},
 			{
 				"key": "limit",
-				"label": "Number of items (-1 = all)",
+				"label": "Number of items",
 				"type": "number",
 				"default": -1,
 				"min": -1,
 				"max": 100,
-				"step": 1
-			},
-			{
-				"key": "moreText",
-				"label": "Load More button text",
-				"type": "text",
-				"default": "Load More"
+				"step": 1,
+				"group": "Paging",
+				"help": "-1 shows all."
 			},
 			{
 				"key": "pagination",
@@ -7262,13 +7866,21 @@
 				"options": [
 					{
 						"value": "button",
-						"label": "Load More Button"
+						"label": "Button"
 					},
 					{
 						"value": "infinite",
-						"label": "Infinite Scrolling"
+						"label": "Infinite"
 					}
-				]
+				],
+				"group": "Paging"
+			},
+			{
+				"key": "moreText",
+				"label": "Button text",
+				"type": "text",
+				"default": "Load More",
+				"group": "Paging"
 			},
 			{
 				"key": "layout",
@@ -7284,27 +7896,8 @@
 						"value": "masonry",
 						"label": "Masonry"
 					}
-				]
-			},
-			{
-				"key": "columns",
-				"label": "Columns",
-				"type": "number",
-				"default": 3,
-				"min": 1,
-				"max": 6,
-				"step": 1
-			},
-			{
-				"key": "spacing",
-				"label": "Column spacing",
-				"type": "number",
-				"default": 10,
-				"min": 0,
-				"max": 300,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
+				],
+				"group": "Layout"
 			},
 			{
 				"key": "pictureSize",
@@ -7320,7 +7913,60 @@
 						"value": "fixed",
 						"label": "Fixed"
 					}
-				]
+				],
+				"group": "Layout"
+			},
+			{
+				"key": "lightboxText",
+				"label": "Lightbox text",
+				"type": "select",
+				"default": "none",
+				"options": [
+					{
+						"value": "inherit",
+						"label": "Site default"
+					},
+					{
+						"value": "none",
+						"label": "None"
+					},
+					{
+						"value": "titles",
+						"label": "Titles"
+					},
+					{
+						"value": "captions",
+						"label": "Captions"
+					},
+					{
+						"value": "title_and_caption",
+						"label": "Both"
+					}
+				],
+				"group": "Layout"
+			},
+			{
+				"key": "columns",
+				"label": "Columns",
+				"type": "number",
+				"default": 3,
+				"min": 1,
+				"max": 6,
+				"step": 1,
+				"group": "Design",
+				"tab": "style"
+			},
+			{
+				"key": "spacing",
+				"label": "Column spacing",
+				"type": "number",
+				"default": 10,
+				"min": 0,
+				"max": 300,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Design"
 			},
 			{
 				"key": "hover",
@@ -7345,35 +7991,8 @@
 						"label": "Lift Up"
 					}
 				],
-				"tab": "style"
-			},
-			{
-				"key": "lightboxText",
-				"label": "Lightbox text",
-				"type": "select",
-				"default": "none",
-				"options": [
-					{
-						"value": "inherit",
-						"label": "Use Lightbox options"
-					},
-					{
-						"value": "none",
-						"label": "None"
-					},
-					{
-						"value": "titles",
-						"label": "Titles"
-					},
-					{
-						"value": "captions",
-						"label": "Captions"
-					},
-					{
-						"value": "title_and_caption",
-						"label": "Titles & Captions"
-					}
-				]
+				"tab": "style",
+				"group": "Design"
 			}
 		],
 		"styleGroups": [
@@ -7514,55 +8133,66 @@
 						"default": ""
 					}
 				],
-				"title_key": "title"
+				"title_key": "title",
+				"group": "Slides"
 			},
 			{
 				"key": "columns",
-				"label": "Visible slides",
+				"label": "Visible",
 				"type": "number",
 				"default": 4,
 				"min": 1,
 				"max": 6,
-				"step": 1
+				"step": 1,
+				"group": "Playback",
+				"cols": 2
+			},
+			{
+				"key": "speed",
+				"label": "Speed",
+				"type": "number",
+				"default": 2500,
+				"min": 500,
+				"max": 20000,
+				"step": 1,
+				"unit": "ms",
+				"group": "Playback",
+				"cols": 2
+			},
+			{
+				"key": "autoplay",
+				"label": "Autoplay",
+				"type": "toggle",
+				"default": false,
+				"group": "Playback"
+			},
+			{
+				"key": "showTitle",
+				"label": "Titles",
+				"type": "toggle",
+				"default": false,
+				"group": "Playback",
+				"cols": 2
+			},
+			{
+				"key": "arrows",
+				"label": "Arrows",
+				"type": "toggle",
+				"default": true,
+				"group": "Playback",
+				"cols": 2
 			},
 			{
 				"key": "gap",
-				"label": "Space between",
+				"label": "Space",
 				"type": "number",
 				"default": 20,
 				"min": 0,
 				"max": 100,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "showTitle",
-				"label": "Show titles",
-				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "arrows",
-				"label": "Show arrows",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "autoplay",
-				"label": "Autoplay",
-				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "speed",
-				"label": "Autoplay speed",
-				"type": "number",
-				"default": 2500,
-				"min": 500,
-				"max": 20000,
-				"step": 1,
-				"unit": "ms"
+				"tab": "style",
+				"group": "Layout"
 			}
 		],
 		"styleGroups": [
@@ -7607,7 +8237,7 @@
 		"schema": [
 			{
 				"key": "chartType",
-				"label": "Chart type",
+				"label": "Type",
 				"type": "select",
 				"default": "bar",
 				"options": [
@@ -7635,19 +8265,23 @@
 						"value": "doughnut",
 						"label": "Doughnut"
 					}
-				]
+				],
+				"group": "Chart"
 			},
 			{
 				"key": "title",
 				"label": "Title",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Chart"
 			},
 			{
 				"key": "labels",
-				"label": "Labels (comma separated)",
+				"label": "Labels",
 				"type": "text",
-				"default": "Jan, Feb, Mar, Apr, May"
+				"default": "Jan, Feb, Mar, Apr, May",
+				"group": "Chart",
+				"help": "Comma separated."
 			},
 			{
 				"key": "datasets",
@@ -7682,11 +8316,12 @@
 						"default": ""
 					}
 				],
-				"title_key": "label"
+				"title_key": "label",
+				"group": "Chart"
 			},
 			{
 				"key": "legend",
-				"label": "Legend position",
+				"label": "Position",
 				"type": "select",
 				"default": "top",
 				"options": [
@@ -7710,13 +8345,15 @@
 						"value": "off",
 						"label": "Off"
 					}
-				]
+				],
+				"group": "Legend"
 			},
 			{
 				"key": "tooltips",
-				"label": "Show tooltips",
+				"label": "Tooltips",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Legend"
 			},
 			{
 				"key": "height",
@@ -7727,7 +8364,8 @@
 				"max": 900,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
+				"tab": "style",
+				"group": "Size"
 			}
 		],
 		"styleGroups": [
@@ -7784,25 +8422,31 @@
 						"value": "lost",
 						"label": "Lost password"
 					}
-				]
+				],
+				"group": "Form"
 			},
 			{
 				"key": "heading",
 				"label": "Heading",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Form"
 			},
 			{
 				"key": "redirect",
-				"label": "Redirect after login (address)",
+				"label": "Redirect to",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Form",
+				"help": "Address after login."
 			},
 			{
 				"key": "links",
-				"label": "Show register / lost password links",
+				"label": "Account links",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Form",
+				"help": "Register and lost password."
 			},
 			{
 				"key": "align",
@@ -7816,13 +8460,14 @@
 					},
 					{
 						"value": "textflow",
-						"label": "Text Flow"
+						"label": "Text flow"
 					}
-				]
+				],
+				"group": "Layout"
 			},
 			{
 				"key": "layout",
-				"label": "Field layout",
+				"label": "Fields",
 				"type": "select",
 				"default": "stacked",
 				"options": [
@@ -7834,25 +8479,31 @@
 						"value": "floated",
 						"label": "Floated"
 					}
-				]
+				],
+				"group": "Layout"
 			},
 			{
 				"key": "showLabels",
-				"label": "Show labels",
+				"label": "Labels",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Layout",
+				"cols": 2
 			},
 			{
 				"key": "showPlaceholders",
-				"label": "Show placeholders",
+				"label": "Placeholder",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Layout",
+				"cols": 2
 			},
 			{
 				"key": "showRemember",
-				"label": "Show \"Remember me\"",
+				"label": "Remember me",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Layout"
 			}
 		],
 		"styleGroups": [
@@ -7894,13 +8545,17 @@
 				"key": "lat",
 				"label": "Latitude",
 				"type": "text",
-				"default": "13.7563"
+				"default": "13.7563",
+				"group": "Location",
+				"cols": 2
 			},
 			{
 				"key": "lng",
 				"label": "Longitude",
 				"type": "text",
-				"default": "100.5018"
+				"default": "100.5018",
+				"group": "Location",
+				"cols": 2
 			},
 			{
 				"key": "zoom",
@@ -7909,18 +8564,8 @@
 				"default": 13,
 				"min": 1,
 				"max": 19,
-				"step": 1
-			},
-			{
-				"key": "height",
-				"label": "Height",
-				"type": "number",
-				"default": 400,
-				"min": 150,
-				"max": 1200,
 				"step": 1,
-				"unit": "px",
-				"tab": "style"
+				"group": "Location"
 			},
 			{
 				"key": "mapStyle",
@@ -7938,7 +8583,7 @@
 					},
 					{
 						"value": "osm-de",
-						"label": "OSM Deutschland"
+						"label": "OSM German"
 					},
 					{
 						"value": "stamen-toner",
@@ -7950,7 +8595,7 @@
 					},
 					{
 						"value": "stamen-watercolor",
-						"label": "Stamen Watercolor"
+						"label": "Watercolor"
 					},
 					{
 						"value": "topomap",
@@ -7966,7 +8611,7 @@
 					},
 					{
 						"value": "esri-world",
-						"label": "Esri World Street"
+						"label": "Esri Streets"
 					},
 					{
 						"value": "esri-imagery",
@@ -7978,43 +8623,59 @@
 					},
 					{
 						"value": "mb-streets-v12",
-						"label": "Mapbox Streets"
+						"label": "MB Streets"
 					},
 					{
 						"value": "mb-outdoors-v12",
-						"label": "Mapbox Outdoors"
+						"label": "MB Outdoors"
 					},
 					{
 						"value": "mb-light-v11",
-						"label": "Mapbox Light"
+						"label": "MB Light"
 					},
 					{
 						"value": "mb-dark-v11",
-						"label": "Mapbox Dark"
+						"label": "MB Dark"
 					},
 					{
 						"value": "mb-satellite-streets-v12",
-						"label": "Mapbox Satellite Streets"
+						"label": "MB Satellite"
 					}
-				]
+				],
+				"group": "Location"
 			},
 			{
 				"key": "marker",
 				"label": "Show marker",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Marker"
 			},
 			{
 				"key": "popup",
-				"label": "Marker popup text",
+				"label": "Popup text",
 				"type": "textarea",
-				"default": ""
+				"default": "",
+				"group": "Marker"
 			},
 			{
 				"key": "scrollZoom",
-				"label": "Zoom with the mouse wheel",
+				"label": "Wheel zoom",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Behaviour"
+			},
+			{
+				"key": "height",
+				"label": "Height",
+				"type": "number",
+				"default": 400,
+				"min": 150,
+				"max": 1200,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Size"
 			}
 		],
 		"styleGroups": [
@@ -8243,31 +8904,196 @@
 		},
 		"schema": [
 			{
-				"key": "categories",
-				"label": "Categories (slugs, comma separated; empty = all)",
-				"type": "text",
-				"default": ""
+				"key": "layout",
+				"label": "Layout",
+				"type": "select",
+				"default": "grid",
+				"options": [
+					{
+						"value": "grid",
+						"label": "Grid"
+					},
+					{
+						"value": "masonry",
+						"label": "Masonry"
+					},
+					{
+						"value": "carousel",
+						"label": "Carousel"
+					}
+				],
+				"group": "Layout",
+				"cols": 2
 			},
 			{
-				"key": "skills",
-				"label": "Skills (slugs, comma separated; empty = all)",
-				"type": "text",
-				"default": ""
+				"key": "imageSize",
+				"label": "Picture size",
+				"type": "select",
+				"default": "full",
+				"options": [
+					{
+						"value": "cropped",
+						"label": "Fixed"
+					},
+					{
+						"value": "full",
+						"label": "Auto"
+					}
+				],
+				"group": "Layout",
+				"cols": 2
 			},
 			{
-				"key": "tags",
-				"label": "Tags (slugs, comma separated; empty = all)",
-				"type": "text",
-				"default": ""
+				"key": "textLayout",
+				"label": "Text layout",
+				"type": "select",
+				"default": "unboxed",
+				"options": [
+					{
+						"value": "no_text",
+						"label": "No Text"
+					},
+					{
+						"value": "boxed",
+						"label": "Boxed"
+					},
+					{
+						"value": "unboxed",
+						"label": "Unboxed"
+					}
+				],
+				"group": "Layout",
+				"cols": 2
+			},
+			{
+				"key": "columns",
+				"label": "Columns",
+				"type": "number",
+				"default": 3,
+				"min": 1,
+				"max": 6,
+				"step": 1,
+				"group": "Layout",
+				"cols": 2
+			},
+			{
+				"key": "card",
+				"label": "Card style",
+				"type": "select",
+				"default": "default",
+				"options": [
+					{
+						"value": "default",
+						"label": "Image + text"
+					},
+					{
+						"value": "app",
+						"label": "App card"
+					}
+				],
+				"group": "Layout",
+				"help": "App card shows a number, initial, chips and a link."
+			},
+			{
+				"key": "titleDisplay",
+				"label": "Title display",
+				"type": "select",
+				"default": "all",
+				"options": [
+					{
+						"value": "all",
+						"label": "Both"
+					},
+					{
+						"value": "title",
+						"label": "Title only"
+					},
+					{
+						"value": "cats",
+						"label": "Categories"
+					},
+					{
+						"value": "none",
+						"label": "None"
+					}
+				],
+				"group": "Layout"
+			},
+			{
+				"key": "content",
+				"label": "Text display",
+				"type": "select",
+				"default": "excerpt",
+				"options": [
+					{
+						"value": "full_content",
+						"label": "Full Content"
+					},
+					{
+						"value": "excerpt",
+						"label": "Excerpt"
+					},
+					{
+						"value": "no_text",
+						"label": "No Text"
+					}
+				],
+				"group": "Text",
+				"cols": 2
+			},
+			{
+				"key": "excerptLength",
+				"label": "Excerpt words",
+				"type": "number",
+				"default": 10,
+				"min": 0,
+				"max": 500,
+				"step": 1,
+				"group": "Text",
+				"cols": 2
+			},
+			{
+				"key": "stripHtml",
+				"label": "Strip HTML",
+				"type": "toggle",
+				"default": true,
+				"group": "Text"
 			},
 			{
 				"key": "number",
-				"label": "Items per page (-1 = all, 0 = Settings > Reading)",
+				"label": "Per page",
 				"type": "number",
 				"default": 10,
 				"min": -1,
 				"max": 50,
-				"step": 1
+				"step": 1,
+				"group": "Posts",
+				"help": "-1 = all, 0 = Settings > Reading."
+			},
+			{
+				"key": "pagination",
+				"label": "Pagination",
+				"type": "select",
+				"default": "pagination",
+				"options": [
+					{
+						"value": "pagination",
+						"label": "Pagination"
+					},
+					{
+						"value": "infinite_scroll",
+						"label": "Infinite Scroll"
+					},
+					{
+						"value": "load_more_button",
+						"label": "Load more"
+					},
+					{
+						"value": "none",
+						"label": "None"
+					}
+				],
+				"group": "Posts"
 			},
 			{
 				"key": "orderby",
@@ -8291,7 +9117,9 @@
 						"value": "rand",
 						"label": "Random"
 					}
-				]
+				],
+				"group": "Posts",
+				"cols": 2
 			},
 			{
 				"key": "order",
@@ -8307,167 +9135,33 @@
 						"value": "ASC",
 						"label": "Ascending"
 					}
-				]
-			},
-			{
-				"key": "columns",
-				"label": "Columns",
-				"type": "number",
-				"default": 3,
-				"min": 1,
-				"max": 6,
-				"step": 1
-			},
-			{
-				"key": "spacing",
-				"label": "Column spacing",
-				"type": "number",
-				"default": 30,
-				"min": 0,
-				"max": 300,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "imageSize",
-				"label": "Featured image size",
-				"type": "select",
-				"default": "full",
-				"options": [
-					{
-						"value": "cropped",
-						"label": "Fixed"
-					},
-					{
-						"value": "full",
-						"label": "Auto"
-					}
-				]
-			},
-			{
-				"key": "textLayout",
-				"label": "Text layout",
-				"type": "select",
-				"default": "unboxed",
-				"options": [
-					{
-						"value": "no_text",
-						"label": "No Text"
-					},
-					{
-						"value": "boxed",
-						"label": "Boxed"
-					},
-					{
-						"value": "unboxed",
-						"label": "Unboxed"
-					}
-				]
-			},
-			{
-				"key": "content",
-				"label": "Text display",
-				"type": "select",
-				"default": "excerpt",
-				"options": [
-					{
-						"value": "full_content",
-						"label": "Full Content"
-					},
-					{
-						"value": "excerpt",
-						"label": "Excerpt"
-					},
-					{
-						"value": "no_text",
-						"label": "No Text"
-					}
-				]
-			},
-			{
-				"key": "excerptLength",
-				"label": "Excerpt length (words)",
-				"type": "number",
-				"default": 10,
-				"min": 0,
-				"max": 500,
-				"step": 1
-			},
-			{
-				"key": "stripHtml",
-				"label": "Strip HTML from excerpt",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "titleDisplay",
-				"label": "Title display",
-				"type": "select",
-				"default": "all",
-				"options": [
-					{
-						"value": "all",
-						"label": "Title and Categories"
-					},
-					{
-						"value": "title",
-						"label": "Only Title"
-					},
-					{
-						"value": "cats",
-						"label": "Only Categories"
-					},
-					{
-						"value": "none",
-						"label": "None"
-					}
-				]
-			},
-			{
-				"key": "align",
-				"label": "Text alignment",
-				"type": "select",
-				"default": "left",
-				"options": [
-					{
-						"value": "left",
-						"label": "Left"
-					},
-					{
-						"value": "center",
-						"label": "Center"
-					},
-					{
-						"value": "right",
-						"label": "Right"
-					}
 				],
-				"tab": "style"
+				"group": "Posts",
+				"cols": 2
 			},
 			{
-				"key": "pagination",
-				"label": "Pagination type",
-				"type": "select",
-				"default": "pagination",
-				"options": [
-					{
-						"value": "pagination",
-						"label": "Pagination"
-					},
-					{
-						"value": "infinite_scroll",
-						"label": "Infinite Scroll"
-					},
-					{
-						"value": "load_more_button",
-						"label": "Load More Button"
-					},
-					{
-						"value": "none",
-						"label": "None"
-					}
-				]
+				"key": "categories",
+				"label": "Categories",
+				"type": "text",
+				"default": "",
+				"group": "Posts",
+				"help": "Slugs, comma separated. Empty = all."
+			},
+			{
+				"key": "skills",
+				"label": "Skills",
+				"type": "text",
+				"default": "",
+				"group": "Posts",
+				"help": "Slugs, comma separated. Empty = all."
+			},
+			{
+				"key": "tags",
+				"label": "Tags",
+				"type": "text",
+				"default": "",
+				"group": "Posts",
+				"help": "Slugs, comma separated. Empty = all."
 			},
 			{
 				"key": "filters",
@@ -8481,13 +9175,15 @@
 					},
 					{
 						"value": "yes",
-						"label": "Yes (with All)"
+						"label": "With All"
 					},
 					{
 						"value": "yes_no_all",
-						"label": "Yes (without All)"
+						"label": "Without All"
 					}
-				]
+				],
+				"group": "Filters",
+				"cols": 2
 			},
 			{
 				"key": "filterBy",
@@ -8507,27 +9203,45 @@
 						"value": "tag",
 						"label": "Tags"
 					}
-				]
+				],
+				"group": "Filters",
+				"cols": 2
 			},
 			{
-				"key": "layout",
-				"label": "Layout",
+				"key": "spacing",
+				"label": "Spacing",
+				"type": "number",
+				"default": 30,
+				"min": 0,
+				"max": 300,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Design",
+				"cols": 2
+			},
+			{
+				"key": "align",
+				"label": "Alignment",
 				"type": "select",
-				"default": "grid",
+				"default": "left",
 				"options": [
 					{
-						"value": "grid",
-						"label": "Grid"
+						"value": "left",
+						"label": "Left"
 					},
 					{
-						"value": "masonry",
-						"label": "Masonry"
+						"value": "center",
+						"label": "Center"
 					},
 					{
-						"value": "carousel",
-						"label": "Carousel"
+						"value": "right",
+						"label": "Right"
 					}
-				]
+				],
+				"tab": "style",
+				"group": "Design",
+				"cols": 2
 			},
 			{
 				"key": "hover",
@@ -8552,23 +9266,9 @@
 						"label": "None"
 					}
 				],
-				"tab": "style"
-			},
-			{
-				"key": "card",
-				"label": "Card style",
-				"type": "select",
-				"default": "default",
-				"options": [
-					{
-						"value": "default",
-						"label": "Image + text"
-					},
-					{
-						"value": "app",
-						"label": "App card (number, initial, chips, link)"
-					}
-				]
+				"tab": "style",
+				"group": "Design",
+				"cols": 2
 			}
 		],
 		"styleGroups": [
@@ -8761,104 +9461,138 @@
 		},
 		"schema": [
 			{
-				"key": "showPercent",
-				"label": "Show the percent counter",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "showTitle",
-				"label": "Show the current section title",
-				"type": "toggle",
-				"default": true
-			},
-			{
 				"key": "auto",
-				"label": "Detect the sections from the page (strips titled \"02 / Name\")",
+				"label": "Detect sections from the page",
 				"type": "toggle",
-				"default": false
+				"default": false,
+				"group": "Sections"
 			},
 			{
 				"key": "sections",
-				"label": "Sections (one per line: Label | #anchor). Empty uses the elements marked \"Show in section rail\".",
+				"label": "Sections (Label | #anchor, one per line). Empty uses the elements marked \"Show in section rail\".",
 				"type": "textarea",
-				"default": ""
+				"default": "",
+				"group": "Sections"
+			},
+			{
+				"key": "showPercent",
+				"label": "Percent counter",
+				"type": "toggle",
+				"default": true,
+				"group": "Counter and title",
+				"cols": 2
+			},
+			{
+				"key": "showTitle",
+				"label": "Section title",
+				"type": "toggle",
+				"default": true,
+				"group": "Counter and title",
+				"cols": 2
+			},
+			{
+				"key": "showRuler",
+				"label": "Show ruler",
+				"type": "toggle",
+				"default": true,
+				"group": "Ruler",
+				"cols": 2
+			},
+			{
+				"key": "rulerZoom",
+				"label": "Zoom on hover",
+				"type": "toggle",
+				"default": true,
+				"group": "Ruler",
+				"cols": 2
+			},
+			{
+				"key": "hideScrollbar",
+				"label": "Hide scrollbar",
+				"type": "toggle",
+				"default": true,
+				"group": "Ruler",
+				"cols": 2
 			},
 			{
 				"key": "width",
-				"label": "Rail width",
+				"label": "Width",
 				"type": "number",
 				"default": 60,
 				"min": 40,
 				"max": 120,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
+				"tab": "style",
+				"group": "Ruler",
+				"cols": 2
+			},
+			{
+				"key": "side",
+				"label": "Position",
+				"type": "select",
+				"default": "right",
+				"options": [
+					{
+						"value": "right",
+						"label": "Right side of the screen"
+					},
+					{
+						"value": "left",
+						"label": "Left side of the screen"
+					}
+				],
+				"tab": "style",
+				"group": "Ruler",
+				"cols": 2
 			},
 			{
 				"key": "lineColor",
-				"label": "Ruler line color",
+				"label": "Ruler line",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Colours"
 			},
 			{
 				"key": "accentColor",
-				"label": "Marker and percent color",
+				"label": "Marker and percent",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Colours"
 			},
 			{
 				"key": "activeColor",
-				"label": "Hover and active name color",
+				"label": "Hover and active",
 				"type": "color",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Colours"
 			},
 			{
 				"key": "fontFamily",
-				"label": "Font",
-				"type": "select",
+				"label": "Font family",
+				"type": "font",
 				"default": "",
-				"options": [
-					{
-						"value": "",
-						"label": "Global default (mono font)"
-					},
-					{
-						"value": "body",
-						"label": "Body font"
-					},
-					{
-						"value": "heading",
-						"label": "Heading font"
-					},
-					{
-						"value": "mono",
-						"label": "Mono font"
-					},
-					{
-						"value": "accent",
-						"label": "Accent font"
-					},
-					{
-						"value": "subheading",
-						"label": "Subheading font"
-					}
-				],
-				"tab": "style"
+				"tab": "style",
+				"group": "Text"
 			},
 			{
 				"key": "fontSize",
-				"label": "Font size (px, empty = global)",
-				"type": "text",
+				"label": "Size",
+				"type": "dimension",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Text",
+				"cols": 2,
+				"units": [
+					"px"
+				]
 			},
 			{
 				"key": "fontWeight",
-				"label": "Font weight",
+				"label": "Weight",
 				"type": "select",
 				"default": "",
 				"options": [
@@ -8891,18 +9625,27 @@
 						"label": "Extra bold 800"
 					}
 				],
-				"tab": "style"
+				"tab": "style",
+				"group": "Text",
+				"cols": 2
 			},
 			{
 				"key": "letterSpacing",
-				"label": "Letter spacing (hundredths of an em, empty = global)",
-				"type": "text",
+				"label": "Spacing",
+				"type": "dimension",
 				"default": "",
-				"tab": "style"
+				"tab": "style",
+				"group": "Text",
+				"cols": 2,
+				"units": [
+					"px",
+					"em",
+					"rem"
+				]
 			},
 			{
 				"key": "textCase",
-				"label": "Text case",
+				"label": "Case",
 				"type": "select",
 				"default": "",
 				"options": [
@@ -8923,60 +9666,32 @@
 						"label": "Capitalize"
 					}
 				],
-				"tab": "style"
-			},
-			{
-				"key": "showRuler",
-				"label": "Show the ruler",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "side",
-				"label": "Ruler position",
-				"type": "select",
-				"default": "right",
-				"options": [
-					{
-						"value": "right",
-						"label": "Right side of the screen"
-					},
-					{
-						"value": "left",
-						"label": "Left side of the screen"
-					}
-				],
-				"tab": "style"
-			},
-			{
-				"key": "rulerZoom",
-				"label": "Zoom to a full-page overview on hover",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "hideScrollbar",
-				"label": "Hide the browser scrollbar",
-				"type": "toggle",
-				"default": true
+				"tab": "style",
+				"group": "Text",
+				"cols": 2
 			},
 			{
 				"key": "fly",
 				"label": "Flying text",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Effects",
+				"cols": 2
 			},
 			{
 				"key": "heroFlight",
-				"label": "Hero wordmark flight",
+				"label": "Hero flight",
 				"type": "toggle",
-				"default": true
+				"default": true,
+				"group": "Effects",
+				"cols": 2
 			},
 			{
 				"key": "hero",
-				"label": "Hero word anchor (the CSS ID of the big word, for example wordmark)",
+				"label": "Hero word anchor (CSS ID, for example wordmark)",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Effects"
 			}
 		],
 		"styleGroups": [
@@ -9020,12 +9735,25 @@
 		"schema": [
 			{
 				"key": "count",
-				"label": "Number of objects",
+				"label": "Objects",
 				"type": "number",
 				"default": 18,
 				"min": 4,
 				"max": 60,
-				"step": 1
+				"step": 1,
+				"group": "Objects",
+				"cols": 2
+			},
+			{
+				"key": "speed",
+				"label": "Speed",
+				"type": "number",
+				"default": 3,
+				"min": 1,
+				"max": 10,
+				"step": 1,
+				"group": "Objects",
+				"cols": 2
 			},
 			{
 				"key": "shapes",
@@ -9061,86 +9789,95 @@
 						"value": "tile",
 						"label": "App tiles"
 					}
-				]
+				],
+				"group": "Objects"
 			},
 			{
 				"key": "colors",
-				"label": "Colours (comma separated hex)",
+				"label": "Colours",
 				"type": "text",
-				"default": "#7fb0ff,#ff8a70,#b69cff,#ffc14d,#3fe6ae,#ff7ab8"
+				"default": "#7fb0ff,#ff8a70,#b69cff,#ffc14d,#3fe6ae,#ff7ab8",
+				"group": "Objects",
+				"help": "Hex colours, comma separated."
+			},
+			{
+				"key": "orbit",
+				"label": "Orbit rings",
+				"type": "toggle",
+				"default": false,
+				"group": "Orbit rings",
+				"help": "Objects ride slow coloured rings."
+			},
+			{
+				"key": "orbitColors",
+				"label": "Ring colours",
+				"type": "text",
+				"default": "#3a56ff,#9d4cff,#00a873,#d4473a",
+				"group": "Orbit rings",
+				"help": "Hex colours, comma separated."
+			},
+			{
+				"key": "repel",
+				"label": "Avoid pointer",
+				"type": "toggle",
+				"default": true,
+				"group": "Behaviour"
+			},
+			{
+				"key": "asBackground",
+				"label": "Section background",
+				"type": "toggle",
+				"default": false,
+				"group": "Behaviour",
+				"help": "Fills the section behind its content."
 			},
 			{
 				"key": "minSize",
-				"label": "Smallest size",
+				"label": "Smallest",
 				"type": "number",
 				"default": 24,
 				"min": 8,
 				"max": 200,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
+				"tab": "style",
+				"group": "Size",
+				"cols": 2
 			},
 			{
 				"key": "maxSize",
-				"label": "Largest size",
+				"label": "Largest",
 				"type": "number",
 				"default": 64,
 				"min": 8,
 				"max": 300,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
-			},
-			{
-				"key": "speed",
-				"label": "Speed",
-				"type": "number",
-				"default": 3,
-				"min": 1,
-				"max": 10,
-				"step": 1
-			},
-			{
-				"key": "orbit",
-				"label": "Orbit rings (objects ride slow coloured rings)",
-				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "orbitColors",
-				"label": "Ring colours (comma separated hex)",
-				"type": "text",
-				"default": "#3a56ff,#9d4cff,#00a873,#d4473a"
-			},
-			{
-				"key": "repel",
-				"label": "Move away from the pointer",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "asBackground",
-				"label": "Fill the section behind its content",
-				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "fullWidth",
-				"label": "Stretch to the full page width (background)",
-				"type": "toggle",
-				"default": false,
-				"tab": "style"
+				"tab": "style",
+				"group": "Size",
+				"cols": 2
 			},
 			{
 				"key": "height",
-				"label": "Height (when not a background)",
+				"label": "Height",
 				"type": "number",
 				"default": 420,
 				"min": 120,
 				"max": 1200,
 				"step": 1,
 				"unit": "px",
-				"tab": "style"
+				"tab": "style",
+				"group": "Size",
+				"help": "Not used as a background."
+			},
+			{
+				"key": "fullWidth",
+				"label": "Full page width",
+				"type": "toggle",
+				"default": false,
+				"tab": "style",
+				"group": "Size",
+				"help": "Background only."
 			}
 		],
 		"styleGroups": [
@@ -9478,58 +10215,67 @@
 						}
 					}
 				],
-				"title_key": "text"
+				"title_key": "text",
+				"group": "Languages"
 			},
 			{
 				"key": "current",
-				"label": "Current language code (empty = site language)",
+				"label": "Current code",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Languages",
+				"help": "Empty: site language."
 			},
 			{
 				"key": "show",
-				"label": "Trigger shows",
+				"label": "Shows",
 				"type": "select",
 				"default": "name",
 				"options": [
 					{
 						"value": "name",
-						"label": "Language name"
+						"label": "Name"
 					},
 					{
 						"value": "code",
-						"label": "Language code (EN)"
+						"label": "Code (EN)"
 					}
-				]
+				],
+				"group": "Trigger"
+			},
+			{
+				"key": "globe",
+				"label": "Globe",
+				"type": "toggle",
+				"default": true,
+				"group": "Trigger",
+				"cols": 2
+			},
+			{
+				"key": "caret",
+				"label": "Arrow",
+				"type": "toggle",
+				"default": true,
+				"group": "Trigger",
+				"cols": 2
 			},
 			{
 				"key": "panelAlign",
-				"label": "List alignment",
+				"label": "List align",
 				"type": "select",
 				"default": "left",
 				"options": [
 					{
 						"value": "left",
-						"label": "Left edge of the trigger"
+						"label": "Left edge"
 					},
 					{
 						"value": "right",
-						"label": "Right edge of the trigger"
+						"label": "Right edge"
 					}
 				],
-				"tab": "style"
-			},
-			{
-				"key": "globe",
-				"label": "Globe icon",
-				"type": "toggle",
-				"default": true
-			},
-			{
-				"key": "caret",
-				"label": "Arrow on the trigger",
-				"type": "toggle",
-				"default": true
+				"tab": "style",
+				"group": "List"
 			}
 		],
 		"styleGroups": [
@@ -9922,19 +10668,48 @@
 				"key": "placeholder",
 				"label": "Placeholder",
 				"type": "text",
-				"default": "you@example.com"
+				"default": "you@example.com",
+				"group": "Fields"
 			},
 			{
 				"key": "button",
 				"label": "Button text",
 				"type": "text",
-				"default": "Subscribe"
+				"default": "Subscribe",
+				"group": "Fields"
+			},
+			{
+				"key": "layout",
+				"label": "Layout",
+				"type": "select",
+				"default": "inline",
+				"options": [
+					{
+						"value": "inline",
+						"label": "One row"
+					},
+					{
+						"value": "stacked",
+						"label": "Stacked"
+					}
+				],
+				"group": "Fields"
+			},
+			{
+				"key": "note",
+				"label": "Small print",
+				"type": "text",
+				"default": "",
+				"group": "Fields",
+				"help": "Optional."
 			},
 			{
 				"key": "action",
 				"label": "Form address (empty = demo)",
 				"type": "text",
-				"default": ""
+				"default": "",
+				"group": "Form",
+				"help": "Empty: demo only."
 			},
 			{
 				"key": "method",
@@ -9950,53 +10725,37 @@
 						"value": "get",
 						"label": "GET"
 					}
-				]
+				],
+				"group": "Form"
 			},
 			{
 				"key": "fieldName",
-				"label": "Email field name",
+				"label": "Field name",
 				"type": "text",
-				"default": "email"
+				"default": "email",
+				"group": "Form"
 			},
 			{
 				"key": "hiddenFields",
-				"label": "Hidden fields (name=value, one per line)",
+				"label": "Hidden fields",
 				"type": "textarea",
-				"default": ""
+				"default": "",
+				"group": "Form",
+				"help": "name=value, one per line."
 			},
 			{
 				"key": "newTab",
-				"label": "Open the result in a new tab",
+				"label": "New tab",
 				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "layout",
-				"label": "Layout",
-				"type": "select",
-				"default": "inline",
-				"options": [
-					{
-						"value": "inline",
-						"label": "Field and button in a row"
-					},
-					{
-						"value": "stacked",
-						"label": "Stacked"
-					}
-				]
+				"default": false,
+				"group": "Form"
 			},
 			{
 				"key": "success",
-				"label": "Thank-you message",
+				"label": "Thank you",
 				"type": "text",
-				"default": "Thanks! You are on the list."
-			},
-			{
-				"key": "note",
-				"label": "Small print (optional)",
-				"type": "text",
-				"default": ""
+				"default": "Thanks! You are on the list.",
+				"group": "After sending"
 			}
 		],
 		"styleGroups": [
@@ -10747,77 +11506,6 @@
 		},
 		"schema": [
 			{
-				"key": "layout",
-				"label": "Layout",
-				"type": "select",
-				"default": "icon-on-top",
-				"options": [
-					{
-						"value": "icon-on-top",
-						"label": "Icon on top"
-					},
-					{
-						"value": "icon-on-side",
-						"label": "Icon on side"
-					},
-					{
-						"value": "icon-with-title",
-						"label": "Icon with title"
-					},
-					{
-						"value": "icon-boxed",
-						"label": "Icon boxed"
-					},
-					{
-						"value": "clean-vertical",
-						"label": "Clean vertical"
-					},
-					{
-						"value": "clean-horizontal",
-						"label": "Clean horizontal"
-					}
-				]
-			},
-			{
-				"key": "columns",
-				"label": "Columns",
-				"type": "number",
-				"default": 3,
-				"min": 1,
-				"max": 6,
-				"step": 1
-			},
-			{
-				"key": "iconColor",
-				"label": "Icon colour",
-				"type": "color",
-				"default": "",
-				"tab": "style"
-			},
-			{
-				"key": "circle",
-				"label": "Icons in a circle",
-				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "outline",
-				"label": "Icons in an outlined box",
-				"type": "toggle",
-				"default": false
-			},
-			{
-				"key": "iconSize",
-				"label": "Icon size",
-				"type": "number",
-				"default": 32,
-				"min": 12,
-				"max": 96,
-				"step": 1,
-				"unit": "px",
-				"tab": "style"
-			},
-			{
 				"key": "boxes",
 				"label": "Boxes",
 				"type": "repeater",
@@ -10894,7 +11582,87 @@
 						"default": ""
 					}
 				],
-				"title_key": "title"
+				"title_key": "title",
+				"group": "Boxes"
+			},
+			{
+				"key": "layout",
+				"label": "Layout",
+				"type": "select",
+				"default": "icon-on-top",
+				"options": [
+					{
+						"value": "icon-on-top",
+						"label": "Icon on top"
+					},
+					{
+						"value": "icon-on-side",
+						"label": "Icon on side"
+					},
+					{
+						"value": "icon-with-title",
+						"label": "Icon with title"
+					},
+					{
+						"value": "icon-boxed",
+						"label": "Icon boxed"
+					},
+					{
+						"value": "clean-vertical",
+						"label": "Clean on top"
+					},
+					{
+						"value": "clean-horizontal",
+						"label": "Clean on side"
+					}
+				],
+				"group": "Layout"
+			},
+			{
+				"key": "columns",
+				"label": "Columns",
+				"type": "number",
+				"default": 3,
+				"min": 1,
+				"max": 6,
+				"step": 1,
+				"group": "Layout"
+			},
+			{
+				"key": "iconColor",
+				"label": "Icon colour",
+				"type": "color",
+				"default": "",
+				"tab": "style",
+				"group": "Icon"
+			},
+			{
+				"key": "iconSize",
+				"label": "Icon size",
+				"type": "number",
+				"default": 32,
+				"min": 12,
+				"max": 96,
+				"step": 1,
+				"unit": "px",
+				"tab": "style",
+				"group": "Icon"
+			},
+			{
+				"key": "circle",
+				"label": "Circle",
+				"type": "toggle",
+				"default": false,
+				"group": "Icon",
+				"tab": "style"
+			},
+			{
+				"key": "outline",
+				"label": "Outlined box",
+				"type": "toggle",
+				"default": false,
+				"group": "Icon",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [

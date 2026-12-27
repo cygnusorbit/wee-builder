@@ -50,7 +50,33 @@ final class Counter extends Element {
 		return __( 'Counter', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. wee-patch-1467: help rows full width. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Number', 'wee-builder' ) => array(
+					'start' => array( 2, __( 'Start', 'wee-builder' ) ),
+					'end' => array( 2, __( 'End', 'wee-builder' ) ),
+					'duration' => array( 1, '' ),
+					'liveRate' => array( 1, __( 'Live rate', 'wee-builder' ) ),
+					'separator' => array( 1, '' ),
+				),
+				__( 'Text', 'wee-builder' ) => array(
+					'prefix' => array( 2, '' ),
+					'suffix' => array( 2, '' ),
+					'title' => array( 1, '' ),
+					'icon' => array( 1, '' ),
+				),
+			),
+			array(
+				'liveRate' => __( 'Keeps counting after the animation.', 'wee-builder' ),
+			),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			array(
 				'key'     => 'start',

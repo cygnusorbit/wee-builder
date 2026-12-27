@@ -23,7 +23,32 @@ final class Person extends WidgetBase {
 		return __( 'Person', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Person', 'wee-builder' ) => array(
+					'image' => array( 1, '' ),
+					'name' => array( 1, '' ),
+					'title' => array( 1, '' ),
+					'text' => array( 1, '' ),
+				),
+				__( 'Social links', 'wee-builder' ) => array(
+					'items' => array( 1, '' ),
+					'newTab' => array( 1, __( 'New tab', 'wee-builder' ) ),
+					'iconPosition' => array( 1, __( 'Position', 'wee-builder' ) ),
+				),
+				__( 'Layout', 'wee-builder' ) => array(
+					'align' => array( 1, __( 'Alignment', 'wee-builder' ) ),
+				),
+			),
+			array(),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		$social = ( new SocialIcons() )->schema()[0];
 
 		$social['label']   = __( 'Social links', 'wee-builder' );

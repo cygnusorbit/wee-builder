@@ -78,7 +78,31 @@ final class SocialIcons extends Element {
 		);
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Profiles', 'wee-builder' ) => array(
+					'items' => array( 1, '' ),
+				),
+				__( 'Links', 'wee-builder' ) => array(
+					'newTab' => array( 1, __( 'New tab', 'wee-builder' ) ),
+					'tooltip' => array( 1, '' ),
+				),
+				__( 'Icon', 'wee-builder' ) => array(
+					'size' => array( 1, '' ),
+					'fill' => array( 1, __( 'Fill the box', 'wee-builder' ) ),
+				),
+			),
+			array(
+				'fill' => __( 'Centred; the whole box is clickable.', 'wee-builder' ),
+			),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			array(
 				'key'         => 'items',

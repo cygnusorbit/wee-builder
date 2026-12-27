@@ -113,7 +113,9 @@ export function FontField( { field, value, onChange, onPatch, own, placeholder, 
 	const standard = STANDARD_FONTS.map( ( s ) => ( { value: stackValue( s ), label: s, group: __( 'Standard Fonts', 'wee-builder' ) } ) );
 	const google = googleOptions();
 	const custom = customFontOptions( gs );
-	const current = typeof value === 'string' ? value : '';
+	const raw = typeof value === 'string' && value !== 'inherit' ? value : ''; // wee-patch-1461: old Accordion value
+	const legacy = /^[a-z]+$/.test( raw ) ? 'var(--wee-font-' + raw + ')' : ''; // wee-patch-1442
+	const current = legacy && options.some( ( o ) => o.value === legacy ) ? legacy : raw;
 	const known = current === '' || options.some( ( o ) => o.value === current ) || standard.some( ( o ) => o.value === current ) || google.some( ( o ) => o.value === current ) || custom.some( ( o ) => o.value === current );
 	const inherited = options.find( ( o ) => o.value === placeholder );
 	const sets = __( 'Typography Sets', 'wee-builder' );

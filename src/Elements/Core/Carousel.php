@@ -23,7 +23,31 @@ final class Carousel extends WidgetBase {
 		return __( 'Carousel', 'wee-builder' );
 	}
 
+	/** wee-patch-1464: compact panel groups, short labels and choices. */
 	public function schema(): array {
+		return self::panel_apply(
+			$this->raw_schema(),
+			array(
+				__( 'Slides', 'wee-builder' ) => array(
+					'items' => array( 1, '' ),
+				),
+				__( 'Playback', 'wee-builder' ) => array(
+					'columns' => array( 2, __( 'Visible', 'wee-builder' ) ),
+					'speed' => array( 2, __( 'Speed', 'wee-builder' ) ),
+					'autoplay' => array( 1, '' ),
+					'showTitle' => array( 2, __( 'Titles', 'wee-builder' ) ),
+					'arrows' => array( 2, __( 'Arrows', 'wee-builder' ) ),
+				),
+				__( 'Layout', 'wee-builder' ) => array(
+					'gap' => array( 1, __( 'Space', 'wee-builder' ) ),
+				),
+			),
+			array(),
+			array(),
+		);
+	}
+
+	protected function raw_schema(): array {
 		return array(
 			array(
 				'key'         => 'items',
