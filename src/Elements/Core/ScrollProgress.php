@@ -47,4 +47,9 @@ final class ScrollProgress extends WidgetBase {
 
 		return '<div class="wee-scroll-progress wee-scroll-progress--' . $edge . '" data-wee-scroll-progress role="progressbar" aria-label="' . esc_attr__( 'Reading progress', 'wee-builder' ) . '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:' . $height . 'px"><div class="wee-scroll-progress__fill"></div></div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'height' );
+	}
 }

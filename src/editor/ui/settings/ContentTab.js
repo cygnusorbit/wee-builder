@@ -13,9 +13,15 @@ import { DynamicBinding, tagsForField, nextDynamic } from './DynamicBinding';
 import { SlideToggle } from '../SlideToggle';
 import { REL_TOKENS } from '../fields/LinkField';
 import { fieldChanged, advancedChanged } from '../../model/defaults';
+import { SectionParts } from './SectionParts';
+
+/** wee-patch-1380: each element marks its own look settings; colours are always look. */
+export function tabOf( field ) {
+	return field.tab || ( field.type === 'color' ? 'style' : 'content' );
+}
 
 export function fieldsForTab( element, tab ) {
-	return ( element.schema || [] ).filter( ( f ) => ( f.tab || 'content' ) === tab );
+	return ( element.schema || [] ).filter( ( f ) => tabOf( f ) === tab );
 }
 
 const SETTINGS_TYPES = [ 'select', 'toggle', 'number', 'choose', 'url', 'link' ];
@@ -180,6 +186,25 @@ function CompositeLinkItem( { node, element, field } ) {
 	);
 }
 
+/** One element's General fields, the same ones it shows when selected (wee-patch-1379). */
+export function ElementFields( { node, element } ) {
+	const fields = fieldsForTab( element, 'content' );
+	const parts = linkParts( fields );
+	const consumed = parts ? [ parts.url, parts.newTab, parts.rel ].filter( Boolean ) : [];
+	return (
+		<>
+			{ fields.filter( ( f ) => ! consumed.includes( f ) ).map( ( field ) => (
+				field.type === 'link' ? (
+					<CompositeLinkItem key={ field.key } node={ node } element={ element } field={ field } />
+				) : (
+					<FieldItem key={ field.key } node={ node } element={ element } field={ field } />
+				)
+			) ) }
+			{ parts ? <LinkItem node={ node } element={ element } parts={ parts } /> : null }
+		</>
+	);
+}
+
 export function ContentTab( { node, element } ) {
 	const dispatch = useDispatch();
 	const fields = fieldsForTab( element, 'content' );
@@ -194,6 +219,7 @@ export function ContentTab( { node, element } ) {
 	const settingsModified = fields.some( ( f ) => sectionOf( f, element.type ) === 'settings' && fieldChanged( node, element, f ) ) || advancedChanged( node, element, [ 'cssClass', 'hideOn', 'dynamic', 'railShow', 'railLabel' ] );
 	return (
 		<div className="wee-general-tab">
+			<SectionParts node={ node } />
 			{ contentFields.length ? (
 				<AccordionSection title={ __( 'Content', 'wee-builder' ) } className="wee-section--content" modified={ contentModified } defaultOpen>
 					{ contentFields.map( ( field ) => (

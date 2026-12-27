@@ -1025,4 +1025,9 @@ final class PostsGrid extends Element {
 
 		return $this->card_css( $node ) . '<div class="wee-posts-grid">' . $items . $nav . '</div>'; // wee-patch-876
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'gridGap', 'cardGap', 'titleSize', 'titleWeight', 'titleLineHeight', 'excerptSize', 'metaSize', 'moreWeight', 'pageRadius', 'pageWeight', 'mediaGap', 'titleGap', 'metaGap', 'excerptGap' );
+	}
 }

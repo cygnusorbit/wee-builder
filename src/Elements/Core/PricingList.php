@@ -311,4 +311,9 @@ final class PricingList extends WidgetBase {
 
 		return '<span class="wee-plist__no"' . $aria . '>&#x274C;</span>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'featureStyle', 'iconStyle', 'cellAlign', 'minWidth', 'lineWidth', 'radius', 'buttonBorderWidth' );
+	}
 }

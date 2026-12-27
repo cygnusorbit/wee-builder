@@ -81,4 +81,9 @@ final class GoogleMap extends WidgetBase {
 
 		return '<div class="wee-google-map" style="height:' . $this->int( $node, 'height', 400, 150, 1200 ) . 'px">' . $map . '</div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'height' );
+	}
 }

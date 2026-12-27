@@ -59,4 +59,9 @@ final class StickyBar extends WidgetBase {
 
 		return '<div class="' . esc_attr( $class ) . '" data-wee-sticky data-after="' . $after . '" data-up="' . ( $up ? '1' : '0' ) . '">' . $children_html . '</div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'shadow' );
+	}
 }

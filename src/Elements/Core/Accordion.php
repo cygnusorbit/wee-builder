@@ -178,4 +178,9 @@ final class Accordion extends PanelItems {
 
 		return '<div class="' . $class . '" data-wee-accordion' . ( $single ? ' data-wee-accordion-single="1"' : '' ) . '>' . $html . $faq . '</div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'variant', 'titleFont' );
+	}
 }

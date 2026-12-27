@@ -35,6 +35,17 @@ final class SiteLogo extends Element {
 	public function schema(): array {
 		return array(
 			array(
+				'key'     => 'logo',
+				'label'   => __( 'Logo', 'wee-builder' ),
+				'type'    => 'image',
+				'default' => array(
+					'id'  => 0,
+					'url' => '',
+					'alt' => '',
+				),
+				'help'    => __( 'Leave empty to use the logo set in the theme options.', 'wee-builder' ),
+			),
+			array(
 				'key'     => 'linkHome',
 				'label'   => __( 'Link to home page', 'wee-builder' ),
 				'type'    => 'toggle',
@@ -69,7 +80,10 @@ final class SiteLogo extends Element {
 		$inner   = '';
 
 		// wee-patch-1374: a theme's own logo setting comes first.
-		$inner = (string) apply_filters( 'wee_builder_site_logo_img', '', $name );
+		$own   = $this->content( $node, 'logo' ); // wee-patch-1378.
+		$inner = is_array( $own ) && ! empty( $own['url'] )
+			? '<img class="wee-site-logo__img" src="' . esc_url( (string) $own['url'] ) . '" alt="' . esc_attr( $name ) . '" decoding="async">'
+			: (string) apply_filters( 'wee_builder_site_logo_img', '', $name );
 
 		if ( '' === $inner && $logo_id > 0 ) {
 			$alt   = trim( (string) get_post_meta( $logo_id, '_wp_attachment_image_alt', true ) );
@@ -94,5 +108,10 @@ final class SiteLogo extends Element {
 		}
 
 		return '<div class="wee-site-logo">' . $inner . '</div>';
+	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'maxWidth' );
 	}
 }

@@ -82,4 +82,9 @@ final class FlipBox extends WidgetBase {
 			. $side( 'back', $this->string( $node, 'backTitle' ), $this->string( $node, 'backText' ), '', '' === $button || '' === $attrs ? '' : '<a class="wee-button wee-flip-box__button"' . $attrs . '>' . esc_html( $button ) . '</a>' )
 			. '</div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'effect', 'minHeight' );
+	}
 }

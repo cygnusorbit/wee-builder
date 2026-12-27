@@ -63,4 +63,9 @@ final class Instagram extends WidgetBase {
 
 		return '' === $html ? '' : '<div class="wee-instagram" style="--wee-ig-cols:' . $this->int( $node, 'columns', 3, 1, 8 ) . ';--wee-ig-gap:' . $this->int( $node, 'gap', 8, 0, 60 ) . 'px">' . $html . '</div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'gap' );
+	}
 }

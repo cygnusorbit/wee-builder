@@ -102,4 +102,9 @@ final class FloatingObjects extends WidgetBase {
 			. '" data-min="' . $min . '" data-max="' . $max . '" data-speed="' . $speed . '" data-repel="' . ( $repel ? '1' : '0' ) . '" data-bg="' . ( $bg ? '1' : '0' ) . '" data-full="' . ( $full ? '1' : '0' )
 			. '" style="--wee-float-h:' . $height . 'px" aria-hidden="true"><canvas></canvas></div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'minSize', 'maxSize', 'fullWidth', 'height' );
+	}
 }

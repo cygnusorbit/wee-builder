@@ -224,4 +224,9 @@ final class SocialIcons extends Element {
 
 		return '' === $html ? '' : '<ul class="wee-social-icons' . $tip . $fill . '">' . $html . '</ul>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'size', 'fill' );
+	}
 }

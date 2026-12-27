@@ -52,4 +52,9 @@ final class ColorSchemeToggle extends WidgetBase {
 			. $icons . '<span class="wee-scheme__track" aria-hidden="true"><span class="wee-scheme__knob"></span></span>'
 			. '<span class="wee-scheme__label">' . esc_html( $this->string( $node, 'darkLabel' ) ) . '</span></button>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'variant' );
+	}
 }

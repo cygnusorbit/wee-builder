@@ -266,7 +266,7 @@ final class EditorConfig {
 				$item = self::field( $field );
 
 				// wee-patch-1359: styling goes on the Style tab, not General.
-				if ( ! isset( $item['tab'] ) && ( 'color' === $item['type'] || ( 'section-rail' === $element->type() && in_array( $item['key'], array( 'side', 'width' ), true ) ) ) ) { // wee-patch-1364: looks on Style.
+				if ( ! isset( $item['tab'] ) && ( 'color' === $item['type'] || ( 'section-rail' === $element->type() && in_array( $item['key'], array( 'side', 'width' ), true ) ) || in_array( $item['key'], $element->look_fields(), true ) ) ) { // wee-patch-1364: looks on Style.
 					$item['tab'] = 'style';
 				}
 

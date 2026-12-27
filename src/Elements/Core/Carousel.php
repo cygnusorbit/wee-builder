@@ -100,4 +100,9 @@ final class Carousel extends WidgetBase {
 		return '<div class="wee-carousel" data-wee-carousel' . ( $this->flag( $node, 'autoplay' ) ? ' data-autoplay="' . $this->int( $node, 'speed', 2500, 500, 20000 ) . '"' : '' ) . ' style="--wee-car-cols:' . $this->int( $node, 'columns', 4, 1, 6 ) . ';--wee-car-gap:' . $this->int( $node, 'gap', 20, 0, 100 ) . 'px">'
 			. '<div class="wee-carousel__track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="' . esc_attr__( 'Carousel', 'wee-builder' ) . '">' . $html . '</div>' . $arrows . '</div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'gap' );
+	}
 }

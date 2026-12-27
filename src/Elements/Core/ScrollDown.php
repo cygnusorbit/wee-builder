@@ -59,4 +59,9 @@ final class ScrollDown extends WidgetBase {
 			. ( '' !== $label ? '<span class="wee-scrolldown__label">' . esc_html( $label ) . '</span>' : '' )
 			. '<span class="wee-scrolldown__icon" aria-hidden="true"></span></a>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'style' );
+	}
 }

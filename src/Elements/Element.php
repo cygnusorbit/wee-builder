@@ -280,4 +280,9 @@ abstract class Element {
 
 		return $out;
 	}
+
+	/** wee-patch-1380: field keys shown on the Style tab instead of General. */
+	public function look_fields(): array {
+		return array();
+	}
 }

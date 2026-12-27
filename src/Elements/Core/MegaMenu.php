@@ -121,4 +121,9 @@ final class MegaMenu extends WidgetBase {
 			. '<div class="wee-mega__panel" id="' . esc_attr( $id ) . '" role="region" aria-label="' . esc_attr( '' !== $label ? $label : __( 'Menu', 'wee-builder' ) ) . '">' . $children_html . '</div>'
 			. '</div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'panelWidth', 'panelAlign', 'triggerStyle' );
+	}
 }

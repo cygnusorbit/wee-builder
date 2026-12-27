@@ -137,4 +137,9 @@ final class LanguageSwitcher extends WidgetBase {
 			. '<button type="button" class="wee-mega__trigger" aria-haspopup="true" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '">' . $globe . '<span class="wee-mega__label">' . esc_html( $label ) . '</span></button>'
 			. '<div class="wee-mega__panel wee-lang__panel" id="' . esc_attr( $id ) . '"><ul class="wee-lang__list">' . $list . '</ul></div></div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'panelAlign' );
+	}
 }

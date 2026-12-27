@@ -100,4 +100,9 @@ final class Person extends WidgetBase {
 			. ( $bottom ? $icons : '' )
 			. '</div></div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'align' );
+	}
 }

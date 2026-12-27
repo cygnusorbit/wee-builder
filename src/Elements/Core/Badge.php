@@ -53,4 +53,9 @@ final class Badge extends WidgetBase {
 
 		return '<span class="' . $class . '">' . $this->icon_svg( $this->string( $node, 'icon' ) ) . esc_html( $text ) . '</span>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'variant' );
+	}
 }

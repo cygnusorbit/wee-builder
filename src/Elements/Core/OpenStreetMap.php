@@ -76,4 +76,9 @@ final class OpenStreetMap extends WidgetBase {
 			. ' data-popup="' . esc_attr( $this->string( $node, 'popup' ) ) . '" style="height:' . $this->int( $node, 'height', 400, 150, 1200 ) . 'px" role="region" aria-label="' . esc_attr__( 'Map', 'wee-builder' ) . '">'
 			. '<a class="wee-osm__fallback" href="' . esc_url( $link ) . '" target="_blank" rel="noopener">' . esc_html__( 'View on OpenStreetMap', 'wee-builder' ) . '</a></div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'height' );
+	}
 }

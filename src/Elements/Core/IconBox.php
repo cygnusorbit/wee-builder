@@ -66,4 +66,9 @@ final class IconBox extends Box {
 
 		return '<div class="wee-icon-box">' . $icon . $body . '</div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'iconSize' );
+	}
 }

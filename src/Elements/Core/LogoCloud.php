@@ -79,4 +79,9 @@ final class LogoCloud extends WidgetBase {
 
 		return '<ul class="wee-logos' . ( $gray ? ' wee-logos--gray' : '' ) . '" style="--wee-logos-cols:' . $cols . ';--wee-logos-h:' . $height . 'px">' . $items . '</ul>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'height', 'grayscale' );
+	}
 }

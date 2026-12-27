@@ -38,4 +38,9 @@ final class CustomCursor extends WidgetBase {
 
 		return '<div class="wee-cursor" data-wee-cursor aria-hidden="true" style="--wee-cursor-size:' . $size . 'px"></div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'size' );
+	}
 }

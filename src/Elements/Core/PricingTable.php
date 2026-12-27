@@ -496,4 +496,9 @@ final class PricingTable extends WidgetBase {
 		return '<div class="wee-ptable wee-ptable--' . $this->pick( $node, 'layout', array( 'grid', 'cards', 'pop', 'bloom', 'minimal' ) ) . '" data-wee-ptable' . ( '' !== $pcss ? ' data-wee-pts="' . $scope . '"' : '' ) . ' data-wee-period="' . $default . '" data-default="' . $default . '"' . ( $this->flag( $node, 'remember' ) ? ' data-remember="1"' : '' ) . ' style="' . esc_attr( $style ) . '">'
 			. ( '' !== $pcss ? '<style>' . $pcss . '</style>' : '' ) . $bar . '<div class="wee-ptable__grid">' . $cards . '</div></div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'switchStyle' );
+	}
 }

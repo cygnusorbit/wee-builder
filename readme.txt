@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,11 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.12 =
+* Look settings (sizes, gaps, styles) are on each element's Style tab; General keeps what Avada keeps there.
+* A section's General tab lists the elements placed in it, each with its own settings and a Show switch.
+* Styling settings (colours, sizes, variants) show on an element's Style tab, not on General.
 
 = 1.0.11 =
 * The Site Logo element shows the theme's own logo setting when there is one.

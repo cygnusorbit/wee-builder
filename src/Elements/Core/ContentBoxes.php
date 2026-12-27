@@ -145,4 +145,9 @@ final class ContentBoxes extends WidgetBase {
 
 		return '<div class="' . esc_attr( $class ) . '" style="' . esc_attr( '--wee-cb-cols:' . $cols . ';--wee-cb-icon:' . $size . 'px' . $tint ) . '">' . $items . '</div>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'iconSize' );
+	}
 }

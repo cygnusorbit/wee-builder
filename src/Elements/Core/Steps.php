@@ -78,4 +78,9 @@ final class Steps extends WidgetBase {
 
 		return '' !== $items ? '<ol class="' . esc_attr( $class ) . '">' . $items . '</ol>' : '';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'numberStyle' );
+	}
 }

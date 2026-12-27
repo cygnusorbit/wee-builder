@@ -280,4 +280,9 @@ final class Chart extends WidgetBase {
 	private static function fmt( float $v ): string {
 		return abs( $v - round( $v ) ) < 1e-9 ? (string) (int) round( $v ) : rtrim( rtrim( number_format( $v, 2, '.', '' ), '0' ), '.' );
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'height' );
+	}
 }

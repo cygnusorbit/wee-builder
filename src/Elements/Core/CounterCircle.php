@@ -56,4 +56,9 @@ final class CounterCircle extends WidgetBase {
 			. ( '' !== $title ? '<figcaption class="wee-counter-circle__title">' . esc_html( $title ) . '</figcaption>' : '' )
 			. '</figure>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'thickness' );
+	}
 }

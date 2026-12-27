@@ -239,4 +239,9 @@ final class NavMenu extends Element {
 		return '<nav class="wee-nav-menu wee-nav-menu--' . $layout . ' wee-nav-menu--bp-' . $bp . $item_class . '" aria-label="' . esc_attr( '' !== $label ? $label : __( 'Menu', 'wee-builder' ) ) . '" data-wee-nav-menu>'
 			. $toggle . $list . '</nav>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'itemStyle' );
+	}
 }

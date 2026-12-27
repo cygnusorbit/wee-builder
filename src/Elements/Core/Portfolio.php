@@ -260,4 +260,9 @@ final class Portfolio extends WidgetBase {
 	private function slugs( array $node, string $key ): array {
 		return array_values( array_filter( array_map( 'sanitize_title', explode( ',', $this->string( $node, $key ) ) ) ) );
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'spacing', 'align', 'hover' );
+	}
 }

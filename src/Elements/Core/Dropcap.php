@@ -42,4 +42,9 @@ final class Dropcap extends WidgetBase {
 
 		return '<p class="wee-dropcap' . ( $boxed ? ' wee-dropcap--boxed' : '' ) . '"><span class="wee-dropcap__letter"' . $style . '>' . esc_html( $first ) . '</span>' . esc_html( $rest ) . '</p>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'radius' );
+	}
 }

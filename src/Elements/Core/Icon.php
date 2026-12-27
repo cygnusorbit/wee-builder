@@ -241,4 +241,9 @@ final class Icon extends Element {
 	public static function wrap_svg( string $geometry ): string {
 		return self::SVG_OPEN . $geometry . '</svg>';
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'variant' );
+	}
 }

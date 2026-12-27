@@ -218,4 +218,9 @@ final class Gallery extends WidgetBase {
 		return '<div class="wee-gallery-wrap"><div class="wee-gallery gallery wee-gallery--' . $this->pick( $node, 'layout', array( 'grid', 'masonry' ) ) . ' wee-gallery--' . $this->pick( $node, 'pictureSize', array( 'auto', 'fixed' ) ) . ' wee-gallery--hover-' . $this->pick( $node, 'hover', array( 'none', 'zoomin', 'zoomout', 'liftup' ) ) . '" data-lb-text="' . $text . '" style="--wee-gal-cols:' . $this->int( $node, 'columns', 3, 1, 6 ) . ';--wee-gal-gap:' . $this->int( $node, 'spacing', 10, 0, 300 ) . 'px">'
 			. $html . '</div>' . $more . '</div>' . $lbx;
 	}
+
+	/** wee-patch-1380: these settings are on the Style tab (the split Avada makes). */
+	public function look_fields(): array {
+		return array( 'spacing', 'hover' );
+	}
 }
