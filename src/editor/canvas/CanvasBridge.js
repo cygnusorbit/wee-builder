@@ -23,7 +23,7 @@
  */
 
 export const CANVAS_SOURCE = 'wee-canvas';
-export const EVENT_TYPES = Object.freeze( [ 'ready', 'select', 'hover', 'contextmenu', 'keydown', 'toolbar', 'inline', 'dragstart', 'dragmove', 'dragend', 'resize' ] );
+export const EVENT_TYPES = Object.freeze( [ 'ready', 'select', 'hover', 'contextmenu', 'keydown', 'toolbar', 'inline', 'dragstart', 'dragmove', 'dragend', 'resize', 'part' ] );
 // configure first, so the replayed content already knows the labels.
 const METHODS = [ 'configure', 'setContent', 'setSelection', 'setHover', 'setDropIndicator', 'setResizePreview', 'setDragging' ];
 

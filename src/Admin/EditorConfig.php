@@ -218,6 +218,13 @@ final class EditorConfig {
 
 		$url = (string) apply_filters( 'wee_builder_exit_url', $url, $post );
 
+		// wee-patch-1386: a header or footer opened from a page exits to that page's editor.
+		$back = isset( $_GET['wee_back'] ) ? absint( wp_unslash( (string) $_GET['wee_back'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only link.
+
+		if ( $back > 0 && $back !== (int) $post->ID && current_user_can( 'edit_post', $back ) ) {
+			return EditorPage::url( $back );
+		}
+
 		// wee-patch-1295: back to where the visitor came from.
 		$from = self::came_from();
 

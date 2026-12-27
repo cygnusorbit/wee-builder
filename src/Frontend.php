@@ -163,7 +163,7 @@ final class Frontend {
 	public static function embed( int $post_id, bool $fresh = false ): string {
 		// The editor's page preview: the edited post is the canvas itself. wee-patch-1310.
 		if ( Canvas\PagePreview::is_target( $post_id ) ) {
-			return Canvas\PagePreview::ROOT;
+			return Canvas\PagePreview::root(); // wee-patch-1387.
 		}
 
 		if ( ! Document::is_enabled( $post_id ) ) {
@@ -197,7 +197,7 @@ final class Frontend {
 		}
 		self::$css_done[ $post_id ] = true;
 
-		return $style . '<div class="wee-builder">' . $render['html'] . '</div>';
+		return $style . '<div class="wee-builder"' . Canvas\PagePreview::part_attrs( $post_id ) . '>' . $render['html'] . '</div>';
 	}
 
 	/**

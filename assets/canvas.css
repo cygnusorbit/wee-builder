@@ -7,6 +7,32 @@
  * @license GPL-2.0-or-later
  */
 
+/* wee-patch-1386: the header and footer around the page open their own editor. */
+[data-wee-part] {
+	position: relative;
+	cursor: pointer;
+}
+
+[data-wee-part]:hover {
+	outline: 2px solid #3858e9;
+	outline-offset: -2px;
+}
+
+[data-wee-part]:hover::after {
+	content: attr(data-wee-label);
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 99999;
+	padding: 4px 12px;
+	background: #3858e9;
+	color: #fff;
+	font: 600 12px/18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	border-radius: 0 0 4px 4px;
+	white-space: nowrap;
+}
+
 html.wee-canvas-html,
 body.wee-canvas-body {
 	margin: 0;
@@ -31,6 +57,11 @@ body.wee-canvas-body:not(.wee-canvas-page) {
 /* Inside the real page the theme styles the rest; nothing there is a link to follow. wee-patch-1309. */
 body.wee-canvas-page #wee-canvas-root {
 	min-height: 200px;
+}
+
+/* wee-patch-1387: a header or footer keeps its own height. */
+body.wee-canvas-page.wee-canvas-host #wee-canvas-root {
+	min-height: 60px;
 }
 
 body.wee-canvas-page a,
@@ -526,3 +557,19 @@ body.wee-canvas-sizing * {
 
 /* wee-patch-1367: these ignore the pointer on the live page; in the editor a click must select them. */
 .wee-rail[data-wee-id],.wee-float[data-wee-id],.wee-scroll-progress[data-wee-id]{pointer-events:auto}
+
+/*
+ * wee-patch-1391: an element with nothing to show for this product or post
+ * prints nothing live, so it takes no space here either. Select it in Layers
+ * to see its box.
+ */
+#wee-canvas-root .wee-placeholder[data-wee-type="sale-badge"]:not(.wee-canvas-selected),
+#wee-canvas-root .wee-placeholder[data-wee-type^="product-"]:not(.wee-canvas-selected),
+#wee-canvas-root .wee-placeholder[data-wee-type^="post-"]:not(.wee-canvas-selected) {
+	display: none;
+}
+
+/* wee-patch-1400: a dynamic picture with nothing to show prints nothing live. Select it in Layers to see its box. */
+#wee-canvas-root .wee-placeholder[data-wee-type="image"][data-wee-dynamic]:not(.wee-canvas-selected) {
+	display: none;
+}

@@ -62,7 +62,8 @@ final class PageRail {
 	}
 
 	public static function print_rail(): void {
-		if ( ! is_singular() ) {
+		// wee-patch-1406: no added rail inside the builder canvas.
+		if ( ! is_singular() || \WeeBuilder\Canvas\CanvasPage::requested_id() ) {
 			return;
 		}
 
@@ -71,6 +72,13 @@ final class PageRail {
 		$marked = ! \WeeBuilder\Elements\Core\SectionRail::$rendered && false !== strpos( (string) get_post_meta( $id, '_wee_data', true ), '"railShow":true' );
 
 		if ( ! $marked && '1' !== (string) get_post_meta( $id, self::META, true ) ) {
+			return;
+		}
+
+		// wee-patch-1405: with the global rail on, marked elements are listed by that rail.
+		// wee-patch-1407: Page Options > Section Rail > Off, or the settings-driven rail prints it.
+		$po = class_exists( '\\WeeCore\\Options\\PageOptions' ) ? \WeeCore\Options\PageOptions::current() : array();
+		if ( 'no' === ( $po['rail'] ?? '' ) || \WeeBuilder\Extras\Site::adds_rail() ) {
 			return;
 		}
 

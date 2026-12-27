@@ -67,7 +67,8 @@ final class CanvasPage {
 	 * Canvas URL for a post (includes the nonce for the current user).
 	 */
 	public static function url( int $post_id ): string {
-		$page = PagePreview::applies( $post_id ) ? PagePreview::args( $post_id ) : array(); // wee-patch-1309.
+		// wee-patch-1309, wee-patch-1387: the post's own page, or the page a template is shown on.
+		$page = PagePreview::applies( $post_id ) ? PagePreview::args( $post_id ) : PagePreview::host( $post_id );
 
 		return add_query_arg(
 			array(
@@ -138,6 +139,12 @@ final class CanvasPage {
 			return;
 		}
 
+		// wee-patch-1387: a template is edited inside a page it is used on.
+		if ( ! PagePreview::applies( $post_id ) && PagePreview::host( $post_id ) ) {
+			PagePreview::start( $post_id, true );
+			return;
+		}
+
 		echo self::document(); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts and core template tags.
 		exit;
 	}
@@ -148,6 +155,7 @@ final class CanvasPage {
 	 */
 	public static function prepare(): void {
 		add_filter( 'show_admin_bar', '__return_false' );
+		add_filter( 'wee_builder_extras_rail', '__return_false' ); // wee-patch-1406.
 		remove_action( 'wp_enqueue_scripts', array( Frontend::class, 'enqueue_for_queried' ) );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ), 100 );
 	}

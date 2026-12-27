@@ -32,6 +32,45 @@ final class Site {
 		add_action( 'wp_footer', array( self::class, 'print_rail' ), 5 );
 	}
 
+	/** The settings for the page being viewed: its Page Options over the global ones. wee-patch-1407 */
+	public static function settings(): array {
+		$s = Settings::get();
+
+		if ( is_admin() || ! is_singular() || ! class_exists( '\\WeeCore\\Options\\PageOptions' ) ) {
+			return $s;
+		}
+
+		$o = \WeeCore\Options\PageOptions::current();
+
+		foreach ( array( 'side', 'width', 'sections', 'line_color', 'accent_color', 'active_color', 'hero_anchor', 'font', 'font_size', 'font_weight', 'letter_spacing', 'text_case' ) as $key ) {
+			if ( '' !== (string) ( $o[ 'rail_' . $key ] ?? '' ) ) {
+				$s[ $key ] = $o[ 'rail_' . $key ];
+			}
+		}
+
+		foreach ( array( 'percent', 'title', 'auto', 'ruler', 'ruler_zoom', 'hide_scrollbar', 'fly', 'hero' ) as $key ) {
+			if ( '' !== (string) ( $o[ 'rail_' . $key ] ?? '' ) ) {
+				$s[ $key ] = 'yes' === $o[ 'rail_' . $key ];
+			}
+		}
+
+		$s    = Settings::sanitize( $s );
+		$mode = (string) ( $o['rail'] ?? '' );
+
+		if ( 'yes' === $mode ) {
+			// Turned on for this page only: find the strips, as the page switch always did.
+			if ( ! $s['rail'] && '' === (string) ( $o['rail_auto'] ?? '' ) && '' === trim( (string) $s['sections'] ) ) {
+				$s['auto'] = true;
+			}
+			$s['rail']  = true;
+			$s['scope'] = 'all';
+		} elseif ( 'no' === $mode ) {
+			$s['rail'] = false;
+		}
+
+		return $s;
+	}
+
 	private static function in_scope( array $s ): bool {
 		if ( is_admin() || is_feed() || is_embed() || is_customize_preview() ) {
 			return false;
@@ -47,6 +86,11 @@ final class Site {
 	 */
 	private static function active( array $s ): bool {
 		return ! empty( $s['rail'] ) && self::in_scope( $s ) && (bool) apply_filters( 'wee_builder_extras_rail', true );
+	}
+
+	/** The global rail is added to this page. wee-patch-1405 */
+	public static function adds_rail(): bool {
+		return self::active( self::settings() );
 	}
 
 	/**
@@ -94,7 +138,7 @@ final class Site {
 	 * @return array<string,mixed>
 	 */
 	public static function override( array $node ): array {
-		$s = Settings::get();
+		$s = self::settings();
 
 		if ( ! self::overrides( $s ) ) {
 			return $node;
@@ -135,7 +179,7 @@ final class Site {
 	}
 
 	public static function enqueue(): void {
-		$on = Settings::get();
+		$on = self::settings();
 
 		if ( ! self::active( $on ) && ! self::overrides( $on ) ) {
 			return;
@@ -143,7 +187,7 @@ final class Site {
 
 		Frontend::register_style();
 		wp_enqueue_style( Frontend::HANDLE );
-		$s   = Settings::get();
+		$s   = self::settings();
 		$css = GlobalStyles::css() . Settings::text_css( $s );
 
 		// wee-patch-1358, 1364: a rail that keeps the scrollbar keeps it.
@@ -162,7 +206,7 @@ final class Site {
 	}
 
 	public static function print_rail(): void {
-		$s = Settings::get();
+		$s = self::settings();
 
 		if ( ! self::active( $s ) || \WeeBuilder\Elements\Core\SectionRail::$rendered ) {
 			return;

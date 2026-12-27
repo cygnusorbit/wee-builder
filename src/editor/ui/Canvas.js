@@ -68,6 +68,26 @@ function useAreaSize( ref ) {
  * @param {string}   device  Device key.
  * @return {Object} Inline style.
  */
+/**
+ * Opens a header or footer's own screen (same site only). wee-patch-1386.
+ *
+ * @param {Object} win Editor window.
+ * @param {string} url Address sent by the canvas.
+ */
+export function openPart( win, url ) {
+	let target;
+	try {
+		target = new URL( String( url ), win.location.href );
+	} catch ( e ) {
+		return false;
+	}
+	if ( target.origin !== win.location.origin || ! target.pathname.endsWith( '.php' ) ) {
+		return false;
+	}
+	win.location.assign( target.href );
+	return true;
+}
+
 export function frameStyle( devices, device ) {
 	const d = devices.find( ( x ) => x.key === device );
 	if ( ! d ) {
@@ -108,7 +128,8 @@ export function Canvas( { onCanvasKey, onContextMenu, onLinkRequest, hostWindow,
 		bridge.current = createCanvasBridge( {
 			getWindow: () => ( iframe.current ? iframe.current.contentWindow : null ),
 			hostWindow: host,
-			onEvent: ( data ) => interactions && interactions.onEvent( data ),
+			// wee-patch-1386: the header or footer was clicked; the browser warns first about unsaved changes.
+			onEvent: ( data ) => ( data.type === 'part' ? openPart( host, data.url ) : interactions && interactions.onEvent( data ) ),
 		} );
 		interactions = createCanvasInteractions( {
 			store,

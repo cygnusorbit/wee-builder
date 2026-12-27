@@ -138,6 +138,11 @@
 	}
 
 	// Whether el is part of the editor's own UI on the canvas (toolbars, buttons).
+	// wee-patch-1386: the header or footer around the canvas, if the event is in one.
+	function partOf( el ) {
+		return el && el.closest ? el.closest( '[data-wee-part]' ) : null;
+	}
+
 	function isUi( el ) {
 		while ( el && el.nodeType === 1 ) {
 			if ( el.getAttribute( 'data-wee-ui' ) ) {
@@ -322,6 +327,13 @@
 		'click',
 		function ( event ) {
 			var data;
+			var part = partOf( event.target ); // wee-patch-1386.
+			if ( part ) {
+				event.preventDefault();
+				event.stopPropagation();
+				post( { type: 'part', url: part.getAttribute( 'data-wee-url' ) } );
+				return;
+			}
 			if ( isUi( event.target ) || inEditing( event.target ) ) {
 				if ( inEditing( event.target ) ) {
 					event.preventDefault();
@@ -350,7 +362,7 @@
 		if ( state.dragging || isUi( event.target ) ) {
 			return;
 		}
-		reportHover( idOf( event.target ) );
+		reportHover( partOf( event.target ) ? null : idOf( event.target ) );
 	} );
 
 	document.addEventListener( 'mouseout', function ( event ) {

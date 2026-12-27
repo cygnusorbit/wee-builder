@@ -1969,7 +1969,8 @@ html[data-wee-theme="dark"] .wee-ptable{--wee-pt-ok:#3ddc97;--wee-pt-bad:rgba(25
 /* wee-patch-1276 */
 @media (min-width:1025px){.wee-nav-menu__list{justify-content:var(--wee-nav-justify,normal)}}
 /* wee-patch-1277 */
-@media (min-width:1025px){nav.wee-nav-menu{display:flex;flex-direction:column;justify-content:center}}
+/* wee-patch-1388: no stronger than the Hide on desktop rule. */
+@media (min-width:1025px){.wee-nav-menu:where(nav){display:flex;flex-direction:column;justify-content:center}}
 /* wee-patch-1281 */
 @media (min-width:1025px){.wee-nav-menu--horizontal .sub-menu{text-align:start}}
 .wee-nav-menu.wee-nav-menu--items-underline .wee-nav-menu__list>li:is(.current-menu-item,.current-menu-ancestor,:hover,:focus-within)>a{color:var(--wee-nav-active,inherit)}

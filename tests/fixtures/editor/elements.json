@@ -1451,7 +1451,7 @@
 		"childWrapper": null,
 		"defaults": {
 			"linkHome": true,
-			"maxWidth": 200
+			"maxWidth": 0
 		},
 		"schema": [
 			{

@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,17 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.13 =
+* The site-wide section rail follows the Page Options rail settings of the page being viewed.
+* Editor: the site-wide and page-option section rails are no longer drawn on the builder canvas.
+* An element marked "Show in section rail" is listed by the global section rail when that rail is on.
+* Editor: a dynamic image with no picture takes no space, as on the live page.
+* Editor: empty product and post elements take no space, as on the page.
+* Fix: a Nav Menu set to hide on desktop was still shown on the page.
+* Editor: theme layouts (header, footer, title bar, single, archive, search, 404) are edited inside a real page.
+* The Site Logo element is full width by default (Maximum width 0).
+* Editor: hover the header or footer around the page and click Edit Header or Edit Footer; Exit returns to the page.
 
 = 1.0.12 =
 * Look settings (sizes, gaps, styles) are on each element's Style tab; General keeps what Avada keeps there.

@@ -53,13 +53,13 @@ final class SiteLogo extends Element {
 			),
 			array(
 				'key'     => 'maxWidth',
-				'label'   => __( 'Maximum width', 'wee-builder' ),
+				'label'   => __( 'Maximum width in px (0 = full width)', 'wee-builder' ),
 				'type'    => 'number',
-				'min'     => 16,
+				'min'     => 0,
 				'max'     => 1200,
 				'step'    => 1,
 				'unit'    => 'px',
-				'default' => 200,
+				'default' => 0, // wee-patch-1383.
 			),
 		);
 	}
