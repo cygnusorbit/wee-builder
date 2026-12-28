@@ -12,11 +12,8 @@
  *   (plain HTML and CSS, no Gutenberg JS; the block editor hides admin
  *   notices, so a notice would not be seen there).
  *
- * Pages built with Wee-Builder (P3): opening them in the classic or block
- * editor shows a persistent notice that the content is managed by
- * Wee-Builder (an `admin_notices` notice in the classic editor; a fixed
- * banner above the button in the block editor, which hides admin notices),
- * because edits made there are not what the site shows.
+ * Pages built with Wee-Builder get a "Use this" bubble by the button
+ * (wee-patch-1472; it replaced the warning notice of P3).
  *
  * Every link is shown only when Support\EditAccess::can_edit() allows the
  * post (supported type, not trashed, user can edit it). Wee-Builder pages
@@ -43,6 +40,11 @@ final class Entry {
 	public const NODE_ID = 'wee-builder-edit';
 
 	/**
+	 * Look of the "Use this" bubble; it breathes unless the person asked for less motion. wee-patch-1472, wee-patch-1473, wee-patch-1474, wee-patch-1475.
+	 */
+	private const BUBBLE_CSS = '.wee-use-bubble{position:relative;display:inline-block;padding:8px 14px;border-radius:8px;background:#828285;color:#fff;font:700 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;white-space:nowrap;pointer-events:none;-webkit-animation:wee-breathe 2.2s ease-in-out infinite;animation:wee-breathe 2.2s ease-in-out infinite}.wee-use-bubble::before{content:"";position:absolute;width:0;height:0;border:7px solid transparent}@-webkit-keyframes wee-breathe{0%,100%{-webkit-transform:scale(1);box-shadow:0 0 0 0 rgba(130,130,133,.45)}50%{-webkit-transform:scale(1.08);box-shadow:0 0 0 7px rgba(130,130,133,0)}}@keyframes wee-breathe{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(130,130,133,.45)}50%{transform:scale(1.08);box-shadow:0 0 0 7px rgba(130,130,133,0)}}@media (prefers-reduced-motion:reduce){.wee-use-bubble{-webkit-animation:none;animation:none}}';
+
+	/**
 	 * Hook into WordPress. Safe to call more than once.
 	 */
 	public static function hooks(): void {
@@ -52,8 +54,8 @@ final class Entry {
 			array( 'display_post_states', 'post_states', 10, 2 ),
 			array( 'admin_bar_menu', 'admin_bar', 81, 1 ),
 			array( 'edit_form_top', 'edit_form_top', 10, 1 ),
+			array( 'edit_form_after_title', 'editor_fold', 20, 1 ),
 			array( 'admin_footer', 'block_editor_button', 10, 0 ),
-			array( 'admin_notices', 'managed_notice', 10, 0 ),
 		);
 
 		foreach ( $hooks as $hook ) {
@@ -175,10 +177,39 @@ final class Entry {
 		}
 
 		printf(
-			'<style>/* wee-patch-1339 */.wp-core-ui .wee-builder-entry .button.button-primary{border-color:#e66b62;background:#e66b62;color:#fff}.wp-core-ui .wee-builder-entry .button.button-primary:hover,.wp-core-ui .wee-builder-entry .button.button-primary:focus{border-color:#d4574e;background:#d4574e;color:#fff}.wp-core-ui .wee-builder-entry .button.button-primary:focus{box-shadow:0 0 0 1px #fff,0 0 0 3px #d4574e}</style><p class="wee-builder-entry"><a class="button button-primary button-large" href="%1$s">%2$s</a></p>',
+			'<style>/* wee-patch-1339 */.wp-core-ui .wee-builder-entry .button.button-primary{border-color:#e66b62;background:#e66b62;color:#fff}.wp-core-ui .wee-builder-entry .button.button-primary:hover,.wp-core-ui .wee-builder-entry .button.button-primary:focus{border-color:#d4574e;background:#d4574e;color:#fff}.wp-core-ui .wee-builder-entry .button.button-primary:focus{box-shadow:0 0 0 1px #fff,0 0 0 3px #d4574e}</style><p class="wee-builder-entry"><a class="button button-primary button-large" href="%1$s">%2$s</a>%3$s</p>',
 			esc_url( self::entry_url( $post ) ),
-			esc_html( self::label() )
+			esc_html( self::label() ),
+			Document::is_enabled( (int) $post->ID ) ? '<style>' . self::BUBBLE_CSS . '.wee-builder-entry .wee-use-bubble{margin-left:14px;vertical-align:middle}.wee-builder-entry .wee-use-bubble::before{right:100%;top:50%;margin-top:-7px;border-right-color:#828285}</style><span class="wee-use-bubble">' . esc_html__( 'Use this', 'wee-builder' ) . '</span>' : '' // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup.
 		);
+	}
+
+	/**
+	 * `edit_form_after_title` (classic editor): a bar that folds the editor
+	 * away. wee-patch-1470. Closed by default on Wee-Builder pages, whose
+	 * content the site does not take from this editor.
+	 *
+	 * @param mixed $post Post.
+	 */
+	public static function editor_fold( mixed $post = null ): void {
+		if ( ! self::on_edit_screen() || ! self::eligible( $post, true ) || ! post_type_supports( $post->post_type, 'editor' ) ) {
+			return;
+		}
+
+		$built = Document::is_enabled( (int) $post->ID );
+
+		// The editor is folded with height 0, not display none, so TinyMCE can still measure itself.
+		echo '<style>.wee-fold{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;width:100%;box-sizing:border-box;margin-top:16px;padding:10px 12px;border:1px solid #c3c4c7;background:#fff;color:#1d2327;font-size:14px;font-weight:600;text-align:left;cursor:pointer}.wee-fold:focus{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1;outline:2px solid transparent}.wee-fold .dashicons{color:#787c82}.wee-fold[aria-expanded="false"]~#postdivrich{height:0;min-height:0;margin:0;overflow:hidden;visibility:hidden}</style>';
+
+		printf(
+			'<button type="button" class="wee-fold" aria-controls="postdivrich" aria-expanded="%1$s" data-key="%2$s"><span>%3$s</span><span class="dashicons dashicons-arrow-%4$s" aria-hidden="true"></span></button>',
+			$built ? 'false' : 'true',
+			esc_attr( $built ? 'weeEditorFoldBuilt' : 'weeEditorFold' ),
+			esc_html__( 'Content editor', 'wee-builder' ),
+			$built ? 'down' : 'up'
+		);
+
+		echo '<script>(function(){var b=document.querySelector(".wee-fold");if(!b){return;}var k=b.getAttribute("data-key");function set(open){b.setAttribute("aria-expanded",open?"true":"false");b.querySelector(".dashicons").className="dashicons dashicons-arrow-"+(open?"up":"down");}try{var v=window.localStorage.getItem(k);if("1"===v||"0"===v){set("1"===v);}}catch(e){}b.addEventListener("click",function(){var open="true"!==b.getAttribute("aria-expanded");set(open);try{window.localStorage.setItem(k,open?"1":"0");}catch(e){}if(open){window.dispatchEvent(new Event("resize"));var ed=window.tinymce&&window.tinymce.get("content");if(ed&&!ed.isHidden()){ed.execCommand("wpAutoResize");}}});})();</script>';
 	}
 
 	/**
@@ -197,8 +228,9 @@ final class Entry {
 
 		if ( Document::is_enabled( (int) $post->ID ) ) {
 			printf(
-				'<style>.wee-builder-managed{position:fixed;z-index:99;bottom:88px;left:50%%;-webkit-transform:translateX(-50%%);transform:translateX(-50%%);max-width:min(560px,90vw);padding:10px 14px;border-left:4px solid #dba617;border-radius:4px;background:#fff;color:#1e1e1e;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)}</style><div class="wee-builder-managed" role="status">%s</div>',
-				esc_html( self::managed_message() )
+				'<style>%1$s.wee-use-fab{position:fixed;z-index:99;bottom:92px;left:0;right:0;text-align:center;pointer-events:none}.wee-use-fab .wee-use-bubble::before{left:50%%;top:100%%;margin-left:-7px;border-top-color:#828285}</style><div class="wee-use-fab"><span class="wee-use-bubble">%2$s</span></div>',
+				self::BUBBLE_CSS, // phpcs:ignore WordPress.Security.EscapeOutput -- fixed CSS.
+				esc_html__( 'Use this', 'wee-builder' )
 			);
 		}
 
@@ -227,40 +259,6 @@ final class Entry {
 	 */
 	public static function entry_url( mixed $post ): string {
 		return (string) apply_filters( 'wee_builder_entry_url', EditorPage::url( $post->ID ), $post );
-	}
-
-	/**
-	 * The "managed by Wee-Builder" message.
-	 */
-	public static function managed_message(): string {
-		return __( 'This page is built with Wee-Builder. The site shows the Wee-Builder content, so changes made in this editor are not shown: use "Edit with Wee-Builder".', 'wee-builder' );
-	}
-
-	/**
-	 * `admin_notices` (classic editor, post.php only): a persistent notice on
-	 * Wee-Builder pages. The block editor gets a banner in block_editor_button().
-	 */
-	public static function managed_notice(): void {
-		if ( ! self::on_edit_screen() ) {
-			return;
-		}
-
-		$post = get_post();
-
-		if ( ! self::eligible( $post ) || ! Document::is_enabled( (int) $post->ID ) ) {
-			return;
-		}
-
-		if ( function_exists( 'use_block_editor_for_post' ) && use_block_editor_for_post( $post ) ) {
-			return;
-		}
-
-		printf(
-			'<div class="notice notice-warning wee-builder-managed-notice"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
-			esc_html( self::managed_message() ),
-			esc_url( EditorPage::url( $post->ID ) ),
-			esc_html( self::label() )
-		);
 	}
 
 	/**

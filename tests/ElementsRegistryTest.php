@@ -62,7 +62,7 @@ class ElementsRegistryTest extends WP_UnitTestCase {
 			foreach ( $element->schema() as $field ) {
 				$this->assertArrayHasKey( 'key', $field );
 				$this->assertArrayHasKey( 'label', $field );
-				$this->assertContains( $field['type'], array( 'text', 'textarea', 'richtext', 'select', 'toggle', 'number', 'url', 'image', 'icon', 'color', 'link', 'repeater' ) );
+				$this->assertContains( $field['type'], array( 'text', 'textarea', 'richtext', 'select', 'toggle', 'number', 'url', 'image', 'icon', 'color', 'link', 'repeater', 'dimension', 'sides', 'font' ) );
 			}
 		}
 

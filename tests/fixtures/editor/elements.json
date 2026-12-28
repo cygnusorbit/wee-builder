@@ -1159,8 +1159,8 @@
 			"start": 0,
 			"end": 100,
 			"duration": 2000,
-			"separator": false,
 			"liveRate": 0,
+			"separator": false,
 			"prefix": "",
 			"suffix": "",
 			"title": "Happy clients",
@@ -1209,8 +1209,8 @@
 				"max": 100000,
 				"step": 1,
 				"unit": "/s",
-				"group": "Number",
-				"help": "Keeps counting after the animation."
+				"help": "Keeps counting after the animation.",
+				"group": "Number"
 			},
 			{
 				"key": "separator",
@@ -1293,10 +1293,10 @@
 					"label": ""
 				}
 			],
-			"size": 24,
-			"fill": false,
 			"newTab": true,
-			"tooltip": "none"
+			"tooltip": "none",
+			"size": 24,
+			"fill": false
 		},
 		"schema": [
 			{
@@ -1440,17 +1440,17 @@
 				"max": 96,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
-				"group": "Icon"
+				"group": "Icon",
+				"tab": "style"
 			},
 			{
 				"key": "fill",
 				"label": "Fill the box",
 				"type": "toggle",
 				"default": false,
-				"tab": "style",
+				"help": "Centred; the whole box is clickable.",
 				"group": "Icon",
-				"help": "Centred; the whole box is clickable."
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -1754,8 +1754,8 @@
 				"label": "Sticky tabs",
 				"type": "toggle",
 				"default": false,
-				"group": "Small screens",
-				"help": "Carousel only."
+				"help": "Carousel only.",
+				"group": "Small screens"
 			}
 		],
 		"styleGroups": [
@@ -1798,12 +1798,12 @@
 			],
 			"singleOpen": true,
 			"firstOpen": true,
-			"icon": "chevron",
+			"openItem": 0,
+			"faq": false,
 			"variant": "lines",
 			"titleFont": "",
-			"openItem": 0,
-			"rotate": true,
-			"faq": false
+			"icon": "chevron",
+			"rotate": true
 		},
 		"schema": [
 			{
@@ -1865,16 +1865,16 @@
 				"min": 0,
 				"max": 50,
 				"step": 1,
-				"group": "Behaviour",
-				"help": "0 follows Open first item."
+				"help": "0 follows Open first item.",
+				"group": "Behaviour"
 			},
 			{
 				"key": "faq",
 				"label": "FAQ schema",
 				"type": "toggle",
 				"default": false,
-				"group": "Behaviour",
-				"help": "Adds FAQ data for search engines."
+				"help": "Adds FAQ data for search engines.",
+				"group": "Behaviour"
 			},
 			{
 				"key": "variant",
@@ -1891,16 +1891,16 @@
 						"label": "Boxed"
 					}
 				],
-				"tab": "style",
-				"group": "Design"
+				"group": "Design",
+				"tab": "style"
 			},
 			{
 				"key": "titleFont",
 				"label": "Title font",
 				"type": "font",
 				"default": "",
-				"tab": "style",
-				"group": "Design"
+				"group": "Design",
+				"tab": "style"
 			},
 			{
 				"key": "icon",
@@ -2090,59 +2090,59 @@
 		"defaults": {
 			"postType": "post",
 			"number": 6,
-			"paginate": false,
+			"orderby": "date",
+			"order": "desc",
+			"taxonomy": "",
+			"terms": "",
+			"related": false,
 			"columns": 3,
 			"columnsTablet": 2,
 			"columnsMobile": 1,
-			"taxonomy": "",
-			"terms": "",
-			"orderby": "date",
-			"order": "desc",
+			"paginate": false,
 			"showImage": true,
 			"showTitle": true,
 			"showExcerpt": true,
 			"showDate": true,
 			"showAuthor": false,
 			"showAvatar": false,
-			"related": false,
 			"excerptLength": 20,
 			"readMore": "Read more",
 			"gridGap": 0,
-			"cardBg": "",
 			"cardPadding": 0,
 			"cardGap": 0,
-			"titleSize": 0,
-			"titleWeight": 0,
-			"excerptSize": 0,
-			"metaSize": 0,
-			"textColor": "",
 			"bodyPadding": 0,
 			"bodyPaddingTop": 0,
-			"imageRatio": "",
-			"imageBorder": 0,
-			"imageBorderColor": "",
-			"imageShadow": 0,
-			"imageShadowColor": "",
-			"titleColor": "",
-			"titleHoverColor": "",
-			"noUnderline": false,
-			"metaColor": "",
-			"moreColor": "",
-			"moreWeight": 0,
-			"pageColor": "",
-			"pageBg": "",
-			"pageBorder": 0,
-			"pageRadius": "",
-			"pageActiveBg": "",
-			"pageActiveColor": "",
-			"pageWeight": 0,
-			"pagePadY": 0,
-			"pagePadX": 0,
 			"mediaGap": "",
 			"titleGap": 0,
 			"metaGap": 0,
 			"excerptGap": 0,
-			"titleLineHeight": 0
+			"cardBg": "",
+			"textColor": "",
+			"imageRatio": "",
+			"imageBorder": 0,
+			"imageShadow": 0,
+			"imageBorderColor": "",
+			"imageShadowColor": "",
+			"titleSize": 0,
+			"titleWeight": 0,
+			"titleLineHeight": 0,
+			"noUnderline": false,
+			"titleColor": "",
+			"titleHoverColor": "",
+			"excerptSize": 0,
+			"metaSize": 0,
+			"metaColor": "",
+			"moreColor": "",
+			"moreWeight": 0,
+			"pageBorder": 0,
+			"pageRadius": "",
+			"pagePadY": 0,
+			"pagePadX": 0,
+			"pageWeight": 0,
+			"pageColor": "",
+			"pageBg": "",
+			"pageActiveBg": "",
+			"pageActiveColor": ""
 		},
 		"schema": [
 			{
@@ -2378,9 +2378,9 @@
 				"max": 120,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Spacing",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "cardPadding",
@@ -2404,9 +2404,9 @@
 				"max": 60,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Spacing",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "bodyPadding",
@@ -2443,9 +2443,9 @@
 				"max": 80,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Spacing",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "titleGap",
@@ -2456,9 +2456,9 @@
 				"max": 80,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Spacing",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "metaGap",
@@ -2469,9 +2469,9 @@
 				"max": 80,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Spacing",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "excerptGap",
@@ -2482,25 +2482,25 @@
 				"max": 80,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Spacing",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "cardBg",
 				"label": "Background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Card"
+				"group": "Card",
+				"tab": "style"
 			},
 			{
 				"key": "textColor",
 				"label": "Text",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Card"
+				"group": "Card",
+				"tab": "style"
 			},
 			{
 				"key": "imageRatio",
@@ -2567,16 +2567,16 @@
 				"label": "Border colour",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Image"
+				"group": "Image",
+				"tab": "style"
 			},
 			{
 				"key": "imageShadowColor",
 				"label": "Shadow colour",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Image"
+				"group": "Image",
+				"tab": "style"
 			},
 			{
 				"key": "titleSize",
@@ -2587,18 +2587,15 @@
 				"max": 80,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Title",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "titleWeight",
 				"label": "Weight",
 				"type": "select",
 				"default": 0,
-				"tab": "style",
-				"group": "Title",
-				"cols": 2,
 				"options": [
 					{
 						"value": "0",
@@ -2640,7 +2637,10 @@
 						"value": "900",
 						"label": "900"
 					}
-				]
+				],
+				"group": "Title",
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "titleLineHeight",
@@ -2651,9 +2651,9 @@
 				"max": 3,
 				"step": 0.05,
 				"unit": "",
-				"tab": "style",
 				"group": "Title",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "noUnderline",
@@ -2669,16 +2669,16 @@
 				"label": "Colour",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Title"
+				"group": "Title",
+				"tab": "style"
 			},
 			{
 				"key": "titleHoverColor",
 				"label": "Hover colour",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Title"
+				"group": "Title",
+				"tab": "style"
 			},
 			{
 				"key": "excerptSize",
@@ -2689,9 +2689,9 @@
 				"max": 40,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Meta and read more",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "metaSize",
@@ -2702,33 +2702,31 @@
 				"max": 40,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Meta and read more",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "metaColor",
 				"label": "Author colour",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Meta and read more"
+				"group": "Meta and read more",
+				"tab": "style"
 			},
 			{
 				"key": "moreColor",
 				"label": "Read more colour",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Meta and read more"
+				"group": "Meta and read more",
+				"tab": "style"
 			},
 			{
 				"key": "moreWeight",
 				"label": "Read more weight",
 				"type": "select",
 				"default": 0,
-				"tab": "style",
-				"group": "Meta and read more",
 				"options": [
 					{
 						"value": "0",
@@ -2770,7 +2768,9 @@
 						"value": "900",
 						"label": "900"
 					}
-				]
+				],
+				"group": "Meta and read more",
+				"tab": "style"
 			},
 			{
 				"key": "pageBorder",
@@ -2794,9 +2794,9 @@
 				"max": 40,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Pagination",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "pagePadY",
@@ -2829,8 +2829,6 @@
 				"label": "Weight",
 				"type": "select",
 				"default": 0,
-				"tab": "style",
-				"group": "Pagination",
 				"options": [
 					{
 						"value": "0",
@@ -2872,39 +2870,41 @@
 						"value": "900",
 						"label": "900"
 					}
-				]
+				],
+				"group": "Pagination",
+				"tab": "style"
 			},
 			{
 				"key": "pageColor",
 				"label": "Text and border",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Pagination"
+				"group": "Pagination",
+				"tab": "style"
 			},
 			{
 				"key": "pageBg",
 				"label": "Background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Pagination"
+				"group": "Pagination",
+				"tab": "style"
 			},
 			{
 				"key": "pageActiveBg",
 				"label": "Current background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Pagination"
+				"group": "Pagination",
+				"tab": "style"
 			},
 			{
 				"key": "pageActiveColor",
 				"label": "Current text",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Pagination"
+				"group": "Pagination",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -3317,6 +3317,7 @@
 		"childWrapper": null,
 		"defaults": {
 			"target": "2027-01-03 13:28",
+			"timezone": "site",
 			"expired": "The offer has ended.",
 			"labels": true,
 			"weeks": false,
@@ -3327,8 +3328,7 @@
 				"url": "",
 				"target": "",
 				"rel": ""
-			},
-			"timezone": "site"
+			}
 		},
 		"schema": [
 			{
@@ -3336,8 +3336,8 @@
 				"label": "End date",
 				"type": "text",
 				"default": "2027-01-03 13:28",
-				"group": "Date",
-				"help": "YYYY-MM-DD HH:MM, site time."
+				"help": "YYYY-MM-DD HH:MM, site time.",
+				"group": "Date"
 			},
 			{
 				"key": "timezone",
@@ -3512,11 +3512,11 @@
 		"childWrapper": null,
 		"defaults": {
 			"name": "Starter",
+			"badge": "",
+			"featured": false,
 			"currency": "$",
 			"monthly": "19",
 			"yearly": "190",
-			"badge": "",
-			"featured": false,
 			"features": [
 				{
 					"text": "1 site"
@@ -3576,8 +3576,8 @@
 				"label": "Yearly",
 				"type": "text",
 				"default": "190",
-				"group": "Price",
-				"help": "Empty: as monthly."
+				"help": "Empty: as monthly.",
+				"group": "Price"
 			},
 			{
 				"key": "features",
@@ -3735,13 +3735,11 @@
 					"features": "Bespoke credit allocation\nSupport SLAs"
 				}
 			],
-			"partStyles": [],
 			"showSwitch": true,
-			"defaultPeriod": "yearly",
 			"remember": true,
-			"switchStyle": "segmented",
 			"yearlyLabel": "Yearly",
 			"monthlyLabel": "Monthly",
+			"defaultPeriod": "yearly",
 			"noteYearly": "{percent}% off · ends soon",
 			"noteMonthly": "Switch to yearly · save {percent}%",
 			"noteRight": "Prices in USD",
@@ -3756,11 +3754,13 @@
 			"billYearly": "{total} billed yearly",
 			"saveText": "Save {save}",
 			"billMonthly": "Billed monthly · no lock-in",
+			"layout": "grid",
+			"columns": "0",
+			"maxWidth": 1278,
 			"showTop": true,
 			"showNumbers": true,
-			"columns": "0",
-			"layout": "grid",
-			"maxWidth": 1278,
+			"partStyles": [],
+			"switchStyle": "segmented",
 			"cardBg": "",
 			"lineColor": ""
 		},
@@ -4402,8 +4402,6 @@
 						"label": "Weight",
 						"type": "select",
 						"default": "",
-						"group": "Text",
-						"cols": 2,
 						"options": [
 							{
 								"value": "",
@@ -4453,7 +4451,9 @@
 								"value": "900",
 								"label": "900"
 							}
-						]
+						],
+						"group": "Text",
+						"cols": 2
 					},
 					{
 						"key": "lineHeight",
@@ -4646,13 +4646,13 @@
 						"type": "sides",
 						"default": "",
 						"group": "Border and shadow",
-						"corners": true,
 						"units": [
 							"px",
 							"%",
 							"em",
 							"rem"
-						]
+						],
+						"corners": true
 					},
 					{
 						"key": "shadow",
@@ -4899,7 +4899,6 @@
 			"title": "Complete Feature Comparison",
 			"titleTag": "h2",
 			"featureLabel": "Feature",
-			"featureStyle": "plain",
 			"ctaLabel": "",
 			"columns": [
 				{
@@ -4967,34 +4966,35 @@
 					"values": "no | yes | yes"
 				}
 			],
-			"iconStyle": "emoji",
 			"yesLabel": "Included",
 			"noLabel": "Not included",
+			"stickyFirst": true,
+			"featureStyle": "plain",
+			"iconStyle": "emoji",
 			"cellAlign": "center",
+			"minWidth": 560,
 			"groupLayout": "cells",
 			"boldLabels": false,
 			"grid": true,
 			"striped": false,
-			"stickyFirst": true,
-			"minWidth": 560,
 			"lineWidth": 1,
 			"headLine": 3,
 			"radius": 6,
-			"buttonRadius": 0,
-			"buttonBorderWidth": 2,
-			"headBg": "",
-			"headColor": "",
 			"lineColor": "",
 			"frameColor": "",
+			"headBg": "",
+			"headColor": "",
 			"tableBg": "",
-			"groupBg": "",
-			"groupColor": "",
 			"rowBg": "",
 			"stripeBg": "",
 			"highlightBg": "",
 			"stickerBg": "",
+			"groupBg": "",
+			"groupColor": "",
 			"yesColor": "",
 			"noColor": "",
+			"buttonRadius": 0,
+			"buttonBorderWidth": 2,
 			"buttonBg": "",
 			"buttonColor": "",
 			"buttonBorder": "",
@@ -5285,8 +5285,8 @@
 						"label": "Tilted sticker"
 					}
 				],
-				"tab": "style",
-				"group": "Design"
+				"group": "Design",
+				"tab": "style"
 			},
 			{
 				"key": "iconStyle",
@@ -5307,8 +5307,8 @@
 						"label": "Round badge"
 					}
 				],
-				"tab": "style",
-				"group": "Design"
+				"group": "Design",
+				"tab": "style"
 			},
 			{
 				"key": "cellAlign",
@@ -5325,9 +5325,9 @@
 						"label": "Left"
 					}
 				],
-				"tab": "style",
 				"group": "Design",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "minWidth",
@@ -5338,9 +5338,9 @@
 				"max": 1400,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Design",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "groupLayout",
@@ -5395,9 +5395,9 @@
 				"max": 8,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Lines and corners",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "headLine",
@@ -5421,113 +5421,113 @@
 				"max": 40,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Lines and corners",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "lineColor",
 				"label": "Line colour",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Lines and corners"
+				"group": "Lines and corners",
+				"tab": "style"
 			},
 			{
 				"key": "frameColor",
 				"label": "Frame colour",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Lines and corners"
+				"group": "Lines and corners",
+				"tab": "style"
 			},
 			{
 				"key": "headBg",
 				"label": "Background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Heading row"
+				"group": "Heading row",
+				"tab": "style"
 			},
 			{
 				"key": "headColor",
 				"label": "Text",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Heading row"
+				"group": "Heading row",
+				"tab": "style"
 			},
 			{
 				"key": "tableBg",
 				"label": "Table background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Rows"
+				"group": "Rows",
+				"tab": "style"
 			},
 			{
 				"key": "rowBg",
 				"label": "Row background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Rows"
+				"group": "Rows",
+				"tab": "style"
 			},
 			{
 				"key": "stripeBg",
 				"label": "Striped row",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Rows"
+				"group": "Rows",
+				"tab": "style"
 			},
 			{
 				"key": "highlightBg",
 				"label": "Highlighted column",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Rows"
+				"group": "Rows",
+				"tab": "style"
 			},
 			{
 				"key": "stickerBg",
 				"label": "Sticker background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Rows"
+				"group": "Rows",
+				"tab": "style"
 			},
 			{
 				"key": "groupBg",
 				"label": "Background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Group headings"
+				"group": "Group headings",
+				"tab": "style"
 			},
 			{
 				"key": "groupColor",
 				"label": "Text",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Group headings"
+				"group": "Group headings",
+				"tab": "style"
 			},
 			{
 				"key": "yesColor",
 				"label": "Tick",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Yes / no colours"
+				"group": "Yes / no colours",
+				"tab": "style"
 			},
 			{
 				"key": "noColor",
 				"label": "Cross",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Yes / no colours"
+				"group": "Yes / no colours",
+				"tab": "style"
 			},
 			{
 				"key": "buttonRadius",
@@ -5551,49 +5551,49 @@
 				"max": 8,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Buttons",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "buttonBg",
 				"label": "Filled background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Buttons"
+				"group": "Buttons",
+				"tab": "style"
 			},
 			{
 				"key": "buttonColor",
 				"label": "Filled text",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Buttons"
+				"group": "Buttons",
+				"tab": "style"
 			},
 			{
 				"key": "buttonBorder",
 				"label": "Border colour",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Buttons"
+				"group": "Buttons",
+				"tab": "style"
 			},
 			{
 				"key": "outlineBg",
 				"label": "Outline background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Buttons"
+				"group": "Buttons",
+				"tab": "style"
 			},
 			{
 				"key": "outlineColor",
 				"label": "Outline text",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Buttons"
+				"group": "Buttons",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -5794,40 +5794,40 @@
 				"label": "Label",
 				"type": "text",
 				"default": "",
-				"group": "Layout",
-				"help": "Shown with the joined bar and round icons."
+				"help": "Shown with the joined bar and round icons.",
+				"group": "Layout"
 			},
 			{
 				"key": "buttonBg",
 				"label": "Button background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Joined bar colours"
+				"group": "Joined bar colours",
+				"tab": "style"
 			},
 			{
 				"key": "lineColor",
 				"label": "Line",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Joined bar colours"
+				"group": "Joined bar colours",
+				"tab": "style"
 			},
 			{
 				"key": "hoverBg",
 				"label": "Hover background",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Joined bar colours"
+				"group": "Joined bar colours",
+				"tab": "style"
 			},
 			{
 				"key": "hoverColor",
 				"label": "Hover text",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Joined bar colours"
+				"group": "Joined bar colours",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -6039,14 +6039,14 @@
 				"url": "",
 				"alt": ""
 			},
-			"start": 50,
 			"labelBefore": "",
 			"labelAfter": "",
 			"labelPlacement": "image-centered",
 			"labelHover": "together",
 			"handle": "default",
 			"orientation": "horizontal",
-			"movement": "drag_click"
+			"movement": "drag_click",
+			"start": 50
 		},
 		"schema": [
 			{
@@ -6244,12 +6244,12 @@
 				"alt": ""
 			},
 			"ratio": "16-9",
-			"loop": false,
-			"start": 0,
-			"end": 0,
 			"autoplay": false,
+			"loop": false,
 			"mute": false,
-			"controls": true
+			"controls": true,
+			"start": 0,
+			"end": 0
 		},
 		"schema": [
 			{
@@ -6257,8 +6257,8 @@
 				"label": "Video URL (YouTube, Vimeo or .mp4)",
 				"type": "text",
 				"default": "",
-				"group": "Video",
-				"help": "YouTube, Vimeo or .mp4."
+				"help": "YouTube, Vimeo or .mp4.",
+				"group": "Video"
 			},
 			{
 				"key": "poster",
@@ -6301,16 +6301,16 @@
 				"label": "Autoplay",
 				"type": "toggle",
 				"default": false,
-				"group": "Playback",
-				"help": "File only."
+				"help": "File only.",
+				"group": "Playback"
 			},
 			{
 				"key": "loop",
 				"label": "Loop",
 				"type": "toggle",
 				"default": false,
-				"group": "Playback",
-				"help": "File only."
+				"help": "File only.",
+				"group": "Playback"
 			},
 			{
 				"key": "mute",
@@ -6348,8 +6348,8 @@
 				"max": 86400,
 				"step": 1,
 				"unit": "s",
-				"group": "Playback",
-				"help": "0: to the end."
+				"help": "0: to the end.",
+				"group": "Playback"
 			}
 		],
 		"styleGroups": [
@@ -6910,8 +6910,8 @@
 			"text": "",
 			"items": [],
 			"newTab": true,
-			"align": "left",
-			"iconPosition": "top"
+			"iconPosition": "top",
+			"align": "left"
 		},
 		"schema": [
 			{
@@ -7069,8 +7069,8 @@
 						"label": "Right"
 					}
 				],
-				"tab": "style",
-				"group": "Layout"
+				"group": "Layout",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -7619,8 +7619,8 @@
 				"label": "FAQ schema",
 				"type": "toggle",
 				"default": true,
-				"group": "Behaviour",
-				"help": "Structured data for search engines."
+				"help": "Structured data for search engines.",
+				"group": "Behaviour"
 			}
 		],
 		"styleGroups": [
@@ -7757,8 +7757,8 @@
 						"label": "3d"
 					}
 				],
-				"tab": "style",
-				"group": "Design"
+				"group": "Design",
+				"tab": "style"
 			},
 			{
 				"key": "minHeight",
@@ -7769,8 +7769,8 @@
 				"max": 1000,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
-				"group": "Design"
+				"group": "Design",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -7800,14 +7800,14 @@
 		"defaults": {
 			"items": [],
 			"limit": -1,
-			"moreText": "Load More",
 			"pagination": "button",
+			"moreText": "Load More",
 			"layout": "grid",
+			"pictureSize": "auto",
+			"lightboxText": "none",
 			"columns": 3,
 			"spacing": 10,
-			"pictureSize": "auto",
-			"hover": "none",
-			"lightboxText": "none"
+			"hover": "none"
 		},
 		"schema": [
 			{
@@ -7855,8 +7855,8 @@
 				"min": -1,
 				"max": 100,
 				"step": 1,
-				"group": "Paging",
-				"help": "-1 shows all."
+				"help": "-1 shows all.",
+				"group": "Paging"
 			},
 			{
 				"key": "pagination",
@@ -7965,8 +7965,8 @@
 				"max": 300,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
-				"group": "Design"
+				"group": "Design",
+				"tab": "style"
 			},
 			{
 				"key": "hover",
@@ -7991,8 +7991,8 @@
 						"label": "Lift Up"
 					}
 				],
-				"tab": "style",
-				"group": "Design"
+				"group": "Design",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -8095,11 +8095,11 @@
 		"defaults": {
 			"items": [],
 			"columns": 4,
-			"gap": 20,
+			"speed": 2500,
+			"autoplay": false,
 			"showTitle": false,
 			"arrows": true,
-			"autoplay": false,
-			"speed": 2500
+			"gap": 20
 		},
 		"schema": [
 			{
@@ -8191,8 +8191,8 @@
 				"max": 100,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
-				"group": "Layout"
+				"group": "Layout",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -8280,8 +8280,8 @@
 				"label": "Labels",
 				"type": "text",
 				"default": "Jan, Feb, Mar, Apr, May",
-				"group": "Chart",
-				"help": "Comma separated."
+				"help": "Comma separated.",
+				"group": "Chart"
 			},
 			{
 				"key": "datasets",
@@ -8364,8 +8364,8 @@
 				"max": 900,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
-				"group": "Size"
+				"group": "Size",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -8437,16 +8437,16 @@
 				"label": "Redirect to",
 				"type": "text",
 				"default": "",
-				"group": "Form",
-				"help": "Address after login."
+				"help": "Address after login.",
+				"group": "Form"
 			},
 			{
 				"key": "links",
 				"label": "Account links",
 				"type": "toggle",
 				"default": true,
-				"group": "Form",
-				"help": "Register and lost password."
+				"help": "Register and lost password.",
+				"group": "Form"
 			},
 			{
 				"key": "align",
@@ -8534,11 +8534,11 @@
 			"lat": "13.7563",
 			"lng": "100.5018",
 			"zoom": 13,
-			"height": 400,
 			"mapStyle": "osm-carto",
 			"marker": true,
 			"popup": "",
-			"scrollZoom": false
+			"scrollZoom": false,
+			"height": 400
 		},
 		"schema": [
 			{
@@ -8674,8 +8674,8 @@
 				"max": 1200,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
-				"group": "Size"
+				"group": "Size",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -8880,27 +8880,27 @@
 		"explicitParentOnly": false,
 		"childWrapper": null,
 		"defaults": {
-			"categories": "",
-			"skills": "",
-			"tags": "",
-			"number": 10,
-			"orderby": "date",
-			"order": "DESC",
-			"columns": 3,
-			"spacing": 30,
+			"layout": "grid",
 			"imageSize": "full",
 			"textLayout": "unboxed",
+			"columns": 3,
+			"card": "default",
+			"titleDisplay": "all",
 			"content": "excerpt",
 			"excerptLength": 10,
 			"stripHtml": true,
-			"titleDisplay": "all",
-			"align": "left",
+			"number": 10,
 			"pagination": "pagination",
+			"orderby": "date",
+			"order": "DESC",
+			"categories": "",
+			"skills": "",
+			"tags": "",
 			"filters": "no",
 			"filterBy": "cat",
-			"layout": "grid",
-			"hover": "zoom",
-			"card": "default"
+			"spacing": 30,
+			"align": "left",
+			"hover": "zoom"
 		},
 		"schema": [
 			{
@@ -8991,8 +8991,8 @@
 						"label": "App card"
 					}
 				],
-				"group": "Layout",
-				"help": "App card shows a number, initial, chips and a link."
+				"help": "App card shows a number, initial, chips and a link.",
+				"group": "Layout"
 			},
 			{
 				"key": "titleDisplay",
@@ -9067,8 +9067,8 @@
 				"min": -1,
 				"max": 50,
 				"step": 1,
-				"group": "Posts",
-				"help": "-1 = all, 0 = Settings > Reading."
+				"help": "-1 = all, 0 = Settings > Reading.",
+				"group": "Posts"
 			},
 			{
 				"key": "pagination",
@@ -9144,24 +9144,24 @@
 				"label": "Categories",
 				"type": "text",
 				"default": "",
-				"group": "Posts",
-				"help": "Slugs, comma separated. Empty = all."
+				"help": "Slugs, comma separated. Empty = all.",
+				"group": "Posts"
 			},
 			{
 				"key": "skills",
 				"label": "Skills",
 				"type": "text",
 				"default": "",
-				"group": "Posts",
-				"help": "Slugs, comma separated. Empty = all."
+				"help": "Slugs, comma separated. Empty = all.",
+				"group": "Posts"
 			},
 			{
 				"key": "tags",
 				"label": "Tags",
 				"type": "text",
 				"default": "",
-				"group": "Posts",
-				"help": "Slugs, comma separated. Empty = all."
+				"help": "Slugs, comma separated. Empty = all.",
+				"group": "Posts"
 			},
 			{
 				"key": "filters",
@@ -9216,9 +9216,9 @@
 				"max": 300,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Design",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "align",
@@ -9239,9 +9239,9 @@
 						"label": "Right"
 					}
 				],
-				"tab": "style",
 				"group": "Design",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "hover",
@@ -9266,9 +9266,9 @@
 						"label": "None"
 					}
 				],
-				"tab": "style",
 				"group": "Design",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -9438,11 +9438,15 @@
 		"explicitParentOnly": false,
 		"childWrapper": null,
 		"defaults": {
-			"showPercent": true,
-			"showTitle": true,
 			"auto": false,
 			"sections": "",
+			"showPercent": true,
+			"showTitle": true,
+			"showRuler": true,
+			"rulerZoom": true,
+			"hideScrollbar": true,
 			"width": 60,
+			"side": "right",
 			"lineColor": "",
 			"accentColor": "",
 			"activeColor": "",
@@ -9451,10 +9455,6 @@
 			"fontWeight": "",
 			"letterSpacing": "",
 			"textCase": "",
-			"showRuler": true,
-			"side": "right",
-			"rulerZoom": true,
-			"hideScrollbar": true,
 			"fly": true,
 			"heroFlight": true,
 			"hero": ""
@@ -9720,17 +9720,17 @@
 		"childWrapper": null,
 		"defaults": {
 			"count": 18,
+			"speed": 3,
 			"shapes": "mixed",
 			"colors": "#7fb0ff,#ff8a70,#b69cff,#ffc14d,#3fe6ae,#ff7ab8",
-			"minSize": 24,
-			"maxSize": 64,
-			"speed": 3,
 			"orbit": false,
 			"orbitColors": "#3a56ff,#9d4cff,#00a873,#d4473a",
 			"repel": true,
 			"asBackground": false,
-			"fullWidth": false,
-			"height": 420
+			"minSize": 24,
+			"maxSize": 64,
+			"height": 420,
+			"fullWidth": false
 		},
 		"schema": [
 			{
@@ -9797,24 +9797,24 @@
 				"label": "Colours",
 				"type": "text",
 				"default": "#7fb0ff,#ff8a70,#b69cff,#ffc14d,#3fe6ae,#ff7ab8",
-				"group": "Objects",
-				"help": "Hex colours, comma separated."
+				"help": "Hex colours, comma separated.",
+				"group": "Objects"
 			},
 			{
 				"key": "orbit",
 				"label": "Orbit rings",
 				"type": "toggle",
 				"default": false,
-				"group": "Orbit rings",
-				"help": "Objects ride slow coloured rings."
+				"help": "Objects ride slow coloured rings.",
+				"group": "Orbit rings"
 			},
 			{
 				"key": "orbitColors",
 				"label": "Ring colours",
 				"type": "text",
 				"default": "#3a56ff,#9d4cff,#00a873,#d4473a",
-				"group": "Orbit rings",
-				"help": "Hex colours, comma separated."
+				"help": "Hex colours, comma separated.",
+				"group": "Orbit rings"
 			},
 			{
 				"key": "repel",
@@ -9828,8 +9828,8 @@
 				"label": "Section background",
 				"type": "toggle",
 				"default": false,
-				"group": "Behaviour",
-				"help": "Fills the section behind its content."
+				"help": "Fills the section behind its content.",
+				"group": "Behaviour"
 			},
 			{
 				"key": "minSize",
@@ -9840,9 +9840,9 @@
 				"max": 200,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Size",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "maxSize",
@@ -9853,9 +9853,9 @@
 				"max": 300,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
 				"group": "Size",
-				"cols": 2
+				"cols": 2,
+				"tab": "style"
 			},
 			{
 				"key": "height",
@@ -9866,18 +9866,18 @@
 				"max": 1200,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
+				"help": "Not used as a background.",
 				"group": "Size",
-				"help": "Not used as a background."
+				"tab": "style"
 			},
 			{
 				"key": "fullWidth",
 				"label": "Full page width",
 				"type": "toggle",
 				"default": false,
-				"tab": "style",
+				"help": "Background only.",
 				"group": "Size",
-				"help": "Background only."
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -10151,9 +10151,9 @@
 			],
 			"current": "",
 			"show": "name",
-			"panelAlign": "left",
 			"globe": true,
-			"caret": true
+			"caret": true,
+			"panelAlign": "left"
 		},
 		"schema": [
 			{
@@ -10223,8 +10223,8 @@
 				"label": "Current code",
 				"type": "text",
 				"default": "",
-				"group": "Languages",
-				"help": "Empty: site language."
+				"help": "Empty: site language.",
+				"group": "Languages"
 			},
 			{
 				"key": "show",
@@ -10274,8 +10274,8 @@
 						"label": "Right edge"
 					}
 				],
-				"tab": "style",
-				"group": "List"
+				"group": "List",
+				"tab": "style"
 			}
 		],
 		"styleGroups": [
@@ -10654,14 +10654,14 @@
 		"defaults": {
 			"placeholder": "you@example.com",
 			"button": "Subscribe",
+			"layout": "inline",
+			"note": "",
 			"action": "",
 			"method": "post",
 			"fieldName": "email",
 			"hiddenFields": "",
 			"newTab": false,
-			"layout": "inline",
-			"success": "Thanks! You are on the list.",
-			"note": ""
+			"success": "Thanks! You are on the list."
 		},
 		"schema": [
 			{
@@ -10700,16 +10700,16 @@
 				"label": "Small print",
 				"type": "text",
 				"default": "",
-				"group": "Fields",
-				"help": "Optional."
+				"help": "Optional.",
+				"group": "Fields"
 			},
 			{
 				"key": "action",
 				"label": "Form address (empty = demo)",
 				"type": "text",
 				"default": "",
-				"group": "Form",
-				"help": "Empty: demo only."
+				"help": "Empty: demo only.",
+				"group": "Form"
 			},
 			{
 				"key": "method",
@@ -10740,8 +10740,8 @@
 				"label": "Hidden fields",
 				"type": "textarea",
 				"default": "",
-				"group": "Form",
-				"help": "name=value, one per line."
+				"help": "name=value, one per line.",
+				"group": "Form"
 			},
 			{
 				"key": "newTab",
@@ -11462,12 +11462,6 @@
 		"explicitParentOnly": false,
 		"childWrapper": null,
 		"defaults": {
-			"layout": "icon-on-top",
-			"columns": 3,
-			"iconColor": "",
-			"circle": false,
-			"outline": false,
-			"iconSize": 32,
 			"boxes": [
 				{
 					"icon": "star",
@@ -11502,7 +11496,13 @@
 					},
 					"linkText": ""
 				}
-			]
+			],
+			"layout": "icon-on-top",
+			"columns": 3,
+			"iconColor": "",
+			"iconSize": 32,
+			"circle": false,
+			"outline": false
 		},
 		"schema": [
 			{
@@ -11633,8 +11633,8 @@
 				"label": "Icon colour",
 				"type": "color",
 				"default": "",
-				"tab": "style",
-				"group": "Icon"
+				"group": "Icon",
+				"tab": "style"
 			},
 			{
 				"key": "iconSize",
@@ -11645,8 +11645,8 @@
 				"max": 96,
 				"step": 1,
 				"unit": "px",
-				"tab": "style",
-				"group": "Icon"
+				"group": "Icon",
+				"tab": "style"
 			},
 			{
 				"key": "circle",

@@ -24,7 +24,7 @@ final class ElementLocks {
 	/**
 	 * Field types the sanitizer understands (plus layout-only pseudo types).
 	 */
-	public const FIELD_TYPES = array( 'text', 'textarea', 'richtext', 'select', 'toggle', 'number', 'url', 'image', 'icon', 'color', 'link', 'repeater' );
+	public const FIELD_TYPES = array( 'text', 'textarea', 'richtext', 'select', 'toggle', 'number', 'url', 'image', 'icon', 'color', 'link', 'repeater', 'dimension', 'sides', 'font' );
 
 	/**
 	 * Pseudo types that only structure the panel.

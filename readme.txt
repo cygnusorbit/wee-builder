@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.15
+Stable tag: 1.0.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,12 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.16 =
+* Editing screen: the "built with Wee-Builder" warning is gone; a breathing "Use this" bubble sits by the Edit with Wee-Builder button instead.
+* Classic editor: a bar with an open and close arrow folds the content editor. It starts closed on pages built with Wee-Builder and remembers your choice.
+* Editability audit: the font, number-with-unit and four-side fields are no longer reported as unknown field types.
+* Tests and the editor fixture match the grouped element settings.
 
 = 1.0.15 =
 * Editor: the settings of many elements are arranged in groups that open and close, two to a row where they fit, with shorter labels and short help lines: Pricing table, Section rail, Posts Grid, Pricing List, Portfolio, Share buttons, Gallery, Content Boxes, Floating objects, Accordion, Counter, Social Icons, Tabs, Countdown, Pricing plan, Before / after, Video, Person, FAQ, Flip Box, Carousel, Chart, User Login, OpenStreetMap, Language Switcher and Newsletter Form.
