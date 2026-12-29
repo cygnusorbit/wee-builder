@@ -574,6 +574,24 @@
 	height: 1.5em;
 }
 
+/* wee-patch-1480: folded header menu drops full width under the header. */
+@media (max-width:1024px){
+	:where(header.wee-container:has(.wee-nav-menu--js.wee-nav-menu--bp-tablet)){position:relative;align-items:center}
+	:where(header .wee-column:has(>.wee-nav-menu--js.wee-nav-menu--bp-tablet)){justify-content:center;align-items:flex-end}
+	header .wee-nav-menu--js.wee-nav-menu--bp-tablet{position:static;display:flex;justify-content:flex-end;align-items:center}
+	header .wee-nav-menu--js.wee-nav-menu--bp-tablet>.wee-nav-menu__toggle{width:44px;height:44px}
+	header .wee-nav-menu--js.wee-nav-menu--bp-tablet.is-open>.wee-nav-menu__list{position:absolute;left:0;right:0;top:100%;z-index:1000;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px 20px 16px;max-height:75vh;overflow:auto;background:var(--wee-color-bg,#fff);box-shadow:0 16px 24px rgba(0,0,0,.12)}
+	header .wee-nav-menu--js.wee-nav-menu--bp-tablet.is-open>.wee-nav-menu__list>li{display:block;text-align:start}
+}
+@media (max-width:767px){
+	:where(header.wee-container:has(.wee-nav-menu--js.wee-nav-menu--bp-mobile)){position:relative;align-items:center}
+	:where(header .wee-column:has(>.wee-nav-menu--js.wee-nav-menu--bp-mobile)){justify-content:center;align-items:flex-end}
+	header .wee-nav-menu--js.wee-nav-menu--bp-mobile{position:static;display:flex;justify-content:flex-end;align-items:center}
+	header .wee-nav-menu--js.wee-nav-menu--bp-mobile>.wee-nav-menu__toggle{width:44px;height:44px}
+	header .wee-nav-menu--js.wee-nav-menu--bp-mobile.is-open>.wee-nav-menu__list{position:absolute;left:0;right:0;top:100%;z-index:1000;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px 20px 16px;max-height:75vh;overflow:auto;background:var(--wee-color-bg,#fff);box-shadow:0 16px 24px rgba(0,0,0,.12)}
+	header .wee-nav-menu--js.wee-nav-menu--bp-mobile.is-open>.wee-nav-menu__list>li{display:block;text-align:start}
+}
+
 /* Folded menu (only with nav-menu.js, so no-JS visitors keep the full list). */
 @media (max-width: 1024px) {
 	:where(.wee-nav-menu--js.wee-nav-menu--bp-tablet) > :where(.wee-nav-menu__toggle) {

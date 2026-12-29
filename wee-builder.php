@@ -2,10 +2,11 @@
 /**
  * Plugin Name:       Wee-Builder
  * Description:       A free visual page builder for WordPress, part of the WeellooW family.
- * Version:           1.0.16
+ * Version:           1.0.17
  * Requires at least: 7.0
  * Requires PHP:      8.1
- * Author:            WeellooW
+ * Author:            1HotDesigns
+ * Author URI:        https://1hotdesigns.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wee-builder
@@ -18,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WEE_BUILDER_VERSION', '1.0.16' );
+define( 'WEE_BUILDER_VERSION', '1.0.17' );
 define( 'WEE_BUILDER_FILE', __FILE__ );
 define( 'WEE_BUILDER_PATH', plugin_dir_path( __FILE__ ) );
 

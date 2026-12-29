@@ -1,9 +1,9 @@
 === Wee-Builder ===
-Contributors: cygnusorbit
+Contributors: 1hotdesigns
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.16
+Stable tag: 1.0.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,10 @@ Wee-Builder is part of the WeellooW family: WeellooW (theme), Wee-Builder (build
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.17 =
+* Author is now 1HotDesigns (1hotdesigns.com) in the plugin header and the readme.
+* Header menu on phone and tablet: the dropdown opens full width under the header instead of inside its narrow column.
 
 = 1.0.16 =
 * Editing screen: the "built with Wee-Builder" warning is gone; a breathing "Use this" bubble sits by the Edit with Wee-Builder button instead.
